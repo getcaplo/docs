@@ -123,7 +123,6 @@ How the agent loop runs. Omitted fields take the platform defaults; an empty gui
 | `maxSearches`       | integer |          | Knowledge searches per turn. Default 4. From 1 to 16.                     |
 | `maxDepth`          | integer |          | Linked agent depth. Default 3. From 1 to 4.                               |
 | `maxParallelReads`  | integer |          | Lookups run at once. Default 4. From 1 to 8.                              |
-| `reasoning`         | object  |          | See [`policy.reasoning`](#policyreasoning).                               |
 
 Other fields are refused.
 
@@ -132,15 +131,6 @@ Other fields are refused.
 | Field       | Type    | Required | Description                                                          |
 | ----------- | ------- | -------- | -------------------------------------------------------------------- |
 | `maxTokens` | integer | Yes      | Tokens of earlier conversation each turn reads. From 2000 to 400000. |
-
-Other fields are refused.
-
-#### `policy.reasoning`
-
-| Field                  | Type                          | Required | Description                                                                    |
-| ---------------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------ |
-| `effort`               | `"low"`, `"medium"`, `"high"` |          |                                                                                |
-| `thinkingBudgetTokens` | integer                       |          | Extended thinking tokens; smaller than the response limit. From 1024 to 32000. |
 
 Other fields are refused.
 
@@ -272,7 +262,6 @@ How the agent loop runs. Omitted fields take the platform defaults; an empty gui
 | `maxSearches`       | integer |          | Knowledge searches per turn. Default 4. From 1 to 16.                     |
 | `maxDepth`          | integer |          | Linked agent depth. Default 3. From 1 to 4.                               |
 | `maxParallelReads`  | integer |          | Lookups run at once. Default 4. From 1 to 8.                              |
-| `reasoning`         | object  |          | See [`agents.policy.reasoning`](#agentspolicyreasoning).                  |
 
 Other fields are refused.
 
@@ -281,15 +270,6 @@ Other fields are refused.
 | Field       | Type    | Required | Description                                                          |
 | ----------- | ------- | -------- | -------------------------------------------------------------------- |
 | `maxTokens` | integer | Yes      | Tokens of earlier conversation each turn reads. From 2000 to 400000. |
-
-Other fields are refused.
-
-#### `agents.policy.reasoning`
-
-| Field                  | Type                          | Required | Description                                                                    |
-| ---------------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------ |
-| `effort`               | `"low"`, `"medium"`, `"high"` |          |                                                                                |
-| `thinkingBudgetTokens` | integer                       |          | Extended thinking tokens; smaller than the response limit. From 1024 to 32000. |
 
 Other fields are refused.
 

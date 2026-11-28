@@ -13,8 +13,6 @@ policy:
   knowledgePassages: 4
   history:
     maxTokens: 24000
-  reasoning:
-    effort: low
 ```
 
 ## Limits per turn
@@ -44,15 +42,6 @@ When to change them:
 | `history.maxTokens` | **History budget** | 2,000 to 400,000 tokens | The model’s context window, less the response limit and a reserve. |
 
 `history.maxTokens` is how much earlier conversation each turn reads. Set it to cut the cost of long conversations, at the risk of the agent forgetting what was said early on. Leave it out to use as much history as the model can take.
-
-## Reasoning
-
-| Field                            | Console label        | Values                                                                                                    |
-| -------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| `reasoning.effort`               | **Reasoning effort** | `low`, `medium` or `high`. Used by models that take a reasoning effort; others ignore it.                 |
-| `reasoning.thinkingBudgetTokens` | **Thinking budget**  | 1,024 to 32,000 tokens of extended thinking on Anthropic models. Must be smaller than the response limit. |
-
-A `reasoning` block needs at least one of the two fields. Leave it out to use the model’s own behavior. See [Set instructions and model](/agents/instructions-and-model/#reasoning-settings).
 
 ## Platform text
 

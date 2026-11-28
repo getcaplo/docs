@@ -1451,8 +1451,6 @@ subAgents:
 policy:
   maxModelCalls: 12
   knowledgePassages: 4
-  reasoning:
-    thinkingBudgetTokens: 2048
 suggestedReplies:
   maxCount: 3
 visitorFeedback: true
@@ -1847,7 +1845,7 @@ Try a handoff in the console’s [live test](/agents/testing/) or with `caplo ag
 
 # Set instructions and model
 
-> Name an agent, write its instructions and greeting, and choose the model, temperature, response limit and reasoning settings it runs with.
+> Name an agent, write its instructions and greeting, and choose the model, temperature and response limit it runs with.
 
 Every agent starts with the same core: a name, instructions that define its behavior, a greeting, and the language model it runs on. These settings live in the agent’s draft. Nothing you change here reaches customers until you [publish a release](/agents/publishing/) and point a channel at it.
 
@@ -1951,26 +1949,13 @@ Changing the provider or model of a published agent suggests a major version bum
 
 **Temperature** controls how varied replies are. Lower values give more consistent answers, which suits support and transactional agents; the default 0.4 is a good start.
 
-**Response limit** is the most tokens one reply may use. Each model also has a tested maximum output, and Caplo checks the limit against it when you test or publish, so a value above the model’s maximum is refused at that point rather than when you save. A thinking budget, if you set one, counts toward this limit.
+**Response limit** is the most tokens one reply may use. Each model also has a tested maximum output, and Caplo checks the limit against it when you test or publish, so a value above the model’s maximum is refused at that point rather than when you save.
 
-## Reasoning settings
+## Thinking
 
-[Section titled “Reasoning settings”](#reasoning-settings)
+[Section titled “Thinking”](#thinking)
 
-Some models can reason before they reply. Reasoning can improve answers to multi-step questions, at the cost of slower and more expensive turns. Set it under **Advanced settings > Agent loop**, or in the agent file’s `policy.reasoning`:
-
-| Console label        | YAML field                              | Values                                                                    | Applies to                                                                      |
-| -------------------- | --------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **Reasoning effort** | `policy.reasoning.effort`               | `low`, `medium`, `high` (console: **Off**, **Low**, **Medium**, **High**) | Models that take a reasoning effort. Other models ignore it.                    |
-| **Thinking budget**  | `policy.reasoning.thinkingBudgetTokens` | 1,024 to 32,000 tokens                                                    | Extended thinking on Anthropic models. Must be smaller than the response limit. |
-
-```plaintext
-policy:
-  reasoning:
-    thinkingBudgetTokens: 2048
-```
-
-A `reasoning` block needs at least one of the two fields. Leave both out to use the model’s own behavior.
+Caplo runs every model with extended thinking turned off, so replies start sooner and cost less. A model that cannot turn thinking off, such as Claude Opus 5.5, runs at its lowest thinking setting, and so do OpenAI realtime voices. There is nothing to set.
 
 Note
 
@@ -2175,8 +2160,6 @@ policy:
   knowledgePassages: 4
   history:
     maxTokens: 24000
-  reasoning:
-    effort: low
 ```
 
 ## Limits per turn
@@ -2210,17 +2193,6 @@ When to change them:
 | `history.maxTokens` | **History budget** | 2,000 to 400,000 tokens | The model’s context window, less the response limit and a reserve. |
 
 `history.maxTokens` is how much earlier conversation each turn reads. Set it to cut the cost of long conversations, at the risk of the agent forgetting what was said early on. Leave it out to use as much history as the model can take.
-
-## Reasoning
-
-[Section titled “Reasoning”](#reasoning)
-
-| Field                            | Console label        | Values                                                                                                    |
-| -------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| `reasoning.effort`               | **Reasoning effort** | `low`, `medium` or `high`. Used by models that take a reasoning effort; others ignore it.                 |
-| `reasoning.thinkingBudgetTokens` | **Thinking budget**  | 1,024 to 32,000 tokens of extended thinking on Anthropic models. Must be smaller than the response limit. |
-
-A `reasoning` block needs at least one of the two fields. Leave it out to use the model’s own behavior. See [Set instructions and model](/agents/instructions-and-model/#reasoning-settings).
 
 ## Platform text
 
@@ -10811,7 +10783,6 @@ How the agent loop runs. Omitted fields take the platform defaults; an empty gui
 | `maxSearches`       | integer |          | Knowledge searches per turn. Default 4. From 1 to 16.                     |
 | `maxDepth`          | integer |          | Linked agent depth. Default 3. From 1 to 4.                               |
 | `maxParallelReads`  | integer |          | Lookups run at once. Default 4. From 1 to 8.                              |
-| `reasoning`         | object  |          | See [`policy.reasoning`](#policyreasoning).                               |
 
 Other fields are refused.
 
@@ -10822,17 +10793,6 @@ Other fields are refused.
 | Field       | Type    | Required | Description                                                          |
 | ----------- | ------- | -------- | -------------------------------------------------------------------- |
 | `maxTokens` | integer | Yes      | Tokens of earlier conversation each turn reads. From 2000 to 400000. |
-
-Other fields are refused.
-
-#### `policy.reasoning`
-
-[Section titled “policy.reasoning”](#policyreasoning)
-
-| Field                  | Type                          | Required | Description                                                                    |
-| ---------------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------ |
-| `effort`               | `"low"`, `"medium"`, `"high"` |          |                                                                                |
-| `thinkingBudgetTokens` | integer                       |          | Extended thinking tokens; smaller than the response limit. From 1024 to 32000. |
 
 Other fields are refused.
 
@@ -10982,7 +10942,6 @@ How the agent loop runs. Omitted fields take the platform defaults; an empty gui
 | `maxSearches`       | integer |          | Knowledge searches per turn. Default 4. From 1 to 16.                     |
 | `maxDepth`          | integer |          | Linked agent depth. Default 3. From 1 to 4.                               |
 | `maxParallelReads`  | integer |          | Lookups run at once. Default 4. From 1 to 8.                              |
-| `reasoning`         | object  |          | See [`agents.policy.reasoning`](#agentspolicyreasoning).                  |
 
 Other fields are refused.
 
@@ -10993,17 +10952,6 @@ Other fields are refused.
 | Field       | Type    | Required | Description                                                          |
 | ----------- | ------- | -------- | -------------------------------------------------------------------- |
 | `maxTokens` | integer | Yes      | Tokens of earlier conversation each turn reads. From 2000 to 400000. |
-
-Other fields are refused.
-
-#### `agents.policy.reasoning`
-
-[Section titled “agents.policy.reasoning”](#agentspolicyreasoning)
-
-| Field                  | Type                          | Required | Description                                                                    |
-| ---------------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------ |
-| `effort`               | `"low"`, `"medium"`, `"high"` |          |                                                                                |
-| `thinkingBudgetTokens` | integer                       |          | Extended thinking tokens; smaller than the response limit. From 1024 to 32000. |
 
 Other fields are refused.
 

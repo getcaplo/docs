@@ -1,6 +1,6 @@
 # Set instructions and model
 
-> Name an agent, write its instructions and greeting, and choose the model, temperature, response limit and reasoning settings it runs with.
+> Name an agent, write its instructions and greeting, and choose the model, temperature and response limit it runs with.
 
 Every agent starts with the same core: a name, instructions that define its behavior, a greeting, and the language model it runs on. These settings live in the agent’s draft. Nothing you change here reaches customers until you [publish a release](/agents/publishing/) and point a channel at it.
 
@@ -92,24 +92,11 @@ Changing the provider or model of a published agent suggests a major version bum
 
 **Temperature** controls how varied replies are. Lower values give more consistent answers, which suits support and transactional agents; the default 0.4 is a good start.
 
-**Response limit** is the most tokens one reply may use. Each model also has a tested maximum output, and Caplo checks the limit against it when you test or publish, so a value above the model’s maximum is refused at that point rather than when you save. A thinking budget, if you set one, counts toward this limit.
+**Response limit** is the most tokens one reply may use. Each model also has a tested maximum output, and Caplo checks the limit against it when you test or publish, so a value above the model’s maximum is refused at that point rather than when you save.
 
-## Reasoning settings
+## Thinking
 
-Some models can reason before they reply. Reasoning can improve answers to multi-step questions, at the cost of slower and more expensive turns. Set it under **Advanced settings > Agent loop**, or in the agent file’s `policy.reasoning`:
-
-| Console label        | YAML field                              | Values                                                                    | Applies to                                                                      |
-| -------------------- | --------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **Reasoning effort** | `policy.reasoning.effort`               | `low`, `medium`, `high` (console: **Off**, **Low**, **Medium**, **High**) | Models that take a reasoning effort. Other models ignore it.                    |
-| **Thinking budget**  | `policy.reasoning.thinkingBudgetTokens` | 1,024 to 32,000 tokens                                                    | Extended thinking on Anthropic models. Must be smaller than the response limit. |
-
-```plaintext
-policy:
-  reasoning:
-    thinkingBudgetTokens: 2048
-```
-
-A `reasoning` block needs at least one of the two fields. Leave both out to use the model’s own behavior.
+Caplo runs every model with extended thinking turned off, so replies start sooner and cost less. A model that cannot turn thinking off, such as Claude Opus 5.5, runs at its lowest thinking setting, and so do OpenAI realtime voices. There is nothing to set.
 
 Note
 

@@ -40,8 +40,6 @@ subAgents:
 policy:
   maxModelCalls: 12
   knowledgePassages: 4
-  reasoning:
-    thinkingBudgetTokens: 2048
 suggestedReplies:
   maxCount: 3
 visitorFeedback: true
