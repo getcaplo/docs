@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.9.0, the latest release. `caplo config --help` prints the same text.
+Generated from `caplo` v0.10.0, the latest release. `caplo config --help` prints the same text.
 :::
 
 Show and change CLI settings.
