@@ -463,26 +463,6 @@
           "minimum": 1,
           "maximum": 8,
           "description": "Lookups run at once. Default 4."
-        },
-        "reasoning": {
-          "type": "object",
-          "additionalProperties": false,
-          "minProperties": 1,
-          "properties": {
-            "effort": {
-              "enum": [
-                "low",
-                "medium",
-                "high"
-              ]
-            },
-            "thinkingBudgetTokens": {
-              "type": "integer",
-              "minimum": 1024,
-              "maximum": 32000,
-              "description": "Extended thinking tokens; smaller than the response limit."
-            }
-          }
         }
       }
     }
