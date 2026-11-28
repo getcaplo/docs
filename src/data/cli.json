@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "commands": [
     {
       "path": "caplo",
@@ -942,8 +942,8 @@
     {
       "path": "caplo billing plan change",
       "use": "caplo billing plan change [flags]",
-      "short": "Choose Standard or Pro, or confirm the trial",
-      "long": "Starts or changes the plan. --plan standard or pro needs --interval month or year; --extra-phone-calls buys\nphone calls at once beyond Pro's limit. --plan trial confirms the trial a new workspace starts on, and takes neither.\n\nFrom a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more\nextra phone calls) starts a new period now: its fee, less the unused part of the current one, is charged to the saved\ncard; without one it is paid from added funds that cover it, or on the provider's checkout page, which the command\nprints (--open opens it). A paid change applies once the provider confirms the payment, and the new plan's credit\nreplaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing Standard\nor Pro asks first; --yes skips the question.",
+      "short": "Choose Standard, Pro or Business, or confirm the trial",
+      "long": "Starts or changes the plan. --plan standard, pro or business needs --interval month or year;\n--extra-phone-calls buys phone calls at once beyond the Pro or Business limit. --plan trial confirms the trial a new workspace starts on, and takes neither.\n\nFrom a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more\nextra phone calls) starts a new period now: its fee, less the unused part of the current one, is charged to the saved\ncard; without one it is paid from added funds that cover it, or on the provider's checkout page, which the command\nprints (--open opens it). A paid change applies once the provider confirms the payment, and the new plan's credit\nreplaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing a paid\nplan asks first; --yes skips the question.",
       "example": "caplo billing plan change --plan pro --interval year\n  caplo billing plan change --plan pro --interval month --extra-phone-calls 2 --yes\n  caplo billing plan change --plan trial",
       "runnable": true,
       "flags": [
@@ -951,7 +951,7 @@
           "name": "extra-phone-calls",
           "type": "int",
           "default": "0",
-          "usage": "phone calls at once beyond Pro's limit, 0 to 100"
+          "usage": "phone calls at once beyond the Pro or Business limit, 0 to 100"
         },
         {
           "name": "interval",
@@ -966,7 +966,7 @@
         {
           "name": "plan",
           "type": "string",
-          "usage": "standard, pro, or trial to confirm the trial"
+          "usage": "standard, pro, business, or trial to confirm the trial"
         },
         {
           "name": "yes",
@@ -1438,7 +1438,7 @@
       "path": "caplo connector",
       "use": "caplo connector",
       "short": "Let agents use your connected accounts, such as a Google, Outlook, or Calendly calendar",
-      "long": "A connector gives agents ready-made tools for an account you connect, such as a calendar: checking when you\nare free, suggesting open times, and, for Calendly, booking appointments. You sign in to the account in the Caplo\nconsole, which caplo connector add opens; the connector's tools are then published, ready to add to agents.\n\nAgent files name a connector's tools <connector>/<tool>, or the connector alone for all its tools, just like a\nremote MCP server's. A connector is named by its name or ID; caplo connector list shows them. Choose which tools\nagents may use with caplo connector tools --enable, and stop agents using an account with caplo connector remove.",
+      "long": "A connector gives agents ready-made tools for an account you connect, such as a calendar: checking when you\nare free, suggesting open times, and booking, moving and cancelling appointments, which the customer confirms first.\nYou sign in to the account in the Caplo console, which caplo connector add opens; the connector's tools are then\npublished, ready to add to agents. Booking settings, such as the appointment length, are set on the connector's page.\n\nAgent files name a connector's tools <connector>/<tool>, or the connector alone for all its tools, just like a\nremote MCP server's. A connector is named by its name or ID; caplo connector list shows them. Choose which tools\nagents may use with caplo connector tools --enable, and stop agents using an account with caplo connector remove.",
       "example": "caplo connector add --open\n  caplo connector list\n  caplo connector tools sales-calendar --enable check_availability,find_slots",
       "group": "Workspace resources",
       "runnable": false,
