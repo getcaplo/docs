@@ -2680,15 +2680,18 @@ Tool package tools are chosen under **Tools** on the agent’s **Abilities** ste
 
 [Section titled “Connect a calendar”](#connect-a-calendar)
 
-Agents can check availability and offer open times from Google Calendar and Outlook Calendar, and also book appointments through Calendly. Each connected account is its own connector, so you can connect several accounts of the same service, for example one calendar per location or per person.
+Agents can check availability, offer open times, and book, move and cancel appointments on Google Calendar, Outlook Calendar and Calendly. Each connected account is its own connector, so you can connect several accounts of the same service, for example one calendar per location or per person.
 
 1. Open **Connectors** and select **Add connector**, then the calendar service.
 2. Give the connector a name, such as **Front desk** or **Dr. Ahmed**, and continue to the service’s sign-in. Caplo uses the account’s main calendar.
-3. On the connector’s page, set **Working hours** (days, hours and time zone). Agents only offer times inside them, and changes apply straight away. For Calendly, choose the **Appointment type** agents check and book.
-4. Under **What agents can do**, turn each ability on or off: **Check availability**, **Suggest open times** and, for Calendly, **Book appointments**. The customer confirms a booking’s time, name and email before it is made.
-5. Open the agent, go to the **Abilities** step, select **Add** under **Connectors**, choose the connector, then publish the agent.
+3. On the connector’s page, set **Working hours** (days, hours and time zone). Agents only offer times inside them, and changes apply straight away.
+4. For Google and Outlook, set **Booking settings**: the appointment name and length, where it happens (online with a Google Meet or Microsoft Teams link, in person at an address, or not set), the minimum notice, how far ahead customers can book, and the gap kept between appointments. For Calendly, choose the **Appointment type**; Calendly’s own settings for it decide length, location, notice and gaps.
+5. Under **What agents can do**, turn each ability on or off: **Check availability**, **Suggest open times**, **Book appointments**, **Look up appointments**, **Move appointments** and **Cancel appointments**. The customer confirms every booking, move and cancellation before it is made, and gets a calendar invitation or Calendly confirmation by email.
+6. Open the agent, go to the **Abilities** step, select **Add** under **Connectors**, choose the connector, then publish the agent.
 
-A published agent keeps the abilities it was published with. When you turn one on or off, **Agents using this** on the connector’s page lists the agents to publish again. **Disconnect** removes the connector’s tools from every agent and disconnects the account from Caplo.
+Agents only look up, move or cancel appointments they booked, and only for the customer who booked them: in the same conversation, or later from the same WhatsApp number, Messenger or Instagram account, email address, phone number or signed-in website account. A website visitor who isn’t signed in can change a booking only in the conversation where they made it, or with the links in their confirmation email. Agents never see or change other events on the calendar.
+
+A published agent keeps the abilities it was published with. When you turn one on or off, **Agents using this** on the connector’s page lists the agents to publish again. Booking settings and working hours apply straight away, without publishing. **Disconnect** removes the connector’s tools from every agent and disconnects the account from Caplo.
 
 ## Attach tools
 
