@@ -31,7 +31,6 @@ A feature your plan leaves out shows which plans include it, where you would use
 | Call recording | Calls are not recorded, whatever the setting says. You can still turn recording off. |
 | Customer memory | Agents don't remember customers between conversations. |
 | Remove "Powered by Caplo" | The website widget shows a small "Powered by Caplo" link. |
-| Choose how long history is kept | **Transcript retention** can't be longer than the plan's history. |
 | Single sign-on and SCIM | Company sign-in and provisioning can't be set up. |
 
 ## Messages your team may see

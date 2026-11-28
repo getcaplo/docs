@@ -38,7 +38,6 @@ Features that depend on the plan:
 | Call recording | | | Yes | Yes | Yes |
 | Customer memory | | | Yes | Yes | Yes |
 | Remove "Powered by Caplo" from the widget | | | Yes | Yes | Yes |
-| Choose how long history is kept | | | | Yes | Yes |
 | Single sign-on and SCIM | | | | | Yes |
 | Dedicated tool runner | | | | | Yes |
 
