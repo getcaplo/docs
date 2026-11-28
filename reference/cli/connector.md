@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.8.0, the latest release. `caplo connector --help` prints the same text.
+Generated from `caplo` v0.9.0, the latest release. `caplo connector --help` prints the same text.
 
 Let agents use your connected accounts, such as a Google, Outlook, or Calendly calendar.
 
@@ -12,7 +12,7 @@ Let agents use your connected accounts, such as a Google, Outlook, or Calendly c
 caplo connector
 ```
 
-A connector gives agents ready-made tools for an account you connect, such as a calendar: checking when you are free, suggesting open times, and, for Calendly, booking appointments. You sign in to the account in the Caplo console, which caplo connector add opens; the connector’s tools are then published, ready to add to agents.
+A connector gives agents ready-made tools for an account you connect, such as a calendar: checking when you are free, suggesting open times, and booking, moving and cancelling appointments, which the customer confirms first. You sign in to the account in the Caplo console, which caplo connector add opens; the connector’s tools are then published, ready to add to agents. Booking settings, such as the appointment length, are set on the connector’s page.
 
 Agent files name a connector’s tools \<connector>/\<tool>, or the connector alone for all its tools, just like a remote MCP server’s. A connector is named by its name or ID; caplo connector list shows them. Choose which tools agents may use with caplo connector tools –enable, and stop agents using an account with caplo connector remove.
 

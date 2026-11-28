@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.8.0, the latest release. `caplo --help` prints the same text.
+Generated from `caplo` v0.9.0, the latest release. `caplo --help` prints the same text.
 
 Install the CLI with the [installation guide](/cli/install/). Task guides are under [CLI](/cli/workflow/).
 

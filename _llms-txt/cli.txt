@@ -866,17 +866,17 @@ caplo billing plan cancel [flags]
 ```plaintext
 caplo billing plan cancel
 ```
- **Flags** | Flag | Value | Default | Description | | ------------- | ----- | ------- | --------------------------- | | `--yes`, `-y` | | | do not ask for confirmation | ## caplo billing plan change [Section titled “caplo billing plan change”](#caplo-billing-plan-change) Choose Standard or Pro, or confirm the trial. 
+ **Flags** | Flag | Value | Default | Description | | ------------- | ----- | ------- | --------------------------- | | `--yes`, `-y` | | | do not ask for confirmation | ## caplo billing plan change [Section titled “caplo billing plan change”](#caplo-billing-plan-change) Choose Standard, Pro or Business, or confirm the trial. 
 ```plaintext
 caplo billing plan change [flags]
 ```
- Starts or changes the plan. –plan standard or pro needs –interval month or year; –extra-phone-calls buys phone calls at once beyond Pro’s limit. –plan trial confirms the trial a new workspace starts on, and takes neither. From a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more extra phone calls) starts a new period now: its fee, less the unused part of the current one, is charged to the saved card; without one it is paid from added funds that cover it, or on the provider’s checkout page, which the command prints (–open opens it). A paid change applies once the provider confirms the payment, and the new plan’s credit replaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing Standard or Pro asks first; –yes skips the question. **Examples** 
+ Starts or changes the plan. –plan standard, pro or business needs –interval month or year; –extra-phone-calls buys phone calls at once beyond the Pro or Business limit. –plan trial confirms the trial a new workspace starts on, and takes neither. From a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more extra phone calls) starts a new period now: its fee, less the unused part of the current one, is charged to the saved card; without one it is paid from added funds that cover it, or on the provider’s checkout page, which the command prints (–open opens it). A paid change applies once the provider confirms the payment, and the new plan’s credit replaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing a paid plan asks first; –yes skips the question. **Examples** 
 ```plaintext
 caplo billing plan change --plan pro --interval year
 caplo billing plan change --plan pro --interval month --extra-phone-calls 2 --yes
 caplo billing plan change --plan trial
 ```
- **Flags** | Flag | Value | Default | Description | | --------------------- | ------ | ------- | ------------------------------------------------------------------------ | | `--extra-phone-calls` | int | `0` | phone calls at once beyond Pro’s limit, 0 to 100 | | `--interval` | string | | month or year | | `--open` | | | open the checkout page in the default browser when the fee is paid there | | `--plan` | string | | standard, pro, or trial to confirm the trial | | `--yes`, `-y` | | | do not ask for confirmation | ## caplo billing plan keep [Section titled “caplo billing plan keep”](#caplo-billing-plan-keep) Keep the current plan: undo a pending downgrade or cancellation. 
+ **Flags** | Flag | Value | Default | Description | | --------------------- | ------ | ------- | ------------------------------------------------------------------------ | | `--extra-phone-calls` | int | `0` | phone calls at once beyond the Pro or Business limit, 0 to 100 | | `--interval` | string | | month or year | | `--open` | | | open the checkout page in the default browser when the fee is paid there | | `--plan` | string | | standard, pro, business, or trial to confirm the trial | | `--yes`, `-y` | | | do not ask for confirmation | ## caplo billing plan keep [Section titled “caplo billing plan keep”](#caplo-billing-plan-keep) Keep the current plan: undo a pending downgrade or cancellation. 
 ```plaintext
 caplo billing plan keep
 ```
@@ -1016,7 +1016,7 @@ Let agents use your connected accounts, such as a Google, Outlook, or Calendly c
 ```plaintext
 caplo connector
 ```
- A connector gives agents ready-made tools for an account you connect, such as a calendar: checking when you are free, suggesting open times, and, for Calendly, booking appointments. You sign in to the account in the Caplo console, which caplo connector add opens; the connector’s tools are then published, ready to add to agents. Agent files name a connector’s tools \<connector>/\<tool>, or the connector alone for all its tools, just like a remote MCP server’s. A connector is named by its name or ID; caplo connector list shows them. Choose which tools agents may use with caplo connector tools –enable, and stop agents using an account with caplo connector remove. **Examples** 
+ A connector gives agents ready-made tools for an account you connect, such as a calendar: checking when you are free, suggesting open times, and booking, moving and cancelling appointments, which the customer confirms first. You sign in to the account in the Caplo console, which caplo connector add opens; the connector’s tools are then published, ready to add to agents. Booking settings, such as the appointment length, are set on the connector’s page. Agent files name a connector’s tools \<connector>/\<tool>, or the connector alone for all its tools, just like a remote MCP server’s. A connector is named by its name or ID; caplo connector list shows them. Choose which tools agents may use with caplo connector tools –enable, and stop agents using an account with caplo connector remove. **Examples** 
 ```plaintext
 caplo connector add --open
 caplo connector list
