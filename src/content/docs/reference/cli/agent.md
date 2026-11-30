@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.10.2, the latest release. `caplo agent --help` prints the same text.
+Generated from `caplo` v0.10.3, the latest release. `caplo agent --help` prints the same text.
 :::
 
 Build, test, evaluate, and publish one agent.

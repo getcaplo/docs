@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.10.2, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.10.3, the latest release. `caplo billing --help` prints the same text.
 :::
 
 See and change the workspace's plan, balance, billing details and documents.
@@ -271,9 +271,9 @@ Choose Standard, Pro or Business, or confirm the trial.
 caplo billing plan change [flags]
 ```
 
-Starts or changes the plan. --plan standard, pro or business needs --interval month or year; --extra-phone-calls buys voice calls at once (phone and website voice together) beyond the Pro or Business limit. --plan trial confirms the trial a new workspace starts on, and takes neither.
+Starts or changes the plan. --plan standard, pro or business needs --interval month or year; --extra-phone-calls buys phone calls at once beyond the Pro or Business limit. --plan trial confirms the trial a new workspace starts on, and takes neither.
 
-From a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more extra calls at once) starts a new period now: its fee, less the unused part of the current one, is charged to the saved card; without one it is paid from added funds that cover it, or on the provider's checkout page, which the command prints (--open opens it). A paid change applies once the provider confirms the payment, and the new plan's credit replaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing a paid plan asks first; --yes skips the question.
+From a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more extra phone calls) starts a new period now: its fee, less the unused part of the current one, is charged to the saved card; without one it is paid from added funds that cover it, or on the provider's checkout page, which the command prints (--open opens it). A paid change applies once the provider confirms the payment, and the new plan's credit replaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing a paid plan asks first; --yes skips the question.
 
 **Examples**
 
@@ -287,7 +287,7 @@ caplo billing plan change --plan trial
 
 | Flag | Value | Default | Description |
 | --- | --- | --- | --- |
-| `--extra-phone-calls` | int | `0` | voice calls at once (phone and website voice) beyond the Pro or Business limit, 0 to 100 |
+| `--extra-phone-calls` | int | `0` | phone calls at once beyond the Pro or Business limit, 0 to 100 |
 | `--interval` | string |  | month or year |
 | `--open` |  |  | open the checkout page in the default browser when the fee is paid there |
 | `--plan` | string |  | standard, pro, business, or trial to confirm the trial |
