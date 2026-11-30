@@ -30,7 +30,7 @@ Email comes from an address on a domain you own, so customers see your name and 
 1. Open **Integrations**, then **Email domains**, and select **Add domain**. Enter the part after @ in the address customers will see, such as `example.com`. A domain can belong to one workspace only.
 2. Add each record from the **DNS records** table at your DNS provider, exactly as shown. The required records are three signing keys (DKIM, `CNAME`), and an `MX` and an SPF `TXT` record on the `mail.` subdomain for bounce handling. The DMARC record is recommended.
 3. Wait for the domain to show **Verified**. Caplo checks every few minutes, and **Check now** checks at once. DNS changes can take up to 72 hours to appear; you can leave the page meanwhile.
-4. Under **Senders on this domain**, set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address.
+4. Under **Senders on this domain**, set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address. An optional **Signature** closes every email from the sender, such as your team name, address and phone; it is plain text, and https links in it become clickable.
 
 </Steps>
 
@@ -80,7 +80,7 @@ Each value is at most 300 characters, on one line.
 
 Once an agent may use a notification, its type key and fields are locked: a published agent depends on them. Select **Duplicate to change fields** to make a copy with new ones. The name, when to send, channels and message can still change.
 
-**Message.** Write one message for every channel, with an **Email subject** of up to 200 characters that only email uses. Put a field in the subject or message as `{{field_key}}`, or select it under **Insert a field**. The message is at most 1,024 characters. Email puts it in a plain layout with your From name.
+**Message.** Write one message for every channel, with an **Email subject** of up to 200 characters that only email uses. Put a field in the subject or message as `{{field_key}}`: type `{{` to pick one of the notification's fields, or select it under **Insert a field**. The message is at most 1,024 characters. Email puts it in a plain layout with your From name and the sender's signature.
 
 When WhatsApp is on, Meta's template rules also apply, and the checks under the message show which pass:
 
