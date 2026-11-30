@@ -18,7 +18,7 @@ Your plan, balance, payments and documents are on **Plan & billing**, under **Us
 | Platform fee per conversation | $0.006 | $0.006 | $0.004 | $0.004 | Contract rate |
 | Platform fee per voice minute | $0.02 | $0.02 | $0.015 | $0.015 | Contract rate |
 | AI models and speech | List price, no markup | List price, no markup | List price, no markup | List price, no markup | List price or negotiated |
-| Voice calls at once (phone and website voice) | 1 | 3 | 10, plus $15 a month for each extra | 20, plus $15 a month for each extra | By contract |
+| Phone calls at once | 1, on your own number | 3 | 10, plus $15 a month for each extra | 20, plus $15 a month for each extra | By contract |
 | Caplo phone numbers | Not included | $9 a month each | 1 included, then $9 a month each | 2 included, then $9 a month each | By contract |
 | Caplo Desk seats | Not included | 3 | 10 | 25 | By contract |
 | Published agents | 1 | Unlimited | Unlimited | Unlimited | Unlimited |
