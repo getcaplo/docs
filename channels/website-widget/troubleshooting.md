@@ -68,7 +68,7 @@ The **Install** tab shows these sources under **Content Security Policy addition
 * **No voice button.** The channel must allow website voice, and the entry point’s **Conversation modes** must be **Text + voice**. See [Website widget settings](/channels/website-widget/settings/#text-and-voice).
 * **“Microphone access is unavailable. Check your browser permissions and audio device.”** The visitor blocked the microphone, or the browser has no input device. The visitor needs to allow microphone access for your site in the browser’s site settings and try again.
 * **Embedded in an iframe.** If your page shows the widget inside an iframe, the iframe needs `allow="microphone"`.
-* **“Voice is busy or unavailable. Please try again shortly.”** The call could not start, for example because the workspace already has as many voice calls as its plan’s **Voice calls at once** allows (see [Plan limits](/billing/plan-limits/)). Try again; if it keeps happening, check the agent’s voice settings and that its speech providers are on under **Integrations** then **Service providers**. See [Voice and speech](/providers/voice-and-speech/).
+* **“Voice is busy or unavailable. Please try again shortly.”** The call could not start. Try again; if it keeps happening, check the agent’s voice settings and that its speech providers are on under **Integrations** then **Service providers**. See [Voice and speech](/providers/voice-and-speech/).
 * **“Enable audio playback”** appears when the browser blocked sound until the visitor interacts with the page. The visitor selects it to hear the agent.
 
 ## Still stuck
