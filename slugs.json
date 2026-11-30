@@ -10,6 +10,7 @@
 	"/agents/handoff-and-end-actions/",
 	"/agents/instructions-and-model/",
 	"/agents/knowledge/",
+	"/agents/notifications/",
 	"/agents/policy-and-limits/",
 	"/agents/publishing/",
 	"/agents/replies-and-feedback/",

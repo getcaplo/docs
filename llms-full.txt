@@ -2145,6 +2145,161 @@ Set it when you create the knowledge base (`--audience verified_customer` on `ca
 * [Test the agent](/agents/testing/) with questions the files answer.
 * Add [eval cases](/agents/evals/) that check answers from the knowledge base.
 
+# Send notifications
+
+> Let an agent send customers a confirmation or receipt by email and WhatsApp, set up the sending domain and number, write the notifications, and follow each delivery.
+
+A notification is a message an agent sends a customer after the conversation has settled something: a booking confirmation, a payment receipt, an order summary. The agent fills in the details, the customer confirms the recipient and the details, and Caplo delivers it by email, WhatsApp or both in the background, so the conversation never waits for it.
+
+You set notifications up on a **Notifications** connector:
+
+1. An email sender on your own domain, a WhatsApp number, or both.
+2. The notifications agents may send, each with its fields and one message that Caplo turns into an email and a WhatsApp template.
+3. The connector on an agent, which gives it one tool, `send_notification`.
+
+Managing connectors and email domains needs the Owner, Admin or Developer role. SMS is coming later.
+
+## Set up email
+
+[Section titled “Set up email”](#set-up-email)
+
+Email comes from an address on a domain you own, so customers see your name and replies reach you.
+
+1. Open **Integrations**, then **Email domains**, and select **Add domain**. Enter the part after @ in the address customers will see, such as `example.com`. A domain can belong to one workspace only.
+2. Add each record from the **DNS records** table at your DNS provider, exactly as shown. The required records are three signing keys (DKIM, `CNAME`), and an `MX` and an SPF `TXT` record on the `mail.` subdomain for bounce handling. The DMARC record is recommended.
+3. Wait for the domain to show **Verified**. Caplo checks every few minutes, and **Check now** checks at once. DNS changes can take up to 72 hours to appear; you can leave the page meanwhile.
+4. Under **Senders on this domain**, set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address. An optional **Signature** closes every email from the sender, such as your team name, address and phone; it is plain text, and https links in it become clickable.
+
+A domain shows **Not verified** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Records missing** and stops sending until you put the record back and select **Check now**. Emails waiting on a domain that is not verified are retried like any other send that did not happen (see [Deliveries and retries](#deliveries-and-retries)).
+
+A domain or sender cannot be removed while a notifications connector sends from it. Removing a domain removes its senders.
+
+## Set up WhatsApp
+
+[Section titled “Set up WhatsApp”](#set-up-whatsapp)
+
+WhatsApp notifications are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
+
+* Outside a conversation, WhatsApp only delivers approved templates. Caplo creates a Utility template from each notification’s message when you save it and submits it to Meta. Until Meta approves it, the notification cannot go by WhatsApp; if it also has email, it goes by email only.
+* When you change an approved message, Caplo submits a new template. WhatsApp keeps sending the approved wording until Meta approves the new one, while email changes at once. If Meta rejects a message, change it and save it to submit it again.
+* A customer who replies to a WhatsApp notification continues the conversation with the agent of the WhatsApp channel on that number.
+* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp notifications, even if someone confirms one in a chat. They opt back in by messaging your number.
+* A number gets at most five WhatsApp notifications a day.
+
+## Create a notifications connector
+
+[Section titled “Create a notifications connector”](#create-a-notifications-connector)
+
+1. Open **Connectors** and select **Add notifications** on the **Notifications** card.
+2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both. A sender on a domain that is not verified yet can be chosen; email starts once the domain is verified.
+3. Choose the **Time zone** that dates and times in its notifications are written in, then select **Create connector**.
+4. Select **New notification** and fill in the editor, described below, then **Save notification**.
+5. Switch on **Included** for each notification agents may send. Including the first one adds the connector to the list agents can use.
+
+Change the senders and time zone later with **Change senders** on the connector’s page.
+
+## Write a notification
+
+[Section titled “Write a notification”](#write-a-notification)
+
+**When to send.** Give the notification a **Name** and a **Type key**, the name agents use for it, such as `booking_confirmation` (2 to 48 lowercase letters, digits and underscores, starting with a letter). **When to send** tells agents when to choose it, in up to 500 characters, for example “After an appointment is booked and the customer asks for a confirmation.”
+
+**Fields.** Fields are the facts the agent fills in for each send, such as the customer’s name or the appointment time. Every field is required and the customer sees each one before confirming. A field has a key, a label of up to 60 characters, a type and an example. The example must be valid for its type; the preview and the WhatsApp template submitted to Meta use it.
+
+| Type          | The agent gives                                                          | It reads in the message as                                    |
+| ------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| Text          | Any text                                                                 | The text as given                                             |
+| Date and time | A date and time with its UTC offset, such as `2026-12-02T16:00:00+05:00` | `Wed 2 Dec 2026, 4:00 pm (PKT)`, in the connector’s time zone |
+| Date          | A date, such as `2026-12-02`                                             | `Wed 2 Dec 2026`                                              |
+| Number        | A number, such as `4500`                                                 | The number as given                                           |
+| Link (https)  | An `https://` link                                                       | The link                                                      |
+
+Each value is at most 300 characters, on one line.
+
+Once an agent may use a notification, its type key and fields are locked: a published agent depends on them. Select **Duplicate to change fields** to make a copy with new ones. The name, when to send, channels and message can still change.
+
+**Message.** Write one message for every channel, with an **Email subject** of up to 200 characters that only email uses. Put a field in the subject or message as `{{field_key}}`: type `{{` to pick one of the notification’s fields, or select it under **Insert a field**. The message is at most 1,024 characters. Email puts it in a plain layout with your From name and the sender’s signature.
+
+When WhatsApp is on, Meta’s template rules also apply, and the checks under the message show which pass:
+
+* Some text before the first field and after the last one.
+* Text between any two fields.
+* At least 10 characters of fixed text for each field.
+* No other braces.
+
+You can add the message in more languages with **Add language**. Notifications are sent in the notification’s default language.
+
+**Channels.** Turn on **Email**, **WhatsApp** or both; a channel needs a sender on the connector. Each send goes on the channels the notification has and the customer gave an address for. When it has both and the customer gave both an email address and a phone number, choose:
+
+* **Send on every channel**: email and WhatsApp.
+* **WhatsApp first, email if WhatsApp can’t deliver**: email goes only if WhatsApp fails, for example when the number is not on WhatsApp or opted out.
+
+### Limits
+
+[Section titled “Limits”](#limits)
+
+| Limit                                                        | Value |
+| ------------------------------------------------------------ | ----- |
+| Fields per notification                                      | 12    |
+| Included notifications per connector                         | 20    |
+| Different fields across a connector’s included notifications | 9     |
+
+The customer reviews every field before confirming, so a connector’s included notifications can use at most 9 different field keys between them. Notifications that share a key must give it the same label and type. For more, use another notifications connector.
+
+A notification can be deleted only after it is no longer included. Sends already made keep their delivery records.
+
+## Add it to an agent
+
+[Section titled “Add it to an agent”](#add-it-to-an-agent)
+
+Open the agent, go to the **Abilities** step, select **Add** under **Connectors**, choose the notifications connector, then publish the agent. In an agent file, name the tool `<connector>/send_notification`; `caplo connector list` shows connector names.
+
+The agent gets one tool, `send_notification`, and picks the notification from those the connector includes using their **When to send**. It gives the customer’s email address, phone number in international format (such as `+923001234567`), or both, and the field values. On WhatsApp and phone conversations it already has the customer’s number and uses it unless the customer gives another. The customer then sees the notification, the recipient and every field, and confirms before anything is sent. The agent tells the customer the notification is on its way; it never says it was delivered.
+
+What reaches agents when:
+
+* Wording changes apply to the next send.
+* Including or removing a notification, or changing its fields or **When to send**, reaches an agent the next time it is published. **Agents using this** on the connector’s page lists the agents to publish again.
+* **Remove** on the connector’s page stops agents sending its notifications. Deliveries already queued still go out.
+
+## Deliveries and retries
+
+[Section titled “Deliveries and retries”](#deliveries-and-retries)
+
+The connector’s page shows the last 24 hours of sends. **Delivery log** lists every send, one row per channel, filtered by notification, channel and status. Addresses are partly hidden; open the conversation to see who asked for it. Select a row to see its timeline.
+
+| Status                            | Meaning                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Queued** or **Retrying**        | Not sent yet. A send that certainly did not happen is retried with growing waits for up to 24 hours.               |
+| **Waiting**                       | The email of a “WhatsApp first” notification, sent only if WhatsApp fails.                                         |
+| **Sending**                       | Handed to the provider.                                                                                            |
+| **Sent**, **Delivered**, **Read** | Accepted, delivered to the inbox server or phone, and read (WhatsApp).                                             |
+| **Not needed**                    | The email of a “WhatsApp first” notification that WhatsApp delivered.                                              |
+| **Not sent**                      | Refused, with the reason: for example opted out, no approved WhatsApp template, or an address that bounced before. |
+| **Bounced**                       | The email address does not exist.                                                                                  |
+| **Stopped after retries**         | Still not sent after 24 hours.                                                                                     |
+| **Outcome unknown**               | The provider took the send but never confirmed it, so it may have arrived.                                         |
+
+**Send again** queues a delivery once more, with another 24 hours of retries. It is safe on **Stopped after retries**. On **Outcome unknown**, Caplo never sends again by itself, so the customer never gets two copies; **Send again** asks you to confirm because the customer may already have it.
+
+An email address that bounces permanently or marks a notification as spam is suppressed for the workspace and is not emailed again.
+
+Erasing a conversation removes the recipients and values of its notifications and stops its deliveries that have not been sent. See [Data and privacy](/operate/data-and-privacy/).
+
+## Billing
+
+[Section titled “Billing”](#billing)
+
+Each notification email is billed per message at Caplo’s list rate. WhatsApp notifications are Utility templates that Meta bills to your WhatsApp Business account. See [How billing works](/billing/how-billing-works/).
+
+## Related
+
+[Section titled “Related”](#related)
+
+* [Give an agent tools](/agents/tools/)
+* [Connect WhatsApp](/channels/whatsapp/)
+* [Publish an agent](/agents/publishing/)
+
 # Tune the agent loop
 
 > Every policy field of an agent, with its range and default, and when to change it.
@@ -2749,23 +2904,23 @@ Your plan, balance, payments and documents are on **Plan & billing**, under **Us
 
 [Section titled “Compare plans”](#compare-plans)
 
-|                               | Free trial            | Standard                   | Pro                                 | Business                            | Enterprise                        |
-| ----------------------------- | --------------------- | -------------------------- | ----------------------------------- | ----------------------------------- | --------------------------------- |
-| Fee                           | Free for 30 days      | $35 a month or $350 a year | $89 a month or $890 a year          | $215 a month or $2,150 a year       | Contract, from $500 a month       |
-| Usage credit                  | $5 once, for 30 days  | $5 a month                 | $18 a month                         | $55 a month                         | Committed spend                   |
-| Platform fee per conversation | $0.006                | $0.006                     | $0.004                              | $0.004                              | Contract rate                     |
-| Platform fee per voice minute | $0.02                 | $0.02                      | $0.015                              | $0.015                              | Contract rate                     |
-| AI models and speech          | List price, no markup | List price, no markup      | List price, no markup               | List price, no markup               | List price or negotiated          |
-| Phone calls at once           | 1, on your own number | 3                          | 10, plus $15 a month for each extra | 20, plus $15 a month for each extra | By contract                       |
-| Caplo phone numbers           | Not included          | $9 a month each            | 1 included, then $9 a month each    | 2 included, then $9 a month each    | By contract                       |
-| Caplo Desk seats              | Not included          | 3                          | 10                                  | 25                                  | By contract                       |
-| Published agents              | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Channels of each type         | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Handoff destinations          | None                  | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Knowledge storage             | 50 MB                 | 1 GB                       | 10 GB                               | 50 GB                               | By contract                       |
-| Longest call                  | 10 minutes            | 30 minutes                 | 60 minutes                          | 60 minutes                          | 240 minutes                       |
-| Conversation history kept     | 7 days                | 30 days                    | 90 days                             | 180 days                            | Your choice                       |
-| Billing                       | Prepaid balance       | Prepaid balance            | Prepaid balance                     | Prepaid balance                     | Monthly invoice, by bank transfer |
+|                                               | Free trial            | Standard                   | Pro                                 | Business                            | Enterprise                        |
+| --------------------------------------------- | --------------------- | -------------------------- | ----------------------------------- | ----------------------------------- | --------------------------------- |
+| Fee                                           | Free for 30 days      | $35 a month or $350 a year | $89 a month or $890 a year          | $215 a month or $2,150 a year       | Contract, from $500 a month       |
+| Usage credit                                  | $5 once, for 30 days  | $5 a month                 | $18 a month                         | $55 a month                         | Committed spend                   |
+| Platform fee per conversation                 | $0.006                | $0.006                     | $0.004                              | $0.004                              | Contract rate                     |
+| Platform fee per voice minute                 | $0.02                 | $0.02                      | $0.015                              | $0.015                              | Contract rate                     |
+| AI models and speech                          | List price, no markup | List price, no markup      | List price, no markup               | List price, no markup               | List price or negotiated          |
+| Voice calls at once (phone and website voice) | 1                     | 3                          | 10, plus $15 a month for each extra | 20, plus $15 a month for each extra | By contract                       |
+| Caplo phone numbers                           | Not included          | $9 a month each            | 1 included, then $9 a month each    | 2 included, then $9 a month each    | By contract                       |
+| Caplo Desk seats                              | Not included          | 3                          | 10                                  | 25                                  | By contract                       |
+| Published agents                              | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
+| Channels of each type                         | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
+| Handoff destinations                          | None                  | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
+| Knowledge storage                             | 50 MB                 | 1 GB                       | 10 GB                               | 50 GB                               | By contract                       |
+| Longest call                                  | 10 minutes            | 30 minutes                 | 60 minutes                          | 60 minutes                          | 240 minutes                       |
+| Conversation history kept                     | 7 days                | 30 days                    | 90 days                             | 180 days                            | Your choice                       |
+| Billing                                       | Prepaid balance       | Prepaid balance            | Prepaid balance                     | Prepaid balance                     | Monthly invoice, by bank transfer |
 
 Features that depend on the plan:
 
@@ -2934,7 +3089,7 @@ Safepay returns you to **Plan & billing**, which shows the outcome:
 
 # Change or cancel your plan
 
-> Upgrade, downgrade or cancel a plan, add phone calls at once, understand renewals and failed payments, and resume a paused workspace.
+> Upgrade, downgrade or cancel a plan, add calls at once, understand renewals and failed payments, and resume a paused workspace.
 
 Owners and Billing members change the plan on **Plan & billing**. Other members can compare plans but not change them. Enterprise contracts change only through your Caplo contact.
 
@@ -2946,11 +3101,11 @@ Owners and Billing members change the plan on **Plan & billing**. Other members 
 2. On **Choose a plan**, select the plan’s button, such as **Upgrade to Pro**.
 3. In the dialog, choose **Monthly** or **Yearly** (not offered when switching to a lower plan), check the summary, and confirm.
 
-| Change                                                                     | When it starts                    | What you pay                                                                                                                                                                                                                                                                                                                |
-| -------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Start** a plan, from the Free trial or a paused workspace                | Today, once the fee is paid.      | The full fee for a new period. Any trial credit left stays until it expires.                                                                                                                                                                                                                                                |
-| **Upgrade**: a higher plan, monthly to yearly, or more phone calls at once | Today. A new period starts now.   | The new fee less the unused part of the current fee, shown as **Unused … fee**. If the unused part is more than the new fee, the rest is added to your balance as usage credit, which pays usage but not plan fees. The current plan credit ends and the new plan’s credit is added now. Funds you added yourself are kept. |
-| **Switch** to a lower plan, or yearly to monthly                           | At the end of the current period. | Nothing now. You keep the current plan and its credit until then; the lower fee is paid at renewal.                                                                                                                                                                                                                         |
+| Change                                                               | When it starts                    | What you pay                                                                                                                                                                                                                                                                                                                |
+| -------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Start** a plan, from the Free trial or a paused workspace          | Today, once the fee is paid.      | The full fee for a new period. Any trial credit left stays until it expires.                                                                                                                                                                                                                                                |
+| **Upgrade**: a higher plan, monthly to yearly, or more calls at once | Today. A new period starts now.   | The new fee less the unused part of the current fee, shown as **Unused … fee**. If the unused part is more than the new fee, the rest is added to your balance as usage credit, which pays usage but not plan fees. The current plan credit ends and the new plan’s credit is added now. Funds you added yourself are kept. |
+| **Switch** to a lower plan, or yearly to monthly                     | At the end of the current period. | Nothing now. You keep the current plan and its credit until then; the lower fee is paid at renewal.                                                                                                                                                                                                                         |
 
 To switch the interval of your current plan, choose **Monthly** or **Yearly** above the plans and select **Switch to yearly** or **Switch to monthly** on your plan.
 
@@ -2968,11 +3123,11 @@ The dialog lists what the lower plan changes on the day it starts:
 
 A pending downgrade shows “Your plan changes to … on …” with **Keep** and the current plan’s name, which undoes it.
 
-## Add phone calls at once
+## Add calls at once
 
-[Section titled “Add phone calls at once”](#add-phone-calls-at-once)
+[Section titled “Add calls at once”](#add-calls-at-once)
 
-On Pro or Business, select **Add phone calls at once** on the **Plan limits** card and set **Extra phone calls at once**. Each is $15 a month, added to the plan fee ($180 a year on a yearly plan). More calls is an upgrade: a new period starts today, the dialog shows what is due after the unused part of your current fee, and it is paid like any plan fee. Fewer calls take effect at the end of the period.
+On Pro or Business, select **Add calls at once** on the **Plan limits** card and set **Extra calls at once**. Each lets one more voice call, by phone or website voice, run at the same time, for $15 a month, added to the plan fee ($180 a year on a yearly plan). More calls is an upgrade: a new period starts today, the dialog shows what is due after the unused part of your current fee, and it is paid like any plan fee. Fewer calls take effect at the end of the period.
 
 ## Cancel
 
@@ -3039,7 +3194,7 @@ A bill has three parts:
 
 | Part              | What it is                                                                                                         | Paid from                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business.   | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
+| **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra calls at once on Pro or Business.         | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
 | **Platform fees** | Caplo’s fee for each production conversation and each voice minute.                                                | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
 | **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price. | Your balance.                                                                                         |
 
@@ -3081,7 +3236,7 @@ A cost is charged once the provider has reported it, usually within a minute of 
 
 * **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice minutes and any Caplo-managed speech and AI.
 * **Caplo phone number:** $9 a month for each number on Standard, Pro and Business, charged to your balance for each day the workspace holds it. Pro includes 1 number and Business 2 at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Incoming calls on it have no network charge, only the same voice minutes as any other call; outgoing calls aren’t available yet.
-* **Extra phone calls at once** on Pro and Business are $15 a month each, added to the plan fee. Adding them starts a new period that day, less the unused part of the current fee.
+* **Extra calls at once** on Pro and Business are $15 a month each, added to the plan fee. Adding them starts a new period that day, less the unused part of the current fee.
 
 ## WhatsApp charges
 
@@ -3139,7 +3294,7 @@ The **Plan limits** card on **Plan & billing** shows what your plan allows. Limi
 
 | Limit                         | What counts                                                                                                                                                          | At the limit                                                                                                                                                                                      |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Phone calls at once**       | Calls in progress at the same moment across all phone channels. Website chat and browser voice are not limited by plan.                                              | The next caller is turned away as busy.                                                                                                                                                           |
+| **Voice calls at once**       | Voice calls in progress at the same moment, phone calls and website voice together. Website chat is not limited by plan.                                             | The next call is turned away as busy.                                                                                                                                                             |
 | **Caplo Desk seats**          | Members who answer handed-off conversations in Caplo Desk.                                                                                                           | The next member is not given a seat until one is free.                                                                                                                                            |
 | **Published agents**          | Agents with a release that no other agent uses as a sub-agent. Sub-agents don’t count.                                                                               | Publishing another agent’s first release, or restoring an archived one, is refused. New releases of published agents are not.                                                                     |
 | **Channels of each type**     | Website, phone (Twilio, Telnyx and Caplo numbers together), WhatsApp, Messenger, Instagram and Outlook channels, each type separately. Removed channels don’t count. | Creating another channel of that type is refused.                                                                                                                                                 |
@@ -3831,16 +3986,16 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 
 [Section titled “Limits”](#limits)
 
-| Limit               | Value                                                                                                                                                                                                                                                                                                             |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Call direction      | Inbound only. Caplo never calls customers.                                                                                                                                                                                                                                                                        |
-| Numbers per channel | One. A number can serve only one channel, and the provider and number cannot be changed after the channel is created.                                                                                                                                                                                             |
-| Simultaneous calls  | Your plan’s **Phone calls at once**: 1 on the Free trial, 3 on Standard, 10 on Pro and 20 on Business; Pro and Business can add more. A call over that limit is turned away as busy. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. See [Plans](/billing/). |
-| Call length         | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan’s longest call.                                                                                                                                                                                                               |
-| Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                                                              |
-| Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                                                                 |
-| Transfer target     | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call.                                                                                                                                                                                                                 |
-| Deleting            | Phone channels can be paused but not deleted.                                                                                                                                                                                                                                                                     |
+| Limit               | Value                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Call direction      | Inbound only. Caplo never calls customers.                                                                                                                                                                                                                                                                                                                             |
+| Numbers per channel | One. A number can serve only one channel, and the provider and number cannot be changed after the channel is created.                                                                                                                                                                                                                                                  |
+| Simultaneous calls  | Your plan’s **Voice calls at once**, which counts phone calls and website voice together: 1 on the Free trial, 3 on Standard, 10 on Pro and 20 on Business; Pro and Business can add more. A call over that limit is turned away as busy. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. See [Plans](/billing/). |
+| Call length         | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan’s longest call.                                                                                                                                                                                                                                                                    |
+| Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                                                                                                                   |
+| Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                                                                                                                      |
+| Transfer target     | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call.                                                                                                                                                                                                                                                                      |
+| Deleting            | Phone channels can be paused but not deleted.                                                                                                                                                                                                                                                                                                                          |
 
 Before a write tool runs, the caller hears the change and says yes or no. For a tool with a [`presentation`](/tools/present-results/#confirmation-and-receipt), Caplo reads its title and each field aloud, then asks the caller to say yes to continue or no to cancel. Without one, the caller hears only “Before I go ahead, please confirm this request. Say yes to continue or no to cancel.”, so the agent has to say what will change. See [Write tools](/tools/write-tools/).
 
@@ -5004,7 +5159,7 @@ The **Install** tab shows these sources under **Content Security Policy addition
 * **No voice button.** The channel must allow website voice, and the entry point’s **Conversation modes** must be **Text + voice**. See [Website widget settings](/channels/website-widget/settings/#text-and-voice).
 * **“Microphone access is unavailable. Check your browser permissions and audio device.”** The visitor blocked the microphone, or the browser has no input device. The visitor needs to allow microphone access for your site in the browser’s site settings and try again.
 * **Embedded in an iframe.** If your page shows the widget inside an iframe, the iframe needs `allow="microphone"`.
-* **“Voice is busy or unavailable. Please try again shortly.”** The call could not start. Try again; if it keeps happening, check the agent’s voice settings and that its speech providers are on under **Integrations** then **Service providers**. See [Voice and speech](/providers/voice-and-speech/).
+* **“Voice is busy or unavailable. Please try again shortly.”** The call could not start, for example because the workspace already has as many voice calls as its plan’s **Voice calls at once** allows (see [Plan limits](/billing/plan-limits/)). Try again; if it keeps happening, check the agent’s voice settings and that its speech providers are on under **Integrations** then **Service providers**. See [Voice and speech](/providers/voice-and-speech/).
 * **“Enable audio playback”** appears when the browser blocked sound until the visitor interacts with the page. The visitor selects it to hear the agent.
 
 ## Still stuck
@@ -10650,7 +10805,7 @@ Each tab reads all its charts and tables from one snapshot, shown at the bottom 
 
 Generated reference
 
-Generated from the schema in `caplo` v0.10.0. Guide: [Agent YAML](/agents/agent-yaml/).
+Generated from the schema in `caplo` v0.10.2. Guide: [Agent YAML](/agents/agent-yaml/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -10973,7 +11128,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from the schema in `caplo` v0.10.0. Guides: [Tools](/tools/).
+Generated from the schema in `caplo` v0.10.2. Guides: [Tools](/tools/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -11435,7 +11590,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo --help` prints the same text.
 
 Install the CLI with the [installation guide](/cli/install/). Task guides are under [CLI](/cli/workflow/).
 
@@ -11738,7 +11893,7 @@ caplo version -o json
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo agent --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo agent --help` prints the same text.
 
 Build, test, evaluate, and publish one agent.
 
@@ -12233,7 +12388,7 @@ caplo agent validate -f agents/orders.yaml
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo auth --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo auth --help` prints the same text.
 
 Log in, log out, and show the session.
 
@@ -12337,7 +12492,7 @@ caplo auth status -o json
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo billing --help` prints the same text.
 
 See and change the workspace’s plan, balance, billing details and documents.
 
@@ -12625,9 +12780,9 @@ Choose Standard, Pro or Business, or confirm the trial.
 caplo billing plan change [flags]
 ```
 
-Starts or changes the plan. –plan standard, pro or business needs –interval month or year; –extra-phone-calls buys phone calls at once beyond the Pro or Business limit. –plan trial confirms the trial a new workspace starts on, and takes neither.
+Starts or changes the plan. –plan standard, pro or business needs –interval month or year; –extra-phone-calls buys voice calls at once (phone and website voice together) beyond the Pro or Business limit. –plan trial confirms the trial a new workspace starts on, and takes neither.
 
-From a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more extra phone calls) starts a new period now: its fee, less the unused part of the current one, is charged to the saved card; without one it is paid from added funds that cover it, or on the provider’s checkout page, which the command prints (–open opens it). A paid change applies once the provider confirms the payment, and the new plan’s credit replaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing a paid plan asks first; –yes skips the question.
+From a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more extra calls at once) starts a new period now: its fee, less the unused part of the current one, is charged to the saved card; without one it is paid from added funds that cover it, or on the provider’s checkout page, which the command prints (–open opens it). A paid change applies once the provider confirms the payment, and the new plan’s credit replaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing a paid plan asks first; –yes skips the question.
 
 **Examples**
 
@@ -12639,13 +12794,13 @@ caplo billing plan change --plan trial
 
 **Flags**
 
-| Flag                  | Value  | Default | Description                                                              |
-| --------------------- | ------ | ------- | ------------------------------------------------------------------------ |
-| `--extra-phone-calls` | int    | `0`     | phone calls at once beyond the Pro or Business limit, 0 to 100           |
-| `--interval`          | string |         | month or year                                                            |
-| `--open`              |        |         | open the checkout page in the default browser when the fee is paid there |
-| `--plan`              | string |         | standard, pro, business, or trial to confirm the trial                   |
-| `--yes`, `-y`         |        |         | do not ask for confirmation                                              |
+| Flag                  | Value  | Default | Description                                                                              |
+| --------------------- | ------ | ------- | ---------------------------------------------------------------------------------------- |
+| `--extra-phone-calls` | int    | `0`     | voice calls at once (phone and website voice) beyond the Pro or Business limit, 0 to 100 |
+| `--interval`          | string |         | month or year                                                                            |
+| `--open`              |        |         | open the checkout page in the default browser when the fee is paid there                 |
+| `--plan`              | string |         | standard, pro, business, or trial to confirm the trial                                   |
+| `--yes`, `-y`         |        |         | do not ask for confirmation                                                              |
 
 ## caplo billing plan keep
 
@@ -12762,7 +12917,7 @@ caplo billing status -o json
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo channel --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo channel --help` prints the same text.
 
 List channels and deploy agent releases to them.
 
@@ -12889,7 +13044,7 @@ caplo channel rollback Website --yes
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo config --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo config --help` prints the same text.
 
 Show and change CLI settings.
 
@@ -12979,7 +13134,7 @@ caplo config set console-url https://app.staging.example.com
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo connector --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo connector --help` prints the same text.
 
 Let agents use your connected accounts, such as a Google, Outlook, or Calendly calendar.
 
@@ -13139,7 +13294,7 @@ caplo connector tools sales-calendar --enable check_availability,find_slots
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo identity --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo identity --help` prints the same text.
 
 Generate keys and sign or check host sign-in assertions locally.
 
@@ -13272,7 +13427,7 @@ caplo identity sign-assertion ... | caplo identity verify-assertion --jwks https
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo knowledge --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo knowledge --help` prints the same text.
 
 Manage knowledge bases and their files, and search them.
 
@@ -13662,7 +13817,7 @@ caplo knowledge update "Returns policy" --name Returns --description "Return, re
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo mcp --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo mcp --help` prints the same text.
 
 Connect remote MCP servers and publish their reviewed tools.
 
@@ -13994,7 +14149,7 @@ printf %s "$NEW_TOKEN" | caplo mcp update erp --secret-stdin
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo <command> --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo <command> --help` prints the same text.
 
 These commands work on the project around the current directory, or the one `-C` names. See [Projects](/cli/projects/).
 
@@ -14306,7 +14461,7 @@ caplo validate -C ~/src/shop
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo secret --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo secret --help` prints the same text.
 
 Manage workspace secrets that package secrets bind to.
 
@@ -14429,7 +14584,7 @@ caplo secret usage orders-api-key
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo tool --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo tool --help` prints the same text.
 
 Build, test, publish, and run tool packages.
 
@@ -15155,7 +15310,7 @@ caplo tool version revoke orders@3 --reason "leaks order notes"
 
 Generated reference
 
-Generated from `caplo` v0.10.0, the latest release. `caplo workspace --help` prints the same text.
+Generated from `caplo` v0.10.2, the latest release. `caplo workspace --help` prints the same text.
 
 List, show, create, and select workspaces.
 
@@ -15400,7 +15555,7 @@ caplo workspace use "Shop staging"
 
 Generated reference
 
-Generated from the schema in `caplo` v0.10.0. Guide: [Test tools](/tools/testing/).
+Generated from the schema in `caplo` v0.10.2. Guide: [Test tools](/tools/testing/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 

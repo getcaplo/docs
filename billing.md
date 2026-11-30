@@ -8,23 +8,23 @@ Your plan, balance, payments and documents are on **Plan & billing**, under **Us
 
 ## Compare plans
 
-|                               | Free trial            | Standard                   | Pro                                 | Business                            | Enterprise                        |
-| ----------------------------- | --------------------- | -------------------------- | ----------------------------------- | ----------------------------------- | --------------------------------- |
-| Fee                           | Free for 30 days      | $35 a month or $350 a year | $89 a month or $890 a year          | $215 a month or $2,150 a year       | Contract, from $500 a month       |
-| Usage credit                  | $5 once, for 30 days  | $5 a month                 | $18 a month                         | $55 a month                         | Committed spend                   |
-| Platform fee per conversation | $0.006                | $0.006                     | $0.004                              | $0.004                              | Contract rate                     |
-| Platform fee per voice minute | $0.02                 | $0.02                      | $0.015                              | $0.015                              | Contract rate                     |
-| AI models and speech          | List price, no markup | List price, no markup      | List price, no markup               | List price, no markup               | List price or negotiated          |
-| Phone calls at once           | 1, on your own number | 3                          | 10, plus $15 a month for each extra | 20, plus $15 a month for each extra | By contract                       |
-| Caplo phone numbers           | Not included          | $9 a month each            | 1 included, then $9 a month each    | 2 included, then $9 a month each    | By contract                       |
-| Caplo Desk seats              | Not included          | 3                          | 10                                  | 25                                  | By contract                       |
-| Published agents              | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Channels of each type         | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Handoff destinations          | None                  | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Knowledge storage             | 50 MB                 | 1 GB                       | 10 GB                               | 50 GB                               | By contract                       |
-| Longest call                  | 10 minutes            | 30 minutes                 | 60 minutes                          | 60 minutes                          | 240 minutes                       |
-| Conversation history kept     | 7 days                | 30 days                    | 90 days                             | 180 days                            | Your choice                       |
-| Billing                       | Prepaid balance       | Prepaid balance            | Prepaid balance                     | Prepaid balance                     | Monthly invoice, by bank transfer |
+|                                               | Free trial            | Standard                   | Pro                                 | Business                            | Enterprise                        |
+| --------------------------------------------- | --------------------- | -------------------------- | ----------------------------------- | ----------------------------------- | --------------------------------- |
+| Fee                                           | Free for 30 days      | $35 a month or $350 a year | $89 a month or $890 a year          | $215 a month or $2,150 a year       | Contract, from $500 a month       |
+| Usage credit                                  | $5 once, for 30 days  | $5 a month                 | $18 a month                         | $55 a month                         | Committed spend                   |
+| Platform fee per conversation                 | $0.006                | $0.006                     | $0.004                              | $0.004                              | Contract rate                     |
+| Platform fee per voice minute                 | $0.02                 | $0.02                      | $0.015                              | $0.015                              | Contract rate                     |
+| AI models and speech                          | List price, no markup | List price, no markup      | List price, no markup               | List price, no markup               | List price or negotiated          |
+| Voice calls at once (phone and website voice) | 1                     | 3                          | 10, plus $15 a month for each extra | 20, plus $15 a month for each extra | By contract                       |
+| Caplo phone numbers                           | Not included          | $9 a month each            | 1 included, then $9 a month each    | 2 included, then $9 a month each    | By contract                       |
+| Caplo Desk seats                              | Not included          | 3                          | 10                                  | 25                                  | By contract                       |
+| Published agents                              | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
+| Channels of each type                         | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
+| Handoff destinations                          | None                  | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
+| Knowledge storage                             | 50 MB                 | 1 GB                       | 10 GB                               | 50 GB                               | By contract                       |
+| Longest call                                  | 10 minutes            | 30 minutes                 | 60 minutes                          | 60 minutes                          | 240 minutes                       |
+| Conversation history kept                     | 7 days                | 30 days                    | 90 days                             | 180 days                            | Your choice                       |
+| Billing                                       | Prepaid balance       | Prepaid balance            | Prepaid balance                     | Prepaid balance                     | Monthly invoice, by bank transfer |
 
 Features that depend on the plan:
 

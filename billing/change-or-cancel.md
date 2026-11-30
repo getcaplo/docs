@@ -1,6 +1,6 @@
 # Change or cancel your plan
 
-> Upgrade, downgrade or cancel a plan, add phone calls at once, understand renewals and failed payments, and resume a paused workspace.
+> Upgrade, downgrade or cancel a plan, add calls at once, understand renewals and failed payments, and resume a paused workspace.
 
 Owners and Billing members change the plan on **Plan & billing**. Other members can compare plans but not change them. Enterprise contracts change only through your Caplo contact.
 
@@ -10,11 +10,11 @@ Owners and Billing members change the plan on **Plan & billing**. Other members 
 2. On **Choose a plan**, select the plan’s button, such as **Upgrade to Pro**.
 3. In the dialog, choose **Monthly** or **Yearly** (not offered when switching to a lower plan), check the summary, and confirm.
 
-| Change                                                                     | When it starts                    | What you pay                                                                                                                                                                                                                                                                                                                |
-| -------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Start** a plan, from the Free trial or a paused workspace                | Today, once the fee is paid.      | The full fee for a new period. Any trial credit left stays until it expires.                                                                                                                                                                                                                                                |
-| **Upgrade**: a higher plan, monthly to yearly, or more phone calls at once | Today. A new period starts now.   | The new fee less the unused part of the current fee, shown as **Unused … fee**. If the unused part is more than the new fee, the rest is added to your balance as usage credit, which pays usage but not plan fees. The current plan credit ends and the new plan’s credit is added now. Funds you added yourself are kept. |
-| **Switch** to a lower plan, or yearly to monthly                           | At the end of the current period. | Nothing now. You keep the current plan and its credit until then; the lower fee is paid at renewal.                                                                                                                                                                                                                         |
+| Change                                                               | When it starts                    | What you pay                                                                                                                                                                                                                                                                                                                |
+| -------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Start** a plan, from the Free trial or a paused workspace          | Today, once the fee is paid.      | The full fee for a new period. Any trial credit left stays until it expires.                                                                                                                                                                                                                                                |
+| **Upgrade**: a higher plan, monthly to yearly, or more calls at once | Today. A new period starts now.   | The new fee less the unused part of the current fee, shown as **Unused … fee**. If the unused part is more than the new fee, the rest is added to your balance as usage credit, which pays usage but not plan fees. The current plan credit ends and the new plan’s credit is added now. Funds you added yourself are kept. |
+| **Switch** to a lower plan, or yearly to monthly                     | At the end of the current period. | Nothing now. You keep the current plan and its credit until then; the lower fee is paid at renewal.                                                                                                                                                                                                                         |
 
 To switch the interval of your current plan, choose **Monthly** or **Yearly** above the plans and select **Switch to yearly** or **Switch to monthly** on your plan.
 
@@ -30,9 +30,9 @@ The dialog lists what the lower plan changes on the day it starts:
 
 A pending downgrade shows “Your plan changes to … on …” with **Keep** and the current plan’s name, which undoes it.
 
-## Add phone calls at once
+## Add calls at once
 
-On Pro or Business, select **Add phone calls at once** on the **Plan limits** card and set **Extra phone calls at once**. Each is $15 a month, added to the plan fee ($180 a year on a yearly plan). More calls is an upgrade: a new period starts today, the dialog shows what is due after the unused part of your current fee, and it is paid like any plan fee. Fewer calls take effect at the end of the period.
+On Pro or Business, select **Add calls at once** on the **Plan limits** card and set **Extra calls at once**. Each lets one more voice call, by phone or website voice, run at the same time, for $15 a month, added to the plan fee ($180 a year on a yearly plan). More calls is an upgrade: a new period starts today, the dialog shows what is due after the unused part of your current fee, and it is paid like any plan fee. Fewer calls take effect at the end of the period.
 
 ## Cancel
 
