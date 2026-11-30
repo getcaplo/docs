@@ -11,7 +11,7 @@ A bill has three parts:
 
 | Part | What it is | Paid from |
 | --- | --- | --- |
-| **Plan fee** | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business. | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
+| **Plan fee** | The monthly or yearly price of Standard, Pro or Business, plus any extra calls at once on Pro or Business. | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
 | **Platform fees** | Caplo's fee for each production conversation and each voice minute. | Your balance, in [spending order](/billing/balance-and-payments/#spending-order). |
 | **AI and speech** | The models, speech to text and text to speech your agents used on Caplo's accounts, at each provider's list price. | Your balance. |
 
@@ -45,7 +45,7 @@ A cost is charged once the provider has reported it, usually within a minute of 
 
 - **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice minutes and any Caplo-managed speech and AI.
 - **Caplo phone number:** $9 a month for each number on Standard, Pro and Business, charged to your balance for each day the workspace holds it. Pro includes 1 number and Business 2 at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can't buy one. Incoming calls on it have no network charge, only the same voice minutes as any other call; outgoing calls aren't available yet.
-- **Extra phone calls at once** on Pro and Business are $15 a month each, added to the plan fee. Adding them starts a new period that day, less the unused part of the current fee.
+- **Extra calls at once** on Pro and Business are $15 a month each, added to the plan fee. Adding them starts a new period that day, less the unused part of the current fee.
 
 ## WhatsApp charges
 
