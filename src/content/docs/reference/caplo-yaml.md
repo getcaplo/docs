@@ -7,7 +7,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from the schema in `caplo` v0.10.2. Guides: [Tools](/tools/).
+Generated from the schema in `caplo` v0.10.3. Guides: [Tools](/tools/).
 :::
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
