@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.10.2",
   "commands": [
     {
       "path": "caplo",
@@ -943,7 +943,7 @@
       "path": "caplo billing plan change",
       "use": "caplo billing plan change [flags]",
       "short": "Choose Standard, Pro or Business, or confirm the trial",
-      "long": "Starts or changes the plan. --plan standard, pro or business needs --interval month or year;\n--extra-phone-calls buys phone calls at once beyond the Pro or Business limit. --plan trial confirms the trial a new workspace starts on, and takes neither.\n\nFrom a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more\nextra phone calls) starts a new period now: its fee, less the unused part of the current one, is charged to the saved\ncard; without one it is paid from added funds that cover it, or on the provider's checkout page, which the command\nprints (--open opens it). A paid change applies once the provider confirms the payment, and the new plan's credit\nreplaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing a paid\nplan asks first; --yes skips the question.",
+      "long": "Starts or changes the plan. --plan standard, pro or business needs --interval month or year;\n--extra-phone-calls buys voice calls at once (phone and website voice together) beyond the Pro or Business limit. --plan trial confirms the trial a new workspace starts on, and takes neither.\n\nFrom a trial or a pause the plan starts now at full price. An upgrade (a higher plan, monthly to yearly, or more\nextra calls at once) starts a new period now: its fee, less the unused part of the current one, is charged to the saved\ncard; without one it is paid from added funds that cover it, or on the provider's checkout page, which the command\nprints (--open opens it). A paid change applies once the provider confirms the payment, and the new plan's credit\nreplaces the current one. A downgrade waits for the period end; caplo billing plan keep undoes it. Choosing a paid\nplan asks first; --yes skips the question.",
       "example": "caplo billing plan change --plan pro --interval year\n  caplo billing plan change --plan pro --interval month --extra-phone-calls 2 --yes\n  caplo billing plan change --plan trial",
       "runnable": true,
       "flags": [
@@ -951,7 +951,7 @@
           "name": "extra-phone-calls",
           "type": "int",
           "default": "0",
-          "usage": "phone calls at once beyond the Pro or Business limit, 0 to 100"
+          "usage": "voice calls at once (phone and website voice) beyond the Pro or Business limit, 0 to 100"
         },
         {
           "name": "interval",
