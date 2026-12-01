@@ -8,6 +8,7 @@
     "identity-workspace": "1.4.59",
     "knowledge-ingestion": "1.1.7",
     "messaging-widget-gateway": "1.2.24",
+    "platform-console": "1.0.97",
     "production-agents": "1.1.0",
     "tool-catalog": "1.1.19",
     "tool-runner": "1.0.50",
