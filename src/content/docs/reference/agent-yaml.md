@@ -7,7 +7,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from the schema in `caplo` v0.10.2. Guide: [Agent YAML](/agents/agent-yaml/).
+Generated from the schema in `caplo` v0.10.3. Guide: [Agent YAML](/agents/agent-yaml/).
 :::
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
@@ -99,7 +99,7 @@ A reusable agent this agent may call. Use agentId for an existing agent or local
 | `release` | string |  | 'latest' resolves to a fixed child release when the parent publishes; or choose a fixed semantic version now. Default `"latest"`. |
 | `useWhen` | string | Yes | When the parent should call this agent. |
 | `doNotUseWhen` | string |  | Requests that should stay with the parent or another agent. |
-| `mode` | `"task_tool"`, `"active_conversation"` |  | task_tool: this agent asks it for a result. A specialist that cannot make changes and links no agents answers one request, starts fresh each time, and this agent replies to the customer. Otherwise it talks to the customer until it finishes and hands back. active_conversation: it takes over the conversation. Default `"task_tool"`. |
+| `mode` | `"task_tool"`, `"active_conversation"` |  | task_tool: this agent asks it in plain words and hears back. active_conversation: it takes over the conversation. Default `"task_tool"`. |
 
 Other fields are refused.
 
@@ -218,7 +218,7 @@ A reusable agent this agent may call. Use agentId for an existing agent or local
 | `release` | string |  | 'latest' resolves to a fixed child release when the parent publishes; or choose a fixed semantic version now. Default `"latest"`. |
 | `useWhen` | string | Yes | When the parent should call this agent. |
 | `doNotUseWhen` | string |  | Requests that should stay with the parent or another agent. |
-| `mode` | `"task_tool"`, `"active_conversation"` |  | task_tool: this agent asks it for a result. A specialist that cannot make changes and links no agents answers one request, starts fresh each time, and this agent replies to the customer. Otherwise it talks to the customer until it finishes and hands back. active_conversation: it takes over the conversation. Default `"task_tool"`. |
+| `mode` | `"task_tool"`, `"active_conversation"` |  | task_tool: this agent asks it in plain words and hears back. active_conversation: it takes over the conversation. Default `"task_tool"`. |
 
 Other fields are refused.
 
