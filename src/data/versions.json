@@ -1,7 +1,7 @@
 {
   "versions": {
-    "agent-runtime": "1.4.78",
-    "agent-runtime-voice": "1.4.78",
+    "agent-runtime": "1.4.79",
+    "agent-runtime-voice": "1.4.79",
     "caplo-cli": "0.10.3",
     "conversation-orchestrator": "1.3.92",
     "evaluation": "1.2.4",
