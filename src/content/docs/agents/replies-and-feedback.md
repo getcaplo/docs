@@ -28,7 +28,7 @@ Where they appear:
 
 - The website widget, the console's live test, and messaging channels that can show them. `caplo agent chat` does not print them. WhatsApp, Messenger and Instagram show at most 3, as reply buttons, whatever `maxCount` says.
 - Never on voice calls.
-- Only under replies the agent writes itself. A sub-agent that [takes over the conversation](/agents/sub-agents-and-routing/#modes) uses its own setting; a sub-agent the agent asks for an answer never offers any.
+- Only under replies the agent writes itself. A sub-agent that [takes over the conversation](/agents/sub-agents-and-routing/#modes) uses its own setting; a sub-agent the agent asks for a result, one that cannot make changes, never offers any. One that can make changes talks to the customer and uses its own setting.
 
 The agent does not offer suggestions when its reply asks for the visitor's own details, such as a name, email address or order number, since any suggestion would have to invent them. Suggestions come from one extra short model call after the reply, which is counted and billed like the agent's other model calls. If that call fails or the turn has no budget left for it, the reply is sent without suggestions.
 

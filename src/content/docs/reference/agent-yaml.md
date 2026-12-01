@@ -99,7 +99,7 @@ A reusable agent this agent may call. Use agentId for an existing agent or local
 | `release` | string |  | 'latest' resolves to a fixed child release when the parent publishes; or choose a fixed semantic version now. Default `"latest"`. |
 | `useWhen` | string | Yes | When the parent should call this agent. |
 | `doNotUseWhen` | string |  | Requests that should stay with the parent or another agent. |
-| `mode` | `"task_tool"`, `"active_conversation"` |  | task_tool: this agent asks it in plain words and hears back. active_conversation: it takes over the conversation. Default `"task_tool"`. |
+| `mode` | `"task_tool"`, `"active_conversation"` |  | task_tool: this agent asks it for a result. A specialist that cannot make changes answers one request and starts fresh each time; one that can make changes talks to the customer until it finishes. active_conversation: it takes over the conversation. Default `"task_tool"`. |
 
 Other fields are refused.
 
@@ -218,7 +218,7 @@ A reusable agent this agent may call. Use agentId for an existing agent or local
 | `release` | string |  | 'latest' resolves to a fixed child release when the parent publishes; or choose a fixed semantic version now. Default `"latest"`. |
 | `useWhen` | string | Yes | When the parent should call this agent. |
 | `doNotUseWhen` | string |  | Requests that should stay with the parent or another agent. |
-| `mode` | `"task_tool"`, `"active_conversation"` |  | task_tool: this agent asks it in plain words and hears back. active_conversation: it takes over the conversation. Default `"task_tool"`. |
+| `mode` | `"task_tool"`, `"active_conversation"` |  | task_tool: this agent asks it for a result. A specialist that cannot make changes answers one request and starts fresh each time; one that can make changes talks to the customer until it finishes. active_conversation: it takes over the conversation. Default `"task_tool"`. |
 
 Other fields are refused.
 
