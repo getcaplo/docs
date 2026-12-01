@@ -112,7 +112,7 @@
             "active_conversation"
           ],
           "default": "task_tool",
-          "description": "task_tool: this agent asks it for a result. A specialist that cannot make changes answers one request and starts fresh each time; one that can make changes talks to the customer until it finishes. active_conversation: it takes over the conversation."
+          "description": "task_tool: this agent asks it for a result. A specialist that cannot make changes and links no agents answers one request, starts fresh each time, and this agent replies to the customer. Otherwise it talks to the customer until it finishes and hands back. active_conversation: it takes over the conversation."
         }
       }
     },

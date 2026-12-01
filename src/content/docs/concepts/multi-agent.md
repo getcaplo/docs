@@ -13,7 +13,7 @@ Each link has a **Use when** description, which tells the parent when this sub-a
 
 | In the console | In agent YAML | What happens |
 | --- | --- | --- |
-| **Answers and returns to this agent** | `mode: task_tool` | The parent asks the sub-agent for a result. If the sub-agent and the agents it links to cannot make changes, it answers one request and the parent replies to the customer. It starts fresh on every request, so the parent passes on the context it needs. If the sub-agent or an agent below it can make changes, it talks to the customer directly, including asking them to confirm changes, until it finishes and hands back to the parent. |
+| **Answers and returns to this agent** | `mode: task_tool` | The parent asks the sub-agent for a result. If the sub-agent cannot make changes and links no agents, it answers one request, starts fresh each time (so the parent passes on the context it needs), and the parent replies to the customer. Otherwise, if it or an agent below it can make changes, or it links agents of its own, it talks to the customer directly until it finishes and hands back to the parent. |
 | **Takes over the conversation** | `mode: active_conversation` | The entry agent hands the conversation to the sub-agent, which replies to the customer directly from the next message on until it hands the conversation back. |
 
 Use **Answers and returns** when the entry agent should stay in charge and combine answers, and **Takes over** when a specialist should run a longer exchange itself. Only the entry agent can hand the conversation over.
