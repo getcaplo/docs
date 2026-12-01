@@ -100,7 +100,7 @@ Caplo runs every model with extended thinking turned off, so replies start soone
 
 Note
 
-Voice settings (the language and voice an agent speaks with on calls) are set in the console under **Advanced settings > Voice** and are not part of the agent file. See [Voice and speech](/providers/voice-and-speech/).
+Voice settings (the language and voice an agent speaks with on calls) are set in the console under **Advanced settings** on the **Speech to text**, **Text to speech**, **Realtime model** and **Call behaviour** tabs and are not part of the agent file. See [Voice and speech](/providers/voice-and-speech/).
 
 ## Next steps
 
