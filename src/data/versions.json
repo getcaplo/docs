@@ -1,8 +1,8 @@
 {
   "versions": {
     "agent-registry": "1.1.70",
-    "agent-runtime": "1.4.81",
-    "agent-runtime-voice": "1.4.81",
+    "agent-runtime": "1.4.82",
+    "agent-runtime-voice": "1.4.82",
     "caplo-cli": "0.10.3",
     "channel-deployment": "1.3.32",
     "conversation-orchestrator": "1.3.93",
