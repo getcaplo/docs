@@ -8361,6 +8361,38 @@ On a voice call, whether by phone or in the website widget, an agent needs to tu
 
 Both are in the console under **Integrations** then **Service providers**. Speech providers are **Caplo Managed** by default, so voice works without your own keys. See [Models and providers](/providers/).
 
+## Speech models
+
+[Section titled “Speech models”](#speech-models)
+
+Every model works on either key source unless the console marks it otherwise.
+
+**Speech to text**
+
+| Model                         | Call languages          | Notes                                                                                                                                                                                                      |
+| ----------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deepgram Nova-3               | English, Urdu + English | The default for both languages.                                                                                                                                                                            |
+| Deepgram Flux                 | English                 | Decides itself when the caller has finished speaking.                                                                                                                                                      |
+| Deepgram Flux Multilingual    | English, Urdu + English | Decides itself when the caller has finished speaking. Urdu is heard as Hindi and written in Devanagari, so set **Transcript script** to Urdu.                                                              |
+| Deepgram Nova-2               | English                 | Older generation. Also offered tuned for phone calls, meetings, finance, conversational AI, voicemail, video, medical, drive-thru, automotive and air traffic control.                                     |
+| Deepgram Enhanced and Base    | English                 | Legacy models Deepgram keeps for existing deployments. They cost more than Nova-3. Enhanced comes in general, meeting, phone call and finance models; Base also in voicemail, conversational AI and video. |
+| ElevenLabs Scribe v2 Realtime | English, Urdu + English |                                                                                                                                                                                                            |
+| ElevenLabs Scribe v3 Live     | English, Urdu + English | Newer and more accurate than Scribe v2 Realtime.                                                                                                                                                           |
+
+**Text to speech**
+
+| Model                                               | Call languages          | Voices             | Notes                                                                                                                                                                             |
+| --------------------------------------------------- | ----------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deepgram Aura-2                                     | English                 | 41                 | The default for English.                                                                                                                                                          |
+| Deepgram Aura-1                                     | English                 | 12                 | Older and cheaper than Aura-2. No speech settings.                                                                                                                                |
+| Deepgram Flux                                       | English, Urdu + English | 36 English, 2 Urdu | Speaks each reply as one continuous take. The Urdu voices are in early access: numbers, dates and abbreviations are read as written, so ask the agent to write them out in words. |
+| ElevenLabs Eleven v4 Turbo                          | English, Urdu + English | ElevenLabs voices  | The default for Urdu + English.                                                                                                                                                   |
+| ElevenLabs Eleven v3 Conversational                 | English, Urdu + English | ElevenLabs voices  |                                                                                                                                                                                   |
+| ElevenLabs Eleven v4 and Eleven v3                  | English, Urdu + English | ElevenLabs voices  | The most expressive, but speech starts about 0.8 to 1.2 seconds after the reply, so calls feel slower.                                                                            |
+| ElevenLabs Flash v2.5, Flash v2 and Multilingual v2 | English                 | ElevenLabs voices  |                                                                                                                                                                                   |
+
+Deepgram voices belong to one model: Aura-1 and Aura-2 both have a Luna, but they are different voices. ElevenLabs voices work with every ElevenLabs model, and with your own ElevenLabs key you can also choose your account’s voices.
+
 ## Where to choose them
 
 [Section titled “Where to choose them”](#where-to-choose-them)
@@ -8400,31 +8432,34 @@ Each model lists only the settings it supports. Number settings have a slider an
 
 **Speech to text**
 
-| Model                         | Setting                      | Range, default      | What it does                                                                                          |
-| ----------------------------- | ---------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------- |
-| Deepgram Nova-3 and Nova-2    | **Profanity filter**         | On or off, off      | Masks profanity in transcripts.                                                                       |
-|                               | **Filler words**             | On or off, off      | Keeps filler words such as uh and um.                                                                 |
-| Deepgram Flux                 | **End-of-turn confidence**   | 0.5 to 0.9, 0.7     | How sure the model must be that the caller has finished before it ends the turn. Higher waits longer. |
-|                               | **End-of-turn timeout (ms)** | 1000 to 10000, 5000 | How long after the caller stops the model ends the turn even when unsure.                             |
-|                               | **Numerals**                 | On or off, off      | Writes spoken numbers as digits.                                                                      |
-|                               | **Profanity filter**         | On or off, off      | Masks profanity in transcripts.                                                                       |
-| ElevenLabs Scribe v2 Realtime | **Remove filler words**      | On or off, off      | Removes filler words and false starts.                                                                |
+| Model                                               | Setting                      | Range, default      | What it does                                                                                          |
+| --------------------------------------------------- | ---------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------- |
+| Deepgram Nova-3, Nova-2 and the tuned Nova-2 models | **Profanity filter**         | On or off, off      | Masks profanity in transcripts.                                                                       |
+|                                                     | **Filler words**             | On or off, off      | Keeps filler words such as uh and um.                                                                 |
+| Deepgram Enhanced and Base                          | **Profanity filter**         | On or off, off      | Masks profanity in transcripts.                                                                       |
+| Deepgram Flux and Flux Multilingual                 | **End-of-turn confidence**   | 0.5 to 0.9, 0.7     | How sure the model must be that the caller has finished before it ends the turn. Higher waits longer. |
+|                                                     | **End-of-turn timeout (ms)** | 1000 to 10000, 5000 | How long after the caller stops the model ends the turn even when unsure.                             |
+|                                                     | **Numerals**                 | On or off, off      | Writes spoken numbers as digits.                                                                      |
+|                                                     | **Profanity filter**         | On or off, off      | Masks profanity in transcripts.                                                                       |
+| ElevenLabs Scribe v2 Realtime and Scribe v3 Live    | **Remove filler words**      | On or off, off      | Removes filler words and false starts.                                                                |
 
 **Text to speech**
 
-| Model                                     | Setting                | Range, default        | What it does                                                                     |
-| ----------------------------------------- | ---------------------- | --------------------- | -------------------------------------------------------------------------------- |
-| Deepgram Aura-2                           | **Speed**              | 0.7 to 1.5, 1         | How fast the voice speaks.                                                       |
-| ElevenLabs Flash v2.5 and Multilingual v2 | **Speed**              | 0.7 to 1.2, 1         | How fast the voice speaks.                                                       |
-|                                           | **Stability**          | 0 to 1, 0.5           | Higher is steadier and more consistent; lower is more expressive.                |
-|                                           | **Similarity**         | 0 to 1, 0.75          | How closely the voice keeps to the original speaker.                             |
-|                                           | **Style exaggeration** | 0 to 1, 0             | Amplifies the speaker’s style. Adds latency.                                     |
-|                                           | **Speaker boost**      | On or off, on         | Boosts similarity to the original speaker. Adds slight latency.                  |
-|                                           | **Text normalization** | Auto, on or off; auto | Whether numbers, dates and abbreviations are spelled out before they are spoken. |
-| ElevenLabs Eleven v4 Turbo                | **Stability**          | 0 to 1, 0.5           | Higher is steadier and more consistent; lower is more expressive.                |
-|                                           | **Text normalization** | Auto, on or off; auto | As above.                                                                        |
+| Model                                                                         | Setting                | Range, default        | What it does                                                                                              |
+| ----------------------------------------------------------------------------- | ---------------------- | --------------------- | --------------------------------------------------------------------------------------------------------- |
+| Deepgram Aura-2                                                               | **Speed**              | 0.7 to 1.5, 1         | How fast the voice speaks.                                                                                |
+| Deepgram Flux                                                                 | **Speed**              | 0.5 to 1.5, 1         | How fast the voice speaks.                                                                                |
+|                                                                               | **Expressivity**       | -2 to 2, 0            | How much emotion and variation the voice adds, from flat to lively. English only; Deepgram marks it beta. |
+| ElevenLabs Flash v2.5, Flash v2 and Multilingual v2                           | **Speed**              | 0.7 to 1.2, 1         | How fast the voice speaks.                                                                                |
+|                                                                               | **Stability**          | 0 to 1, 0.5           | Higher is steadier and more consistent; lower is more expressive.                                         |
+|                                                                               | **Similarity**         | 0 to 1, 0.75          | How closely the voice keeps to the original speaker.                                                      |
+|                                                                               | **Style exaggeration** | 0 to 1, 0             | Amplifies the speaker’s style. Adds latency.                                                              |
+|                                                                               | **Speaker boost**      | On or off, on         | Boosts similarity to the original speaker. Adds slight latency.                                           |
+|                                                                               | **Text normalization** | Auto, on or off; auto | Whether numbers, dates and abbreviations are spelled out before they are spoken.                          |
+| ElevenLabs Eleven v4 Turbo, Eleven v4, Eleven v3 and Eleven v3 Conversational | **Stability**          | 0 to 1, 0.5           | Higher is steadier and more consistent; lower is more expressive.                                         |
+|                                                                               | **Text normalization** | Auto, on or off; auto | As above.                                                                                                 |
 
-Eleven v4 Turbo has no speed control: the model ignores it, so the console does not offer it and delivery follows **Stability**. Use a Deepgram Aura-2 or an ElevenLabs Flash or Multilingual voice if you need to change speed.
+The Eleven v4 and v3 models have no speed control: they ignore it, so the console does not offer it and delivery follows **Stability**. Deepgram Aura-1 has no speech settings. Use a Deepgram Aura-2 or Flux voice, or an ElevenLabs Flash or Multilingual voice, if you need to change speed.
 
 **Realtime model**
 
@@ -8440,12 +8475,13 @@ Realtime speed applies to the realtime model’s replies only. The greeting and 
 
 **Key terms** help speech recognition hear names it does not know. Not every model takes them:
 
-| Speech recognition            | Key terms                                                                   |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| Deepgram Nova-3               | English on either key source; Urdu + English on your own Deepgram key only. |
-| Deepgram Flux                 | English, up to 50 terms.                                                    |
-| ElevenLabs Scribe v2 Realtime | Both languages, up to 50 terms of 20 characters each.                       |
-| Deepgram Nova-2               | None.                                                                       |
+| Speech recognition                                          | Key terms                                                                   |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Deepgram Nova-3                                             | English on either key source; Urdu + English on your own Deepgram key only. |
+| Deepgram Flux                                               | English, up to 50 terms.                                                    |
+| Deepgram Flux Multilingual                                  | Both languages, up to 50 terms.                                             |
+| ElevenLabs Scribe v2 Realtime and Scribe v3 Live            | Both languages, up to 50 terms of 20 characters each.                       |
+| Deepgram Nova-2, the tuned Nova-2 models, Enhanced and Base | None.                                                                       |
 
 Deepgram limits how long the terms are in total, so the console shows how much room they use. If the model, language or key source changes to one that cannot take your terms, the console warns you and publishing is blocked until you choose another model or remove them.
 
