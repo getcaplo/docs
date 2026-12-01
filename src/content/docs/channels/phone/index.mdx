@@ -92,7 +92,7 @@ To change transfer settings later, open the channel and select **Configure** on 
 
 How the agent listens and speaks is set on the agent, under **Advanced settings** then **Voice**, so it is the same on the phone and in the website widget. [Voice and speech](/providers/voice-and-speech/) explains every setting. On the phone, these matter most:
 
-- **Voice language** and **Speech recognition**: callers are understood only in the agent's voice language. Test with real phone audio, which is lower quality than a browser microphone.
+- **Call language** and **Speech recognition**: callers are understood only in the agent's call language. Test with real phone audio, which is lower quality than a browser microphone.
 - **Greeting**: the caller hears the agent's greeting as soon as the call connects. Keep it short.
 - **Fixed lines**: the transfer, transfer failed, time limit and silence lines are what callers hear at those moments. The **Continue in chat line** never plays on a phone call.
 - **Silence check after** and **End call after**: with the defaults, a silent caller hears "Are you still there?" after 15 seconds and the call ends 10 seconds later.
@@ -197,7 +197,7 @@ To send the number's calls somewhere else entirely, route it away from Caplo in 
 
 **The call connects and then hangs up straight away.** The channel may be paused, the release revoked, or another call may be using your workspace's call capacity. Try again once other calls have ended. If your speech providers use your own keys, check that the keys still work.
 
-**The caller hears nothing, or the agent does not hear the caller.** This is usually a media setting at the carrier. For Telnyx, enable SRTP and the PCMU (G.711 μ-law) codec on the connection. For Twilio, check the trunk has not been changed since you connected it, then select **Refresh account and numbers**. If the greeting plays but the agent never answers, check that the caller speaks the agent's **Voice language**.
+**The caller hears nothing, or the agent does not hear the caller.** This is usually a media setting at the carrier. For Telnyx, enable SRTP and the PCMU (G.711 μ-law) codec on the connection. For Twilio, check the trunk has not been changed since you connected it, then select **Refresh account and numbers**. If the greeting plays but the agent never answers, check that the caller speaks the agent's **Call language**.
 
 **Transfers fail.** The caller hears the transfer failed line when the target does not answer within 30 seconds, the person does not press 1, or the carrier refuses the transfer. Check:
 
