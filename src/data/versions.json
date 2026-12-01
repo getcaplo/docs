@@ -6,7 +6,7 @@
     "caplo-cli": "0.10.3",
     "conversation-orchestrator": "1.3.92",
     "evaluation": "1.2.4",
-    "identity-workspace": "1.4.59",
+    "identity-workspace": "1.4.60",
     "integration-gateway": "1.6.60",
     "knowledge-ingestion": "1.1.7",
     "messaging-widget-gateway": "1.2.24",
