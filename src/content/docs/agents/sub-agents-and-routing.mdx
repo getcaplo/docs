@@ -64,7 +64,7 @@ Write `useWhen` and `doNotUseWhen` as plain descriptions of customer requests. T
 
 | Mode | Console label | What happens |
 | --- | --- | --- |
-| `task_tool` | **Answers and returns to this agent** | The parent asks the sub-agent in plain words, the sub-agent works with its own tools and knowledge, and the parent writes the reply. The sub-agent remembers earlier requests in the same conversation. |
+| `task_tool` | **Answers and returns to this agent** | The parent asks the sub-agent in plain words, the sub-agent works with its own tools and knowledge, and the parent writes the reply. The sub-agent starts fresh on every request, so the parent passes on the context it needs. |
 | `active_conversation` | **Takes over the conversation** | The sub-agent becomes the agent the customer talks to for the rest of the conversation, or until it hands back. |
 
 A sub-agent always runs with its own release's tools, knowledge and settings, not the parent's. Writes a sub-agent proposes are confirmed by the customer the same way as the parent's.
