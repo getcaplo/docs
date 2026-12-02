@@ -2,7 +2,7 @@
 title: Tool limits
 description: The runtime, time, memory, size, network, concurrency and log limits that apply to tool packages and remote MCP tools.
 sidebar:
-  order: 11
+  order: 12
 ---
 
 These limits apply to every workspace. A call or build that exceeds one fails with the error code shown, which `caplo tool logs`, test output or the build log reports.
@@ -21,7 +21,7 @@ These limits apply to every workspace. A call or build that exceeds one fails wi
 
 | Limit | Value | Error |
 | --- | --- | --- |
-| Timeout per tool | 1 to 30 seconds, set by `timeoutSeconds` (remote MCP tools: set in review, 20 by default) | `tool_timeout` |
+| Timeout per tool | 1 to 30 seconds, set by `timeoutSeconds`, or up to 120 for an [async](/tools/background-tools/) read tool (remote MCP tools: set in review, 20 by default) | `tool_timeout` |
 | Result size | 256 KiB, after any [files](/tools/present-results/#return-files) are taken out | `output_too_large` |
 | Structured result | Must match the tool's `outputSchema`, if it has one | `output_schema_violation` |
 | Files per result | 3, each up to the tool's `maxBytes`, at most 10 MiB; JPEG, PNG, GIF, WebP or PDF | `output_file_invalid` |
