@@ -8637,7 +8637,7 @@ For a function package, put `async: true` beside `effect` and `timeoutSeconds`.
 [Section titled “What the customer sees”](#what-the-customer-sees)
 
 1. The customer asks something the tool answers. The agent calls it, and Caplo starts the tool and tells the agent it is running.
-2. The agent replies at once, for example that it is checking with the manufacturer and will reply in the chat. The customer can keep writing, and the agent answers as usual.
+2. The agent replies at once, for example that it is checking with the manufacturer and will reply in the chat. The customer can keep writing, and the agent answers as usual. In the website widget, the reply carries a small card with the tool’s progress label and a running timer, which turns to done, failed or timed out when the call ends.
 3. When the tool finishes, the agent gets its result and tells the customer in a new message. If the customer writes before then, the agent gets the result with that message instead.
 
 If the tool fails or runs out of time, the agent is told so and can offer to try again. Write your agent’s instructions so it says it is checking and does not guess the result.
