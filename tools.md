@@ -7,7 +7,7 @@ A tool is a function an agent can call during a conversation: look up an order, 
 Every tool also has a policy that you set, not the model:
 
 * **Effect.** A `read` tool only looks things up. A `write` tool changes something, and by default runs only after the customer confirms it.
-* **Timeout.** From 1 to 30 seconds.
+* **Timeout.** From 1 to 30 seconds, or up to 120 for a slow read tool that runs [in the background](/tools/background-tools/).
 * **Network and secrets.** A tool package reaches only the hosts it lists and receives only the secrets it declares.
 
 ## Three ways to provide tools
@@ -43,6 +43,8 @@ The model sees each tool as `<package>__<tool>` (hyphens in the package name bec
 [Secrets and network access](/tools/secrets-and-egress/)Declare secrets, set or bind their values, and allow the hosts a package calls.
 
 [Show results to customers](/tools/present-results/)Cards, choices, details, timelines, maps, pages, receipts, files, progress and forms.
+
+[Run slow tools in the background](/tools/background-tools/)Async read tools: the agent answers at once and the result arrives as a message.
 
 [Build customer-aware tools](/tools/customer-aware-tools/)Act for a verified customer and verify customer context tokens in your API.
 
