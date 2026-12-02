@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Regenerates the reference from what production runs:
-//   - image versions pinned in getcaplo/argocd-deployments (environments/production and apps-production)
+//   - image versions pinned in getcaplo/argocd-deployments app-versions.yaml
 //   - the latest CLI release in getcaplo/homebrew-tap, checked against its checksums, then `caplo docs export`
 // Writes src/data/versions.json, src/data/cli.json, public/schemas/ and src/content/docs/reference/.
 //
@@ -9,11 +9,12 @@
 //   --argocd <path>    read production versions from a local argocd-deployments checkout instead of cloning it
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { parse } from 'yaml';
 import { renderCli } from './lib/cli-markdown.mjs';
 import { downloadCli } from './lib/cli-release.mjs';
 import { createRenderer } from './lib/schema-markdown.mjs';
@@ -25,19 +26,7 @@ const work = mkdtempSync(join(tmpdir(), 'caplo-docs-sync-'));
 const run = (cmd, argv, options = {}) => execFileSync(cmd, argv, { encoding: 'utf8', maxBuffer: 64 << 20, ...options });
 const semver = /^\d+\.\d+\.\d+$/;
 
-function walk(dir) {
-	return readdirSync(dir).flatMap((name) => {
-		const path = join(dir, name);
-		return statSync(path).isDirectory() ? walk(path) : [path];
-	});
-}
-
-function compare(a, b) {
-	const [x, y] = [a, b].map((v) => v.split('.').map(Number));
-	return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
-}
-
-/** The highest version of each getcaplo image that production pins. */
+/** The release version of each getcaplo image that production pins. */
 function productionVersions() {
 	let checkout = args.argocd && resolve(args.argocd);
 	if (!checkout) {
@@ -45,14 +34,10 @@ function productionVersions() {
 		run('gh', ['repo', 'clone', 'getcaplo/argocd-deployments', checkout, '--', '--depth=1', '--quiet']);
 	}
 	const versions = {};
-	const image = /ghcr\.io\/getcaplo\/([a-z0-9-]+):v(\d+\.\d+\.\d+)\b/g;
-	for (const dir of ['environments/production', 'apps-production']) {
-		for (const file of walk(join(checkout, dir))) {
-			if (!/\.ya?ml$/.test(file)) continue;
-			for (const [, name, version] of readFileSync(file, 'utf8').matchAll(image)) {
-				if (!versions[name] || compare(version, versions[name]) > 0) versions[name] = version;
-			}
-		}
+	const pins = parse(readFileSync(join(checkout, 'app-versions.yaml'), 'utf8')).versions;
+	for (const [name, pin] of Object.entries(pins)) {
+		const release = /^v(\d+\.\d+\.\d+)\b/.exec(pin.image ?? '');
+		if (release) versions[name] = release[1];
 	}
 	if (Object.keys(versions).length === 0) throw new Error(`no getcaplo images found in ${checkout}`);
 	return versions;
