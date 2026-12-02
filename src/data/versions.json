@@ -1,6 +1,6 @@
 {
   "versions": {
-    "agent-registry": "1.1.74",
+    "agent-registry": "1.1.75",
     "agent-runtime": "1.4.85",
     "agent-runtime-voice": "1.4.85",
     "caplo-cli": "0.11.0",
@@ -13,7 +13,7 @@
     "messaging-widget-gateway": "1.2.25",
     "platform-console": "1.0.105",
     "production-agents": "1.1.0",
-    "tool-catalog": "1.1.21",
+    "tool-catalog": "1.1.22",
     "tool-runner": "1.0.52",
     "tool-sdk": "0.1.9"
   }
