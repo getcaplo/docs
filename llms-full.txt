@@ -15767,7 +15767,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from `@caplo/tools` 0.1.8 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools`. Guides: [Tools](/tools/).
+Generated from `@caplo/tools` 0.1.9 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools`. Guides: [Tools](/tools/).
 
 ## Functions
 
@@ -16030,17 +16030,18 @@ Per-call context the runner places in the `tools/call` request `_meta`.
 
 [Section titled “Properties”](#properties-2)
 
-| Property                | Type                         | Description                                                                                                |
-| ----------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| []()`conversationId?`   | `string`                     | -                                                                                                          |
-| []()`deadline?`         | `number`                     | Epoch milliseconds.                                                                                        |
-| []()`idempotencyKey?`   | `string`                     | -                                                                                                          |
-| []()`invocationId?`     | `string`                     | -                                                                                                          |
-| []()`packageVersionId?` | `string`                     | -                                                                                                          |
-| []()`secrets?`          | `Record`<`string`, `string`> | -                                                                                                          |
-| []()`subject?`          | [`Subject`](#subject)        | The owner-verified customer; only the runner sets it, from Conversation’s authority, never from arguments. |
-| []()`turnId?`           | `string`                     | -                                                                                                          |
-| []()`workspaceId?`      | `string`                     | -                                                                                                          |
+| Property                | Type                         | Description                                                                                                                                                                                                                                                                                                     |
+| ----------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| []()`conversationId?`   | `string`                     | -                                                                                                                                                                                                                                                                                                               |
+| []()`deadline?`         | `number`                     | Epoch milliseconds.                                                                                                                                                                                                                                                                                             |
+| []()`idempotencyKey?`   | `string`                     | -                                                                                                                                                                                                                                                                                                               |
+| []()`invocationId?`     | `string`                     | -                                                                                                                                                                                                                                                                                                               |
+| []()`language?`         | `string`                     | BCP 47 tag of the conversation’s language as Conversation detected it from the visitor’s own messages, such as `en`, `ur`, `ur-Latn` (Roman Urdu) or `und-Latn` (Latin script, language unknown); absent when unknown. Unverified and descriptive only: use it to choose display text, never for authorization. |
+| []()`packageVersionId?` | `string`                     | -                                                                                                                                                                                                                                                                                                               |
+| []()`secrets?`          | `Record`<`string`, `string`> | -                                                                                                                                                                                                                                                                                                               |
+| []()`subject?`          | [`Subject`](#subject)        | The owner-verified customer; only the runner sets it, from Conversation’s authority, never from arguments.                                                                                                                                                                                                      |
+| []()`turnId?`           | `string`                     | -                                                                                                                                                                                                                                                                                                               |
+| []()`workspaceId?`      | `string`                     | -                                                                                                                                                                                                                                                                                                               |
 
 ***
 
@@ -16611,20 +16612,21 @@ Returns the verified customer; throws when the call carries none, so a tool can 
 
 [Section titled “Properties”](#properties-15)
 
-| Property                | Type                              | Description                                                                                       |
-| ----------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------- |
-| []()`canElicit`         | `boolean`                         | Whether `elicit` can ask the visitor now. False where no form can be shown, such as a phone call. |
-| []()`conversationId?`   | `string`                          | -                                                                                                 |
-| []()`deadline?`         | `Date`                            | -                                                                                                 |
-| []()`idempotencyKey?`   | `string`                          | -                                                                                                 |
-| []()`invocationId?`     | `string`                          | -                                                                                                 |
-| []()`log`               | [`Logger`](#logger)               | -                                                                                                 |
-| []()`packageVersionId?` | `string`                          | -                                                                                                 |
-| []()`secrets`           | [`Secrets`](#secrets)             | -                                                                                                 |
-| []()`signal`            | `AbortSignal`                     | -                                                                                                 |
-| []()`subject?`          | `Readonly`<[`Subject`](#subject)> | Present only for a tool that declares `subject` in caplo.yaml and runs for a verified customer.   |
-| []()`turnId?`           | `string`                          | -                                                                                                 |
-| []()`workspaceId?`      | `string`                          | -                                                                                                 |
+| Property                | Type                              | Description                                                                                                         |
+| ----------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| []()`canElicit`         | `boolean`                         | Whether `elicit` can ask the visitor now. False where no form can be shown, such as a phone call.                   |
+| []()`conversationId?`   | `string`                          | -                                                                                                                   |
+| []()`deadline?`         | `Date`                            | -                                                                                                                   |
+| []()`idempotencyKey?`   | `string`                          | -                                                                                                                   |
+| []()`invocationId?`     | `string`                          | -                                                                                                                   |
+| []()`language?`         | `string`                          | The conversation’s detected language as a BCP 47 tag; unverified display hint, undefined when unknown or malformed. |
+| []()`log`               | [`Logger`](#logger)               | -                                                                                                                   |
+| []()`packageVersionId?` | `string`                          | -                                                                                                                   |
+| []()`secrets`           | [`Secrets`](#secrets)             | -                                                                                                                   |
+| []()`signal`            | `AbortSignal`                     | -                                                                                                                   |
+| []()`subject?`          | `Readonly`<[`Subject`](#subject)> | Present only for a tool that declares `subject` in caplo.yaml and runs for a verified customer.                     |
+| []()`turnId?`           | `string`                          | -                                                                                                                   |
+| []()`workspaceId?`      | `string`                          | -                                                                                                                   |
 
 ***
 
@@ -17154,7 +17156,7 @@ new MissingSubjectError(): MissingSubjectError;
 
 Generated reference
 
-Generated from `@caplo/tools` 0.1.8 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools/verify`. Guides: [Tools](/tools/).
+Generated from `@caplo/tools` 0.1.9 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools/verify`. Guides: [Tools](/tools/).
 
 ## Functions
 
