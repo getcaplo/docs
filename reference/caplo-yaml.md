@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from the schema in `caplo` v0.10.3. Guides: [Tools](/tools/).
+Generated from the schema in `caplo` v0.11.0. Guides: [Tools](/tools/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -27,7 +27,7 @@ The schema is also published at [/schemas/caplo.schema.json](/schemas/caplo.sche
 | `runtime`        | `"node24"`             | Yes      |                                                                                                                                                             |
 | `tools`          | array of object        |          | Effect and timeout for every tool the server lists (mcp only). At least 1 items. At most 64 items. See [`tools`](#tools).                                   |
 | `effect`         | `"read"`, `"write"`    |          | Function packages only.                                                                                                                                     |
-| `timeoutSeconds` | integer                |          | Function packages only. From 1 to 30.                                                                                                                       |
+| `timeoutSeconds` | integer                |          | Function packages only. From 1 to 120.                                                                                                                      |
 | `confirmation`   | `"required"`, `"none"` |          | Function packages only.                                                                                                                                     |
 | `egress`         | array of string        |          | Exact hosts or \*.suffix wildcards. Empty or absent means no network. At most 50 items.                                                                     |
 | `secrets`        | array of string        |          | Secret names; values are configured per workspace and passed per call. At most 50 items.                                                                    |
@@ -36,6 +36,7 @@ The schema is also published at [/schemas/caplo.schema.json](/schemas/caplo.sche
 | `presentation`   | object                 |          | Function packages only. See [`presentation`](#presentation).                                                                                                |
 | `progress`       | object                 |          | Function packages only. See [`progress`](#progress).                                                                                                        |
 | `elicitation`    | object                 |          | Function packages only. See [`elicitation`](#elicitation).                                                                                                  |
+| `async`          | boolean                |          | Function packages only. Default `false`.                                                                                                                    |
 
 Other fields are refused.
 
@@ -45,12 +46,13 @@ Other fields are refused.
 | ---------------- | ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `name`           | string                 | Yes      | Pattern `^[a-z][a-z0-9_]{0,47}$`.                                                                                                                                                                                                                                                                                                                                                     |
 | `effect`         | `"read"`, `"write"`    | Yes      |                                                                                                                                                                                                                                                                                                                                                                                       |
-| `timeoutSeconds` | integer                | Yes      | From 1 to 30.                                                                                                                                                                                                                                                                                                                                                                         |
+| `timeoutSeconds` | integer                | Yes      | At most 30, or 120 for an async tool. From 1 to 120.                                                                                                                                                                                                                                                                                                                                  |
 | `confirmation`   | `"required"`, `"none"` |          | Write tools only. required (the default) runs the tool only after the customer confirms the call in a later turn.                                                                                                                                                                                                                                                                     |
 | `subject`        | object                 |          | The tool acts for a verified customer. The runner passes the owner-verified subject in the call context, never through arguments; selector names an optional input property the runner fills with the subject’s resource reference and refuses from the model. See [`tools.subject`](#toolssubject).                                                                                  |
 | `presentation`   | object                 |          | Public form and receipt metadata. Only listed fields are ever shown; it grants no execution and exposes no other argument. The build checks every path against the tool’s schemas. See [`tools.presentation`](#toolspresentation).                                                                                                                                                    |
 | `progress`       | object                 |          | Static customer-facing status while the tool runs. Frozen with the release and never interpolated. See [`tools.progress`](#toolsprogress).                                                                                                                                                                                                                                            |
 | `elicitation`    | object                 |          | Read tools only. While it runs, the tool may ask the visitor for missing details with MCP form elicitation (elicitation/create). A request may name only these fields; Caplo refuses one that asks for a credential, and offers elicitation only where the visitor can answer, so the tool must handle a client without the capability. See [`tools.elicitation`](#toolselicitation). |
+| `async`          | boolean                |          | Read tools only. The tool may outlast a turn: Caplo starts it in the background, the conversation continues, and the result arrives later. It cannot act for a verified customer, ask the visitor for input, or return files. Default `false`.                                                                                                                                        |
 
 Other fields are refused.
 

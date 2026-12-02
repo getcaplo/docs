@@ -81,8 +81,12 @@
           },
           "elicitation": {
             "$ref": "#/$defs/elicitation"
+          },
+          "async": {
+            "$ref": "#/$defs/async"
           }
-        }
+        },
+        "$ref": "#/$defs/asyncPolicy"
       }
     },
     "effect": {
@@ -137,6 +141,10 @@
     "elicitation": {
       "$ref": "#/$defs/elicitation",
       "description": "Function packages only."
+    },
+    "async": {
+      "$ref": "#/$defs/async",
+      "description": "Function packages only."
     }
   },
   "allOf": [
@@ -183,9 +191,13 @@
           "subject": false,
           "presentation": false,
           "progress": false,
-          "elicitation": false
+          "elicitation": false,
+          "async": false
         }
       }
+    },
+    {
+      "$ref": "#/$defs/asyncPolicy"
     }
   ],
   "$defs": {
@@ -202,7 +214,49 @@
     "timeoutSeconds": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 30
+      "maximum": 120,
+      "description": "At most 30, or 120 for an async tool."
+    },
+    "async": {
+      "type": "boolean",
+      "default": false,
+      "description": "Read tools only. The tool may outlast a turn: Caplo starts it in the background, the conversation continues, and the result arrives later. It cannot act for a verified customer, ask the visitor for input, or return files."
+    },
+    "asyncPolicy": {
+      "type": "object",
+      "if": {
+        "properties": {
+          "async": {
+            "const": true
+          }
+        },
+        "required": [
+          "async"
+        ]
+      },
+      "then": {
+        "properties": {
+          "effect": {
+            "const": "read"
+          },
+          "subject": false,
+          "elicitation": false,
+          "presentation": {
+            "type": "object",
+            "properties": {
+              "files": false
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "timeoutSeconds": {
+            "type": "integer",
+            "maximum": 30
+          }
+        }
+      }
     },
     "confirmation": {
       "enum": [
