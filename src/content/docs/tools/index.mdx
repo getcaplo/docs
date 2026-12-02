@@ -12,7 +12,7 @@ A tool is a function an agent can call during a conversation: look up an order, 
 Every tool also has a policy that you set, not the model:
 
 - **Effect.** A `read` tool only looks things up. A `write` tool changes something, and by default runs only after the customer confirms it.
-- **Timeout.** From 1 to 30 seconds.
+- **Timeout.** From 1 to 30 seconds, or up to 120 for a slow read tool that runs [in the background](/tools/background-tools/).
 - **Network and secrets.** A tool package reaches only the hosts it lists and receives only the secrets it declares.
 
 ## Three ways to provide tools
@@ -45,6 +45,7 @@ The model sees each tool as `<package>__<tool>` (hyphens in the package name bec
   <LinkCard title="Write tools safely" href="/tools/write-tools/" description="Effects, customer confirmation, idempotency keys, outcomes and status checks." />
   <LinkCard title="Secrets and network access" href="/tools/secrets-and-egress/" description="Declare secrets, set or bind their values, and allow the hosts a package calls." />
   <LinkCard title="Show results to customers" href="/tools/present-results/" description="Cards, choices, details, timelines, maps, pages, receipts, files, progress and forms." />
+  <LinkCard title="Run slow tools in the background" href="/tools/background-tools/" description="Async read tools: the agent answers at once and the result arrives as a message." />
   <LinkCard title="Build customer-aware tools" href="/tools/customer-aware-tools/" description="Act for a verified customer and verify customer context tokens in your API." />
   <LinkCard title="Test tools with fixtures" href="/tools/testing/" description="Run fixtures locally and on Caplo before you publish." />
   <LinkCard title="Manage versions and read logs" href="/tools/versions-and-logs/" description="Builds, versions, revoking, archiving and live invocation logs." />
