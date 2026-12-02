@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `@caplo/tools` 0.1.8 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools/verify`. Guides: [Tools](/tools/).
+Generated from `@caplo/tools` 0.1.9 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools/verify`. Guides: [Tools](/tools/).
 :::
 
 ## Functions
