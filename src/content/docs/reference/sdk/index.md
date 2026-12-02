@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `@caplo/tools` 0.1.8 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools`. Guides: [Tools](/tools/).
+Generated from `@caplo/tools` 0.1.9 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools`. Guides: [Tools](/tools/).
 :::
 
 ## Functions
@@ -218,6 +218,7 @@ Per-call context the runner places in the `tools/call` request `_meta`.
 | <a id="property-deadline"></a> `deadline?` | `number` | Epoch milliseconds. |
 | <a id="property-idempotencykey"></a> `idempotencyKey?` | `string` | - |
 | <a id="property-invocationid"></a> `invocationId?` | `string` | - |
+| <a id="property-language"></a> `language?` | `string` | BCP 47 tag of the conversation's language as Conversation detected it from the visitor's own messages, such as `en`, `ur`, `ur-Latn` (Roman Urdu) or `und-Latn` (Latin script, language unknown); absent when unknown. Unverified and descriptive only: use it to choose display text, never for authorization. |
 | <a id="property-packageversionid"></a> `packageVersionId?` | `string` | - |
 | <a id="property-secrets"></a> `secrets?` | `Record`\<`string`, `string`\> | - |
 | <a id="property-subject"></a> `subject?` | [`Subject`](#subject) | The owner-verified customer; only the runner sets it, from Conversation's authority, never from arguments. |
@@ -658,6 +659,7 @@ Returns the verified customer; throws when the call carries none, so a tool can 
 | <a id="property-deadline-1"></a> `deadline?` | `Date` | - |
 | <a id="property-idempotencykey-1"></a> `idempotencyKey?` | `string` | - |
 | <a id="property-invocationid-1"></a> `invocationId?` | `string` | - |
+| <a id="property-language-1"></a> `language?` | `string` | The conversation's detected language as a BCP 47 tag; unverified display hint, undefined when unknown or malformed. |
 | <a id="property-log"></a> `log` | [`Logger`](#logger) | - |
 | <a id="property-packageversionid-1"></a> `packageVersionId?` | `string` | - |
 | <a id="property-secrets-2"></a> `secrets` | [`Secrets`](#secrets) | - |

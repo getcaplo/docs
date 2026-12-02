@@ -15,6 +15,6 @@
     "production-agents": "1.1.0",
     "tool-catalog": "1.1.21",
     "tool-runner": "1.0.52",
-    "tool-sdk": "0.1.8"
+    "tool-sdk": "0.1.9"
   }
 }
