@@ -63,7 +63,7 @@ See [Agent YAML](/agents/agent-yaml/) for the whole file.
 
 The instructions are the agent’s standing brief: its purpose, tone, what it may and may not do, and when to use its tools, knowledge and sub-agents. Keep them about behavior. Channel and voice settings belong to the channel, not here, so the same agent can serve several channels.
 
-Caplo adds a short block of platform guidance and a reply style after your instructions on every turn, for example asking the agent to answer only from its instructions, the conversation and its tool results. You can replace or turn off those blocks in the agent’s [policy](/agents/policy-and-limits/).
+Caplo adds a short block of platform guidance and a reply style after your instructions on every turn, for example asking the agent to answer only from its instructions, the conversation and its tool results. You can replace or turn off those blocks in the agent’s [policy](/agents/policy-and-limits/). Caplo’s [platform rules](/agents/policy-and-limits/#platform-rules) follow them and are always on.
 
 Practical tips:
 
