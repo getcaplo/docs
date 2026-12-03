@@ -7,7 +7,7 @@
     "channel-deployment": "1.3.33",
     "conversation-orchestrator": "1.3.98",
     "evaluation": "1.2.4",
-    "identity-workspace": "1.4.61",
+    "identity-workspace": "1.4.62",
     "integration-gateway": "1.6.63",
     "knowledge-ingestion": "1.1.7",
     "messaging-widget-gateway": "1.2.25",
