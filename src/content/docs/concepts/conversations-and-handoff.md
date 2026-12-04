@@ -26,11 +26,12 @@ Taking over needs no setup. Voice calls cannot be taken over from the console.
 
 ## Handoff to a person
 
-An agent can also decide to hand a conversation to your team, for example when the customer asks for a person or the request is outside what the agent should handle. This works only when the channel's entry point allows the **transfer** conversation action and names a destination:
+An agent can also decide to hand a conversation to your team, for example when the customer asks for a person or the request is outside what the agent should handle. This works only when the agent allows the **Transfer to a human** action and the channel chooses where handoffs go:
 
 | Channel | Destination | What happens |
 | --- | --- | --- |
-| Website widget | A Chatwoot inbox, connected under **Integrations** > **Handoff destinations** | The conversation opens in Chatwoot with a summary, and messages are relayed both ways until your team finishes. WhatsApp, Messenger and Instagram conversations are mirrored into Chatwoot instead; see [Handoff to Chatwoot](/channels/handoff-to-chatwoot/). |
+| Website widget, WhatsApp, Messenger, Instagram | The **Conversations** inbox, or a Chatwoot or Caplo Desk inbox connected under **Human handoff** | In Conversations, your team takes the conversation over. In Chatwoot or Caplo Desk, the conversation opens with a summary and messages are relayed both ways until your team finishes. |
+| Email | The **Conversations** inbox | Your team takes the conversation over in Conversations. |
 | Telephone | A phone number or SIP address set in **Transfer calls to** | The call is transferred, either straight away (cold) or after briefing the person who answers (warm). |
 
 What the customer sees during a text handoff:
