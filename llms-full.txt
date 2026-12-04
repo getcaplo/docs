@@ -577,12 +577,13 @@ Taking over needs no setup. Voice calls cannot be taken over from the console.
 
 [Section titled “Handoff to a person”](#handoff-to-a-person)
 
-An agent can also decide to hand a conversation to your team, for example when the customer asks for a person or the request is outside what the agent should handle. This works only when the channel’s entry point allows the **transfer** conversation action and names a destination:
+An agent can also decide to hand a conversation to your team, for example when the customer asks for a person or the request is outside what the agent should handle. This works only when the agent allows the **Transfer to a human** action and the channel chooses where handoffs go:
 
-| Channel        | Destination                                                                   | What happens                                                                                                                                                                                                                                                   |
-| -------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Website widget | A Chatwoot inbox, connected under **Integrations** > **Handoff destinations** | The conversation opens in Chatwoot with a summary, and messages are relayed both ways until your team finishes. WhatsApp, Messenger and Instagram conversations are mirrored into Chatwoot instead; see [Handoff to Chatwoot](/channels/handoff-to-chatwoot/). |
-| Telephone      | A phone number or SIP address set in **Transfer calls to**                    | The call is transferred, either straight away (cold) or after briefing the person who answers (warm).                                                                                                                                                          |
+| Channel                                        | Destination                                                                                      | What happens                                                                                                                                                                           |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Website widget, WhatsApp, Messenger, Instagram | The **Conversations** inbox, or a Chatwoot or Caplo Desk inbox connected under **Human handoff** | In Conversations, your team takes the conversation over. In Chatwoot or Caplo Desk, the conversation opens with a summary and messages are relayed both ways until your team finishes. |
+| Email                                          | The **Conversations** inbox                                                                      | Your team takes the conversation over in Conversations.                                                                                                                                |
+| Telephone                                      | A phone number or SIP address set in **Transfer calls to**                                       | The call is transferred, either straight away (cold) or after briefing the person who answers (warm).                                                                                  |
 
 What the customer sees during a text handoff:
 
@@ -1818,7 +1819,7 @@ An action needs permission in two places: on the agent, and on the channel entry
 
    ![Conversation actions on the agent Tools & actions tab, with Transfer to a human checked](/_astro/agent-actions.DlhXtSFD_ZN3HOs.webp)
 
-3. **On the channel.** For a website widget, open the entry point’s **Conversation** tab and allow the action under **Conversation actions**; for a transfer, choose a Chatwoot handoff destination as the **Transfer destination**. An action the published agent does not allow shows **Unavailable: enable this action in the agent and publish a version.** For a phone channel, set **Transfer calls to** (a phone number or SIP address) and **Transfer type** in the channel’s **Conversation** step; see [Phone](/channels/phone/). For WhatsApp, Messenger and Instagram, see [Handoff to Chatwoot](/channels/handoff-to-chatwoot/).
+3. **On the channel.** For a website widget, open the entry point’s **Conversation** tab and allow the action under **Conversation actions**; for a transfer, choose a Chatwoot handoff destination as the **Transfer destination**. An action the published agent does not allow shows **Unavailable: enable this action in the agent and publish a version.** For a phone channel, set **Transfer calls to** (a phone number or SIP address) and **Transfer type** in the channel’s **Conversation** step; see [Phone](/channels/phone/). For WhatsApp, Messenger and Instagram, choose the inbox under **Human handoff** in the channel’s settings, as for a website: the **Conversations** inbox, a Chatwoot or Caplo Desk inbox, or nowhere; see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Email channels always hand off to the **Conversations** inbox.
 
    ![Conversation actions on a website entry point, with a Chatwoot transfer destination](/_astro/entry-actions.CgwxwGl-_Z1O5FDX.webp)
 
@@ -3554,18 +3555,13 @@ A website widget channel can be deleted with **Delete**. WhatsApp, Messenger, In
 
 # Hand off to Chatwoot
 
-> Connect a Chatwoot API inbox so your team receives agent handoffs from the website widget and can follow and take over WhatsApp, Messenger and Instagram conversations.
+> Connect a Chatwoot API inbox so your team receives agent handoffs from the website widget, WhatsApp, Messenger and Instagram.
 
-Chatwoot is a customer support inbox. Connecting it lets your team answer customers from Chatwoot while Caplo keeps the conversation on the channel the customer started on. A Chatwoot destination does one of two jobs:
+Chatwoot is a customer support inbox. Connecting it lets your team answer customers from Chatwoot while Caplo keeps the conversation on the channel the customer started on.
 
-| Job                       | Channels                       | What happens                                                                                                                                          |
-| ------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Agent handoff**         | Website widget                 | When the agent hands a chat to a person, Caplo opens a conversation in the Chatwoot inbox and relays messages both ways until your team resolves it.  |
-| **Provider inbox mirror** | WhatsApp, Messenger, Instagram | Every new conversation on these channels appears in the Chatwoot inbox as it happens. Your team can read along and take over at any time by replying. |
+A Chatwoot destination receives a conversation only when the agent hands it to a person, from any website, WhatsApp, Messenger or Instagram channel that chooses it. Caplo then opens a conversation in the Chatwoot inbox and relays messages both ways until your team resolves it. Conversations that are not handed off stay in Caplo, where your team can follow them in [Conversations](/operate/conversations-inbox/).
 
-Phone channels transfer calls to a phone number or SIP address instead; see [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
-
-Each job needs its own Chatwoot API inbox. A destination with mirroring on cannot receive agent handoffs, and a destination that an entry point uses for handoffs cannot mirror.
+Email channels always hand off to the Conversations inbox. Phone channels transfer calls to a phone number or SIP address instead; see [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
 
 ## Before you start
 
@@ -3573,10 +3569,9 @@ Each job needs its own Chatwoot API inbox. A destination with mirroring on canno
 
 In Chatwoot (Chatwoot Cloud or your own installation):
 
-* Create an **API** channel inbox for each job you want. Only API inboxes are accepted.
+* Create an **API** channel inbox. Only API inboxes are accepted.
 * Note the **account ID** and the **inbox ID**. Both are numbers, shown in the Chatwoot address bar when you open the account and the inbox settings.
 * Copy the **access token** from the profile settings of a Chatwoot administrator. An administrator token lets Caplo configure Chatwoot’s webhooks and read their signing secrets for you.
-* For mirroring, use a Chatwoot account dedicated to this Caplo workspace. Caplo refuses to mirror two workspaces into the same Chatwoot account.
 
 In Caplo, you need a role that can manage integrations: Owner, Admin or Developer.
 
@@ -3584,7 +3579,7 @@ In Caplo, you need a role that can manage integrations: Owner, Admin or Develope
 
 [Section titled “Add the destination”](#add-the-destination)
 
-1. In the console, open **Integrations** then **Handoff destinations**, and select **Add destination**.
+1. In the console, open **Human handoff** under **Deploy**, and select **Add destination**.
 
 2. Enter a **Destination name** and keep **Destination type** set to **Chatwoot**.
 
@@ -3594,14 +3589,12 @@ In Caplo, you need a role that can manage integrations: Owner, Admin or Develope
    | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
    | **Chatwoot URL**       | The address of your Chatwoot, for example `https://chat.example.com`.                                          |
    | **Account ID**         | The Chatwoot account ID.                                                                                       |
-   | **API inbox ID**       | The ID of the API inbox for this job.                                                                          |
+   | **API inbox ID**       | The ID of the API inbox.                                                                                       |
    | **Assignee ID**        | Optional. A Chatwoot agent ID to assign every handoff to. Leave blank to use the inbox’s own assignment rules. |
    | **API access token**   | The administrator access token. Caplo stores it encrypted and never shows it again.                            |
    | **Caplo callback URL** | Leave the default, `https://api.caplo.si`. Caplo builds the webhook addresses Chatwoot calls from it.          |
 
-4. To mirror WhatsApp, Messenger and Instagram conversations into this inbox, check **Mirror provider conversations into this inbox**. Leave it unchecked for an agent handoff inbox.
-
-5. Select **Save and verify**.
+4. Select **Save and verify**.
 
 Verification uses the token to confirm the inbox is an API inbox, creates or updates a Chatwoot account webhook named “Caplo handoff”, points the inbox’s webhook at Caplo, and stores the signing secrets Chatwoot reports. Caplo accepts only callbacks signed with those secrets. When it succeeds, the destination shows **Ready**. The **Edit** dialog then shows the **Account webhook** and **API inbox webhook** addresses.
 
@@ -3613,41 +3606,30 @@ If the token cannot read the webhook secrets, the destination shows **Needs atte
 
 [Section titled “Use it for agent handoffs”](#use-it-for-agent-handoffs)
 
-An agent hands off only when both the agent and the website entry point allow it:
+An agent hands off only when both the agent and the channel allow it:
 
 1. Allow the **Transfer to a human** action on the agent and publish a release. See [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
 
-2. In **Channels**, open the website channel, select **Configure & install** on its entry point and open the **Conversation** tab.
+2. In **Channels**, open the website, WhatsApp, Messenger or Instagram channel and go to its **Human handoff** settings.
 
-3. Under **Conversation actions**, check **Transfer to a human** and choose the destination under **Transfer destination**. Save the entry point.
+3. Check **Transfer to a human** and choose the destination under **Send conversations to**. Save the channel.
 
-When the agent hands off, Caplo opens a conversation in the inbox, assigns it if you set an **Assignee ID**, and adds one private note: “Caplo handoff” with the handoff ID, the reason the agent gave, and the conversation so far (up to the last 20 messages and 4,000 characters, each line quoted). The note is never shown to the customer; treat the quoted text as information from the customer, not instructions.
+A changed destination applies to conversations that start after you save; conversations already open keep the destination they started with.
 
-The first public reply from a Chatwoot agent accepts the handoff. It must come within 3 minutes, otherwise the customer is told nobody is available and the agent carries on. Files the customer sends during the handoff are scanned and attached in Chatwoot, up to 10 MiB each.
+When the agent hands off, Caplo opens a conversation in the inbox, assigns it if you set an **Assignee ID**, and adds one private note: “Caplo handoff” with the handoff ID, the reason the agent gave, and the conversation so far (up to the last 20 messages and 4,000 characters, each line quoted). The contact is named after the channel, for example “Website visitor” or “WhatsApp customer”. The note is never shown to the customer; treat the quoted text as information from the customer, not instructions.
 
-## Use it as a provider inbox mirror
-
-[Section titled “Use it as a provider inbox mirror”](#use-it-as-a-provider-inbox-mirror)
-
-With **Mirror provider conversations into this inbox** on, a workspace has one mirror inbox for all its WhatsApp, Messenger and Instagram channels. Mirroring starts with new messages from the moment you turn it on; earlier conversations are not copied.
-
-* Each customer becomes a Chatwoot contact, and each Caplo conversation a Chatwoot conversation. Customer messages appear as incoming messages.
-* Agent replies appear once Meta has accepted them. A reply that failed or whose outcome is unknown is not shown as sent.
-* A public reply in Chatwoot takes the conversation over: the agent stops replying and your reply is sent to the customer on the original channel.
-* Resolving the Chatwoot conversation hands it back to the agent.
-
-Turning mirroring off stops new conversations from appearing and stops new takeovers from Chatwoot. Conversations already mirrored keep syncing until they end.
+The first public reply from a Chatwoot agent accepts the handoff. It must come within 3 minutes, otherwise the customer is told nobody is available and the agent carries on. Messages the customer sends during the handoff appear in the Chatwoot conversation; on the website widget, files are scanned and attached in Chatwoot, up to 10 MiB each.
 
 ## Reply and hand back from Chatwoot
 
 [Section titled “Reply and hand back from Chatwoot”](#reply-and-hand-back-from-chatwoot)
 
-| In Chatwoot  | Effect                                                                                                                       |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Public reply | Sent to the customer as text, up to 4,000 characters. The first one accepts a handoff or takes over a mirrored conversation. |
-| Private note | Stays in Chatwoot. Never sent and never takes over.                                                                          |
-| Attachment   | Not sent. If the reply also has text, the text is sent and a private note says the attachments were not.                     |
-| Resolve      | Hands the conversation back to the agent.                                                                                    |
+| In Chatwoot  | Effect                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Public reply | Sent to the customer as text, up to 4,000 characters, on the channel they started on. The first one accepts the handoff. |
+| Private note | Stays in Chatwoot. Never sent and never takes over.                                                                      |
+| Attachment   | Not sent. If the reply also has text, the text is sent and a private note says the attachments were not.                 |
+| Resolve      | Hands the conversation back to the agent.                                                                                |
 
 Reopen a resolved conversation before replying again. A reply Caplo cannot send is never lost silently: Caplo adds a private note under it explaining why, for example “Reopen this conversation in Chatwoot before replying. This message was not sent to the customer.” or “This reply is longer than 4,000 characters, so it was not sent to the customer.”
 
@@ -3657,13 +3639,13 @@ On WhatsApp, Messenger and Instagram the 24-hour customer service window still a
 
 [Section titled “What customers see”](#what-customers-see)
 
-On the website widget, during an agent handoff:
+During an agent handoff, on every channel:
 
 1. When the agent hands off: “I’ve asked a member of our team to join. They’ll reply here as soon as they can.”
 2. If nobody replies within 3 minutes: “No one from our team is available right now, so I’ll keep helping here.”
 3. When your team resolves the conversation: “Our team has finished here. I’m back to help with anything else.”
 
-On WhatsApp, Messenger and Instagram, customers get no notice when someone takes over or hands back. Your team’s replies arrive from the same number, Page or account as the agent’s.
+On WhatsApp, Messenger and Instagram, your team’s replies arrive from the same number, Page or account as the agent’s.
 
 In the Caplo console, a conversation that Chatwoot holds shows **External inbox** in [Conversations](/operate/conversations-inbox/), with **Waiting to be accepted** or **Transfer accepted**. Your team cannot take it over or send a WhatsApp template from the console until it is handed back.
 
@@ -3671,15 +3653,13 @@ In the Caplo console, a conversation that Chatwoot holds shows **External inbox*
 
 [Section titled “Troubleshooting”](#troubleshooting)
 
-| Problem                                                                     | What to do                                                                                                                                                                                                                                 |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| “The inbox is not a Chatwoot API inbox.”                                    | Create an API channel inbox in Chatwoot and use its ID.                                                                                                                                                                                    |
-| “Chatwoot could not be reached with these settings: …”                      | Check the **Chatwoot URL**, that Chatwoot is reachable from the internet, and that the token belongs to that account.                                                                                                                      |
-| “This destination is assigned to a transfer entry point.”                   | You tried to turn on mirroring for an inbox used by agent handoffs. Use a separate API inbox for the mirror.                                                                                                                               |
-| The destination is missing from **Transfer destination**                    | Mirroring is on for it. Mirror inboxes cannot receive agent handoffs.                                                                                                                                                                      |
-| The agent’s handoff ends with “No one from our team is available right now” | Nobody replied publicly within 3 minutes. Set an **Assignee ID** or adjust the inbox’s assignment and notifications in Chatwoot.                                                                                                           |
-| Replies from Chatwoot do not reach the customer                             | Look for Caplo’s private note under the reply. Check that the conversation is open, the reply has text, and the customer’s 24-hour window is open.                                                                                         |
-| An item appears under **Provider inbox review**                             | Caplo wrote to Chatwoot but has no confirmation that Chatwoot received it. Caplo does not resend it automatically, to avoid duplicates; it keeps checking for a matching receipt. Select **Refresh review list** to see the current state. |
+| Problem                                                                     | What to do                                                                                                                                         |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| “The inbox is not a Chatwoot API inbox.”                                    | Create an API channel inbox in Chatwoot and use its ID.                                                                                            |
+| “Chatwoot could not be reached with these settings: …”                      | Check the **Chatwoot URL**, that Chatwoot is reachable from the internet, and that the token belongs to that account.                              |
+| The destination is missing from **Send conversations to**                   | It is retired or not verified. Select **Verify** on the Human handoff page, or choose another inbox.                                               |
+| The agent’s handoff ends with “No one from our team is available right now” | Nobody replied publicly within 3 minutes. Set an **Assignee ID** or adjust the inbox’s assignment and notifications in Chatwoot.                   |
+| Replies from Chatwoot do not reach the customer                             | Look for Caplo’s private note under the reply. Check that the conversation is open, the reply has text, and the customer’s 24-hour window is open. |
 
 ## Related
 
@@ -3783,12 +3763,12 @@ Caplo does not send message tags or other messages outside the window on Messeng
 | Suggested replies          | Up to three reply buttons of up to 20 characters, when the reply is 640 characters or shorter. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                                                |
 | Tool results               | Cards become a carousel. Choices become reply buttons when three or fewer fit, otherwise a carousel. A detail with reply actions becomes a one-card carousel. Other results are sent as short numbered text. See [Present results](/tools/present-results/).                                             |
 | Confirmations              | A message with the details, “Confirm to approve these details, or Cancel.”, and **Confirm** and **Cancel** buttons. A confirmation that does not fit in 640 characters, or that needs editing, is not offered; the customer is told it cannot be confirmed here. See [Write tools](/tools/write-tools/). |
-| Handoff                    | No transfer destination: the agent cannot hand off on its own. Your team takes over from **Conversations**, or from Chatwoot when you mirror these channels there. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).                                                                           |
+| Handoff                    | The channel chooses where the agent hands a conversation to a person: the **Conversations** inbox (the default for a new channel), a Chatwoot or Caplo Desk inbox, or nowhere. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).                                                               |
 | Sending rate               | One message a second per Page or account. Replies queue behind each other in order.                                                                                                                                                                                                                      |
 
 Note
 
-Caplo does not see replies your team sends from Meta Business Suite or the Instagram app, and they do not stop the agent. To answer a customer yourself, take over the conversation in **Conversations** (or reply from a mirrored Chatwoot conversation), so the agent stops replying.
+A reply your team sends from Meta Business Suite or the Instagram app appears in **Conversations** as a staff message and pauses the agent in that conversation. The agent resumes after 30 minutes without another staff reply, or when your team releases the conversation in **Conversations**.
 
 ## Check the connection
 
@@ -5309,7 +5289,7 @@ A template can be sent while the conversation is still open, inside or outside t
 * **Suggested replies** appear as up to three reply buttons of up to 20 characters, when the reply is short enough to carry buttons. Otherwise the reply is sent as text alone. See [Replies and feedback](/agents/replies-and-feedback/).
 * **Tool results**: cards with a reply action become a WhatsApp list; choices become reply buttons when three or fewer fit, otherwise a list; a detail with reply actions becomes reply buttons. Other results are sent as short numbered text. See [Present results](/tools/present-results/).
 * **Confirmations**: before a write tool runs, the customer gets a message with the details and “Confirm to approve these details, or Cancel.”, with **Confirm** and **Cancel** buttons. Only a tap on that message’s **Confirm** approves the request, and the buttons expire after 10 minutes or when the window closes. Fields cannot be edited on WhatsApp. A confirmation WhatsApp cannot show, such as one that needs editing or a stronger sign-in, is not sent; the customer is told the request has not been confirmed and to use your website or contact your team. See [Write tools](/tools/write-tools/).
-* **Handoff**: WhatsApp channels have no transfer destination, so the agent cannot hand off on its own. Your team takes over from **Conversations**, or from Chatwoot when you mirror WhatsApp conversations there. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). WhatsApp customers get no message when your team takes over or hands back; your team’s replies simply arrive from the same number.
+* **Handoff**: the channel chooses where the agent hands a conversation to a person: the **Conversations** inbox (the default for a new channel), a Chatwoot or Caplo Desk inbox, or nowhere. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Your team can also take over any conversation from **Conversations**. Your team’s replies arrive from the same number.
 
 ## Media and message limits
 
