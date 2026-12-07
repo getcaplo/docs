@@ -46,7 +46,7 @@ See [How your bill works](/billing/how-billing-works/) for what each charge cove
 
 A new workspace starts on the Free trial. The first time you sign in, the console shows **Choose how to start**:
 
-* **Start free trial** starts the 30-day trial with $5 of usage credit. No card is needed.
+* **Start free trial** starts the Free trial with its usage credit. No card is needed.
 * **Choose Standard**, **Choose Pro** or **Choose Business** starts that plan now. Choose **Monthly** or **Yearly** under **Billing interval** first. The plan starts when its fee is paid; see [Balance and payments](/billing/balance-and-payments/).
 * **Talk to us** asks Caplo about Enterprise.
 

@@ -8,7 +8,7 @@ On the Free trial, Standard, Pro and Business, usage is charged to one prepaid b
 
 | Credit                 | Comes from                                                                                | Lasts                                                 |
 | ---------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| **Trial credit**       | $5 when the Free trial starts.                                                            | Until the trial ends, 30 days.                        |
+| **Trial credit**       | The Free trial’s credit, when the trial starts.                                           | Until the trial ends.                                 |
 | **Plan credit**        | Standard, Pro and Business, each month of the plan, including on yearly plans.            | Until the next month’s credit. It does not roll over. |
 | **Added funds**        | Payments you make with **Add funds**.                                                     | 12 months.                                            |
 | **Auto-recharge**      | Automatic payments from your saved card.                                                  | 12 months.                                            |
