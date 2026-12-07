@@ -23,7 +23,7 @@ Caplo phone numbers add a monthly fee per number, also charged to your balance; 
 |                  | Free trial | Standard | Pro    | Business |
 | ---------------- | ---------- | -------- | ------ | -------- |
 | Per conversation | $0.006     | $0.006   | $0.004 | $0.004   |
-| Per voice minute | $0.02      | $0.02    | $0.015 | $0.015   |
+| Per voice minute | $0.006     | $0.006   | $0.005 | $0.004   |
 
 Platform fees apply to every production conversation, whoever’s keys paid for the models.
 
@@ -60,10 +60,10 @@ A workspace on Standard, paying monthly, with 1,000 chat conversations and 200 v
 | ------------------------------------------- | ---------- |
 | Standard plan fee                           | $35.00     |
 | Platform fee, 1,000 conversations at $0.006 | $6.00      |
-| Platform fee, 200 voice minutes at $0.02    | $4.00      |
+| Platform fee, 200 voice minutes at $0.006   | $1.20      |
 | AI and speech at list price, for example    | $8.00      |
 | Usage credit included with Standard         | −$5.00     |
-| **Total for the month**                     | **$48.00** |
+| **Total for the month**                     | **$45.20** |
 
 The AI and speech line depends on the models and voices your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
 

@@ -13,7 +13,7 @@ Your plan, balance, payments and documents are on **Plan & billing**, under **Us
 | Fee                           | Free for 30 days      | $35 a month or $350 a year | $89 a month or $890 a year          | $215 a month or $2,150 a year       | Contract, from $500 a month       |
 | Usage credit                  | $5 once, for 30 days  | $5 a month                 | $18 a month                         | $55 a month                         | Committed spend                   |
 | Platform fee per conversation | $0.006                | $0.006                     | $0.004                              | $0.004                              | Contract rate                     |
-| Platform fee per voice minute | $0.02                 | $0.02                      | $0.015                              | $0.015                              | Contract rate                     |
+| Platform fee per voice minute | $0.006                | $0.006                     | $0.005                              | $0.004                              | Contract rate                     |
 | AI models and speech          | List price, no markup | List price, no markup      | List price, no markup               | List price, no markup               | List price or negotiated          |
 | Phone calls at once           | 1, on your own number | 3                          | 10, plus $15 a month for each extra | 20, plus $15 a month for each extra | By contract                       |
 | Caplo phone numbers           | Not included          | $9 a month each            | 1 included, then $9 a month each    | 2 included, then $9 a month each    | By contract                       |
