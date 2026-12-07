@@ -11,6 +11,7 @@ Your plan, balance, payments and documents are on **Plan & billing**, under **Us
 
 ## Compare plans
 
+<!-- plan-catalog -->
 | | Free trial | Standard | Pro | Business | Enterprise |
 | --- | --- | --- | --- | --- | --- |
 | Fee | Free for 30 days | $35 a month or $350 a year | $89 a month or $890 a year | $215 a month or $2,150 a year | Contract, from $500 a month |
@@ -28,6 +29,7 @@ Your plan, balance, payments and documents are on **Plan & billing**, under **Us
 | Longest call | 10 minutes | 30 minutes | 60 minutes | 60 minutes | 240 minutes |
 | Conversation history kept | 7 days | 30 days | 90 days | 180 days | Your choice |
 | Billing | Prepaid balance | Prepaid balance | Prepaid balance | Prepaid balance | Monthly invoice, by bank transfer |
+<!-- /plan-catalog -->
 
 Features that depend on the plan:
 
@@ -49,7 +51,7 @@ See [How your bill works](/billing/how-billing-works/) for what each charge cove
 
 A new workspace starts on the Free trial. The first time you sign in, the console shows **Choose how to start**:
 
-- **Start free trial** starts the 30-day trial with $5 of usage credit. No card is needed.
+- **Start free trial** starts the Free trial with its usage credit. No card is needed.
 - **Choose Standard**, **Choose Pro** or **Choose Business** starts that plan now. Choose **Monthly** or **Yearly** under **Billing interval** first. The plan starts when its fee is paid; see [Balance and payments](/billing/balance-and-payments/).
 - **Talk to us** asks Caplo about Enterprise.
 
