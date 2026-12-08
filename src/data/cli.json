@@ -1,5 +1,5 @@
 {
-  "version": "0.11.0",
+  "version": "0.12.0",
   "commands": [
     {
       "path": "caplo",
@@ -668,7 +668,7 @@
       "path": "caplo billing activity",
       "use": "caplo billing activity [flags]",
       "short": "List one month of the balance's activity: credits, fees, and usage one line per day",
-      "long": "Lists one UTC month of the balance's activity, newest first: each credit and fee is one line, and usage is one\nline per UTC day with its conversations and voice minutes. Credits are positive; fees, usage and refunds are negative.",
+      "long": "Lists one UTC month of the balance's activity, newest first: each credit and fee is one line, and usage is one\nline per UTC day with its text and voice conversations. Credits are positive; fees, usage and refunds are negative.",
       "example": "caplo billing activity\n  caplo billing activity --month 2026-10 -o json",
       "runnable": true,
       "flags": [
@@ -1003,7 +1003,7 @@
       "path": "caplo billing plans",
       "use": "caplo billing plans [flags]",
       "short": "List the plans Caplo offers, with their prices, limits and features",
-      "long": "Lists the current version of every plan Caplo offers. AI and speech are charged at provider list price on every\nplan; the platform fees per conversation and per voice minute come on top. Needs no login.",
+      "long": "Lists the current version of every plan Caplo offers. AI and speech are charged at provider list price on every\nplan; a platform fee per text conversation or per voice conversation (one in which the agent answered at least one\nreply by voice) comes on top. Needs no login.",
       "example": "caplo billing plans\n  caplo billing plans -o json",
       "runnable": true,
       "flags": [
