@@ -20,12 +20,12 @@
         "name": "Free trial",
         "rates": {
           "conversationUsd": "0.006",
-          "voiceMinuteUsd": "0.006"
+          "voiceConversationUsd": "0.007"
         },
         "selfServe": false,
         "trialCreditUsd": "5",
         "trialDays": 30,
-        "version": 2,
+        "version": 3,
         "yearlyUsd": "0"
       },
       {
@@ -38,7 +38,7 @@
         "includedUsd": "5",
         "limits": {
           "channelsPerType": null,
-          "concurrentPhoneCalls": 3,
+          "concurrentPhoneCalls": 1,
           "handoffDestinations": null,
           "inboxSeats": 3,
           "knowledgeStorageBytes": 1073741824,
@@ -51,10 +51,10 @@
         "rates": {
           "conversationUsd": "0.006",
           "numberMonthlyUsd": "9",
-          "voiceMinuteUsd": "0.006"
+          "voiceConversationUsd": "0.007"
         },
         "selfServe": true,
-        "version": 3,
+        "version": 4,
         "yearlyUsd": "350"
       },
       {
@@ -73,7 +73,7 @@
         "includedUsd": "18",
         "limits": {
           "channelsPerType": null,
-          "concurrentPhoneCalls": 10,
+          "concurrentPhoneCalls": 2,
           "handoffDestinations": null,
           "inboxSeats": 10,
           "knowledgeStorageBytes": 10737418240,
@@ -86,10 +86,10 @@
         "rates": {
           "conversationUsd": "0.004",
           "numberMonthlyUsd": "9",
-          "voiceMinuteUsd": "0.005"
+          "voiceConversationUsd": "0.006"
         },
         "selfServe": true,
-        "version": 3,
+        "version": 4,
         "yearlyUsd": "890"
       },
       {
@@ -108,7 +108,7 @@
         "includedUsd": "55",
         "limits": {
           "channelsPerType": null,
-          "concurrentPhoneCalls": 20,
+          "concurrentPhoneCalls": 3,
           "handoffDestinations": null,
           "inboxSeats": 25,
           "knowledgeStorageBytes": 53687091200,
@@ -121,10 +121,10 @@
         "rates": {
           "conversationUsd": "0.004",
           "numberMonthlyUsd": "9",
-          "voiceMinuteUsd": "0.004"
+          "voiceConversationUsd": "0.005"
         },
         "selfServe": true,
-        "version": 2,
+        "version": 3,
         "yearlyUsd": "2150"
       },
       {

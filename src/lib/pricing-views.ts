@@ -66,8 +66,8 @@ function numbers(p: Plan): string {
 const rows: [string, (p: Plan) => string][] = [
 	['Fee', fee],
 	['Usage credit', (p) => (p.trialCreditUsd ? `${usd(p.trialCreditUsd, 0)} once, for ${p.trialDays} days` : p.includedUsd === null ? 'Committed spend' : `${usd(p.includedUsd, 0)} a month`)],
-	['Platform fee per conversation', (p) => (p.conversationUsd === null ? 'Contract rate' : usd(p.conversationUsd))],
-	['Platform fee per voice minute', (p) => (p.voiceMinuteUsd === null ? 'Contract rate' : usd(p.voiceMinuteUsd))],
+	['Platform fee per text conversation', (p) => (p.conversationUsd === null ? 'Contract rate' : usd(p.conversationUsd))],
+	['Platform fee per voice conversation', (p) => (p.voiceConversationUsd === null ? 'Contract rate' : usd(p.voiceConversationUsd))],
 	['AI models and speech', (p) => (contract(p) ? 'List price or negotiated' : 'List price, no markup')],
 	['Phone calls at once', calls],
 	['Caplo phone numbers', numbers],
@@ -96,7 +96,7 @@ function featureLabel(feature: string): string {
 }
 
 // The example month: a Standard workspace paying monthly, with English calls on the default model.
-export const example = { plan: 'standard', conversations: 1000, replies: defaultReplies, voiceMinutes: 200, callLanguage: 'en' };
+export const example = { plan: 'standard', conversations: 1000, replies: defaultReplies, voiceMinutes: 200, minutesPerCall: 4, callLanguage: 'en' };
 
 async function exampleMonth(source: Source, catalog: Catalog): Promise<Table> {
 	const plan = catalog.plans.find((p) => p.id === example.plan);
@@ -125,12 +125,12 @@ export async function table(view: View, source: Source): Promise<Table> {
 			};
 		}
 		case 'platform-fees': {
-			const metered = plans.filter((p) => p.conversationUsd !== null && p.voiceMinuteUsd !== null);
+			const metered = plans.filter((p) => p.conversationUsd !== null && p.voiceConversationUsd !== null);
 			return {
 				head: ['', ...metered.map((p) => p.name)],
 				rows: [
-					['Per conversation', ...metered.map((p) => usd(p.conversationUsd!))],
-					['Per voice minute', ...metered.map((p) => usd(p.voiceMinuteUsd!))],
+					['Per text conversation', ...metered.map((p) => usd(p.conversationUsd!))],
+					['Per voice conversation', ...metered.map((p) => usd(p.voiceConversationUsd!))],
 				],
 			};
 		}

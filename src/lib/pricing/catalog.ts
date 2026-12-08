@@ -14,7 +14,7 @@ export type Plan = {
   trialCreditUsd: number | null;
   trialDays: number | null;
   conversationUsd: number | null;
-  voiceMinuteUsd: number | null;
+  voiceConversationUsd: number | null;
   numberMonthlyUsd: number | null;
   includedPhoneNumbers: number;
   extraCallMonthlyUsd: number | null;
@@ -55,7 +55,7 @@ export function parseCatalog(body: unknown): Catalog {
       trialCreditUsd: amount(p.trialCreditUsd),
       trialDays: count(p.trialDays),
       conversationUsd: amount(p.rates?.conversationUsd),
-      voiceMinuteUsd: amount(p.rates?.voiceMinuteUsd),
+      voiceConversationUsd: amount(p.rates?.voiceConversationUsd),
       numberMonthlyUsd: amount(p.rates?.numberMonthlyUsd),
       includedPhoneNumbers: count(p.includedPhoneNumbers) ?? 0,
       extraCallMonthlyUsd: amount(p.addOns?.concurrentCallMonthlyUsd),
@@ -86,7 +86,7 @@ export function catalogReader(url = CATALOG_URL, ttlMs = 5 * 60_000): FetchCatal
 
 // The self-serve paid plans an estimate compares, cheapest first.
 export const paidPlans = (catalog: Catalog) =>
-  catalog.plans.filter((p) => p.selfServe && p.monthlyUsd !== null && p.monthlyUsd > 0 && p.conversationUsd !== null && p.voiceMinuteUsd !== null)
+  catalog.plans.filter((p) => p.selfServe && p.monthlyUsd !== null && p.monthlyUsd > 0 && p.conversationUsd !== null && p.voiceConversationUsd !== null)
     .sort((a, b) => a.monthlyUsd! - b.monthlyUsd!);
 
 export const featureNames: Record<string, string> = {
