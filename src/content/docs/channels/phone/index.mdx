@@ -72,10 +72,11 @@ Open the channel in **Channels** and select **Update to** the newest release, or
 </TabItem>
 <TabItem label="CLI">
 
-Phone channels are named `twilio/<name>` or `telnyx/<name>`:
+Phone channels are named `caplo/<name>` for a Caplo number, `twilio/<name>` or `telnyx/<name>`:
 
 ```sh
 caplo channel list
+caplo channel deploy "caplo/Support line"
 caplo channel deploy "twilio/Support line"
 caplo channel deploy "telnyx/Support line" --agent "Support Desk@1.4.0"
 caplo channel rollback "twilio/Support line"
