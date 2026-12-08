@@ -2,7 +2,7 @@
 
 > How the prepaid balance works, which credit is spent first, what happens at zero, and how to add funds, save a card and turn on auto-recharge.
 
-On the Free trial, Standard, Pro and Business, usage is charged to one prepaid balance as it is recorded. The **Usage balance** card on **Plan & billing** shows what is left, about how many conversations or voice minutes that buys at your recent average, and each credit in the order it will be spent. The top bar shows the balance too.
+On the Free trial, Standard, Pro and Business, usage is charged to one prepaid balance as it is recorded. The **Usage balance** card on **Plan & billing** shows what is left, about how many conversations that buys at your recent average, and each credit in the order it will be spent. The top bar shows the balance too.
 
 ## Kinds of credit
 

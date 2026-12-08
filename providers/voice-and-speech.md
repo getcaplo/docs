@@ -184,18 +184,18 @@ Deepgram limits how long the terms are in total, so the console shows how much r
 
 A voice conversation can add these charges. See [How your bill works](/billing/how-billing-works/) for how each is billed.
 
-| What                             | Measured in                                    | Billed by                                                                                             |
-| -------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Connected call time              | Voice minutes, by the second                   | Caplo platform fee, whatever keys you use.                                                            |
-| Speech recognition               | Audio minutes                                  | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Key terms                        | Audio minutes while terms are set              | Included in Caplo Managed Deepgram. Caplo on Caplo Managed ElevenLabs; your provider on **Your key**. |
-| Speaking replies                 | Characters spoken                              | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Language model or realtime model | Text and audio tokens                          | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Phone carrier                    | Call time on your own Twilio or Telnyx account | Your carrier.                                                                                         |
+| What                             | Measured in                                                               | Billed by                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| The conversation                 | One voice conversation per call, and one more for each further 20 replies | Caplo platform fee, whatever keys you use.                                                            |
+| Speech recognition               | Audio minutes                                                             | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
+| Key terms                        | Audio minutes while terms are set                                         | Included in Caplo Managed Deepgram. Caplo on Caplo Managed ElevenLabs; your provider on **Your key**. |
+| Speaking replies                 | Characters spoken                                                         | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
+| Language model or realtime model | Text and audio tokens                                                     | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
+| Phone carrier                    | Call time on your own Twilio or Telnyx account                            | Your carrier.                                                                                         |
 
 What makes a call cost more:
 
-* **Longer calls**: every connected minute counts, including silence before the call ends. Shorter silence timings end abandoned calls sooner.
+* **Longer calls**: speech recognition runs for every connected minute, including silence before the call ends, and a call with more than 20 replies counts another voice conversation. Shorter silence timings end abandoned calls sooner.
 * **Longer replies**: more characters to speak and more output tokens. Ask for short spoken replies in the agent’s instructions.
 * **Realtime models**: they bill audio tokens for what they hear and say, on top of the pipeline’s speech recognition.
 * **Key terms**: Deepgram on your own key and ElevenLabs add a small charge per audio minute while terms are set. Pronunciations are counted as the characters actually spoken.

@@ -2910,7 +2910,7 @@ The **Tools & actions** tab also holds the agent’s conversation actions: trans
 
 > Compare the Free trial, Standard, Pro, Business and Enterprise plans, see what each includes, and choose how your workspace starts.
 
-Every workspace is on a plan. The plan sets the monthly fee, the usage credit it adds to your balance, the platform fees for conversations and voice minutes, and what the workspace can do at once and in total. AI models and speech are charged at each provider’s list price on every plan, with no markup.
+Every workspace is on a plan. The plan sets the monthly fee, the usage credit it adds to your balance, the platform fees for text and voice conversations, and what the workspace can do at once and in total. AI models and speech are charged at each provider’s list price on every plan, with no markup.
 
 Your plan, balance, payments and documents are on **Plan & billing**, under **Usage & billing** in the console. Prices are in US dollars and exclude tax. The tables on this page show Caplo’s current prices.
 
@@ -2918,23 +2918,23 @@ Your plan, balance, payments and documents are on **Plan & billing**, under **Us
 
 [Section titled “Compare plans”](#compare-plans)
 
-|                               | Free trial            | Standard                                   | Pro                                        | Business                                      | Enterprise                        |
-| ----------------------------- | --------------------- | ------------------------------------------ | ------------------------------------------ | --------------------------------------------- | --------------------------------- |
-| Fee                           | Free for 30 days      | $35 a month or $350 a year (2 months free) | $89 a month or $890 a year (2 months free) | $215 a month or $2,150 a year (2 months free) | Contract, from $500 a month       |
-| Usage credit                  | $5 once, for 30 days  | $5 a month                                 | $18 a month                                | $55 a month                                   | Committed spend                   |
-| Platform fee per conversation | $0.006                | $0.006                                     | $0.004                                     | $0.004                                        | Contract rate                     |
-| Platform fee per voice minute | $0.006                | $0.006                                     | $0.005                                     | $0.004                                        | Contract rate                     |
-| AI models and speech          | List price, no markup | List price, no markup                      | List price, no markup                      | List price, no markup                         | List price or negotiated          |
-| Phone calls at once           | 1, on your own number | 3                                          | 10, plus $15 a month for each extra        | 20, plus $15 a month for each extra           | By contract                       |
-| Caplo phone numbers           | Not included          | $9 a month each                            | 1 included, then $9 a month each           | 2 included, then $9 a month each              | By contract                       |
-| Caplo Desk seats              | Not included          | 3                                          | 10                                         | 25                                            | By contract                       |
-| Published agents              | 1                     | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
-| Channels of each type         | 1                     | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
-| Handoff destinations          | None                  | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
-| Knowledge storage             | 50 MB                 | 1 GB                                       | 10 GB                                      | 50 GB                                         | By contract                       |
-| Longest call                  | 10 minutes            | 30 minutes                                 | 60 minutes                                 | 60 minutes                                    | 240 minutes                       |
-| Conversation history kept     | 7 days                | 30 days                                    | 90 days                                    | 180 days                                      | Your choice                       |
-| Billing                       | Prepaid balance       | Prepaid balance                            | Prepaid balance                            | Prepaid balance                               | Monthly invoice, by bank transfer |
+|                                     | Free trial            | Standard                                   | Pro                                        | Business                                      | Enterprise                        |
+| ----------------------------------- | --------------------- | ------------------------------------------ | ------------------------------------------ | --------------------------------------------- | --------------------------------- |
+| Fee                                 | Free for 30 days      | $35 a month or $350 a year (2 months free) | $89 a month or $890 a year (2 months free) | $215 a month or $2,150 a year (2 months free) | Contract, from $500 a month       |
+| Usage credit                        | $5 once, for 30 days  | $5 a month                                 | $18 a month                                | $55 a month                                   | Committed spend                   |
+| Platform fee per text conversation  | $0.006                | $0.006                                     | $0.004                                     | $0.004                                        | Contract rate                     |
+| Platform fee per voice conversation | $0.007                | $0.007                                     | $0.006                                     | $0.005                                        | Contract rate                     |
+| AI models and speech                | List price, no markup | List price, no markup                      | List price, no markup                      | List price, no markup                         | List price or negotiated          |
+| Phone calls at once                 | 1, on your own number | 1                                          | 2, plus $15 a month for each extra         | 3, plus $15 a month for each extra            | By contract                       |
+| Caplo phone numbers                 | Not included          | $9 a month each                            | 1 included, then $9 a month each           | 2 included, then $9 a month each              | By contract                       |
+| Caplo Desk seats                    | Not included          | 3                                          | 10                                         | 25                                            | By contract                       |
+| Published agents                    | 1                     | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
+| Channels of each type               | 1                     | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
+| Handoff destinations                | None                  | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
+| Knowledge storage                   | 50 MB                 | 1 GB                                       | 10 GB                                      | 50 GB                                         | By contract                       |
+| Longest call                        | 10 minutes            | 30 minutes                                 | 60 minutes                                 | 60 minutes                                    | 240 minutes                       |
+| Conversation history kept           | 7 days                | 30 days                                    | 90 days                                    | 180 days                                      | Your choice                       |
+| Billing                             | Prepaid balance       | Prepaid balance                            | Prepaid balance                            | Prepaid balance                               | Monthly invoice, by bank transfer |
 
 Features that depend on the plan:
 
@@ -2992,7 +2992,7 @@ Owners and Billing members also get the billing notifications in the console’s
 
 > How the prepaid balance works, which credit is spent first, what happens at zero, and how to add funds, save a card and turn on auto-recharge.
 
-On the Free trial, Standard, Pro and Business, usage is charged to one prepaid balance as it is recorded. The **Usage balance** card on **Plan & billing** shows what is left, about how many conversations or voice minutes that buys at your recent average, and each credit in the order it will be spent. The top bar shows the balance too.
+On the Free trial, Standard, Pro and Business, usage is charged to one prepaid balance as it is recorded. The **Usage balance** card on **Plan & billing** shows what is left, about how many conversations that buys at your recent average, and each credit in the order it will be spent. The top bar shows the balance too.
 
 ## Kinds of credit
 
@@ -3210,7 +3210,7 @@ A bill has three parts:
 | Part              | What it is                                                                                                         | Paid from                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business.   | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
-| **Platform fees** | Caplo’s fee for each production conversation and each voice minute.                                                | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
+| **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                    | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
 | **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price. | Your balance.                                                                                         |
 
 Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers).
@@ -3219,14 +3219,14 @@ Caplo phone numbers add a monthly fee per number, also charged to your balance; 
 
 [Section titled “Platform fees”](#platform-fees)
 
-**Conversations.** A conversation is one customer’s thread on one text channel, such as website chat, WhatsApp, Messenger or Instagram. It covers up to 20 agent replies within 24 hours of its first reply. A thread that goes on longer, or past 24 hours, counts as another conversation. The fee is charged when the agent’s first reply of each conversation is sent.
+**Conversations.** A conversation is one customer’s thread on one channel, such as website chat, WhatsApp, Messenger, Instagram or a voice call by phone or in the website widget. It covers up to 20 agent replies within 24 hours of its first reply. A thread that goes on longer, or past 24 hours, counts as another conversation. The fee is charged when the agent’s first reply of each conversation is sent. Only completed replies count: a reply the customer interrupts, or one that fails, is not counted.
 
-**Voice minutes.** Connected time on voice calls, by phone or in the website widget, charged by the second. Voice calls pay per minute, not per conversation.
+**Text and voice conversations.** A conversation in which the agent answered at least one reply by voice is a voice conversation, charged at the plan’s voice rate. Every other conversation is a text conversation, charged at the text rate. If a conversation already charged as text gets a spoken reply, only the difference between the two rates is added. Call time itself carries no platform fee: a call counts as one voice conversation, and one more for each further 20 agent replies in it.
 
-|                  | Free trial | Standard | Pro    | Business |
-| ---------------- | ---------- | -------- | ------ | -------- |
-| Per conversation | $0.006     | $0.006   | $0.004 | $0.004   |
-| Per voice minute | $0.006     | $0.006   | $0.005 | $0.004   |
+|                        | Free trial | Standard | Pro    | Business |
+| ---------------------- | ---------- | -------- | ------ | -------- |
+| Per text conversation  | $0.006     | $0.006   | $0.004 | $0.004   |
+| Per voice conversation | $0.007     | $0.007   | $0.006 | $0.005   |
 
 Platform fees apply to every production conversation, whoever’s keys paid for the models.
 
@@ -3249,8 +3249,8 @@ A cost is charged once the provider has reported it, usually within a minute of 
 
 [Section titled “Phone numbers”](#phone-numbers)
 
-* **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice minutes and any Caplo-managed speech and AI.
-* **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Incoming calls on it have no network charge, only the same voice minutes as any other call; outgoing calls aren’t available yet.
+* **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice conversations and any Caplo-managed speech and AI.
+* **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Incoming calls on it have no network charge, only the same platform fee as any other call; outgoing calls aren’t available yet.
 * **Extra phone calls at once** on Pro and Business each add a monthly price to the plan fee, as in [Compare plans](/billing/#compare-plans). Adding them starts a new period that day, less the unused part of the current fee.
 
 ## WhatsApp charges
@@ -3269,17 +3269,17 @@ What was charged each day is in **Balance activity** on **Plan & billing**, and 
 
 [Section titled “An example month”](#an-example-month)
 
-A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 200 minutes of English calls, all on Caplo-managed models. AI and speech are at today’s list prices, with the usage typical of agents on Caplo:
+A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 50 English calls of four minutes each, all on Caplo-managed models. AI and speech are at today’s list prices, with the usage typical of agents on Caplo:
 
 | Line                                                   | Amount     |
 | ------------------------------------------------------ | ---------- |
 | Standard plan fee                                      | $35.00     |
-| Platform fee, conversations: 1,000 at $0.006           | $6.00      |
-| Platform fee, voice minutes: 200 at $0.006             | $1.20      |
+| Platform fee, text conversations: 1,000 at $0.006      | $6.00      |
+| Platform fee, voice conversations: 50 at $0.007        | $0.35      |
 | AI replies, claude-haiku-5-5: 5,000 at $0.000793       | $3.96      |
 | AI and speech, English voice minutes: 200 at $0.036956 | $7.39      |
 | Usage credit used (of $5 included)                     | −$5.00     |
-| **Total for the month**                                | **$48.56** |
+| **Total for the month**                                | **$47.71** |
 
 The AI and speech lines depend on the models, voices and instructions your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
 
@@ -3970,7 +3970,7 @@ Fixed lines left empty use the platform’s wording, shown as placeholders in th
 
 A phone call is billed in two places:
 
-* **Caplo** charges **Voice minutes** for connected call time, billed by the second, plus speech recognition, spoken characters and model tokens for providers set to **Caplo Managed**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
+* **Caplo** charges the platform fee for a voice conversation, one per call and one more for each further 20 agent replies, plus speech recognition, spoken characters and model tokens for providers set to **Caplo Managed**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
 * **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, and any transferred calls. A warm transfer places an outbound call from your account, and the caller’s inbound call stays open while they talk to your team.
 
 On a Caplo phone number there is no carrier bill: incoming calls have no network charge, and the number’s own fee is in [Phone numbers](/billing/how-billing-works/#phone-numbers).
@@ -8529,18 +8529,18 @@ Deepgram limits how long the terms are in total, so the console shows how much r
 
 A voice conversation can add these charges. See [How your bill works](/billing/how-billing-works/) for how each is billed.
 
-| What                             | Measured in                                    | Billed by                                                                                             |
-| -------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Connected call time              | Voice minutes, by the second                   | Caplo platform fee, whatever keys you use.                                                            |
-| Speech recognition               | Audio minutes                                  | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Key terms                        | Audio minutes while terms are set              | Included in Caplo Managed Deepgram. Caplo on Caplo Managed ElevenLabs; your provider on **Your key**. |
-| Speaking replies                 | Characters spoken                              | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Language model or realtime model | Text and audio tokens                          | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Phone carrier                    | Call time on your own Twilio or Telnyx account | Your carrier.                                                                                         |
+| What                             | Measured in                                                               | Billed by                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| The conversation                 | One voice conversation per call, and one more for each further 20 replies | Caplo platform fee, whatever keys you use.                                                            |
+| Speech recognition               | Audio minutes                                                             | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
+| Key terms                        | Audio minutes while terms are set                                         | Included in Caplo Managed Deepgram. Caplo on Caplo Managed ElevenLabs; your provider on **Your key**. |
+| Speaking replies                 | Characters spoken                                                         | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
+| Language model or realtime model | Text and audio tokens                                                     | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
+| Phone carrier                    | Call time on your own Twilio or Telnyx account                            | Your carrier.                                                                                         |
 
 What makes a call cost more:
 
-* **Longer calls**: every connected minute counts, including silence before the call ends. Shorter silence timings end abandoned calls sooner.
+* **Longer calls**: speech recognition runs for every connected minute, including silence before the call ends, and a call with more than 20 replies counts another voice conversation. Shorter silence timings end abandoned calls sooner.
 * **Longer replies**: more characters to speak and more output tokens. Ask for short spoken replies in the agent’s instructions.
 * **Realtime models**: they bill audio tokens for what they hear and say, on top of the pipeline’s speech recognition.
 * **Key terms**: Deepgram on your own key and ElevenLabs add a small charge per audio minute while terms are set. Pronunciations are counted as the characters actually spoken.
@@ -10729,7 +10729,7 @@ The tile says “not billing” for a reason: never reconcile an invoice against
 
 [Section titled “Billed cost”](#billed-cost)
 
-On a plan, what you pay is what was charged to your balance: **Balance activity** on **Plan & billing**, one line per day, and the month’s statement. It covers platform fees for conversations and voice minutes, and Caplo-managed AI and speech at list price with no markup. See [How your bill works](/billing/how-billing-works/).
+On a plan, what you pay is what was charged to your balance: **Balance activity** on **Plan & billing**, one line per day, and the month’s statement. It covers platform fees for text and voice conversations, and Caplo-managed AI and speech at list price with no markup. See [How your bill works](/billing/how-billing-works/).
 
 For a workspace billed by a price plan, the **Charges** tab of **Usage** is the figure that matters. See [Usage and charges pages](/usage/usage-and-statements/#charges-tab). It separates:
 

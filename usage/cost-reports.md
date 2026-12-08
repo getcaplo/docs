@@ -25,7 +25,7 @@ The tile says “not billing” for a reason: never reconcile an invoice against
 
 ## Billed cost
 
-On a plan, what you pay is what was charged to your balance: **Balance activity** on **Plan & billing**, one line per day, and the month’s statement. It covers platform fees for conversations and voice minutes, and Caplo-managed AI and speech at list price with no markup. See [How your bill works](/billing/how-billing-works/).
+On a plan, what you pay is what was charged to your balance: **Balance activity** on **Plan & billing**, one line per day, and the month’s statement. It covers platform fees for text and voice conversations, and Caplo-managed AI and speech at list price with no markup. See [How your bill works](/billing/how-billing-works/).
 
 For a workspace billed by a price plan, the **Charges** tab of **Usage** is the figure that matters. See [Usage and charges pages](/usage/usage-and-statements/#charges-tab). It separates:
 
