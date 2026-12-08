@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.11.0, the latest release. `caplo mcp --help` prints the same text.
+Generated from `caplo` v0.12.0, the latest release. `caplo mcp --help` prints the same text.
 :::
 
 Connect remote MCP servers and publish their reviewed tools.
