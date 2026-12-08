@@ -1,10 +1,11 @@
 import type { Plan } from "./catalog.ts";
-import { repliesPerConversation, type UnitCosts } from "./costs.ts";
+import { repliesPerConversation, voiceConversationsPerCall, type UnitCosts } from "./costs.ts";
 
 export type Usage = {
   conversations: number;
   replies: number;
   voiceMinutes: number;
+  minutesPerCall: number;
   phoneNumbers: number;
   callsAtOnce: number;
   // The workspace's own AI and speech keys: its providers bill it directly.
@@ -42,14 +43,21 @@ export const usd = (n: number, digits?: number) => {
 const rate = (n: number) => `${n < 0 ? "−" : ""}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 })}`;
 const qty = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
+// The calls `usage` makes of its voice minutes, and the voice conversations they count.
+export function voiceCalls(usage: Usage): { calls: number; conversations: number } {
+  const calls = usage.voiceMinutes ? Math.ceil(usage.voiceMinutes / usage.minutesPerCall) : 0;
+  return { calls, conversations: calls * voiceConversationsPerCall(usage.minutesPerCall) };
+}
+
 // One month on a self-serve plan, the way Caplo bills it: the plan fee (a twelfth of the yearly fee when paid yearly)
-// with any extra phone calls at once, platform fees per conversation and voice second, AI and speech at list price
+// with any extra phone calls at once, platform fees per text and voice conversation, AI and speech at list price
 // (`costs` is null with own keys, so none), Caplo numbers beyond those included, and the plan's monthly usage credit,
 // which pays balance charges but never fees.
 export function estimate(plan: Plan, usage: Usage, costs: UnitCosts | null): PlanEstimate {
   const conversationUnits = usage.conversations * Math.ceil(usage.replies / repliesPerConversation);
   const conversationFees = conversationUnits * plan.conversationUsd!;
-  const voiceFees = usage.voiceMinutes * plan.voiceMinuteUsd!;
+  const voice = voiceCalls(usage);
+  const voiceFees = voice.conversations * plan.voiceConversationUsd!;
   const textAi = costs ? usage.conversations * usage.replies * costs.replyUsd : 0;
   const voiceAi = costs ? usage.voiceMinutes * costs.voiceMinuteUsd : 0;
   const chargedNumbers = Math.max(0, usage.phoneNumbers - plan.includedPhoneNumbers);
@@ -69,8 +77,8 @@ export function estimate(plan: Plan, usage: Usage, costs: UnitCosts | null): Pla
       : { item: `${plan.name} plan fee`, quantity: "1 month", rate: usd(planFee), amount: planFee },
   ];
   if (extraCalls) lines.push({ item: `Extra phone calls at once (the plan includes ${allowed})`, quantity: `${extra}`, rate: usd(plan.extraCallMonthlyUsd!), amount: cents(extraCalls) });
-  if (conversationUnits) lines.push({ item: "Platform fee, conversations", quantity: qty(conversationUnits), rate: rate(plan.conversationUsd!), amount: cents(conversationFees) });
-  if (usage.voiceMinutes) lines.push({ item: "Platform fee, voice minutes", quantity: qty(usage.voiceMinutes), rate: rate(plan.voiceMinuteUsd!), amount: cents(voiceFees) });
+  if (conversationUnits) lines.push({ item: "Platform fee, text conversations", quantity: qty(conversationUnits), rate: rate(plan.conversationUsd!), amount: cents(conversationFees) });
+  if (voice.conversations) lines.push({ item: "Platform fee, voice conversations", quantity: qty(voice.conversations), rate: rate(plan.voiceConversationUsd!), amount: cents(voiceFees) });
   if (costs && textAi) lines.push({ item: `AI replies, ${costs.model}`, quantity: qty(usage.conversations * usage.replies), rate: rate(costs.replyUsd), amount: cents(textAi) });
   if (costs && voiceAi) lines.push({ item: `AI and speech, ${costs.language.name} voice minutes`, quantity: qty(usage.voiceMinutes), rate: rate(costs.voiceMinuteUsd), amount: cents(voiceAi) });
   if (usage.phoneNumbers) lines.push({ item: "Caplo phone numbers", quantity: plan.includedPhoneNumbers ? `${usage.phoneNumbers} (the plan includes ${plan.includedPhoneNumbers})` : `${usage.phoneNumbers}`, rate: usd(plan.numberMonthlyUsd ?? 0), amount: cents(numbers) });
@@ -91,12 +99,13 @@ export function estimate(plan: Plan, usage: Usage, costs: UnitCosts | null): Pla
 }
 
 // The monthly text conversations above which `upper` costs less than `lower` for the rest of this usage (its voice
-// minutes and phone numbers), once both plans' usage credit is used up; null when `upper` never catches up or is
+// calls and phone numbers), once both plans' usage credit is used up; null when `upper` never catches up or is
 // never dearer.
 export function breakEven(lower: PlanEstimate, upper: PlanEstimate, usage: Usage): number | null {
   const saving = Math.ceil(usage.replies / repliesPerConversation) * (lower.plan.conversationUsd! - upper.plan.conversationUsd!);
+  const voice = voiceCalls(usage).conversations;
   const fixed = ({ plan: p, planFee, extraCalls }: PlanEstimate) =>
-    planFee + extraCalls - (p.includedUsd ?? 0) + usage.voiceMinutes * p.voiceMinuteUsd! + Math.max(0, usage.phoneNumbers - p.includedPhoneNumbers) * (p.numberMonthlyUsd ?? 0);
+    planFee + extraCalls - (p.includedUsd ?? 0) + voice * p.voiceConversationUsd! + Math.max(0, usage.phoneNumbers - p.includedPhoneNumbers) * (p.numberMonthlyUsd ?? 0);
   const gap = fixed(upper) - fixed(lower);
   return saving > 0 && gap > 0 ? Math.ceil(gap / saving) : null;
 }

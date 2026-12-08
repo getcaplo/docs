@@ -14,16 +14,16 @@ A bill has three parts:
 | Part | What it is | Paid from |
 | --- | --- | --- |
 | **Plan fee** | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business. | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
-| **Platform fees** | Caplo's fee for each production conversation and each voice minute. | Your balance, in [spending order](/billing/balance-and-payments/#spending-order). |
+| **Platform fees** | Caplo's fee for each production conversation, at the plan's text or voice rate. | Your balance, in [spending order](/billing/balance-and-payments/#spending-order). |
 | **AI and speech** | The models, speech to text and text to speech your agents used on Caplo's accounts, at each provider's list price. | Your balance. |
 
 Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers).
 
 ## Platform fees
 
-**Conversations.** A conversation is one customer's thread on one text channel, such as website chat, WhatsApp, Messenger or Instagram. It covers up to 20 agent replies within 24 hours of its first reply. A thread that goes on longer, or past 24 hours, counts as another conversation. The fee is charged when the agent's first reply of each conversation is sent.
+**Conversations.** A conversation is one customer's thread on one channel, such as website chat, WhatsApp, Messenger, Instagram or a voice call by phone or in the website widget. It covers up to 20 agent replies within 24 hours of its first reply. A thread that goes on longer, or past 24 hours, counts as another conversation. The fee is charged when the agent's first reply of each conversation is sent. Only completed replies count: a reply the customer interrupts, or one that fails, is not counted.
 
-**Voice minutes.** Connected time on voice calls, by phone or in the website widget, charged by the second. Voice calls pay per minute, not per conversation.
+**Text and voice conversations.** A conversation in which the agent answered at least one reply by voice is a voice conversation, charged at the plan's voice rate. Every other conversation is a text conversation, charged at the text rate. If a conversation already charged as text gets a spoken reply, only the difference between the two rates is added. Call time itself carries no platform fee: a call counts as one voice conversation, and one more for each further 20 agent replies in it.
 
 <PricingTable view="platform-fees" />
 
@@ -42,8 +42,8 @@ A cost is charged once the provider has reported it, usually within a minute of 
 
 ## Phone numbers
 
-- **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice minutes and any Caplo-managed speech and AI.
-- **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can't buy one. Incoming calls on it have no network charge, only the same voice minutes as any other call; outgoing calls aren't available yet.
+- **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice conversations and any Caplo-managed speech and AI.
+- **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can't buy one. Incoming calls on it have no network charge, only the same platform fee as any other call; outgoing calls aren't available yet.
 - **Extra phone calls at once** on Pro and Business each add a monthly price to the plan fee, as in [Compare plans](/billing/#compare-plans). Adding them starts a new period that day, less the unused part of the current fee.
 
 ## WhatsApp charges
@@ -56,7 +56,7 @@ What was charged each day is in **Balance activity** on **Plan & billing**, and 
 
 ## An example month
 
-A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 200 minutes of English calls, all on Caplo-managed models. AI and speech are at today's list prices, with the usage typical of agents on Caplo:
+A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 50 English calls of four minutes each, all on Caplo-managed models. AI and speech are at today's list prices, with the usage typical of agents on Caplo:
 
 <PricingTable view="example-month" />
 

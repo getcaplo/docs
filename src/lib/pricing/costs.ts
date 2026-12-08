@@ -11,8 +11,16 @@ export const voiceMinute = { units: { second: 57, character: 990 } as Record<str
 
 export const defaultModel = "claude-haiku-5-5";
 export const defaultReplies = 5;
+// A call's length when the visitor gives none; an assumption, not a measurement.
+export const defaultMinutesPerCall = 3;
 // One conversation covers up to this many agent replies within 24 hours; a longer thread counts as another conversation.
 export const repliesPerConversation = 20;
+
+// The voice conversations one call of `minutes` counts: its measured replies, up to 20 to a conversation, and at least one.
+export function voiceConversationsPerCall(minutes: number): number {
+  const replies = Math.round(minutes * voiceMinute.replies * 1e6) / 1e6;
+  return replies > 0 ? Math.max(1, Math.ceil(replies / repliesPerConversation)) : 0;
+}
 
 export type UnitCosts = {
   model: string;
