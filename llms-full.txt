@@ -3877,10 +3877,11 @@ The provider and the number are fixed once the channel exists. To have a differe
 
 * CLI
 
-  Phone channels are named `twilio/<name>` or `telnyx/<name>`:
+  Phone channels are named `caplo/<name>` for a Caplo number, `twilio/<name>` or `telnyx/<name>`:
 
   ```plaintext
   caplo channel list
+  caplo channel deploy "caplo/Support line"
   caplo channel deploy "twilio/Support line"
   caplo channel deploy "telnyx/Support line" --agent "Support Desk@1.4.0"
   caplo channel rollback "twilio/Support line"
