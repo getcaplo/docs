@@ -24,8 +24,12 @@ export function snapshot(data: { plans: unknown; speechLanguages: unknown; listP
 	};
 }
 
-/** Prices from Caplo's public API, as the browser reads them. */
-export const live = (): Source => ({ catalog: catalogReader(), prices: priceReader() });
+/** Prices from Caplo's public API, as the browser reads them; the page's tables share one catalog read. */
+export function live(): Source {
+	const read = catalogReader();
+	let catalog: Promise<Catalog> | undefined;
+	return { catalog: () => (catalog ??= read()), prices: priceReader() };
+}
 
 const contract = (p: Plan) => p.monthlyUsd === null;
 const count = (n: number) => n.toLocaleString('en-US');
