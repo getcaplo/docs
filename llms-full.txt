@@ -2912,29 +2912,29 @@ The **Tools & actions** tab also holds the agent’s conversation actions: trans
 
 Every workspace is on a plan. The plan sets the monthly fee, the usage credit it adds to your balance, the platform fees for conversations and voice minutes, and what the workspace can do at once and in total. AI models and speech are charged at each provider’s list price on every plan, with no markup.
 
-Your plan, balance, payments and documents are on **Plan & billing**, under **Usage & billing** in the console. Prices are in US dollars and exclude tax.
+Your plan, balance, payments and documents are on **Plan & billing**, under **Usage & billing** in the console. Prices are in US dollars and exclude tax. The tables on this page show Caplo’s current prices.
 
 ## Compare plans
 
 [Section titled “Compare plans”](#compare-plans)
 
-|                               | Free trial            | Standard                   | Pro                                 | Business                            | Enterprise                        |
-| ----------------------------- | --------------------- | -------------------------- | ----------------------------------- | ----------------------------------- | --------------------------------- |
-| Fee                           | Free for 30 days      | $35 a month or $350 a year | $89 a month or $890 a year          | $215 a month or $2,150 a year       | Contract, from $500 a month       |
-| Usage credit                  | $5 once, for 30 days  | $5 a month                 | $18 a month                         | $55 a month                         | Committed spend                   |
-| Platform fee per conversation | $0.006                | $0.006                     | $0.004                              | $0.004                              | Contract rate                     |
-| Platform fee per voice minute | $0.006                | $0.006                     | $0.005                              | $0.004                              | Contract rate                     |
-| AI models and speech          | List price, no markup | List price, no markup      | List price, no markup               | List price, no markup               | List price or negotiated          |
-| Phone calls at once           | 1, on your own number | 3                          | 10, plus $15 a month for each extra | 20, plus $15 a month for each extra | By contract                       |
-| Caplo phone numbers           | Not included          | $9 a month each            | 1 included, then $9 a month each    | 2 included, then $9 a month each    | By contract                       |
-| Caplo Desk seats              | Not included          | 3                          | 10                                  | 25                                  | By contract                       |
-| Published agents              | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Channels of each type         | 1                     | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Handoff destinations          | None                  | Unlimited                  | Unlimited                           | Unlimited                           | Unlimited                         |
-| Knowledge storage             | 50 MB                 | 1 GB                       | 10 GB                               | 50 GB                               | By contract                       |
-| Longest call                  | 10 minutes            | 30 minutes                 | 60 minutes                          | 60 minutes                          | 240 minutes                       |
-| Conversation history kept     | 7 days                | 30 days                    | 90 days                             | 180 days                            | Your choice                       |
-| Billing                       | Prepaid balance       | Prepaid balance            | Prepaid balance                     | Prepaid balance                     | Monthly invoice, by bank transfer |
+|                               | Free trial            | Standard                                   | Pro                                        | Business                                      | Enterprise                        |
+| ----------------------------- | --------------------- | ------------------------------------------ | ------------------------------------------ | --------------------------------------------- | --------------------------------- |
+| Fee                           | Free for 30 days      | $35 a month or $350 a year (2 months free) | $89 a month or $890 a year (2 months free) | $215 a month or $2,150 a year (2 months free) | Contract, from $500 a month       |
+| Usage credit                  | $5 once, for 30 days  | $5 a month                                 | $18 a month                                | $55 a month                                   | Committed spend                   |
+| Platform fee per conversation | $0.006                | $0.006                                     | $0.004                                     | $0.004                                        | Contract rate                     |
+| Platform fee per voice minute | $0.006                | $0.006                                     | $0.005                                     | $0.004                                        | Contract rate                     |
+| AI models and speech          | List price, no markup | List price, no markup                      | List price, no markup                      | List price, no markup                         | List price or negotiated          |
+| Phone calls at once           | 1, on your own number | 3                                          | 10, plus $15 a month for each extra        | 20, plus $15 a month for each extra           | By contract                       |
+| Caplo phone numbers           | Not included          | $9 a month each                            | 1 included, then $9 a month each           | 2 included, then $9 a month each              | By contract                       |
+| Caplo Desk seats              | Not included          | 3                                          | 10                                         | 25                                            | By contract                       |
+| Published agents              | 1                     | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
+| Channels of each type         | 1                     | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
+| Handoff destinations          | None                  | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
+| Knowledge storage             | 50 MB                 | 1 GB                                       | 10 GB                                      | 50 GB                                         | By contract                       |
+| Longest call                  | 10 minutes            | 30 minutes                                 | 60 minutes                                 | 60 minutes                                    | 240 minutes                       |
+| Conversation history kept     | 7 days                | 30 days                                    | 90 days                                    | 180 days                                      | Your choice                       |
+| Billing                       | Prepaid balance       | Prepaid balance                            | Prepaid balance                            | Prepaid balance                               | Monthly invoice, by bank transfer |
 
 Features that depend on the plan:
 
@@ -2944,11 +2944,12 @@ Features that depend on the plan:
 | Your own model and speech keys            |            | Yes      | Yes | Yes      | Yes        |
 | Call recording                            |            |          | Yes | Yes      | Yes        |
 | Customer memory                           |            |          | Yes | Yes      | Yes        |
-| Remove “Powered by Caplo” from the widget |            |          | Yes | Yes      | Yes        |
+| Remove "Powered by Caplo" from the widget |            |          | Yes | Yes      | Yes        |
 | Single sign-on and SCIM                   |            |          |     |          | Yes        |
+| Your choice of retention                  |            |          |     |          | Yes        |
 | Dedicated tool runner                     |            |          |     |          | Yes        |
 
-A yearly plan costs ten months’ fees, so two months are free, and still adds its usage credit every month. Every plan can use every channel type; the Free trial allows one channel of each.
+A yearly plan is paid once a year and still adds its usage credit every month. Every plan can use every channel type; the Free trial allows one channel of each.
 
 See [How your bill works](/billing/how-billing-works/) for what each charge covers, and [Plan limits and errors](/billing/plan-limits/) for what happens at a limit.
 
@@ -3268,18 +3269,19 @@ What was charged each day is in **Balance activity** on **Plan & billing**, and 
 
 [Section titled “An example month”](#an-example-month)
 
-A workspace on Standard, paying monthly, with 1,000 chat conversations and 200 voice minutes, all on Caplo-managed models:
+A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 200 minutes of English calls, all on Caplo-managed models. AI and speech are at today’s list prices, with the usage typical of agents on Caplo:
 
-| Line                                        | Amount     |
-| ------------------------------------------- | ---------- |
-| Standard plan fee                           | $35.00     |
-| Platform fee, 1,000 conversations at $0.006 | $6.00      |
-| Platform fee, 200 voice minutes at $0.006   | $1.20      |
-| AI and speech at list price, for example    | $8.00      |
-| Usage credit included with Standard         | −$5.00     |
-| **Total for the month**                     | **$45.20** |
+| Line                                                   | Amount     |
+| ------------------------------------------------------ | ---------- |
+| Standard plan fee                                      | $35.00     |
+| Platform fee, conversations: 1,000 at $0.006           | $6.00      |
+| Platform fee, voice minutes: 200 at $0.006             | $1.20      |
+| AI replies, claude-haiku-5-5: 5,000 at $0.000793       | $3.96      |
+| AI and speech, English voice minutes: 200 at $0.036956 | $7.39      |
+| Usage credit used (of $5 included)                     | −$5.00     |
+| **Total for the month**                                | **$48.56** |
 
-The AI and speech line depends on the models and voices your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
+The AI and speech lines depend on the models, voices and instructions your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
 
 ## Taxes and currency
 
@@ -3979,16 +3981,16 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 
 [Section titled “Limits”](#limits)
 
-| Limit               | Value                                                                                                                                                                                                                                                                                                             |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Call direction      | Inbound only. Caplo never calls customers.                                                                                                                                                                                                                                                                        |
-| Numbers per channel | One. A number can serve only one channel, and the provider and number cannot be changed after the channel is created.                                                                                                                                                                                             |
-| Simultaneous calls  | Your plan’s **Phone calls at once**: 1 on the Free trial, 3 on Standard, 10 on Pro and 20 on Business; Pro and Business can add more. A call over that limit is turned away as busy. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. See [Plans](/billing/). |
-| Call length         | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan’s longest call.                                                                                                                                                                                                               |
-| Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                                                              |
-| Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                                                                 |
-| Transfer target     | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call.                                                                                                                                                                                                                 |
-| Deleting            | Phone channels can be paused but not deleted.                                                                                                                                                                                                                                                                     |
+| Limit               | Value                                                                                                                                                                                                                                                                      |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Call direction      | Inbound only. Caplo never calls customers.                                                                                                                                                                                                                                 |
+| Numbers per channel | One. A number can serve only one channel, and the provider and number cannot be changed after the channel is created.                                                                                                                                                      |
+| Simultaneous calls  | Your plan’s **Phone calls at once**, shown in [Compare plans](/billing/#compare-plans); Pro and Business can add more. A call over that limit is turned away as busy. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. |
+| Call length         | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan’s longest call.                                                                                                                                                                        |
+| Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                       |
+| Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                          |
+| Transfer target     | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call.                                                                                                                                                                          |
+| Deleting            | Phone channels can be paused but not deleted.                                                                                                                                                                                                                              |
 
 Before a write tool runs, the caller hears the change and says yes or no. For a tool with a [`presentation`](/tools/present-results/#confirmation-and-receipt), Caplo reads its title and each field aloud, then asks the caller to say yes to continue or no to cancel. Without one, the caller hears only “Before I go ahead, please confirm this request. Say yes to continue or no to cancel.”, so the agent has to say what will change. See [Write tools](/tools/write-tools/).
 
@@ -7971,7 +7973,7 @@ Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conve
 | **Transcript retention** | 7 days, 30 days, 90 days, 1 year | 30 days | Channel conversations, counted from their last message or from when they closed. |
 | **Trace retention**      | 7 days, 30 days, 90 days         | 90 days | Production execution timelines and analytics.                                    |
 
-On a plan, **Transcript retention** can’t be longer than the history the plan keeps: 7 days on the Free trial, 30 on Standard, 90 on Pro and 180 on Business; Enterprise chooses any length. Longer choices are marked as needing a higher plan. When a downgrade lowers the limit below your setting, the setting is kept for 7 more days, then lowered to the limit and older transcripts are deleted. See [Plan limits](/billing/plan-limits/).
+On a plan, **Transcript retention** can’t be longer than the conversation history the plan keeps, shown in [Compare plans](/billing/#compare-plans); Enterprise chooses any length. Longer choices are marked as needing a higher plan. When a downgrade lowers the limit below your setting, the setting is kept for 7 more days, then lowered to the limit and older transcripts are deleted. See [Plan limits](/billing/plan-limits/).
 
 1. Open **Settings** > **Data & privacy**.
 2. Under **Retention & content**, choose **Transcript retention** and **Trace retention**.
@@ -7991,7 +7993,7 @@ When you shorten either period, everything older than the new period is permanen
 
 [Section titled “Maximum call duration”](#maximum-call-duration)
 
-Under **Voice calls**, **Maximum call duration (minutes)** limits every voice call in the workspace, on the phone and in the website widget. Enter a whole number from 5 to 240. Until you set one, the platform default of 60 minutes applies. On a plan, calls also stop at the plan’s longest call: 10 minutes on the Free trial, 30 on Standard and 60 on Pro or Business.
+Under **Voice calls**, **Maximum call duration (minutes)** limits every voice call in the workspace, on the phone and in the website widget. Enter a whole number from 5 to 240. Until you set one, the platform default of 60 minutes applies. On a plan, calls also stop at the plan’s longest call, shown in [Compare plans](/billing/#compare-plans).
 
 The caller hears a warning one minute before the limit and a goodbye when the call reaches it. The call then ends with the reason **Time limit reached** in the inbox. A change applies to calls that start after it; a call in progress keeps the limit it started with.
 

@@ -54,18 +54,19 @@ What was charged each day is in **Balance activity** on **Plan & billing**, and 
 
 ## An example month
 
-A workspace on Standard, paying monthly, with 1,000 chat conversations and 200 voice minutes, all on Caplo-managed models:
+A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 200 minutes of English calls, all on Caplo-managed models. AI and speech are at today’s list prices, with the usage typical of agents on Caplo:
 
-| Line                                        | Amount     |
-| ------------------------------------------- | ---------- |
-| Standard plan fee                           | $35.00     |
-| Platform fee, 1,000 conversations at $0.006 | $6.00      |
-| Platform fee, 200 voice minutes at $0.006   | $1.20      |
-| AI and speech at list price, for example    | $8.00      |
-| Usage credit included with Standard         | −$5.00     |
-| **Total for the month**                     | **$45.20** |
+| Line                                                   | Amount     |
+| ------------------------------------------------------ | ---------- |
+| Standard plan fee                                      | $35.00     |
+| Platform fee, conversations: 1,000 at $0.006           | $6.00      |
+| Platform fee, voice minutes: 200 at $0.006             | $1.20      |
+| AI replies, claude-haiku-5-5: 5,000 at $0.000793       | $3.96      |
+| AI and speech, English voice minutes: 200 at $0.036956 | $7.39      |
+| Usage credit used (of $5 included)                     | −$5.00     |
+| **Total for the month**                                | **$48.56** |
 
-The AI and speech line depends on the models and voices your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
+The AI and speech lines depend on the models, voices and instructions your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
 
 ## Taxes and currency
 
