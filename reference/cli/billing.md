@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.12.0, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.12.1, the latest release. `caplo billing --help` prints the same text.
 
 See and change the workspace’s plan, balance, billing details and documents.
 
