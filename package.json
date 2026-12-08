@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && node scripts/check-examples.mjs",
-    "sync": "node scripts/sync.mjs",
+    "sync": "node scripts/sync.mjs && node scripts/sync-pricing.mjs",
+    "sync:pricing": "node scripts/sync-pricing.mjs",
     "deploy": "sh scripts/deploy-pages.sh"
   },
   "dependencies": {

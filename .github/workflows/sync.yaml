@@ -1,6 +1,6 @@
 name: Sync
 
-# Regenerates the reference from what production runs and publishes it.
+# Regenerates the reference and the price snapshot from what production runs and charges, and publishes them.
 on:
   schedule:
     - cron: "17 * * * *" # safety net for changes that started no run
@@ -38,7 +38,7 @@ jobs:
           owner: getcaplo
           repositories: argocd-deployments
           permission-contents: read
-      - name: Regenerate the reference
+      - name: Regenerate the reference and prices
         run: npm run sync
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
@@ -55,7 +55,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git add -A
-          git commit -q -m "Sync reference with production" -m "$(node -e 'const v=require("./src/data/versions.json").versions; console.log(Object.entries(v).map(([k,x])=>k+" "+x).join("\n"))')"
+          git commit -q -m "Sync reference and prices with production" -m "$(node -e 'const v=require("./src/data/versions.json").versions; console.log(Object.entries(v).map(([k,x])=>k+" "+x).join("\n"))')"
           echo "name=$branch" >> "$GITHUB_OUTPUT"
       - name: Merge into main
         if: steps.diff.outputs.changed == 'true'
