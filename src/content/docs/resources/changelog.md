@@ -7,6 +7,10 @@ sidebar:
 
 Release notes for the CLI, with downloads and checksums, are on [GitHub](https://github.com/getcaplo/homebrew-tap/releases). Update with `brew upgrade getcaplo/tap/caplo` or rerun the [installer](/cli/install/).
 
+## December 2026
+
+- **MCP clients.** Claude Code and other MCP clients can build, test and publish agents, tools, knowledge and channels as you through `https://mcp.caplo.si/mcp`. See [Build with an MCP client](/get-started/mcp-clients/).
+
 ## November 2026
 
 - **Documentation.** docs.caplo.si launched, with guides for agents, tools, the website widget, provider keys, usage and the CLI. The [CLI reference](/reference/cli/) and the [agent](/reference/agent-yaml/), [caplo.yaml](/reference/caplo-yaml/) and [fixture](/reference/fixtures/) schemas are generated from each CLI release. Every page has a Markdown version and AI prompts for common tasks.
