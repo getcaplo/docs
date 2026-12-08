@@ -1,13 +1,13 @@
 {
   "versions": {
-    "agent-registry": "1.2.1",
+    "agent-registry": "1.2.2",
     "agent-runtime": "1.4.105",
     "agent-runtime-voice": "1.4.105",
     "caplo-cli": "0.12.1",
     "channel-deployment": "1.3.34",
     "conversation-orchestrator": "1.3.104",
-    "evaluation": "1.2.4",
-    "execution-insights": "1.0.79",
+    "evaluation": "1.2.5",
+    "execution-insights": "1.1.0",
     "identity-workspace": "1.4.68",
     "integration-gateway": "1.6.65",
     "knowledge-ingestion": "1.1.7",

@@ -9,12 +9,15 @@
         "limits": {
           "channelsPerType": 1,
           "concurrentPhoneCalls": 1,
+          "concurrentRobotCalls": null,
           "handoffDestinations": 0,
           "inboxSeats": null,
           "knowledgeStorageBytes": 52428800,
           "maxCallSeconds": 600,
           "publishedAgents": 1,
-          "retentionDays": 7
+          "retentionDays": 7,
+          "robotCallsPerDay": null,
+          "robotCallsPerNumberPerDay": null
         },
         "monthlyUsd": "0",
         "name": "Free trial",
@@ -39,12 +42,15 @@
         "limits": {
           "channelsPerType": null,
           "concurrentPhoneCalls": 1,
+          "concurrentRobotCalls": null,
           "handoffDestinations": null,
           "inboxSeats": 3,
           "knowledgeStorageBytes": 1073741824,
           "maxCallSeconds": 1800,
           "publishedAgents": null,
-          "retentionDays": 30
+          "retentionDays": 30,
+          "robotCallsPerDay": null,
+          "robotCallsPerNumberPerDay": null
         },
         "monthlyUsd": "35",
         "name": "Standard",
@@ -74,12 +80,15 @@
         "limits": {
           "channelsPerType": null,
           "concurrentPhoneCalls": 2,
+          "concurrentRobotCalls": null,
           "handoffDestinations": null,
           "inboxSeats": 10,
           "knowledgeStorageBytes": 10737418240,
           "maxCallSeconds": 3600,
           "publishedAgents": null,
-          "retentionDays": 90
+          "retentionDays": 90,
+          "robotCallsPerDay": null,
+          "robotCallsPerNumberPerDay": null
         },
         "monthlyUsd": "89",
         "name": "Pro",
@@ -109,12 +118,15 @@
         "limits": {
           "channelsPerType": null,
           "concurrentPhoneCalls": 3,
+          "concurrentRobotCalls": null,
           "handoffDestinations": null,
           "inboxSeats": 25,
           "knowledgeStorageBytes": 53687091200,
           "maxCallSeconds": 3600,
           "publishedAgents": null,
-          "retentionDays": 180
+          "retentionDays": 180,
+          "robotCallsPerDay": null,
+          "robotCallsPerNumberPerDay": null
         },
         "monthlyUsd": "215",
         "name": "Business",
@@ -144,12 +156,15 @@
         "limits": {
           "channelsPerType": null,
           "concurrentPhoneCalls": null,
+          "concurrentRobotCalls": null,
           "handoffDestinations": null,
           "inboxSeats": null,
           "knowledgeStorageBytes": null,
           "maxCallSeconds": 14400,
           "publishedAgents": null,
-          "retentionDays": null
+          "retentionDays": null,
+          "robotCallsPerDay": null,
+          "robotCallsPerNumberPerDay": null
         },
         "name": "Enterprise",
         "selfServe": false,
