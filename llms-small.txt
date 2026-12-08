@@ -2779,7 +2779,7 @@ caplo billing plan change --plan pro --interval month
 ```plaintext
 caplo billing activity [flags]
 ```
- Lists one UTC month of the balance’s activity, newest first: each credit and fee is one line, and usage is one line per UTC day with its conversations and voice minutes. Credits are positive; fees, usage and refunds are negative. **Examples** 
+ Lists one UTC month of the balance’s activity, newest first: each credit and fee is one line, and usage is one line per UTC day with its text and voice conversations. Credits are positive; fees, usage and refunds are negative. **Examples** 
 ```plaintext
 caplo billing activity
 caplo billing activity --month 2026-10 -o json
@@ -2879,7 +2879,7 @@ caplo billing plan keep
 ```plaintext
 caplo billing plans [flags]
 ```
- Lists the current version of every plan Caplo offers. AI and speech are charged at provider list price on every plan; the platform fees per conversation and per voice minute come on top. Needs no login. **Examples** 
+ Lists the current version of every plan Caplo offers. AI and speech are charged at provider list price on every plan; a platform fee per text conversation or per voice conversation (one in which the agent answered at least one reply by voice) comes on top. Needs no login. **Examples** 
 ```plaintext
 caplo billing plans
 caplo billing plans -o json

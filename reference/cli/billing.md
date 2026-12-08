@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.11.0, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.12.0, the latest release. `caplo billing --help` prints the same text.
 
 See and change the workspace’s plan, balance, billing details and documents.
 
@@ -43,7 +43,7 @@ List one month of the balance’s activity: credits, fees, and usage one line pe
 caplo billing activity [flags]
 ```
 
-Lists one UTC month of the balance’s activity, newest first: each credit and fee is one line, and usage is one line per UTC day with its conversations and voice minutes. Credits are positive; fees, usage and refunds are negative.
+Lists one UTC month of the balance’s activity, newest first: each credit and fee is one line, and usage is one line per UTC day with its text and voice conversations. Credits are positive; fees, usage and refunds are negative.
 
 **Examples**
 
@@ -310,7 +310,7 @@ List the plans Caplo offers, with their prices, limits and features.
 caplo billing plans [flags]
 ```
 
-Lists the current version of every plan Caplo offers. AI and speech are charged at provider list price on every plan; the platform fees per conversation and per voice minute come on top. Needs no login.
+Lists the current version of every plan Caplo offers. AI and speech are charged at provider list price on every plan; a platform fee per text conversation or per voice conversation (one in which the agent answered at least one reply by voice) comes on top. Needs no login.
 
 **Examples**
 

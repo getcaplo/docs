@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.11.0, the latest release. `caplo config --help` prints the same text.
+Generated from `caplo` v0.12.0, the latest release. `caplo config --help` prints the same text.
 
 Show and change CLI settings.
 
