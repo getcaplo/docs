@@ -1,6 +1,6 @@
 {
   "versions": {
-    "agent-registry": "1.1.77",
+    "agent-registry": "1.2.0",
     "agent-runtime": "1.4.105",
     "agent-runtime-voice": "1.4.105",
     "caplo-cli": "0.12.1",
