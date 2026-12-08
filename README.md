@@ -22,6 +22,8 @@ npm run check      # type check, plus CLI, schema and prompt drift checks
 | `src/content/prompts/` | AI task prompts shown by `<AgentPrompt id="..."/>`. The file name is the ID. |
 | `src/data/versions.json` | The production versions the generated reference and `requires` gates were built from. |
 | `src/data/cli.json` | The released CLI's command tree, from `caplo docs export`. |
+| `src/data/pricing.json` | Caplo's live public prices (plan catalog, list prices, call languages' default speech), snapshotted by `npm run sync:pricing`. |
+| `src/lib/pricing/` | The Caplo Guide's pricing engine, copied unchanged by `node scripts/vendor-pricing.mjs <production-agents checkout>`. Never edit it here. |
 | `src/content/docs/reference/sdk/` | The `@caplo/tools` API, generated with TypeDoc from the package published on npm. |
 | `public/schemas/` | Published JSON Schemas (agent YAML, `caplo.yaml`, fixtures), for editors and AI tools. |
 | `examples/` | Complete example files that `npm run check` validates with the released CLI. |
@@ -64,6 +66,7 @@ import AgentPrompt from '~/components/AgentPrompt.astro';
 - Link with root-relative paths and a trailing slash: `/agents/publishing/`. CLI commands link to the reference: `/reference/cli/agent/#caplo-agent-publish`.
 - Shell examples use ` ```sh `. Every `caplo` command in a code block, an inline code span or a prompt is checked against the released CLI; unknown commands or flags fail the build.
 - A complete agent file (`apiVersion: v2.0.0`) or tool package `caplo.yaml` in a ` ```yaml ` block is validated against the published schema. Partial snippets are not.
+- Never write a plan price, plan limit or AI and speech price by hand. Show it with `<PricingTable view="..." />` (views in `src/lib/pricing-views.ts`), which renders from the snapshot at build time and refreshes from Caplo's public API in the browser. The hourly sync commits and deploys price changes.
 - Plain, direct sentences. No marketing language, no double hyphens as dashes, no arrows; write "then" or use a list.
 - Screenshots live in `src/assets/screenshots/` as lossless WebP and are linked with `![alt](~/assets/screenshots/...)`. Console shots come from the production console's caplo.si workspace at 1280 px wide and 2x, cropped to the card the step talks about; widget shots come from sample-data agents and are named `widget-*` so they render at phone width. Never show member emails, API keys, visitor messages or other personal data. Retake a screenshot when the UI it shows changes.
 

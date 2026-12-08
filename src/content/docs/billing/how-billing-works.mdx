@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import PricingTable from '~/components/PricingTable.astro';
+
 On a Free trial, Standard, Pro or Business plan, everything Caplo charges comes out of one prepaid balance. Enterprise works the same way, except that usage is invoiced monthly instead; see [Enterprise invoices](/billing/receipts-and-invoices/#enterprise-invoices).
 
 A bill has three parts:
@@ -23,12 +25,7 @@ Caplo phone numbers add a monthly fee per number, also charged to your balance; 
 
 **Voice minutes.** Connected time on voice calls, by phone or in the website widget, charged by the second. Voice calls pay per minute, not per conversation.
 
-<!-- plan-catalog -->
-| | Free trial | Standard | Pro | Business |
-| --- | --- | --- | --- | --- |
-| Per conversation | $0.006 | $0.006 | $0.004 | $0.004 |
-| Per voice minute | $0.006 | $0.006 | $0.005 | $0.004 |
-<!-- /plan-catalog -->
+<PricingTable view="platform-fees" />
 
 Platform fees apply to every production conversation, whoever's keys paid for the models.
 
@@ -59,20 +56,11 @@ What was charged each day is in **Balance activity** on **Plan & billing**, and 
 
 ## An example month
 
-A workspace on Standard, paying monthly, with 1,000 chat conversations and 200 voice minutes, all on Caplo-managed models:
+A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 200 minutes of English calls, all on Caplo-managed models. AI and speech are at today's list prices, with the usage typical of agents on Caplo:
 
-<!-- plan-catalog -->
-| Line | Amount |
-| --- | --- |
-| Standard plan fee | $35.00 |
-| Platform fee, 1,000 conversations at $0.006 | $6.00 |
-| Platform fee, 200 voice minutes at $0.006 | $1.20 |
-| AI and speech at list price, for example | $8.00 |
-| Usage credit included with Standard | −$5.00 |
-| **Total for the month** | **$45.20** |
-<!-- /plan-catalog -->
+<PricingTable view="example-month" />
 
-The AI and speech line depends on the models and voices your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
+The AI and speech lines depend on the models, voices and instructions your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
 
 ## Taxes and currency
 

@@ -1,0 +1,28 @@
+---
+// A price table from Caplo's live public prices: rendered at build time from the sync snapshot, then refreshed in the
+// browser from the same public API, so the page shows current prices between deploys.
+import pricing from '../data/pricing.json';
+import { snapshot, table, tableHtml, views, type View } from '../lib/pricing-views';
+
+interface Props {
+	view: View;
+}
+
+const { view } = Astro.props;
+if (!views.includes(view)) throw new Error(`PricingTable: unknown view "${view}"; use one of ${views.join(', ')}`);
+const html = tableHtml(await table(view, snapshot(pricing)));
+---
+
+<table data-pricing-view={view} set:html={html} />
+
+<script>
+	import { live, table, tableHtml, type View } from '../lib/pricing-views';
+
+	const source = live();
+	for (const element of document.querySelectorAll<HTMLTableElement>('table[data-pricing-view]')) {
+		table(element.dataset.pricingView as View, source).then(
+			(t) => (element.innerHTML = tableHtml(t)),
+			(error) => console.error('Caplo prices could not be refreshed; the table shows the prices this page was built with.', error),
+		);
+	}
+</script>
