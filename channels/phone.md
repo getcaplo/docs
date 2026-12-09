@@ -4,7 +4,7 @@
 
 A phone channel lets customers call an agent. You bring a phone number from your own Twilio or Telnyx account and point it at Caplo. When someone calls, your carrier sends the call to Caplo over SIP, and the agent release the channel serves answers it.
 
-Phone channels take **inbound calls only**. Caplo does not buy numbers in your carrier account, place outbound calls to customers, or change your carrier account beyond what you configure yourself. On Standard, Pro, Business and Enterprise you can instead buy a Caplo phone number in the console, with no carrier account; see [Phone numbers](/billing/how-billing-works/#phone-numbers).
+A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**: they call customers from your workspace’s numbers when your own system sends an event, such as a new order. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself. On Standard, Pro, Business and Enterprise you can instead buy a Caplo phone number in the console, with no carrier account; see [Phone numbers](/billing/how-billing-works/#phone-numbers).
 
 ## How a call reaches your agent
 
