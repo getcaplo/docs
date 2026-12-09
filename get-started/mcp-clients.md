@@ -46,7 +46,8 @@ Tool names start with the area they belong to, such as `registry__create_agent`.
 | `knowledge`    | Create knowledge bases, add or replace text, Markdown and HTML files, publish them and search.                                                                                                                                                  |
 | `channels`     | Create and change website, messaging, phone and email channels from accounts you have connected, deploy releases, set handoff, pause and resume; create, publish and apply widget designs and get the website embed code.                       |
 | `integrations` | See connected channel accounts and connector accounts; set calendar working hours and booking rules; manage customer notification rules and email templates; and, in workspaces with robot calls, manage call automations and read their calls. |
-| `insights`     | Read conversations, their transcripts and what an agent did in one reply.                                                                                                                                                                       |
+| `insights`     | Read conversations, their transcripts and what an agent did in one reply; conversation statistics and the Analytics page’s figures; usage and charges.                                                                                          |
+| `billing`      | Read your plan, balance, holds, spend limits and balance activity, the plans on offer, model and speech prices, receipts, statements and invoices.                                                                                              |
 
 Every tool tells the client whether it only reads, changes something, or is destructive or outward-facing (publishing, deleting, deploying, turning an automation on). Claude Code asks you before it runs a tool unless you allow it.
 

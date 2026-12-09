@@ -15,8 +15,8 @@ Ask in plain words, for example: “Create an agent that answers questions about
 * **Knowledge:** create knowledge bases and add text, Markdown and HTML files, including pages it reads from the web.
 * **Web:** search the web and read web pages and PDFs, to answer questions outside Caplo or to work from a website.
 * **Channels:** create and change channels from accounts you connected, deploy releases and publish widget designs.
-* **Insights:** count conversations, failures, handoffs and response times over a date range, report what the workspace was charged, and read conversations and what an agent did in a reply, to find out why it answered as it did.
-* **Billing:** read your plan, balance, holds, spend limits and balance activity.
+* **Insights:** count conversations, failures, handoffs and response times over a date range; read the Analytics page’s figures, such as reply latency, tokens, tool and model steps, errors, calls and busy hours; report usage and what the workspace was charged, by agent, channel, model or day; and read conversations and what an agent did in a reply, to find out why it answered as it did.
+* **Billing:** read your plan, balance, holds, spend limits and balance activity, the plans on offer and model and speech prices, and your receipts, statements and invoices.
 
 The same work as for MCP clients [stays in the console](/get-started/mcp-clients/#what-stays-in-the-console): signing in to providers, secret values, changing plans and payments, members and other workspace settings, and uploading files other than text.
 
