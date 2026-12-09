@@ -5,7 +5,7 @@
     "agent-runtime-voice": "1.4.107",
     "assistant": "1.0.3",
     "caplo-cli": "0.12.1",
-    "channel-deployment": "1.4.1",
+    "channel-deployment": "1.4.2",
     "conversation-orchestrator": "1.3.104",
     "evaluation": "1.2.5",
     "execution-insights": "1.1.1",
@@ -15,7 +15,7 @@
     "messaging-widget-gateway": "1.2.27",
     "platform-console": "1.0.126",
     "production-agents": "1.1.0",
-    "tool-catalog": "1.2.2",
+    "tool-catalog": "1.2.3",
     "tool-runner": "1.0.53",
     "tool-sdk": "0.1.9",
     "tool-studio": "1.0.20"
