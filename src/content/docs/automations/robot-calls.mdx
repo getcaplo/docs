@@ -24,7 +24,7 @@ Robot calls are under **Build**, then **Automations** in the console. If you don
 4. Caplo calls from your number. The person hears the message and presses a key.
 5. Caplo acts on the key, sends the answer to your system if you gave it an address, and lists the call under **See every call**.
 
-If nobody answers, Caplo tries again as many times as you allow, always inside the calling hours.
+If they don't pick up, Caplo calls again as you chose, only within the calling hours.
 
 ## Before you start
 
@@ -34,7 +34,7 @@ If nobody answers, Caplo tries again as many times as you allow, always inside t
 
 ## Set up a robot call
 
-You can do every step in the console, or ask the [console assistant](/get-started/console-assistant/), for example: "When my shop sends a new order, call the customer to confirm it. Press 1 confirms, 2 cancels." The assistant follows these same steps and shows you the call before anything is turned on.
+You can do every step in the console, or ask the [console assistant](/get-started/console-assistant/), for example: "When my shop sends a new order, call the customer to confirm it. Press 1 confirms, 2 cancels." The assistant follows these same steps and shows you the call before anything is turned on. A few things are done only in the console: placing a test call, sending a test answer, showing or replacing a system's secret, changing or deleting a system, changing the workspace limits and erasing a phone number.
 
 <Steps>
 
@@ -44,7 +44,7 @@ You can do every step in the console, or ask the [console assistant](/get-starte
 
    Caplo gives the system an **address** and a **secret**. Your system sends each event to the address, signed with the secret. Give both to your developer; see [For your developer](#for-your-developer).
 
-   The assistant can connect a system for you, but the secret never passes through the chat. Open **Automations**, then the system, and select **Show** to copy the secret. You can show it there again at any time. If it is lost or leaked, select **Make a new secret**: the old one keeps working for 24 hours so your system can switch.
+   The assistant can connect a system for you, but the secret never passes through the chat. Open **Automations**, then the system: each secret that works has its own **Show secret**, which an Owner, Admin or Developer selects to see and copy it. You can show a secret again at any time, and each showing is recorded. If it leaks, select **Make a new secret**: the old one keeps working for 24 hours so your system can switch.
 
 2. **Choose the event that starts the call.**
 
@@ -52,7 +52,7 @@ You can do every step in the console, or ask the [console assistant](/get-starte
 
    - **An event your system already sent.** The system's page lists **Event types we have seen**. Select **Make a robot call for it** next to one.
    - **A starting point.** Under **Start a new one**, pick **Confirm an order**, **Remind about an appointment**, **A payment is due**, **Delivery is on the way** or **Start from scratch**.
-   - **A sample event, before anything is connected.** Paste an example of the event your system will send into the assistant's chat. The assistant designs the call from its fields and previews it with the sample. The sample is not kept.
+   - **A sample event, before anything is connected.** Use an example of the JSON your system will send. In the console, save the draft, then under **Try it** select **Try it with a pasted event**, paste it and select **Show what it would do**. Until your system has sent an event, write the event name and field names yourself. Or paste the sample into the assistant's chat: the assistant designs the call from its fields and previews it with the sample. A pasted sample is not kept.
 
    In step **1. When**, choose the system under **From** and the event under **The event**. To call only for some events, add conditions under **Only when**: a field, a test (is, is not, contains, is more than, is less than, is present, is missing) and a value. Every condition must hold. Without conditions, every event of that name starts a call.
 
@@ -100,7 +100,7 @@ You can do every step in the console, or ask the [console assistant](/get-starte
 
    Then set **Calls start at** and **Calls end at**. These are hours in the local time of the person called, worked out from their phone number, not yours. A number that may be in more than one time zone is called only at a time inside the hours in all of them. An event that arrives outside the hours waits for them; if no such time comes in the next 8 days, it is not called.
 
-   Under **More tries**, choose how many times to call again when nobody answers, the line is busy or the call fails, from 0 to 5, and the **Minutes between tries**, from 5 to 1,440. Tick **Also try again when they answer but press nothing** to retry those too. Every try stays inside the calling hours.
+   Under **If they don't pick up**, choose what happens when nobody answers, the line is busy or the call fails: **Don't call again**, **Call again once**, or **Call again up to** 2, 3, 4 or 5 **times**. When you call again, choose **Call again after**: 15 minutes, 30 minutes, 1 hour, 2, 3, 6 or 12 hours, or 1 day. Tick **Also call again when they answer but press nothing** to call those people again too. Until you change it, a robot call calls again once after 1 hour. Calls go again only within the calling hours.
 
 7. **Send the answer to your system (optional).**
 
@@ -108,7 +108,7 @@ You can do every step in the console, or ask the [console assistant](/get-starte
 
 8. **Preview it, then test it.**
 
-   Save the draft. The page previews it with the last event of that name your system sent: whether the event meets the conditions, the number it would call and, under **With your last event, the call says**, the message exactly as it will be said. The assistant can preview with a sample you pasted instead. A preview never calls anyone.
+   Save the draft. The page previews it with the last event of that name your system sent: whether the event meets the conditions, the number it would call and, under **With your last event, the call says**, the message exactly as it will be said. To try another event, or before your system has sent one, select **Try it with a pasted event** under **Try it**, paste the event and select **Show what it would do**. The assistant can preview with a sample you pasted into the chat too. A preview never calls anyone.
 
    Then, under **Try it**, enter your own phone number and select **Call me with my last event**. Caplo calls you now, at any hour, with the real message and keys. Nothing is sent to your system.
 
@@ -128,14 +128,22 @@ After a preview, describe the whole call in one short paragraph, so that the per
 When <event> arrives from <system>, we call the number in <phone field> from <caller number>
 between <start> and <end> their time. They hear: "<message as the preview says it>".
 Pressing 1 <does>, pressing 2 <does>. Pressing 0 stops these calls.
-If nobody answers, we try <n> more times, <m> minutes apart.
+<what happens if they don't pick up>
 ```
 
-For each key, say what Caplo does: an **Answer** key sends its answer to your system and says its reply, a **Connect** key puts the caller through to its number, and a repeat key plays the message again. What happens to the order or invoice after that is up to your system. With no more tries, say "If nobody answers, we don't call again."
+For each key, say what Caplo does: an **Answer** key sends its answer to your system and says its reply, a **Connect to a person** key puts the caller through to its number, and a **Play the message again** key repeats the message. What happens to the order or invoice after that is up to your system.
+
+Say what happens if they don't pick up in the console's own words:
+
+- "If they don't pick up, we don't call again."
+- "If they don't pick up, we call again once after 1 hour."
+- "If they don't pick up, we call again up to 3 times, 2 hours apart."
+
+When **Also call again when they answer but press nothing** is ticked, start with "If they don't pick up or press nothing" instead.
 
 For example:
 
-> When `order.created` arrives from Your shop, we call the number in `customer.phone` from +92 51 1234567 between 10 AM and 8 PM their time. They hear: "Hello Ayesha, this is about your order 4 8 2 1 for 1,500 rupees. Press 1 to confirm it. Press 2 to cancel it. Press 0 to stop these calls." Pressing 1 sends the answer Confirmed to Your shop and says "Thank you, your order is confirmed", pressing 2 sends Cancelled and says "Your order is cancelled". Pressing 0 stops these calls. If nobody answers, we try 2 more times, 30 minutes apart.
+> When `order.created` arrives from Your shop, we call the number in `customer.phone` from +92 51 1234567 between 9 am and 8 pm their time. They hear: "Hello Ayesha, this is about your order 4 8 2 1 for 1,500 rupees. Press 1 to confirm it. Press 2 to cancel it. Press 0 to stop these calls." Pressing 1 sends the answer Confirmed to Your shop and says "Thank you, your order is confirmed", pressing 2 sends Cancelled and says "Your order is cancelled". Pressing 0 stops these calls. If they don't pick up, we call again once after 1 hour.
 
 Say what the robot call does not do as well: an event that does not meet the conditions is not called, and a robot call with no address for answers keeps the answers in Caplo only.
 
@@ -147,11 +155,11 @@ The system's page shows each event type with the robot calls that use it.
 
 ## Safety and limits
 
-- **Calls never carry abusive or offensive words.** When the message has abusive or offensive words, the robot call shows the problem and cannot be turned on until you change them. When an event's details have them, such as a customer name, that event is not called, and **See every call** says why.
+- **A call never says abuse, slurs or threats.** When the message, a key's reply, or what the call says after a wrong key or after 0 has them, the robot call shows the problem and cannot be turned on until you take them out. When a detail an event fills into the message has them, such as a customer name, that event is not called, and **See every call** says why.
 - **Consent each time.** Only an Owner or Admin turns a robot call on, and only after confirming that the people in these events agreed to be called. Caplo records who confirmed it and when.
 - **0 stops the calls for good.** A number that pressed 0 is never called again by any robot call in your workspace.
 - **Workspace limits.** An Owner or Admin sets them with **Change workspace limits** in step 4: **Calls a day in all**, **Calls a day to one number** across every robot call, **Calls at the same time**, and the **Countries calls may go to**. Until you set them, a workspace makes at most 500 calls a day, 3 a day to one number and 5 at the same time, and calls only the countries set on its systems for numbers without a country code. Your plan sets the most each limit can be. An event that would go over a daily limit is not called.
-- **Your data.** Event bodies, phone numbers and messages are erased 30 days after the event arrived. See [Data and privacy](/operate/data-and-privacy/).
+- **Your data.** Event bodies, phone numbers and messages are erased 30 days after the event arrived. When someone asks you to delete what you keep about them, an Owner or Admin selects **Erase a phone number** on **See every call**: the number is erased at once from its calls and events, and calls to it end. If they pressed 0, they are still never called. See [Data and privacy](/operate/data-and-privacy/).
 
 ## Change or turn off a robot call
 
@@ -179,7 +187,7 @@ A call that was not called says why, for example:
 | Calls to that country are not allowed | Add the country in the workspace limits, if you should call it |
 | The event was missing a field the message needs | Send the field, or remove its blank from the message |
 | A field could not be said the way it was set | Send the value in the form chosen, such as an ISO 8601 date, or say it as text |
-| The event's details had abusive or offensive words | Nothing: Caplo does not call with them |
+| The message or the event had words a call never says | Nothing for that event: a call never says abuse, slurs or threats |
 | No calling hours were left to call in | Widen the calling hours |
 | This number asked to stop these calls | Nothing: they pressed 0 |
 | The daily limit was reached, or this number already had its calls for today | Wait, or raise the workspace limits |
