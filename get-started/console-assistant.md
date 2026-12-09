@@ -12,7 +12,8 @@ Ask in plain words, for example: “Create an agent that answers questions about
 
 * **Agents:** create agents and change their drafts, chat with a draft, write and run evals, publish releases.
 * **Tools:** create tool packages, write their source, build, test and publish them; add remote MCP servers and connectors from accounts you connected.
-* **Knowledge:** create knowledge bases and add text, Markdown and HTML files.
+* **Knowledge:** create knowledge bases and add text, Markdown and HTML files, including pages it reads from the web.
+* **Web:** search the web and read web pages and PDFs, to answer questions outside Caplo or to work from a website.
 * **Channels:** create and change channels from accounts you connected, deploy releases and publish widget designs.
 * **Insights:** count conversations, failures, handoffs and response times over a date range, report what the workspace was charged, and read conversations and what an agent did in a reply, to find out why it answered as it did.
 * **Billing:** read your plan, balance, holds, spend limits and balance activity.
@@ -22,6 +23,14 @@ The same work as for MCP clients [stays in the console](/get-started/mcp-clients
 While it works you see each step and its result. **Stop** ends the reply and keeps what it wrote so far; changes it already made stay. You can edit an earlier message or regenerate a reply, and the chat continues from there. Editing your first message also renames the chat, unless you renamed it yourself.
 
 Each message carries your browser’s time zone, so “yesterday” or “this week” means your days.
+
+## Build a knowledge base from a website
+
+Give the assistant a website instead of uploading documents, for example: “Create a knowledge base from acme.example: the pages about shipping, returns and warranties.”
+
+It searches the site, reads its pages, and adds each page to the knowledge base as its own text file, starting with the page’s title and address. It tells you which pages it added and which it could not read. Check the files on the knowledge base’s page before you publish it.
+
+The assistant reads only pages you name and pages it finds through search or links on pages it read. It copies the pages once: when the website changes, ask it to read the pages again and update the files.
 
 ## Choose a model and thinking effort
 
@@ -63,8 +72,8 @@ In the settings you can edit or delete a note, or delete them all. Turning memor
 
 Building in the console is free, but the assistant’s model use is charged, from the first reply:
 
-* **Caplo Managed:** when Anthropic is set to **Caplo Managed**, the assistant’s model use is charged at Anthropic’s list price, with no markup, to your balance. It shows as **Assistant** on the **Charges** tab of [Usage](/usage/usage-and-statements/#charges-tab), apart from your agents’ charges.
-* **Your key:** when Anthropic runs on [your own key](/providers/bring-your-own-key/), the assistant’s calls run on your Anthropic account. Anthropic bills you, and Caplo charges nothing for them.
+* **Caplo Managed:** when Anthropic is set to **Caplo Managed**, the assistant’s model use is charged at Anthropic’s list price, with no markup, to your balance. Web searches are charged at Anthropic’s price of $10 per 1,000 searches; pages it reads are charged as model input. It shows as **Assistant** on the **Charges** tab of [Usage](/usage/usage-and-statements/#charges-tab), apart from your agents’ charges.
+* **Your key:** when Anthropic runs on [your own key](/providers/bring-your-own-key/), the assistant’s calls run on your Anthropic account. Anthropic bills you, and Caplo charges nothing for them. Web search and web fetch must be turned on for your Anthropic organization in the Anthropic Console, or the assistant’s replies fail.
 
 A higher thinking effort and long chats with many steps cost more per reply. Model use counts towards your [spend budgets](/usage/spend-budgets/). While the workspace is on a billing hold, such as a used-up balance or a paused plan, the assistant doesn’t reply.
 
