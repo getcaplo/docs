@@ -12,7 +12,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 A robot call is a phone call Caplo makes for you when your own system sends an event: a new order, a booked appointment, an invoice that is due. Caplo calls the person in the event from one of your workspace's phone numbers, says a fixed message filled in with the event's details, and acts on the key they press: it records their answer and sends it back to your system, connects them to a person on your team, or plays the message again.
 
-No AI runs on the call. The fixed words of your message are voiced once and reused until you change them, and each call voices only its own details, such as the customer's name and the amount. That is why a robot call costs little: the call minutes and a few seconds of voice. The **Cost** card on the robot call's page says what each call is charged for.
+No AI runs on the call. The longer stretches of your message that every call says, 12 or more letters between two details, are voiced once and reused until you change them. Each call voices its own details, such as the customer's name and the amount, together with the few words around them; a word written onto a detail, like the 's in `{{customer.name}}'s`, is voiced with it. That is why a robot call costs little: the call minutes and a few seconds of voice. The **Cost** card on the robot call's page says what each call is charged for.
 
 Robot calls are under **Build**, then **Automations** in the console. If you don't see **Automations**, robot calls are not turned on for your workspace; ask [Caplo support](/resources/support/).
 
