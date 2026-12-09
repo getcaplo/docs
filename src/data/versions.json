@@ -13,10 +13,10 @@
     "integration-gateway": "1.6.72",
     "knowledge-ingestion": "1.2.0",
     "messaging-widget-gateway": "1.2.27",
-    "platform-console": "1.0.129",
+    "platform-console": "1.0.130",
     "production-agents": "1.1.0",
     "tool-catalog": "1.2.3",
-    "tool-runner": "1.0.53",
+    "tool-runner": "1.0.54",
     "tool-sdk": "0.1.9",
     "tool-studio": "1.0.20"
   }
