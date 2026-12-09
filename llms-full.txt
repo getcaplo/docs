@@ -158,7 +158,8 @@ A higher thinking effort and long chats with many steps cost more per reply. Mod
 * **Who can use it:** any member of a workspace that has the assistant. If the page says the assistant is not available, contact Caplo to turn it on.
 * **One reply at a time** in a chat. You can have up to 2 replies running at once across your chats, and a workspace up to 5.
 * **Long tasks:** a reply runs for up to 10 minutes. Ask the assistant to continue if it stops before it is done.
-* **Long chats:** the meter beside the message box shows how much of the model’s context the chat uses. Near the limit, the assistant summarizes the earlier messages, keeping the names and ids of what it changed and found, and carries on. Start a new chat for an unrelated task.
+* **Long chats:** the meter at the top of the chat shows how much of the model’s context the chat uses. Near the limit, the assistant summarizes the earlier messages, keeping the names and ids of what it changed and found, and carries on. Start a new chat for an unrelated task.
+* **Commands:** type `/` in the message box to list them. `/compact` summarizes the chat now and carries on from the summary. `/clear` starts the context again: the assistant forgets the chat so far, and the messages stay on screen above a divider. Both are also in the meter’s panel, and neither runs while a reply is in progress.
 
 # Build with an MCP client
 
