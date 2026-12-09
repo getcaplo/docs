@@ -54,6 +54,7 @@ The **Charges** tab answers "what does this usage cost?". It prices usage for wo
 | **Estimated amount due** | The month that contains the end of your date range: that month's charges to date, after the included allowance. It always covers the whole workspace, whatever the filters. |
 | **Platform** | Platform fees in the range, with the number of voice minutes and AI replies. |
 | **AI usage** | Caplo-managed models and speech. |
+| **Assistant** | The [console assistant](/get-started/console-assistant/)'s model use, at list price. Shown when it has been used in the range. |
 | **Included allowance** | How much of the month's allowance is used, and how much is left. |
 
 **Charges over time** shows daily or weekly charges by type. **Charge split** divides them by channel, agent or charge type. **Charge breakdown** lists every charge in the range grouped by **Charge**, **Model**, **Provider**, **Agent** or **Channel**, with quantity, rate, amount and share.
