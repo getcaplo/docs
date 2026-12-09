@@ -13,7 +13,7 @@
     "integration-gateway": "1.6.72",
     "knowledge-ingestion": "1.2.0",
     "messaging-widget-gateway": "1.2.27",
-    "platform-console": "1.0.128",
+    "platform-console": "1.0.129",
     "production-agents": "1.1.0",
     "tool-catalog": "1.2.3",
     "tool-runner": "1.0.53",
