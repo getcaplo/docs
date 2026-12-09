@@ -58,6 +58,50 @@ If your site sends a Content-Security-Policy header, the widget is blocked until
 
 If something does not work, see [Troubleshoot the widget](/channels/website-widget/troubleshooting/).
 
+# Build with the console assistant
+
+> Ask the console assistant to build and change agents, tools, knowledge and channels, and to answer questions about your conversations, usage and billing.
+
+The **Assistant** page, under **Home** in the console, is a chat that builds and runs your workspace for you. Describe what you want, such as “build a returns agent that looks up orders” or “why did conversations fail yesterday?”, and it does the work with the same tools the console uses. It is in preview and appears when your workspace has the assistant feature.
+
+## What it can do
+
+[Section titled “What it can do”](#what-it-can-do)
+
+* **Build**: create and change agents and their instructions, knowledge bases and files, tool packages (writing, building, testing and publishing them), evaluation suites, widget designs and channels, then publish releases.
+* **Answer**: list what the workspace has, read conversations and what happened in each turn, count conversations, failures, handoffs and response times over a date range, and report charges, your balance and balance activity.
+* **Explain**: it reads these docs before it builds something, so it follows the same steps they describe.
+
+It acts as you, with your role. It cannot do anything you could not do in the console yourself.
+
+## Approvals
+
+[Section titled “Approvals”](#approvals)
+
+The assistant changes drafts freely. Changes your customers would see, such as publishing a release, deploying it to a channel, creating or changing a live channel, pausing a channel or deleting something, wait for your approval. The chat shows what it wants to do; choose **Approve** or **Reject**. When you reject a change, the assistant does not try it another way; tell it what you want instead.
+
+## Chats
+
+[Section titled “Chats”](#chats)
+
+* **Model and effort**: pick a model and how hard it thinks for each message. Your workspace’s models settings decide which models are offered.
+* **Stop, edit and regenerate**: stop a reply at any time and keep what it wrote so far, edit an earlier message to rerun from there, or regenerate a reply.
+* **Context**: the meter beside the message box shows how full the chat is. Near the model’s limit, the assistant summarizes the earlier messages, keeping the names and ids of what it changed, and carries on. Start a new chat for an unrelated task.
+* **Dates**: each message carries your browser’s time zone, so “yesterday” and “this week” mean your days.
+* **History**: search, rename and archive chats from the list. Chats are yours; other members cannot see them.
+
+## Memory
+
+[Section titled “Memory”](#memory)
+
+With memory on, the assistant can keep short notes about your preferences or your workspace across chats, such as which agent you usually work on. It never keeps secrets or customer data. Turn memory off, or remove a note, in the assistant’s settings.
+
+## Cost
+
+[Section titled “Cost”](#cost)
+
+The assistant’s model use is charged at the provider’s list price, like the AI your agents use. It appears as its own **Assistant** line on the **Charges** tab of **Usage**, and in **Balance activity** on **Plan & billing**. See [Usage and charges pages](/usage/usage-and-statements/).
+
 # Build with an MCP client
 
 > Connect Claude Code or another MCP client to Caplo, sign in as yourself, and build, test and publish agents from the client.
@@ -3284,13 +3328,14 @@ When a plan’s prices or terms change, new subscribers get them at once. If you
 
 On a Free trial, Standard, Pro or Business plan, everything Caplo charges comes out of one prepaid balance. Enterprise works the same way, except that usage is invoiced monthly instead; see [Enterprise invoices](/billing/receipts-and-invoices/#enterprise-invoices).
 
-A bill has three parts:
+A bill has these parts:
 
 | Part              | What it is                                                                                                         | Paid from                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business.   | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
 | **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                    | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
 | **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price. | Your balance.                                                                                         |
+| **Assistant**     | The models the [console assistant](/get-started/console-assistant/) used for you, at each provider’s list price.   | Your balance.                                                                                         |
 
 Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers).
 
@@ -11007,6 +11052,7 @@ The **Charges** tab answers “what does this usage cost?”. It prices usage fo
 | **Estimated amount due** | The month that contains the end of your date range: that month’s charges to date, after the included allowance. It always covers the whole workspace, whatever the filters. |
 | **Platform**             | Platform fees in the range, with the number of voice minutes and AI replies.                                                                                                |
 | **AI usage**             | Caplo-managed models and speech.                                                                                                                                            |
+| **Assistant**            | The [console assistant](/get-started/console-assistant/)’s model use, at list price. Shown when it has been used in the range.                                              |
 | **Included allowance**   | How much of the month’s allowance is used, and how much is left.                                                                                                            |
 
 **Charges over time** shows daily or weekly charges by type. **Charge split** divides them by channel, agent or charge type. **Charge breakdown** lists every charge in the range grouped by **Charge**, **Model**, **Provider**, **Agent** or **Channel**, with quantity, rate, amount and share.

@@ -4,13 +4,14 @@
 
 On a Free trial, Standard, Pro or Business plan, everything Caplo charges comes out of one prepaid balance. Enterprise works the same way, except that usage is invoiced monthly instead; see [Enterprise invoices](/billing/receipts-and-invoices/#enterprise-invoices).
 
-A bill has three parts:
+A bill has these parts:
 
 | Part              | What it is                                                                                                         | Paid from                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business.   | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
 | **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                    | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
 | **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price. | Your balance.                                                                                         |
+| **Assistant**     | The models the [console assistant](/get-started/console-assistant/) used for you, at each provider’s list price.   | Your balance.                                                                                         |
 
 Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers).
 
