@@ -1034,6 +1034,17 @@
       },
       {
         "banded": false,
+        "biller": "anthropic",
+        "meter": "web_search_request",
+        "model": "claude-haiku-5-5",
+        "product": "anthropic_messages",
+        "serviceTier": "standard",
+        "unit": "request",
+        "unitPrice": "10.000000000000000000",
+        "unitSize": "1000.000000000000000000"
+      },
+      {
+        "banded": false,
         "biller": "deepgram",
         "meter": "text_submitted_base",
         "model": "aura-2-agathe-fr",
