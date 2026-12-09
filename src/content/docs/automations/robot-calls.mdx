@@ -1,0 +1,205 @@
+---
+title: Set up robot calls
+description: Call customers automatically when your system sends an event, such as a new order or a due invoice. Connect the system, choose the event and the phone number, write the message and keys, set calling hours, preview, explain the call and turn it on.
+sidebar:
+  order: 1
+  label: Robot calls
+requires:
+  integration-gateway: ">=1.6.74"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A robot call is a phone call Caplo makes for you when your own system sends an event: a new order, a booked appointment, an invoice that is due. Caplo calls the person in the event from one of your workspace's phone numbers, says a fixed message filled in with the event's details, and acts on the key they press: it records their answer and sends it back to your system, connects them to a person on your team, or plays the message again.
+
+No AI runs on the call. The fixed words of your message are voiced once and reused until you change them, and each call voices only its own details, such as the customer's name and the amount. That is why a robot call costs little: the call minutes and a few seconds of voice. The **Cost** card on the robot call's page says what each call is charged for.
+
+Robot calls are under **Build**, then **Automations** in the console. If you don't see **Automations**, robot calls are not turned on for your workspace; ask [Caplo support](/resources/support/).
+
+## How a robot call works
+
+1. Your system sends an event, such as `order.created`, to the address Caplo gives it.
+2. Each robot call that is on for that event checks its conditions, such as "only cash on delivery orders".
+3. When the event matches, Caplo reads the phone number from the event and waits until it is inside your calling hours where that person is.
+4. Caplo calls from your number. The person hears the message and presses a key.
+5. Caplo acts on the key, sends the answer to your system if you gave it an address, and lists the call under **See every call**.
+
+If nobody answers, Caplo tries again as many times as you allow, always inside the calling hours.
+
+## Before you start
+
+- **A number that can place calls.** A Twilio or Telnyx number you connected under **Integrations**, then **Communication channels**, or a Caplo number. The robot call's **Calling times and limits** step lists your numbers and says why one cannot place calls yet; a Twilio number needs a termination domain and a Telnyx number an FQDN connection. See [Phone calls](/channels/phone/).
+- **A role that can build robot calls.** Owner, Admin and Developer build and test them. Only an Owner or Admin can turn one on and change the workspace's call limits. Other members of the console can see robot calls and their calls.
+- **People who agreed to be called.** Call only people who agreed to hear from you about the thing the event is about. You confirm it each time you turn a robot call on.
+
+## Set up a robot call
+
+You can do every step in the console, or ask the [console assistant](/get-started/console-assistant/), for example: "When my shop sends a new order, call the customer to confirm it. Press 1 confirms, 2 cancels." The assistant follows these same steps and shows you the call before anything is turned on.
+
+<Steps>
+
+1. **Connect the system that sends your events.**
+
+   A system is anything that sends you events: your shop, your booking tool, your billing. Under **Automations**, in **Systems that send you events**, select **Connect a system**. Give it a name and choose the country of phone numbers it sends without a country code.
+
+   Caplo gives the system an **address** and a **secret**. Your system sends each event to the address, signed with the secret. Give both to your developer; see [For your developer](#for-your-developer).
+
+   The assistant can connect a system for you, but the secret never passes through the chat. Open **Automations**, then the system, and select **Show** to copy the secret. You can show it there again at any time. If it is lost or leaked, select **Make a new secret**: the old one keeps working for 24 hours so your system can switch.
+
+2. **Choose the event that starts the call.**
+
+   Work from a real event whenever you can, so the fields and the preview are real:
+
+   - **An event your system already sent.** The system's page lists **Event types we have seen**. Select **Make a robot call for it** next to one.
+   - **A starting point.** Under **Start a new one**, pick **Confirm an order**, **Remind about an appointment**, **A payment is due**, **Delivery is on the way** or **Start from scratch**.
+   - **A sample event, before anything is connected.** Paste an example of the event your system will send into the assistant's chat. The assistant designs the call from its fields and previews it with the sample. The sample is not kept.
+
+   In step **1. When**, choose the system under **From** and the event under **The event**. To call only for some events, add conditions under **Only when**: a field, a test (is, is not, contains, is more than, is less than, is present, is missing) and a value. Every condition must hold. Without conditions, every event of that name starts a call.
+
+3. **Choose who to call.**
+
+   In step **2. Who to call**, choose the field of the event that holds the phone number, such as `customer.phone`. A number without a country code is read as a number in the system's country.
+
+   An event with no valid phone number is not called. Caplo calls only mobile and landline numbers, never premium or toll-free ones, and only in the countries your workspace allows.
+
+4. **Write what the call says.**
+
+   In step **3. The call**, write the message. Put the event's details in as blanks written `{{field}}`, such as `{{customer.name}}` or `{{order.total}}`; select a field under **Add a field from the event** to insert it. Each call fills the blanks from its own event.
+
+   Then choose how each field is said:
+
+   | Say it as | Use it for | An event value is said |
+   | --- | --- | --- |
+   | Text | Names, places, anything as written | as written |
+   | Digits | Order and reference numbers | `4821` as "4 8 2 1" |
+   | Money | Amounts, with their currency | `1500` in PKR as "1,500 rupees" |
+   | Date | A day, from an ISO 8601 date | `2026-12-08` as "Tuesday, 8 December" |
+   | Time | A time of day, from an ISO 8601 time | `15:30` as "3:30 PM" |
+
+   Money, dates and times can be said in English and Urdu calls. A date in another year is said with its year.
+
+   Name every key in the message, such as "Press 1 to confirm your order. Press 2 to cancel it.", and end with how to stop the calls: "Press 0 to stop these calls." The page warns you about a key the message never mentions.
+
+   Choose the **Language of the call** and its voice, then select **Listen to this call** to hear it. The message, with its details filled in, can be up to 1,000 letters. An event that is missing a field the message needs, or whose value cannot be said the way you chose, is not called.
+
+5. **Choose what each key does.**
+
+   Under **Change what the keys do**, give keys 1 to 9 one of these:
+
+   - **Answer** records an answer, such as `Confirmed`, and sends it to your system. It can then say a short reply, such as "Thank you, your order is confirmed."
+   - **Connect to a person** puts the caller through to a number you give, with its country code, such as a team member. It can say a few words first. The number you call from must be able to connect calls; the page tells you when it cannot.
+   - **Play the message again** repeats the message.
+
+   **0 always stops the calls.** Pressing 0 stops every robot call from your workspace to that number, for good, and says a short goodbye. You cannot turn this off, so anyone can stop the calls.
+
+   When the person presses a key that does nothing, the call says so and plays the message once more. English and Urdu calls have their own words for this and for the goodbye after 0. For any other language, write both.
+
+6. **Set the calling hours and the tries.**
+
+   In step **4. Calling times and limits**, choose **Call from**: the number that places the calls.
+
+   Then set **Calls start at** and **Calls end at**. These are hours in the local time of the person called, worked out from their phone number, not yours. A number that may be in more than one time zone is called only at a time inside the hours in all of them. An event that arrives outside the hours waits for them; if no such time comes in the next 8 days, it is not called.
+
+   Under **More tries**, choose how many times to call again when nobody answers, the line is busy or the call fails, from 0 to 5, and the **Minutes between tries**, from 5 to 1,440. Tick **Also try again when they answer but press nothing** to retry those too. Every try stays inside the calling hours.
+
+7. **Send the answer to your system (optional).**
+
+   In step **5. Send the answer to your system**, give an https address. When a call ends, Caplo sends it the result: the event, the outcome and the key's answer. Each result is signed with a key made from the system's secret, so it can never be mistaken for an event, and Caplo keeps trying for 24 hours if your system is down. **Send a test answer** sends one result marked as a test, and **Show what we send and how to check it** shows the result and code to check its signature.
+
+8. **Preview it, then test it.**
+
+   Save the draft. The page previews it with the last event of that name your system sent: whether the event meets the conditions, the number it would call and, under **With your last event, the call says**, the message exactly as it will be said. The assistant can preview with a sample you pasted instead. A preview never calls anyone.
+
+   Then, under **Try it**, enter your own phone number and select **Call me with my last event**. Caplo calls you now, at any hour, with the real message and keys. Nothing is sent to your system.
+
+9. **Turn it on.**
+
+   An Owner or Admin ticks **The people in these events agreed to be called about them** and selects **Turn on**. Calls start with the next event that matches; events that arrived before it was turned on are not called.
+
+   The confirmation is needed each time it is turned on, and the page shows who confirmed it and when. The assistant never confirms it for you: it asks you, and turns the robot call on only after you say they agreed.
+
+</Steps>
+
+## Explain the call before it is turned on
+
+After a preview, describe the whole call in one short paragraph, so that the person who turns it on knows exactly what customers will hear. The assistant uses this shape:
+
+```text
+When <event> arrives from <system>, we call the number in <phone field> from <caller number>
+between <start> and <end> their time. They hear: "<message as the preview says it>".
+Pressing 1 <does>, pressing 2 <does>. Pressing 0 stops these calls.
+If nobody answers, we try <n> more times, <m> minutes apart.
+```
+
+For each key, say what Caplo does: an **Answer** key sends its answer to your system and says its reply, a **Connect** key puts the caller through to its number, and a repeat key plays the message again. What happens to the order or invoice after that is up to your system. With no more tries, say "If nobody answers, we don't call again."
+
+For example:
+
+> When `order.created` arrives from Your shop, we call the number in `customer.phone` from +92 51 1234567 between 10 AM and 8 PM their time. They hear: "Hello Ayesha, this is about your order 4 8 2 1 for 1,500 rupees. Press 1 to confirm it. Press 2 to cancel it. Press 0 to stop these calls." Pressing 1 sends the answer Confirmed to Your shop and says "Thank you, your order is confirmed", pressing 2 sends Cancelled and says "Your order is cancelled". Pressing 0 stops these calls. If nobody answers, we try 2 more times, 30 minutes apart.
+
+Say what the robot call does not do as well: an event that does not meet the conditions is not called, and a robot call with no address for answers keeps the answers in Caplo only.
+
+## One system, several robot calls
+
+One system can start several robot calls, one for each kind of event it sends. A shop might send `order.created` for a call that confirms the order, `order.shipped` for one that says the delivery is on the way, and `invoice.overdue` for one that reminds about a payment. Each has its own message, keys, hours and tries, and each is turned on and off on its own.
+
+The system's page shows each event type with the robot calls that use it.
+
+## Safety and limits
+
+- **Calls never carry abusive or offensive words.** When the message has abusive or offensive words, the robot call shows the problem and cannot be turned on until you change them. When an event's details have them, such as a customer name, that event is not called, and **See every call** says why.
+- **Consent each time.** Only an Owner or Admin turns a robot call on, and only after confirming that the people in these events agreed to be called. Caplo records who confirmed it and when.
+- **0 stops the calls for good.** A number that pressed 0 is never called again by any robot call in your workspace.
+- **Workspace limits.** An Owner or Admin sets them with **Change workspace limits** in step 4: **Calls a day in all**, **Calls a day to one number** across every robot call, **Calls at the same time**, and the **Countries calls may go to**. Until you set them, a workspace makes at most 500 calls a day, 3 a day to one number and 5 at the same time, and calls only the countries set on its systems for numbers without a country code. Your plan sets the most each limit can be. An event that would go over a daily limit is not called.
+- **Your data.** Event bodies, phone numbers and messages are erased 30 days after the event arrived. See [Data and privacy](/operate/data-and-privacy/).
+
+## Change or turn off a robot call
+
+Changes to a robot call that is on are saved as a draft, and it keeps calling with the version that is on. Select **Turn on with these changes** to use them; it needs the confirmation again. Calls already waiting keep the version they started with.
+
+**Turn off** stops new calls at once. Calls that were waiting end as not called. Deleting a robot call stops it the same way; its calls stay in **See every call**.
+
+## See every call
+
+**See every call** lists each call: the robot call, the event, the person's number with most digits hidden, and what happened.
+
+| What happened | Meaning |
+| --- | --- |
+| The key's answer, such as **Confirmed** | They pressed a key that answers or connects |
+| **Answered, no key pressed** | They picked up and pressed nothing |
+| **No answer**, **Busy**, **Call failed** | The last try did not reach them |
+| **Stopped calls** | They pressed 0 |
+| **Not called** | The call was never made; the reason says why |
+
+A call that was not called says why, for example:
+
+| Reason | What to do |
+| --- | --- |
+| The event had no phone number, or the number is not valid | Check the field chosen in **Who to call** and what your system sends |
+| Calls to that country are not allowed | Add the country in the workspace limits, if you should call it |
+| The event was missing a field the message needs | Send the field, or remove its blank from the message |
+| A field could not be said the way it was set | Send the value in the form chosen, such as an ISO 8601 date, or say it as text |
+| The event's details had abusive or offensive words | Nothing: Caplo does not call with them |
+| No calling hours were left to call in | Widen the calling hours |
+| This number asked to stop these calls | Nothing: they pressed 0 |
+| The daily limit was reached, or this number already had its calls for today | Wait, or raise the workspace limits |
+| The robot call was turned off | Turn it on again for new events |
+| The number we call from could not call | Check the number in **Calling times and limits** |
+
+## For your developer
+
+Your system sends each event as an HTTPS `POST` of one JSON object, up to 256 KiB, to the system's address.
+
+- **Signing.** Send `Caplo-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>" with the secret>`. A signature more than 5 minutes old is refused. For tools that cannot sign, choose **Secret in a header** under **How we check each event** and send `Authorization: Bearer <secret>` instead, which is less safe. **Show how to sign an event** on the system's page has the code.
+- **Event id and name.** Caplo reads them from the first event, from a field named `id` and one named `event`, `type` or `topic`, and asks you to confirm under **How we read your events**. You can name other fields, or send the headers `Caplo-Event-Id` and `Caplo-Event-Type` instead.
+- **Each event once.** The same event id is called once, however often it is sent. Sending the same id with a different body is refused.
+- **Answers.** Caplo answers `202` when the event is stored. On `429` or `503`, send it again after the `Retry-After` seconds.
+- **Allowed addresses.** Under **Protection**, you can accept events only from your server's addresses.
+
+Each system keeps a log under **Events received**, with refused requests for 7 days, so you can see why an event was not accepted.
+
+## Related
+
+- [Phone calls](/channels/phone/): connect the Twilio or Telnyx numbers robot calls are made from.
+- [Build with the console assistant](/get-started/console-assistant/): set up robot calls by asking in plain words.
+- [Members and roles](/admin/members-and-roles/): who can build, turn on and see robot calls.
