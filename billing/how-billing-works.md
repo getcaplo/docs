@@ -6,12 +6,12 @@ On a Free trial, Standard, Pro or Business plan, everything Caplo charges comes 
 
 A bill has these parts:
 
-| Part              | What it is                                                                                                         | Paid from                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business.   | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
-| **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                    | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
-| **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price. | Your balance.                                                                                         |
-| **Assistant**     | The models the [console assistant](/get-started/console-assistant/) used for you, at each provider’s list price.   | Your balance.                                                                                         |
+| Part              | What it is                                                                                                                 | Paid from                                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business.           | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
+| **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                            | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
+| **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price.         | Your balance.                                                                                         |
+| **Assistant**     | The models the [console assistant](/get-started/console-assistant/#what-it-costs) used for you, at Anthropic’s list price. | Your balance.                                                                                         |
 
 Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers).
 
@@ -36,7 +36,7 @@ A cost is charged once the provider has reported it, usually within a minute of 
 
 ## What is free
 
-* **Building agents.** Editing, publishing and the console’s assistance cost nothing.
+* **Building agents.** Editing and publishing cost nothing. The [console assistant](/get-started/console-assistant/#what-it-costs)’s model use is charged like AI and speech.
 * **Live tests and evaluations** pay only for the AI and speech they use. They have no platform fee, and they stop while the balance is used up.
 
 ## Phone numbers

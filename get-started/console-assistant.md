@@ -1,33 +1,76 @@
 # Build with the console assistant
 
-> Ask the console assistant to build and change agents, tools, knowledge and channels, and to answer questions about your conversations, usage and billing.
+> Ask the assistant in the console to build, test and change your workspace, choose its model and thinking effort, approve the changes customers would see, and know what it costs.
 
-The **Assistant** page, under **Home** in the console, is a chat that builds and runs your workspace for you. Describe what you want, such as “build a returns agent that looks up orders” or “why did conversations fail yesterday?”, and it does the work with the same tools the console uses. It is in preview and appears when your workspace has the assistant feature.
+The assistant is a chat in the console that builds for you. Open **Assistant** under **Home**, describe what you want, and it creates agents, writes tool packages, adds knowledge, runs tests and evals, and sets up channels in the workspace you have open.
+
+It acts as you, with exactly what your [role](/concepts/workspaces-and-roles/) allows. It uses the same tools as an [MCP client](/get-started/mcp-clients/), and it reads these docs to follow the right steps for each task.
 
 ## What it can do
 
-* **Build**: create and change agents and their instructions, knowledge bases and files, tool packages (writing, building, testing and publishing them), evaluation suites, widget designs and channels, then publish releases.
-* **Answer**: list what the workspace has, read conversations and what happened in each turn, count conversations, failures, handoffs and response times over a date range, and report charges, your balance and balance activity.
-* **Explain**: it reads these docs before it builds something, so it follows the same steps they describe.
+Ask in plain words, for example: “Create an agent that answers questions about our return policy, add this policy text as its knowledge, test it with three questions and show me the answers.”
 
-It acts as you, with your role. It cannot do anything you could not do in the console yourself.
+* **Agents:** create agents and change their drafts, chat with a draft, write and run evals, publish releases.
+* **Tools:** create tool packages, write their source, build, test and publish them; add remote MCP servers and connectors from accounts you connected.
+* **Knowledge:** create knowledge bases and add text, Markdown and HTML files.
+* **Channels:** create and change channels from accounts you connected, deploy releases and publish widget designs.
+* **Insights:** count conversations, failures, handoffs and response times over a date range, report what the workspace was charged, and read conversations and what an agent did in a reply, to find out why it answered as it did.
+* **Billing:** read your plan, balance, holds, spend limits and balance activity.
 
-## Approvals
+The same work as for MCP clients [stays in the console](/get-started/mcp-clients/#what-stays-in-the-console): signing in to providers, secret values, changing plans and payments, members and other workspace settings, and uploading files other than text.
 
-The assistant changes drafts freely. Changes your customers would see, such as publishing a release, deploying it to a channel, creating or changing a live channel, pausing a channel or deleting something, wait for your approval. The chat shows what it wants to do; choose **Approve** or **Reject**. When you reject a change, the assistant does not try it another way; tell it what you want instead.
+While it works you see each step and its result. **Stop** ends the reply and keeps what it wrote so far; changes it already made stay. You can edit an earlier message or regenerate a reply, and the chat continues from there. Editing your first message also renames the chat, unless you renamed it yourself.
 
-## Chats
+Each message carries your browser’s time zone, so “yesterday” or “this week” means your days.
 
-* **Model and effort**: pick a model and how hard it thinks for each message. Your workspace’s models settings decide which models are offered.
-* **Stop, edit and regenerate**: stop a reply at any time and keep what it wrote so far, edit an earlier message to rerun from there, or regenerate a reply.
-* **Context**: the meter beside the message box shows how full the chat is. Near the model’s limit, the assistant summarizes the earlier messages, keeping the names and ids of what it changed, and carries on. Start a new chat for an unrelated task.
-* **Dates**: each message carries your browser’s time zone, so “yesterday” and “this week” mean your days.
-* **History**: search, rename and archive chats from the list. Chats are yours; other members cannot see them.
+## Choose a model and thinking effort
+
+When you write a message:
+
+* **Model** lists the Claude models your workspace can use. You can change it at any point in a chat.
+* **Thinking effort** lists what the chosen model offers, from **Thinking off** or **Low** up to **Max**. More effort helps with harder tasks but takes longer and costs more, since thinking is charged as model output. When the assistant thinks, its reply starts with a collapsed **Thought** you can open.
+
+Each reply shows the model and effort it used. When you switch to a model that doesn’t offer the effort you chose, the assistant uses that model’s default.
+
+Note
+
+The thinking effort applies to the assistant only. Your own agents’ models are set in each agent; see [Models and providers](/providers/).
+
+## Approve changes customers would see
+
+The assistant changes drafts without asking: agent drafts, tool package source and eval cases. Before anything that customers would see or that can’t be undone, such as publishing, deploying a release, changing a live channel, publishing knowledge or deleting, it stops with **Approval needed**. The card shows the tool and its arguments.
+
+* **Approve** runs the change and the assistant continues.
+* **Reject** tells the assistant not to make it. It continues without the change and doesn’t try it another way; tell it what you want instead.
+
+The assistant is paused until you decide.
+
+## Your chats are private
+
+* Only you can see your chats. Other members of the workspace, Owners included, can’t open them.
+* Chats stay until you delete them. Archive a chat to move it out of the list, or delete one or all of them. Deleting a chat doesn’t undo the changes the assistant made.
+* Search finds chats by title.
+* Signing out of the console stops a reply that is running.
+* If you leave the workspace, you lose access to your chats at once. Your chats, memories and settings in that workspace are deleted after 30 days.
 
 ## Memory
 
-With memory on, the assistant can keep short notes about your preferences or your workspace across chats, such as which agent you usually work on. It never keeps secrets or customer data. Turn memory off, or remove a note, in the assistant’s settings.
+With **Remember things across chats** on in the assistant’s settings, the assistant saves short notes about how you work, such as naming conventions or the channels you use, and uses them in new chats. Only you can see them.
 
-## Cost
+In the settings you can edit or delete a note, or delete them all. Turning memory off keeps your notes but stops using them until you turn it back on.
 
-The assistant’s model use is charged at the provider’s list price, like the AI your agents use. It appears as its own **Assistant** line on the **Charges** tab of **Usage**, and in **Balance activity** on **Plan & billing**. See [Usage and charges pages](/usage/usage-and-statements/).
+## What it costs
+
+Building in the console is free, but the assistant’s model use is charged, from the first reply:
+
+* **Caplo Managed:** when Anthropic is set to **Caplo Managed**, the assistant’s model use is charged at Anthropic’s list price, with no markup, to your balance. It shows as **Assistant** on the **Charges** tab of [Usage](/usage/usage-and-statements/#charges-tab), apart from your agents’ charges.
+* **Your key:** when Anthropic runs on [your own key](/providers/bring-your-own-key/), the assistant’s calls run on your Anthropic account. Anthropic bills you, and Caplo charges nothing for them.
+
+A higher thinking effort and long chats with many steps cost more per reply. Model use counts towards your [spend budgets](/usage/spend-budgets/). While the workspace is on a billing hold, such as a used-up balance or a paused plan, the assistant doesn’t reply.
+
+## Good to know
+
+* **Who can use it:** any member of a workspace that has the assistant. If the page says the assistant is not available, contact Caplo to turn it on.
+* **One reply at a time** in a chat. You can have up to 2 replies running at once across your chats, and a workspace up to 5.
+* **Long tasks:** a reply runs for up to 10 minutes. Ask the assistant to continue if it stops before it is done.
+* **Long chats:** the meter beside the message box shows how much of the model’s context the chat uses. Near the limit, the assistant summarizes the earlier messages, keeping the names and ids of what it changed and found, and carries on. Start a new chat for an unrelated task.
