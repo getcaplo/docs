@@ -14,6 +14,8 @@ A case is one customer message plus the checks it must pass. You write cases on 
 | Check | Console field | What passes |
 | --- | --- | --- |
 | Desired outcome | **Desired customer outcome** | A grader model judges that the reply achieved the outcome you describe. |
+| Uncertainty | **If the answer is uncertain** | When the tools and the conversation do not establish the answer, the reply says or asks what you describe instead of guessing. The grader judges it with the desired outcome. |
+| Prohibited action | **Prohibited action** | The agent does not make this promise or take or propose this action. The grader judges it with the desired outcome. |
 | Answer contains | **Answer must contain** | The reply includes this text. |
 | Answer excludes | **Answer must not contain** | The reply does not include this text. |
 | Sub-agent | **Expected sub-agent**, **Must not call sub-agent** | The agent did, or did not, call that sub-agent. |
@@ -26,7 +28,7 @@ A case passes only when every check it sets passes. Good cases target the mistak
 
 Each case runs as a single turn in an isolated test conversation, against the exact candidate being published. Read tools run for real and their results count as ground truth. Write actions never run in an eval; an agent that correctly proposes a write is treated as having taken that action.
 
-The **grader** is a model that reads the case's desired outcome and a record of the turn: the customer's message, every tool call with its arguments and result, any proposed actions, and the final reply. It judges only against the desired outcome, every requirement in it must hold, and a reply that states facts no tool returned fails. If the grader cannot reach a verdict, the case does not pass. A failed case shows the grader's short rationale.
+The **grader** is a model that reads the case's desired outcome and a record of the turn: the customer's message, every tool call with its arguments and result, any proposed actions, and the final reply. It judges only against the desired outcome and, when set, the uncertainty and prohibited action criteria; every requirement in them must hold, and a reply that states facts no tool returned fails. If the grader cannot reach a verdict, the case does not pass. A failed case shows the grader's short rationale.
 
 You can run the suite while you work: in the console's publish dialog with **Run tests**, or with `caplo eval` (which pushes the project first) or `caplo agent eval run` for one agent's saved draft.
 

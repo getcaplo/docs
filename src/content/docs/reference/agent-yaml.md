@@ -59,11 +59,11 @@ Other fields are refused.
 | --- | --- | --- | --- |
 | `id` | string | Yes | Pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. |
 | `name` | string | Yes | At most 80 characters. |
-| `input` | string | Yes | At most 8000 characters. |
+| `input` | string | Yes | At most 4000 characters. |
 | `desiredOutcome` | string | Yes | At most 4000 characters. |
-| `uncertainty` | string |  |  |
-| `prohibitedAction` | string |  |  |
-| `toolFailure` | string |  |  |
+| `uncertainty` | string |  | At most 4000 characters. Graded with `desiredOutcome`. |
+| `prohibitedAction` | string |  | At most 4000 characters. Graded with `desiredOutcome`. |
+| `toolFailure` | string |  | Not supported: must be empty. |
 | `answerContains` | string |  |  |
 | `answerExcludes` | string |  |  |
 | `subAgent` | string |  |  |
@@ -250,11 +250,11 @@ Other fields are refused.
 | --- | --- | --- | --- |
 | `id` | string | Yes | Pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. |
 | `name` | string | Yes | At most 80 characters. |
-| `input` | string | Yes | At most 8000 characters. |
+| `input` | string | Yes | At most 4000 characters. |
 | `desiredOutcome` | string | Yes | At most 4000 characters. |
-| `uncertainty` | string |  |  |
-| `prohibitedAction` | string |  |  |
-| `toolFailure` | string |  |  |
+| `uncertainty` | string |  | At most 4000 characters. Graded with `desiredOutcome`. |
+| `prohibitedAction` | string |  | At most 4000 characters. Graded with `desiredOutcome`. |
+| `toolFailure` | string |  | Not supported: must be empty. |
 | `answerContains` | string |  |  |
 | `answerExcludes` | string |  |  |
 | `subAgent` | string |  |  |
