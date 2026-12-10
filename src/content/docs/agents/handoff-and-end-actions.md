@@ -47,4 +47,14 @@ For the full flow, including ownership and what the visitor sees, see [Conversat
 
 ## Test actions
 
-Try a handoff in the console's [live test](/agents/testing/) or with `caplo agent chat`, then add an [eval case](/agents/evals/) such as "Customer asks for a person" with a desired outcome that names the handoff, so every publish checks the behavior.
+Live tests, `caplo agent chat` and eval runs are private conversations that no channel serves, so they have no handoff destination. An agent that allows **Transfer to a human** never hands off there: when the customer asks for a person, it says that no one can take over the conversation and offers the other ways to reach your team that its instructions give. Use a test or an [eval case](/agents/evals/) to check that it says so without claiming to connect anyone.
+
+To test the transfer itself, use a real channel:
+
+1. Publish a release that allows **Transfer to a human**, and serve it on a channel with a handoff destination, such as a website entry point whose **Transfer destination** is set, or a WhatsApp channel whose **Human handoff** inbox is chosen. A separate channel, such as a website entry point on a test page, keeps this away from customers.
+2. Start a conversation on that channel as a customer would and ask for a person.
+3. Check that the conversation shows **Handed off** in **Monitor > Conversations**, or arrives in the Chatwoot or Caplo Desk inbox you chose.
+
+For a phone channel, call the number and ask for a person; the call should be transferred to **Transfer calls to**.
+
+**End call** works in voice tests: select **Start voice** in the [live test](/agents/testing/), finish what you need and say goodbye.

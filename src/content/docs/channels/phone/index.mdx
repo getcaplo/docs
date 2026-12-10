@@ -1,6 +1,6 @@
 ---
 title: Phone calls
-description: Answer calls to your own Twilio or Telnyx number with an agent, transfer callers to your team, and know what callers hear, what it costs and how to fix common problems.
+description: Answer calls to a Caplo number or your own Twilio or Telnyx number with an agent, transfer callers to your team, and know what callers hear, what it costs and how to fix common problems.
 sidebar:
   order: 5
   label: Phone
@@ -8,11 +8,13 @@ sidebar:
 
 import { Tabs, TabItem, Steps, Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-A phone channel lets customers call an agent. You bring a phone number from your own Twilio or Telnyx account and point it at Caplo. When someone calls, your carrier sends the call to Caplo over SIP, and the agent release the channel serves answers it.
+A phone channel lets customers call an agent. The number is either a **Caplo number** you buy in the console, with nothing to connect, or one from your own Twilio or Telnyx account that you point at Caplo. When someone calls, the agent release the channel serves answers.
 
-A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**: they call customers from your workspace's numbers when your own system sends an event, such as a new order. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself. On Standard, Pro, Business and Enterprise you can instead buy a Caplo phone number in the console, with no carrier account; see [Phone numbers](/billing/how-billing-works/#phone-numbers).
+A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**: they call customers from your workspace's numbers when your own system sends an event, such as a new order. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself.
 
 ## How a call reaches your agent
+
+A Caplo number is already routed to Caplo. For your own number:
 
 1. A caller dials your Twilio or Telnyx number.
 2. Your carrier sends the call over SIP to the address Caplo shows for your account (a Twilio Elastic SIP trunk or a Telnyx FQDN connection).
@@ -23,14 +25,16 @@ Each call is one conversation. It appears under **Monitor** then **Conversations
 
 ## Before you start
 
-- **Phone channels are enabled per workspace.** If the **Twilio** or **Telnyx** tab under **Integrations** then **Communication channels** shows an error, or connecting an account fails, ask [Caplo support](/resources/support/) to enable phone numbers for your workspace.
-- A Twilio or Telnyx account with at least one voice-capable phone number. Your carrier bills you for the number and the call minutes.
+- **Phone channels are enabled per workspace.** If **Caplo number**, **Twilio** or **Telnyx** shows **not available** when you create the channel, or connecting a carrier account fails, ask [Caplo support](/resources/support/) to enable phone numbers for your workspace.
+- A number: a Caplo number, which needs a Standard, Pro, Business or Enterprise plan, or a Twilio or Telnyx account with at least one voice-capable phone number. Your carrier bills you for its number and the call minutes.
 - A published agent release. See [Publish an agent](/agents/publishing/).
-- A role that can manage integrations (Owner, Admin or Developer) to connect the carrier account, and one that can configure channels (Owner, Admin or Builder) to create the channel.
+- A role that can manage integrations (Owner, Admin or Developer) to buy a Caplo number or connect the carrier account, and one that can configure channels (Owner, Admin or Builder) to create the channel.
 
-## Choose Twilio or Telnyx
+## Choose a number
 
-Both carriers work the same way once connected. Pick the one where your numbers already are.
+A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Incoming calls on it have no network charge. Each number in the list says whether it **Can transfer calls** to a person or takes **Incoming calls only**.
+
+To keep numbers you already have, bring them from Twilio or Telnyx. Both carriers work the same way once connected. Pick the one where your numbers already are.
 
 | | Twilio | Telnyx |
 | --- | --- | --- |
@@ -46,15 +50,17 @@ Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a 
 
 <Steps>
 
-1. **Connect your carrier account** in **Integrations** then **Communication channels**, and route your number to Caplo as the carrier guide describes. When **Connection details** lists the number as **Eligible for binding**, it is ready.
+1. **For your own number, connect your carrier account** in **Integrations** then **Communication channels**, and route your number to Caplo as the carrier guide describes. When **Connection details** lists the number as **Eligible for binding**, it is ready. Skip this step for a Caplo number.
 
 2. **Create the channel.** In **Channels** (under **Deploy**), select **Create channel** and choose **Telephone**. Enter a **Channel name**, choose the **Agent** and **Agent release**, then select **Set up connection**.
 
-3. On **Phone connection**, choose the **Voice provider** (Twilio or Telnyx), the connected account, and the **Phone number**. Only verified numbers that no other channel uses can be chosen. Select **Continue**.
+3. On **Phone connection**, choose the **Voice provider** and the **Phone number**, then select **Continue**:
+   - **Caplo number**: search by digits, then choose one of **This workspace's numbers**, or one under **Available to buy** and select **Buy number**. The number is yours from then on, charged each day until you release it. Only numbers no other channel uses can be chosen.
+   - **Twilio** or **Telnyx**: choose the connected account and the number. Only verified numbers that no other channel uses can be chosen.
 
 4. On **Conversation**, optionally set **Transfer calls to** and **Transfer type** (see [Transfer calls to a person](#transfer-calls-to-a-person)), then select **Create channel**.
 
-5. Caplo creates the number's route. Under **Number routes** in the SIP connection panel, the number shows **Provisioning** and then **Ready**, usually within a minute.
+5. Caplo creates the number's route, usually within a minute. For a carrier number, it shows **Provisioning** and then **Ready** under **Number routes** in the SIP connection panel.
 
 6. **Call the number.** You should hear the agent's greeting. Check the call in **Monitor** then **Conversations**. Discovering a number does not prove that audio works both ways, so always make a real test call before you give the number to customers.
 
@@ -111,7 +117,7 @@ Voice changes reach callers after you publish a release and update the channel t
 A phone channel can send callers to your team when the agent hands off. It needs both:
 
 - The agent allows the **Transfer to a human** action in a published release, and its instructions say when to use it. See [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
-- The channel's **Transfer calls to** field holds a phone number in international format (for example `+15550100142`) or a `sip:` or `sips:` URI, up to 256 characters.
+- The channel's **Transfer calls to** field holds a phone number in international format (for example `+15550100142`) or a `sip:` or `sips:` URI, up to 256 characters. A Caplo number transfers to phone numbers only, and only a number that **Can transfer calls**.
 
 Without a **Transfer calls to** target, the call stays with the agent. Phone calls cannot be taken over from the console.
 
@@ -170,14 +176,14 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 
 | Limit | Value |
 | --- | --- |
-| Call direction | Inbound only. Caplo never calls customers. |
-| Numbers per channel | One. A number can serve only one channel, and the provider and number cannot be changed after the channel is created. |
+| Call direction | A phone channel answers incoming calls. Calls to customers are [robot calls](/automations/robot-calls/). |
+| Numbers per channel | One. A number can serve only one channel at a time, and the provider and number cannot be changed after the channel is created. |
 | Simultaneous calls | Your plan's **Phone calls at once**, shown in [Compare plans](/billing/#compare-plans); Pro and Business can add more. A call over that limit is turned away as busy. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. |
 | Call length | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan's longest call. |
 | Write tools | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous. |
 | Caller identity | Callers are anonymous. The caller's number is not treated as a verified customer. |
 | Transfer target | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call. |
-| Deleting | Phone channels can be paused but not deleted. |
+| Deleting | Twilio and Telnyx channels can be paused but not deleted. A Caplo number's channel can be removed. |
 
 Before a write tool runs, the caller hears the change and says yes or no. For a tool with a [`presentation`](/tools/present-results/#confirmation-and-receipt), Caplo reads its title and each field aloud, then asks the caller to say yes to continue or no to cancel. Without one, the caller hears only "Before I go ahead, please confirm this request. Say yes to continue or no to cancel.", so the agent has to say what will change. See [Write tools](/tools/write-tools/).
 
@@ -186,6 +192,17 @@ Before a write tool runs, the caller hears the change and says yes or no. For a 
 Select **Pause channel** on the channel. Caplo then disconnects new calls to the number; calls in progress continue. **Resume channel** takes calls again.
 
 To send the number's calls somewhere else entirely, route it away from Caplo in your carrier account. See [Remove a Twilio number](/channels/phone/twilio/#remove-a-number) or [Remove a Telnyx number](/channels/phone/telnyx/#remove-a-number).
+
+### Remove a Caplo number
+
+<Steps>
+
+1. Open the channel, select **Configure** on its phone entry point, then **Remove entry point**, and confirm. Calls to the number stop reaching the agent and the channel is removed. Its conversations stay in **Monitor** then **Conversations**.
+2. To stop paying for the number, open **Usage & billing**, then **Plan & billing**, and select **Release number** next to it under **Phone numbers**. Charges stop from the next day. Another workspace may buy the number later, so you may not get it back.
+
+</Steps>
+
+Until you release it, the number stays in the workspace, and you can choose it again for a new channel.
 
 ## Troubleshooting
 

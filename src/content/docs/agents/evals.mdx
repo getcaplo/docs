@@ -32,6 +32,17 @@ The console asks for at least one of **Answer must contain**, **Answer must not 
 
 An agent can have up to 100 cases.
 
+### Knowledge checks
+
+Two more fields check that an agent answers from its [knowledge bases](/agents/knowledge/). Set them with the [console assistant](/get-started/console-assistant/) or an [MCP client](/get-started/mcp-clients/), for example "Add a case to Support Desk: 'How much is the deluxe room?' must find the answer in price-list.pdf."
+
+| Field | Passes when |
+| --- | --- |
+| `knowledgeSource` | One of the turn's knowledge searches, a sub-agent's included, returned a passage from the file with this name, such as `price-list.pdf`. Up to 255 characters. |
+| `knowledgeSearch` | Set to `true`: the turn searched its knowledge and got a result. A search refused by the agent's search limit does not count. |
+
+`knowledgeSource` checks that the agent found the right file; whether the reply uses it correctly is up to `desiredOutcome`. Use `knowledgeSearch` for questions your files do not answer, with a desired outcome such as "Says it does not know and suggests how to reach the team", so the agent searches before saying it does not know.
+
 ## What every run checks
 
 Besides the case's own fields, every case is checked for these:
