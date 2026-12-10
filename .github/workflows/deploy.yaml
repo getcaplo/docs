@@ -31,8 +31,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Find the deployed source
+        id: deployed
+        run: echo "source=$(git log -1 --format=%s origin/gh-pages | sed 's/^Deploy //')" >> "$GITHUB_OUTPUT"
       - name: Publish to gh-pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           npm run deploy
+      - name: Submit changed pages to IndexNow
+        run: node scripts/indexnow.mjs --changed "${{ steps.deployed.outputs.source }}"

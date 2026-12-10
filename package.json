@@ -12,7 +12,8 @@
     "check": "astro check && node scripts/check-examples.mjs",
     "sync": "node scripts/sync.mjs && node scripts/sync-pricing.mjs",
     "sync:pricing": "node scripts/sync-pricing.mjs",
-    "deploy": "sh scripts/deploy-pages.sh"
+    "deploy": "sh scripts/deploy-pages.sh",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.6",
