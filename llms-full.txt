@@ -3175,7 +3175,7 @@ If they don’t pick up, Caplo calls again as you chose, only within the calling
 
 [Section titled “Before you start”](#before-you-start)
 
-* **A number that can place calls.** A Twilio or Telnyx number you connected under **Integrations**, then **Communication channels**, or a Caplo number. The robot call’s **Calling times and limits** step lists your numbers and says why one cannot place calls yet; a Twilio number needs a termination domain and a Telnyx number an FQDN connection. See [Phone calls](/channels/phone/).
+* **A number that can place calls.** A Twilio or Telnyx number you connected under **Integrations**, then **Communication channels**, or a Caplo number that Caplo has allowed to place calls; ask [Caplo support](/resources/support/) to allow one. The robot call’s **Calling times and limits** step lists your numbers and says why one cannot place calls yet; a Twilio number needs a termination domain and a Telnyx number an FQDN connection. See [Phone calls](/channels/phone/).
 * **A role that can build robot calls.** Owner, Admin and Developer build and test them. Only an Owner or Admin can turn one on and change the workspace’s call limits. Other members of the console can see robot calls and their calls.
 * **People who agreed to be called.** Call only people who agreed to hear from you about the thing the event is about. You confirm it each time you turn a robot call on.
 
@@ -3417,6 +3417,20 @@ Features that depend on the plan:
 A yearly plan is paid once a year and still adds its usage credit every month. Every plan can use every channel type; the Free trial allows one channel of each.
 
 See [How your bill works](/billing/how-billing-works/) for what each charge covers, and [Plan limits and errors](/billing/plan-limits/) for what happens at a limit.
+
+## Enterprise
+
+[Section titled “Enterprise”](#enterprise)
+
+Enterprise is a yearly contract with committed spend at your own rates. Instead of a prepaid balance, Caplo invoices the workspace each month and you pay by bank transfer; see [Enterprise invoices](/billing/receipts-and-invoices/#enterprise-invoices). Enterprise adds:
+
+* Single sign-on and SCIM.
+* Conversation retention of any length; see [Retention](/operate/data-and-privacy/#retention).
+* A dedicated tool runner.
+* An export of the [audit log](/operate/audit-log/), on request from Caplo support.
+* A 99.9% monthly uptime SLA and a named contact at Caplo.
+
+To start, select **Talk to us** on **Choose how to start**, or email <ask@caplo.si>.
 
 ## Choose how to start
 
@@ -3716,7 +3730,7 @@ A cost is charged once the provider has reported it, usually within a minute of 
 [Section titled “Phone numbers”](#phone-numbers)
 
 * **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice conversations and any Caplo-managed speech and AI.
-* **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Incoming calls on it have no network charge, only the same platform fee as any other call; outgoing calls aren’t available yet.
+* **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Incoming calls on it have no network charge, only the same platform fee as any other call. It can also place [robot calls](/automations/robot-calls/) once Caplo allows the number.
 * **Extra phone calls at once** on Pro and Business each add a monthly price to the plan fee, as in [Compare plans](/billing/#compare-plans). Adding them starts a new period that day, less the unused part of the current fee.
 
 ## WhatsApp charges
@@ -4394,7 +4408,7 @@ Each call is one conversation. It appears under **Monitor** then **Conversations
 
 [Section titled “Choose a number”](#choose-a-number)
 
-A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Incoming calls on it have no network charge. Each number in the list says whether it **Can transfer calls** to a person or takes **Incoming calls only**.
+A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Incoming calls on it have no network charge. Each number in the list says whether it **Can transfer calls** to a person or takes **Incoming calls only**. Pakistani Caplo numbers are Lahore (+92 42) numbers by default; ask [Caplo support](/resources/support/) for a Karachi or Islamabad number.
 
 To keep numbers you already have, bring them from Twilio or Telnyx. Both carriers work the same way once connected. Pick the one where your numbers already are.
 
@@ -8390,7 +8404,7 @@ Times are shown in the workspace time zone.
 
 The **Action** list offers the most common actions. To find others, such as secret or SSO changes, leave **Action** at **All actions** and search the loaded entries.
 
-The console has no export of the audit log.
+The console has no export of the audit log. On Enterprise, ask [Caplo support](/resources/support/) for an export.
 
 ## Related
 
@@ -8533,6 +8547,12 @@ Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conve
 | **Test traces**               | The trace data of live tests and eval runs.                                                                                                                                                                                                  | 7 days                                            |
 | **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/).                                                                                                                                               | Kept for billing, separately from these settings  |
 | **Audit log**                 | Administrative and sensitive actions.                                                                                                                                                                                                        | Append-only: entries cannot be changed or deleted |
+
+## Where your data is hosted
+
+[Section titled “Where your data is hosted”](#where-your-data-is-hosted)
+
+Caplo runs on Microsoft Azure in the United States (East US). Caplo does not use your agents’ conversations or your business data to train AI models, and Caplo staff do not read those conversations. To answer, the AI and speech providers your agents use process the conversation content they are given; see [Providers](/providers/). A data processing agreement is available on request from [Caplo support](/resources/support/).
 
 ## Retention
 

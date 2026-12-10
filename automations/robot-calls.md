@@ -20,7 +20,7 @@ If they don’t pick up, Caplo calls again as you chose, only within the calling
 
 ## Before you start
 
-* **A number that can place calls.** A Twilio or Telnyx number you connected under **Integrations**, then **Communication channels**, or a Caplo number. The robot call’s **Calling times and limits** step lists your numbers and says why one cannot place calls yet; a Twilio number needs a termination domain and a Telnyx number an FQDN connection. See [Phone calls](/channels/phone/).
+* **A number that can place calls.** A Twilio or Telnyx number you connected under **Integrations**, then **Communication channels**, or a Caplo number that Caplo has allowed to place calls; ask [Caplo support](/resources/support/) to allow one. The robot call’s **Calling times and limits** step lists your numbers and says why one cannot place calls yet; a Twilio number needs a termination domain and a Telnyx number an FQDN connection. See [Phone calls](/channels/phone/).
 * **A role that can build robot calls.** Owner, Admin and Developer build and test them. Only an Owner or Admin can turn one on and change the workspace’s call limits. Other members of the console can see robot calls and their calls.
 * **People who agreed to be called.** Call only people who agreed to hear from you about the thing the event is about. You confirm it each time you turn a robot call on.
 

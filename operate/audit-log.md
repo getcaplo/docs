@@ -37,7 +37,7 @@ Times are shown in the workspace time zone.
 
 The **Action** list offers the most common actions. To find others, such as secret or SSO changes, leave **Action** at **All actions** and search the loaded entries.
 
-The console has no export of the audit log.
+The console has no export of the audit log. On Enterprise, ask [Caplo support](/resources/support/) for an export.
 
 ## Related
 
