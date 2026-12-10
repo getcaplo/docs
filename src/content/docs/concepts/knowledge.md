@@ -21,7 +21,7 @@ Owners, Admins and Builders manage files. They can read the text agents get from
 
 ## Knowledge is live
 
-Knowledge is not pinned to an agent release. A release records which knowledge bases the agent uses, with their names and descriptions, and every search reads the bases' live, published files. Uploading, replacing, unpublishing or deleting a file changes answers in every agent that uses the base, without publishing the agent again. A new name or description reaches the agent when it is published again. See [Agents and releases](/concepts/agents-and-releases/).
+Knowledge is not pinned to an agent release. A release records which knowledge bases the agent uses, and every search reads the bases' live, published files. Uploading, replacing, unpublishing or deleting a file changes answers in every agent that uses the base, without publishing the agent again. Renaming a base or changing its description reaches those agents the same way. See [Agents and releases](/concepts/agents-and-releases/).
 
 ## Audience
 

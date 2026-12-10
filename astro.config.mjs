@@ -74,7 +74,7 @@ export default defineConfig({
 						{ label: 'Build agents', paths: ['agents/**', 'concepts/**'], description: 'agent configuration, knowledge, sub-agents, evals and publishing' },
 						{ label: 'Tools', paths: ['tools/**', 'reference/caplo-yaml', 'reference/fixtures'], description: 'writing, testing and publishing tool packages and remote MCP servers' },
 						{ label: 'CLI', paths: ['cli/**', 'reference/cli/**'], description: 'installing and using the caplo CLI, with the full command reference' },
-						{ label: 'Channels', paths: ['channels/**'], description: 'the website widget, WhatsApp, Messenger, Instagram, phone channels and Chatwoot handoff' },
+						{ label: 'Channels', paths: ['channels/**'], description: 'the website widget, WhatsApp, Messenger, Instagram, phone and email channels and Chatwoot handoff' },
 						{ label: 'Automations', paths: ['automations/**'], description: 'robot calls that phone customers when your system sends an event' },
 						{ label: 'Customer identity', paths: ['identity/**', 'tools/customer-aware-tools'], description: 'verifying customers and letting tools act on their accounts' },
 						{ label: 'Workspace administration', paths: ['admin/**', 'operate/**', 'billing/**', 'usage/**', 'providers/**'], description: 'members, SSO, API keys, secrets, provider keys, plans and billing, usage, the inbox and data settings' },

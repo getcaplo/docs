@@ -15,9 +15,10 @@ A **channel** is how customers reach an agent. It connects one or more **entry p
 | **WhatsApp Business** | A WhatsApp Business phone number connected through Meta. | Text messages. |
 | **Facebook Messenger** | A Facebook Page connected through Meta. | Text messages. |
 | **Instagram** | An Instagram professional account connected through Meta. | Text messages. |
-| **Telephone** | A phone number from your Twilio or Telnyx account. | Voice calls. |
+| **Telephone** | A Caplo number bought in the console, or a phone number from your Twilio or Telnyx account. | Voice calls. |
+| **Outlook email**, **Gmail** | A Microsoft 365 or Google mailbox. | Email threads. |
 
-For a website, you only need a published widget design; see [Add an agent to your website](/get-started/add-to-your-website/). Messaging and phone channels first need the account connected under **Integrations** > **Communication channels**. See the [channels overview](/channels/).
+For a website, you only need a published widget design; see [Add an agent to your website](/get-started/add-to-your-website/). Messaging, email and carrier phone channels first need the account connected under **Integrations** > **Communication channels**; a Caplo number is bought while you create the channel. See the [channels overview](/channels/).
 
 ## A channel serves one release
 
