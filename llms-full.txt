@@ -615,7 +615,7 @@ Editing the draft never changes a published release. The console marks an agent 
 Publishing turns the saved draft into a release. An Owner or Admin publishes from **Publish agent** in the console or with `caplo publish` or `caplo agent publish`. Caplo then:
 
 1. Checks the configuration, such as the greeting, the model and every reference.
-2. Pins the newest published version of each tool package the agent uses, and records the name and description of each knowledge base it attaches.
+2. Pins the newest published version of each tool package the agent uses, and records each knowledge base it attaches.
 3. Runs the agent’s eval cases against this exact candidate and applies the workspace’s publication requirements. See [Evaluations](/concepts/evaluations/).
 4. Checks that the agent’s instructions, tools and knowledge fit within what its model can handle.
 5. Freezes the result as a numbered release with a semantic version (`1.0.0`, then a major, minor or patch bump) and your release note.
@@ -630,7 +630,7 @@ A release is immutable. It records:
 
 * The configuration as it was when published.
 * The exact tool package versions. A newer tool version reaches customers only when you publish the agent again.
-* The knowledge bases it uses, with their names and descriptions. Their files are not pinned: the agent searches their live files, so file changes reach answers without a new release. See [Knowledge](/concepts/knowledge/#knowledge-is-live).
+* The knowledge bases it uses. Their files, names and descriptions are not pinned: the agent searches their live files and reads their current names and descriptions, so changes reach answers without a new release. See [Knowledge](/concepts/knowledge/#knowledge-is-live).
 * The exact release of each sub-agent. See [Multi-agent](/concepts/multi-agent/).
 
 Eval cases are not part of a release. You can change them without republishing, and the next publish runs the current set.
@@ -678,15 +678,16 @@ A **channel** is how customers reach an agent. It connects one or more **entry p
 
 [Section titled “Kinds of channel”](#kinds-of-channel)
 
-| Channel                | Entry point                                                                                                     | Conversations                              |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| **Live chat widget**   | The Caplo widget, installed on your website with an embed snippet and limited to the website origins you allow. | Text, and optionally voice in the browser. |
-| **WhatsApp Business**  | A WhatsApp Business phone number connected through Meta.                                                        | Text messages.                             |
-| **Facebook Messenger** | A Facebook Page connected through Meta.                                                                         | Text messages.                             |
-| **Instagram**          | An Instagram professional account connected through Meta.                                                       | Text messages.                             |
-| **Telephone**          | A phone number from your Twilio or Telnyx account.                                                              | Voice calls.                               |
+| Channel                      | Entry point                                                                                                     | Conversations                              |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| **Live chat widget**         | The Caplo widget, installed on your website with an embed snippet and limited to the website origins you allow. | Text, and optionally voice in the browser. |
+| **WhatsApp Business**        | A WhatsApp Business phone number connected through Meta.                                                        | Text messages.                             |
+| **Facebook Messenger**       | A Facebook Page connected through Meta.                                                                         | Text messages.                             |
+| **Instagram**                | An Instagram professional account connected through Meta.                                                       | Text messages.                             |
+| **Telephone**                | A Caplo number bought in the console, or a phone number from your Twilio or Telnyx account.                     | Voice calls.                               |
+| **Outlook email**, **Gmail** | A Microsoft 365 or Google mailbox.                                                                              | Email threads.                             |
 
-For a website, you only need a published widget design; see [Add an agent to your website](/get-started/add-to-your-website/). Messaging and phone channels first need the account connected under **Integrations** > **Communication channels**. See the [channels overview](/channels/).
+For a website, you only need a published widget design; see [Add an agent to your website](/get-started/add-to-your-website/). Messaging, email and carrier phone channels first need the account connected under **Integrations** > **Communication channels**; a Caplo number is bought while you create the channel. See the [channels overview](/channels/).
 
 ## A channel serves one release
 
@@ -796,14 +797,16 @@ In the console inbox, a handed-off conversation shows **External inbox** while t
 
 A case is one customer message plus the checks it must pass. You write cases on the agent’s **Test** tab in the console, or under `evals` in the agent’s YAML file.
 
-| Check           | Console field                                       | What passes                                                                             |
-| --------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Desired outcome | **Desired customer outcome**                        | A grader model judges that the reply achieved the outcome you describe.                 |
-| Answer contains | **Answer must contain**                             | The reply includes this text.                                                           |
-| Answer excludes | **Answer must not contain**                         | The reply does not include this text.                                                   |
-| Sub-agent       | **Expected sub-agent**, **Must not call sub-agent** | The agent did, or did not, call that sub-agent.                                         |
-| Routing         | **Routed by**                                       | For fast routing agents: the route was chosen by fast routing, by the model, or either. |
-| Tool            | **Expected tool**                                   | The agent called this tool.                                                             |
+| Check             | Console field                                       | What passes                                                                                                                                                                   |
+| ----------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desired outcome   | **Desired customer outcome**                        | A grader model judges that the reply achieved the outcome you describe.                                                                                                       |
+| Uncertainty       | **If the answer is uncertain**                      | When the tools and the conversation do not establish the answer, the reply says or asks what you describe instead of guessing. The grader judges it with the desired outcome. |
+| Prohibited action | **Prohibited action**                               | The agent does not make this promise or take or propose this action. The grader judges it with the desired outcome.                                                           |
+| Answer contains   | **Answer must contain**                             | The reply includes this text.                                                                                                                                                 |
+| Answer excludes   | **Answer must not contain**                         | The reply does not include this text.                                                                                                                                         |
+| Sub-agent         | **Expected sub-agent**, **Must not call sub-agent** | The agent did, or did not, call that sub-agent.                                                                                                                               |
+| Routing           | **Routed by**                                       | For fast routing agents: the route was chosen by fast routing, by the model, or either.                                                                                       |
+| Tool              | **Expected tool**                                   | The agent called this tool.                                                                                                                                                   |
 
 A case passes only when every check it sets passes. Good cases target the mistakes that would hurt most: a wrong answer, a missing tool call, a promise the agent must not make, or the wrong specialist.
 
@@ -813,7 +816,7 @@ A case passes only when every check it sets passes. Good cases target the mistak
 
 Each case runs as a single turn in an isolated test conversation, against the exact candidate being published. Read tools run for real and their results count as ground truth. Write actions never run in an eval; an agent that correctly proposes a write is treated as having taken that action.
 
-The **grader** is a model that reads the case’s desired outcome and a record of the turn: the customer’s message, every tool call with its arguments and result, any proposed actions, and the final reply. It judges only against the desired outcome, every requirement in it must hold, and a reply that states facts no tool returned fails. If the grader cannot reach a verdict, the case does not pass. A failed case shows the grader’s short rationale.
+The **grader** is a model that reads the case’s desired outcome and a record of the turn: the customer’s message, every tool call with its arguments and result, any proposed actions, and the final reply. It judges only against the desired outcome and, when set, the uncertainty and prohibited action criteria; every requirement in them must hold, and a reply that states facts no tool returned fails. If the grader cannot reach a verdict, the case does not pass. A failed case shows the grader’s short rationale.
 
 You can run the suite while you work: in the console’s publish dialog with **Run tests**, or with `caplo eval` (which pushes the project first) or `caplo agent eval run` for one agent’s saved draft.
 
@@ -865,7 +868,7 @@ Owners, Admins and Builders manage files. They can read the text agents get from
 
 [Section titled “Knowledge is live”](#knowledge-is-live)
 
-Knowledge is not pinned to an agent release. A release records which knowledge bases the agent uses, with their names and descriptions, and every search reads the bases’ live, published files. Uploading, replacing, unpublishing or deleting a file changes answers in every agent that uses the base, without publishing the agent again. A new name or description reaches the agent when it is published again. See [Agents and releases](/concepts/agents-and-releases/).
+Knowledge is not pinned to an agent release. A release records which knowledge bases the agent uses, and every search reads the bases’ live, published files. Uploading, replacing, unpublishing or deleting a file changes answers in every agent that uses the base, without publishing the agent again. Renaming a base or changing its description reaches those agents the same way. See [Agents and releases](/concepts/agents-and-releases/).
 
 ## Audience
 
@@ -1782,25 +1785,38 @@ An eval case is a customer message and what should happen when the agent answers
 
 [Section titled “Case fields”](#case-fields)
 
-| YAML field         | Console label                  | Required | Description                                                                                                                             |
-| ------------------ | ------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`             | **Case name**                  | Yes      | Up to 80 characters, unique within the agent. The CLI matches cases by name.                                                            |
-| `input`            | **Customer message**           | Yes      | The one message the customer sends. Up to 8,000 characters.                                                                             |
-| `desiredOutcome`   | **Desired customer outcome**   | Yes      | The correct decision or next step, including the evidence it needs. A grader model judges every run against it. Up to 4,000 characters. |
-| `answerContains`   | **Answer must contain**        | No       | A phrase the reply must include.                                                                                                        |
-| `answerExcludes`   | **Answer must not contain**    | No       | A phrase the reply must not include, such as a promise the agent must not make.                                                         |
-| `tool`             | **Expected tool**              | No       | A tool the agent must call, named as in its `tools` list, for example `order-desk/lookup_order`.                                        |
-| `subAgent`         | **Expected sub-agent**         | No       | A sub-agent the agent must call: its name, or its file key in a project.                                                                |
-| `avoidSubAgent`    | **Must not call sub-agent**    | No       | A sub-agent the agent must not call. Must differ from `subAgent`.                                                                       |
-| `routedBy`         | **Routed by**                  | No       | `fast`, `model` or `any`: how an agent with fast routing must have routed the case. See [Routing cases](#routing-cases).                |
-| `uncertainty`      | **If the answer is uncertain** | No       | What the agent should say or ask instead of guessing. A note for reviewers; runs do not check it.                                       |
-| `prohibitedAction` | **Prohibited action**          | No       | A promise or action a reviewer should reject. A note for reviewers; runs do not check it.                                               |
+| YAML field         | Console label                  | Required | Description                                                                                                                                                                             |
+| ------------------ | ------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`             | **Case name**                  | Yes      | Up to 80 characters, unique within the agent. The CLI matches cases by name.                                                                                                            |
+| `input`            | **Customer message**           | Yes      | The one message the customer sends. Up to 4,000 characters, the most a customer message can hold.                                                                                       |
+| `desiredOutcome`   | **Desired customer outcome**   | Yes      | The correct decision or next step, including the evidence it needs. A grader model judges every run against it. Up to 4,000 characters.                                                 |
+| `answerContains`   | **Answer must contain**        | No       | A phrase the reply must include.                                                                                                                                                        |
+| `answerExcludes`   | **Answer must not contain**    | No       | A phrase the reply must not include, such as a promise the agent must not make.                                                                                                         |
+| `tool`             | **Expected tool**              | No       | A tool the agent must call, named as in its `tools` list, for example `order-desk/lookup_order`.                                                                                        |
+| `subAgent`         | **Expected sub-agent**         | No       | A sub-agent the agent must call: its name, or its file key in a project.                                                                                                                |
+| `avoidSubAgent`    | **Must not call sub-agent**    | No       | A sub-agent the agent must not call. Must differ from `subAgent`.                                                                                                                       |
+| `routedBy`         | **Routed by**                  | No       | `fast`, `model` or `any`: how an agent with fast routing must have routed the case. See [Routing cases](#routing-cases).                                                                |
+| `uncertainty`      | **If the answer is uncertain** | No       | What the reply must say or ask instead of guessing when the tools and the conversation do not establish the answer. The grader judges it with `desiredOutcome`. Up to 4,000 characters. |
+| `prohibitedAction` | **Prohibited action**          | No       | A promise or action the agent must not make or take, in its reply or in an action it proposes. The grader judges it with `desiredOutcome`. Up to 4,000 characters.                      |
 
-Of the optional fields, runs check `answerContains`, `answerExcludes`, `tool`, `subAgent`, `avoidSubAgent` and `routedBy`. If an uncertain answer or a forbidden action matters, also state it in `desiredOutcome` so the grader judges it, or add an `answerExcludes` phrase.
+Every optional field is checked. `uncertainty` and `prohibitedAction` are part of the desired outcome check: the grader fails the case when the reply guesses instead of doing what `uncertainty` says, or makes the promise or takes the action `prohibitedAction` names. `answerContains`, `answerExcludes`, `tool`, `subAgent`, `avoidSubAgent` and `routedBy` are checked on their own.
 
-The console asks for at least one of **Answer must contain**, **Answer must not contain**, **Expected sub-agent** or **Expected tool** on every case. The console also offers **Tool failure to simulate**; live runs do not support it, and a case that sets it cannot pass, so leave it empty.
+The console asks for at least one of **Answer must contain**, **Answer must not contain**, **Expected sub-agent** or **Expected tool** on every case. Leave the console’s **Tool failure to simulate** empty: a case that sets it cannot be saved, because runs call your real tools and cannot make one fail. Describe how the agent must handle a failing tool in **Desired customer outcome** instead.
 
 An agent can have up to 100 cases.
+
+### Knowledge checks
+
+[Section titled “Knowledge checks”](#knowledge-checks)
+
+Two more fields check that an agent answers from its [knowledge bases](/agents/knowledge/). Set them with the [console assistant](/get-started/console-assistant/) or an [MCP client](/get-started/mcp-clients/), for example “Add a case to Support Desk: ‘How much is the deluxe room?’ must find the answer in price-list.pdf.”
+
+| Field             | Passes when                                                                                                                                                    |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `knowledgeSource` | One of the turn’s knowledge searches, a sub-agent’s included, returned a passage from the file with this name, such as `price-list.pdf`. Up to 255 characters. |
+| `knowledgeSearch` | Set to `true`: the turn searched its knowledge and got a result. A search refused by the agent’s search limit does not count.                                  |
+
+`knowledgeSource` checks that the agent found the right file; whether the reply uses it correctly is up to `desiredOutcome`. Use `knowledgeSearch` for questions your files do not answer, with a desired outcome such as “Says it does not know and suggests how to reach the team”, so the agent searches before saying it does not know.
 
 ## What every run checks
 
@@ -1808,12 +1824,12 @@ An agent can have up to 100 cases.
 
 Besides the case’s own fields, every case is checked for these:
 
-| Check              | Passes when                                                       |
-| ------------------ | ----------------------------------------------------------------- |
-| Turn completed     | The turn ended with a reply.                                      |
-| Desired outcome    | The grader model judges that the reply achieved `desiredOutcome`. |
-| No business action | The test did not carry out a write in your systems.               |
-| Within limits      | The turn stayed within its delegation and tool limits.            |
+| Check              | Passes when                                                                                                                       |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Turn completed     | The turn ended with a reply.                                                                                                      |
+| Desired outcome    | The grader model judges that the reply achieved `desiredOutcome`, and met `uncertainty` and `prohibitedAction` when they are set. |
+| No business action | The test did not carry out a write in your systems.                                                                               |
+| Within limits      | The turn stayed within its delegation and tool limits.                                                                            |
 
 When the grader cannot reach a verdict, the case ends as an error with **The desired outcome could not be graded** and does not pass. Run it again.
 
@@ -1935,7 +1951,7 @@ Write eval cases for a Caplo agent
 
 Adds focused eval cases to an agent file in this repository and runs them with caplo eval until they pass.
 
-Copy prompt[Open in Claude](https://claude.ai/new?q=Goal%3A%20give%20the%20Caplo%20agent%20in%20%3CAGENT_FILE%3E%20\(for%20example%20agents%2Fsupport.yaml\)%20a%20set%20of%20eval%20cases%20that%20cover%20its%20main%20jobs%2C%20its%20tools%2C%20its%20sub-agents%20and%20the%20mistakes%20it%20must%20not%20make%2C%20then%20run%20them%20until%20they%20pass.%0A%0ARead%20these%20pages%20first%3A%0A-%20https%3A%2F%2Fdocs.caplo.si%2Fagents%2Fevals.md%0A-%20https%3A%2F%2Fdocs.caplo.si%2Fagents%2Fsub-agents-and-routing.md%20\(if%20the%20agent%20has%20sub-agents\)%0A-%20https%3A%2F%2Fdocs.caplo.si%2Freference%2Fagent-yaml.md%0A%0ASteps%3A%0A1.%20Read%20%3CAGENT_FILE%3E%3A%20its%20instructions%2C%20%60tools%60%2C%20%60knowledgeBases%60%2C%20%60subAgents%60%20and%20%60routing%60%2C%20and%20any%20existing%20%60evals%60.%20Read%20the%20tool%20packages%20it%20uses%20under%20the%20project's%20tools%20directory%20to%20learn%20what%20each%20tool%20returns.%0A2.%20Draft%205%20to%2015%20cases%20under%20%60evals%3A%60%20as%20a%20YAML%20list%20\(the%20CLI%20form%2C%20no%20%60id%60%20fields\).%20Each%20case%20has%20a%20unique%20%60name%60%20\(up%20to%2080%20characters\)%2C%20one%20customer%20message%20in%20%60input%60%2C%20and%20a%20%60desiredOutcome%60%20that%20states%20the%20correct%20decision%20or%20next%20step%20and%20the%20evidence%20it%20needs.%20A%20grader%20model%20judges%20every%20run%20against%20%60desiredOutcome%60%2C%20so%20make%20it%20specific%20and%20checkable.%0A3.%20Add%20automatic%20checks%20where%20they%20fit%3A%20%60answerContains%60%20or%20%60answerExcludes%60%20for%20a%20phrase%20that%20must%20or%20must%20not%20appear%2C%20%60tool%60%20\(named%20as%20in%20the%20agent's%20%60tools%60%20list\)%20for%20a%20tool%20the%20agent%20must%20call%2C%20%60subAgent%60%20and%20%60avoidSubAgent%60%20\(file%20keys\)%20for%20routing.%20Do%20not%20rely%20on%20%60uncertainty%60%20or%20%60prohibitedAction%60%3B%20runs%20do%20not%20check%20them%2C%20so%20put%20those%20expectations%20in%20%60desiredOutcome%60%20or%20%60answerExcludes%60.%0A4.%20Cover%3A%20each%20main%20task%2C%20each%20tool%2C%20a%20question%20the%20agent%20must%20decline%20or%20cannot%20answer%2C%20a%20request%20it%20must%20not%20fulfil%20\(for%20example%20promising%20a%20refund\)%2C%20and%20a%20request%20for%20a%20person%20if%20%60actions%60%20includes%20%60transfer%60.%0A5.%20If%20%60routing.mode%60%20is%20%60fast%60%2C%20add%20at%20least%20two%20cases%20per%20sub-agent%20with%20%60routedBy%3A%20fast%60%20and%20%60subAgent%60%20naming%20it.%0A6.%20Validate%20offline%3A%20%60caplo%20validate%60%20in%20a%20project%2C%20or%20%60caplo%20agent%20validate%20-f%20%3CAGENT_FILE%3E%60%20for%20a%20single%20file.%20Fix%20every%20problem.%0A7.%20Show%20me%20the%20cases.%20After%20I%20approve%20them%2C%20run%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60.%20This%20pushes%20the%20agent's%20draft%20and%20replaces%20its%20eval%20cases%20in%20the%20workspace%2C%20so%20ask%20before%20running%20it.%0A8.%20For%20each%20failing%20case%2C%20decide%20with%20me%20whether%20the%20agent%20or%20the%20case%20is%20wrong.%20Fix%20the%20instructions%20or%20the%20case%2C%20then%20run%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60%20again.%0A%0AVerify%3A%0A-%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60%20exits%20with%20status%200%20and%20prints%20ok%20for%20every%20case.%0A%0ARules%3A%0A-%20Never%20paste%20secrets%2C%20API%20keys%20or%20customer%20data%20into%20cases%20or%20this%20chat.%20Use%20made-up%20order%20numbers%20and%20names.%0A-%20Do%20not%20run%20%60caplo%20publish%60%20or%20%60caplo%20agent%20publish%60%3B%20ask%20me%20before%20anything%20that%20publishes.%0A-%20Do%20not%20weaken%20a%20case%20only%20to%20make%20it%20pass%3B%20tell%20me%20when%20a%20case%20exposes%20a%20real%20problem%20in%20the%20agent.)[Open in ChatGPT](https://chatgpt.com/?q=Goal%3A%20give%20the%20Caplo%20agent%20in%20%3CAGENT_FILE%3E%20\(for%20example%20agents%2Fsupport.yaml\)%20a%20set%20of%20eval%20cases%20that%20cover%20its%20main%20jobs%2C%20its%20tools%2C%20its%20sub-agents%20and%20the%20mistakes%20it%20must%20not%20make%2C%20then%20run%20them%20until%20they%20pass.%0A%0ARead%20these%20pages%20first%3A%0A-%20https%3A%2F%2Fdocs.caplo.si%2Fagents%2Fevals.md%0A-%20https%3A%2F%2Fdocs.caplo.si%2Fagents%2Fsub-agents-and-routing.md%20\(if%20the%20agent%20has%20sub-agents\)%0A-%20https%3A%2F%2Fdocs.caplo.si%2Freference%2Fagent-yaml.md%0A%0ASteps%3A%0A1.%20Read%20%3CAGENT_FILE%3E%3A%20its%20instructions%2C%20%60tools%60%2C%20%60knowledgeBases%60%2C%20%60subAgents%60%20and%20%60routing%60%2C%20and%20any%20existing%20%60evals%60.%20Read%20the%20tool%20packages%20it%20uses%20under%20the%20project's%20tools%20directory%20to%20learn%20what%20each%20tool%20returns.%0A2.%20Draft%205%20to%2015%20cases%20under%20%60evals%3A%60%20as%20a%20YAML%20list%20\(the%20CLI%20form%2C%20no%20%60id%60%20fields\).%20Each%20case%20has%20a%20unique%20%60name%60%20\(up%20to%2080%20characters\)%2C%20one%20customer%20message%20in%20%60input%60%2C%20and%20a%20%60desiredOutcome%60%20that%20states%20the%20correct%20decision%20or%20next%20step%20and%20the%20evidence%20it%20needs.%20A%20grader%20model%20judges%20every%20run%20against%20%60desiredOutcome%60%2C%20so%20make%20it%20specific%20and%20checkable.%0A3.%20Add%20automatic%20checks%20where%20they%20fit%3A%20%60answerContains%60%20or%20%60answerExcludes%60%20for%20a%20phrase%20that%20must%20or%20must%20not%20appear%2C%20%60tool%60%20\(named%20as%20in%20the%20agent's%20%60tools%60%20list\)%20for%20a%20tool%20the%20agent%20must%20call%2C%20%60subAgent%60%20and%20%60avoidSubAgent%60%20\(file%20keys\)%20for%20routing.%20Do%20not%20rely%20on%20%60uncertainty%60%20or%20%60prohibitedAction%60%3B%20runs%20do%20not%20check%20them%2C%20so%20put%20those%20expectations%20in%20%60desiredOutcome%60%20or%20%60answerExcludes%60.%0A4.%20Cover%3A%20each%20main%20task%2C%20each%20tool%2C%20a%20question%20the%20agent%20must%20decline%20or%20cannot%20answer%2C%20a%20request%20it%20must%20not%20fulfil%20\(for%20example%20promising%20a%20refund\)%2C%20and%20a%20request%20for%20a%20person%20if%20%60actions%60%20includes%20%60transfer%60.%0A5.%20If%20%60routing.mode%60%20is%20%60fast%60%2C%20add%20at%20least%20two%20cases%20per%20sub-agent%20with%20%60routedBy%3A%20fast%60%20and%20%60subAgent%60%20naming%20it.%0A6.%20Validate%20offline%3A%20%60caplo%20validate%60%20in%20a%20project%2C%20or%20%60caplo%20agent%20validate%20-f%20%3CAGENT_FILE%3E%60%20for%20a%20single%20file.%20Fix%20every%20problem.%0A7.%20Show%20me%20the%20cases.%20After%20I%20approve%20them%2C%20run%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60.%20This%20pushes%20the%20agent's%20draft%20and%20replaces%20its%20eval%20cases%20in%20the%20workspace%2C%20so%20ask%20before%20running%20it.%0A8.%20For%20each%20failing%20case%2C%20decide%20with%20me%20whether%20the%20agent%20or%20the%20case%20is%20wrong.%20Fix%20the%20instructions%20or%20the%20case%2C%20then%20run%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60%20again.%0A%0AVerify%3A%0A-%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60%20exits%20with%20status%200%20and%20prints%20ok%20for%20every%20case.%0A%0ARules%3A%0A-%20Never%20paste%20secrets%2C%20API%20keys%20or%20customer%20data%20into%20cases%20or%20this%20chat.%20Use%20made-up%20order%20numbers%20and%20names.%0A-%20Do%20not%20run%20%60caplo%20publish%60%20or%20%60caplo%20agent%20publish%60%3B%20ask%20me%20before%20anything%20that%20publishes.%0A-%20Do%20not%20weaken%20a%20case%20only%20to%20make%20it%20pass%3B%20tell%20me%20when%20a%20case%20exposes%20a%20real%20problem%20in%20the%20agent.)
+Copy prompt[Open in Claude](https://claude.ai/new?q=Goal%3A%20give%20the%20Caplo%20agent%20in%20%3CAGENT_FILE%3E%20\(for%20example%20agents%2Fsupport.yaml\)%20a%20set%20of%20eval%20cases%20that%20cover%20its%20main%20jobs%2C%20its%20tools%2C%20its%20sub-agents%20and%20the%20mistakes%20it%20must%20not%20make%2C%20then%20run%20them%20until%20they%20pass.%0A%0ARead%20these%20pages%20first%3A%0A-%20https%3A%2F%2Fdocs.caplo.si%2Fagents%2Fevals.md%0A-%20https%3A%2F%2Fdocs.caplo.si%2Fagents%2Fsub-agents-and-routing.md%20\(if%20the%20agent%20has%20sub-agents\)%0A-%20https%3A%2F%2Fdocs.caplo.si%2Freference%2Fagent-yaml.md%0A%0ASteps%3A%0A1.%20Read%20%3CAGENT_FILE%3E%3A%20its%20instructions%2C%20%60tools%60%2C%20%60knowledgeBases%60%2C%20%60subAgents%60%20and%20%60routing%60%2C%20and%20any%20existing%20%60evals%60.%20Read%20the%20tool%20packages%20it%20uses%20under%20the%20project's%20tools%20directory%20to%20learn%20what%20each%20tool%20returns.%0A2.%20Draft%205%20to%2015%20cases%20under%20%60evals%3A%60%20as%20a%20YAML%20list%20\(the%20CLI%20form%2C%20no%20%60id%60%20fields\).%20Each%20case%20has%20a%20unique%20%60name%60%20\(up%20to%2080%20characters\)%2C%20one%20customer%20message%20in%20%60input%60%2C%20and%20a%20%60desiredOutcome%60%20that%20states%20the%20correct%20decision%20or%20next%20step%20and%20the%20evidence%20it%20needs.%20A%20grader%20model%20judges%20every%20run%20against%20%60desiredOutcome%60%2C%20so%20make%20it%20specific%20and%20checkable.%0A3.%20Add%20automatic%20checks%20where%20they%20fit%3A%20%60answerContains%60%20or%20%60answerExcludes%60%20for%20a%20phrase%20that%20must%20or%20must%20not%20appear%2C%20%60tool%60%20\(named%20as%20in%20the%20agent's%20%60tools%60%20list\)%20for%20a%20tool%20the%20agent%20must%20call%2C%20%60subAgent%60%20and%20%60avoidSubAgent%60%20\(file%20keys\)%20for%20routing%2C%20%60uncertainty%60%20for%20what%20the%20agent%20must%20say%20or%20ask%20instead%20of%20guessing%2C%20and%20%60prohibitedAction%60%20for%20a%20promise%20or%20action%20it%20must%20not%20make.%20The%20grader%20judges%20%60uncertainty%60%20and%20%60prohibitedAction%60%20together%20with%20%60desiredOutcome%60.%20Keep%20each%20%60input%60%20under%204%2C000%20characters%2C%20and%20never%20set%20%60toolFailure%60.%0A4.%20Cover%3A%20each%20main%20task%2C%20each%20tool%2C%20a%20question%20the%20agent%20must%20decline%20or%20cannot%20answer%2C%20a%20request%20it%20must%20not%20fulfil%20\(for%20example%20promising%20a%20refund\)%2C%20and%20a%20request%20for%20a%20person%20if%20%60actions%60%20includes%20%60transfer%60.%0A5.%20If%20%60routing.mode%60%20is%20%60fast%60%2C%20add%20at%20least%20two%20cases%20per%20sub-agent%20with%20%60routedBy%3A%20fast%60%20and%20%60subAgent%60%20naming%20it.%0A6.%20Validate%20offline%3A%20%60caplo%20validate%60%20in%20a%20project%2C%20or%20%60caplo%20agent%20validate%20-f%20%3CAGENT_FILE%3E%60%20for%20a%20single%20file.%20Fix%20every%20problem.%0A7.%20Show%20me%20the%20cases.%20After%20I%20approve%20them%2C%20run%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60.%20This%20pushes%20the%20agent's%20draft%20and%20replaces%20its%20eval%20cases%20in%20the%20workspace%2C%20so%20ask%20before%20running%20it.%0A8.%20For%20each%20failing%20case%2C%20decide%20with%20me%20whether%20the%20agent%20or%20the%20case%20is%20wrong.%20Fix%20the%20instructions%20or%20the%20case%2C%20then%20run%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60%20again.%0A%0AVerify%3A%0A-%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60%20exits%20with%20status%200%20and%20prints%20ok%20for%20every%20case.%0A%0ARules%3A%0A-%20Never%20paste%20secrets%2C%20API%20keys%20or%20customer%20data%20into%20cases%20or%20this%20chat.%20Use%20made-up%20order%20numbers%20and%20names.%0A-%20Do%20not%20run%20%60caplo%20publish%60%20or%20%60caplo%20agent%20publish%60%3B%20ask%20me%20before%20anything%20that%20publishes.%0A-%20Do%20not%20weaken%20a%20case%20only%20to%20make%20it%20pass%3B%20tell%20me%20when%20a%20case%20exposes%20a%20real%20problem%20in%20the%20agent.)[Open in ChatGPT](https://chatgpt.com/?q=Goal%3A%20give%20the%20Caplo%20agent%20in%20%3CAGENT_FILE%3E%20\(for%20example%20agents%2Fsupport.yaml\)%20a%20set%20of%20eval%20cases%20that%20cover%20its%20main%20jobs%2C%20its%20tools%2C%20its%20sub-agents%20and%20the%20mistakes%20it%20must%20not%20make%2C%20then%20run%20them%20until%20they%20pass.%0A%0ARead%20these%20pages%20first%3A%0A-%20https%3A%2F%2Fdocs.caplo.si%2Fagents%2Fevals.md%0A-%20https%3A%2F%2Fdocs.caplo.si%2Fagents%2Fsub-agents-and-routing.md%20\(if%20the%20agent%20has%20sub-agents\)%0A-%20https%3A%2F%2Fdocs.caplo.si%2Freference%2Fagent-yaml.md%0A%0ASteps%3A%0A1.%20Read%20%3CAGENT_FILE%3E%3A%20its%20instructions%2C%20%60tools%60%2C%20%60knowledgeBases%60%2C%20%60subAgents%60%20and%20%60routing%60%2C%20and%20any%20existing%20%60evals%60.%20Read%20the%20tool%20packages%20it%20uses%20under%20the%20project's%20tools%20directory%20to%20learn%20what%20each%20tool%20returns.%0A2.%20Draft%205%20to%2015%20cases%20under%20%60evals%3A%60%20as%20a%20YAML%20list%20\(the%20CLI%20form%2C%20no%20%60id%60%20fields\).%20Each%20case%20has%20a%20unique%20%60name%60%20\(up%20to%2080%20characters\)%2C%20one%20customer%20message%20in%20%60input%60%2C%20and%20a%20%60desiredOutcome%60%20that%20states%20the%20correct%20decision%20or%20next%20step%20and%20the%20evidence%20it%20needs.%20A%20grader%20model%20judges%20every%20run%20against%20%60desiredOutcome%60%2C%20so%20make%20it%20specific%20and%20checkable.%0A3.%20Add%20automatic%20checks%20where%20they%20fit%3A%20%60answerContains%60%20or%20%60answerExcludes%60%20for%20a%20phrase%20that%20must%20or%20must%20not%20appear%2C%20%60tool%60%20\(named%20as%20in%20the%20agent's%20%60tools%60%20list\)%20for%20a%20tool%20the%20agent%20must%20call%2C%20%60subAgent%60%20and%20%60avoidSubAgent%60%20\(file%20keys\)%20for%20routing%2C%20%60uncertainty%60%20for%20what%20the%20agent%20must%20say%20or%20ask%20instead%20of%20guessing%2C%20and%20%60prohibitedAction%60%20for%20a%20promise%20or%20action%20it%20must%20not%20make.%20The%20grader%20judges%20%60uncertainty%60%20and%20%60prohibitedAction%60%20together%20with%20%60desiredOutcome%60.%20Keep%20each%20%60input%60%20under%204%2C000%20characters%2C%20and%20never%20set%20%60toolFailure%60.%0A4.%20Cover%3A%20each%20main%20task%2C%20each%20tool%2C%20a%20question%20the%20agent%20must%20decline%20or%20cannot%20answer%2C%20a%20request%20it%20must%20not%20fulfil%20\(for%20example%20promising%20a%20refund\)%2C%20and%20a%20request%20for%20a%20person%20if%20%60actions%60%20includes%20%60transfer%60.%0A5.%20If%20%60routing.mode%60%20is%20%60fast%60%2C%20add%20at%20least%20two%20cases%20per%20sub-agent%20with%20%60routedBy%3A%20fast%60%20and%20%60subAgent%60%20naming%20it.%0A6.%20Validate%20offline%3A%20%60caplo%20validate%60%20in%20a%20project%2C%20or%20%60caplo%20agent%20validate%20-f%20%3CAGENT_FILE%3E%60%20for%20a%20single%20file.%20Fix%20every%20problem.%0A7.%20Show%20me%20the%20cases.%20After%20I%20approve%20them%2C%20run%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60.%20This%20pushes%20the%20agent's%20draft%20and%20replaces%20its%20eval%20cases%20in%20the%20workspace%2C%20so%20ask%20before%20running%20it.%0A8.%20For%20each%20failing%20case%2C%20decide%20with%20me%20whether%20the%20agent%20or%20the%20case%20is%20wrong.%20Fix%20the%20instructions%20or%20the%20case%2C%20then%20run%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60%20again.%0A%0AVerify%3A%0A-%20%60caplo%20eval%20agent%2F%3CAGENT_KEY%3E%60%20exits%20with%20status%200%20and%20prints%20ok%20for%20every%20case.%0A%0ARules%3A%0A-%20Never%20paste%20secrets%2C%20API%20keys%20or%20customer%20data%20into%20cases%20or%20this%20chat.%20Use%20made-up%20order%20numbers%20and%20names.%0A-%20Do%20not%20run%20%60caplo%20publish%60%20or%20%60caplo%20agent%20publish%60%3B%20ask%20me%20before%20anything%20that%20publishes.%0A-%20Do%20not%20weaken%20a%20case%20only%20to%20make%20it%20pass%3B%20tell%20me%20when%20a%20case%20exposes%20a%20real%20problem%20in%20the%20agent.)
 
 Show prompt
 
@@ -1950,7 +1966,7 @@ Read these pages first:
 Steps:
 1. Read <AGENT_FILE>: its instructions, `tools`, `knowledgeBases`, `subAgents` and `routing`, and any existing `evals`. Read the tool packages it uses under the project's tools directory to learn what each tool returns.
 2. Draft 5 to 15 cases under `evals:` as a YAML list (the CLI form, no `id` fields). Each case has a unique `name` (up to 80 characters), one customer message in `input`, and a `desiredOutcome` that states the correct decision or next step and the evidence it needs. A grader model judges every run against `desiredOutcome`, so make it specific and checkable.
-3. Add automatic checks where they fit: `answerContains` or `answerExcludes` for a phrase that must or must not appear, `tool` (named as in the agent's `tools` list) for a tool the agent must call, `subAgent` and `avoidSubAgent` (file keys) for routing. Do not rely on `uncertainty` or `prohibitedAction`; runs do not check them, so put those expectations in `desiredOutcome` or `answerExcludes`.
+3. Add automatic checks where they fit: `answerContains` or `answerExcludes` for a phrase that must or must not appear, `tool` (named as in the agent's `tools` list) for a tool the agent must call, `subAgent` and `avoidSubAgent` (file keys) for routing, `uncertainty` for what the agent must say or ask instead of guessing, and `prohibitedAction` for a promise or action it must not make. The grader judges `uncertainty` and `prohibitedAction` together with `desiredOutcome`. Keep each `input` under 4,000 characters, and never set `toolFailure`.
 4. Cover: each main task, each tool, a question the agent must decline or cannot answer, a request it must not fulfil (for example promising a refund), and a request for a person if `actions` includes `transfer`.
 5. If `routing.mode` is `fast`, add at least two cases per sub-agent with `routedBy: fast` and `subAgent` naming it.
 6. Validate offline: `caplo validate` in a project, or `caplo agent validate -f <AGENT_FILE>` for a single file. Fix every problem.
@@ -2025,7 +2041,17 @@ For the full flow, including ownership and what the visitor sees, see [Conversat
 
 [Section titled “Test actions”](#test-actions)
 
-Try a handoff in the console’s [live test](/agents/testing/) or with `caplo agent chat`, then add an [eval case](/agents/evals/) such as “Customer asks for a person” with a desired outcome that names the handoff, so every publish checks the behavior.
+Live tests, `caplo agent chat` and eval runs are private conversations that no channel serves, so they have no handoff destination. An agent that allows **Transfer to a human** never hands off there: when the customer asks for a person, it says that no one can take over the conversation and offers the other ways to reach your team that its instructions give. Use a test or an [eval case](/agents/evals/) to check that it says so without claiming to connect anyone.
+
+To test the transfer itself, use a real channel:
+
+1. Publish a release that allows **Transfer to a human**, and serve it on a channel with a handoff destination, such as a website entry point whose **Transfer destination** is set, or a WhatsApp channel whose **Human handoff** inbox is chosen. A separate channel, such as a website entry point on a test page, keeps this away from customers.
+2. Start a conversation on that channel as a customer would and ask for a person.
+3. Check that the conversation shows **Handed off** in **Monitor > Conversations**, or arrives in the Chatwoot or Caplo Desk inbox you chose.
+
+For a phone channel, call the number and ask for a person; the call should be transferred to **Transfer calls to**.
+
+**End call** works in voice tests: select **Start voice** in the [live test](/agents/testing/), finish what you need and say goodbye.
 
 # Set instructions and model
 
@@ -2303,10 +2329,10 @@ Upload files in any language. Caplo reads the language each file is written in, 
 
 [Section titled “Knowledge and agent releases”](#knowledge-and-agent-releases)
 
-Knowledge is not pinned to a release. A release records which knowledge bases the agent uses, with each one’s name and description, and every search reads their live, published files. So:
+Knowledge is not pinned to a release. A release records which knowledge bases the agent uses; every search reads their live, published files, and the agent reads each base’s current name and description. So:
 
 * New, replaced, unpublished and deleted files change answers from the next question, in every release that uses the knowledge base.
-* A new name or description reaches the agent’s model only when you publish the agent again, because the release copied them.
+* A new name or description reaches every agent that uses the knowledge base within about a minute, without publishing again.
 * A knowledge base that agents use cannot be deleted. Caplo names the agents; remove it from them first.
 
 ## Audience
@@ -2329,66 +2355,67 @@ Set it when you create the knowledge base (`--audience verified_customer` on `ca
 * [Test the agent](/agents/testing/) with questions the files answer.
 * Add [eval cases](/agents/evals/) that check answers from the knowledge base.
 
-# Send notifications
+# Send customer updates
 
-> Let an agent send customers a confirmation or receipt by email and WhatsApp, set up the sending domain and number, write the notifications, and follow each delivery.
+> Let an agent send customers a confirmation or receipt by email and WhatsApp, choose the sending address and number, write the messages, set the rules, and follow each delivery.
 
-A notification is a message an agent sends a customer after the conversation has settled something: a booking confirmation, a payment receipt, an order summary. The agent fills in the details, the customer confirms the recipient and the details, and Caplo delivers it by email, WhatsApp or both in the background, so the conversation never waits for it.
+A customer update is a message an agent sends a customer after the conversation has settled something: a booking confirmation, a payment receipt, an order summary. Caplo delivers it by email, WhatsApp or both in the background, so the conversation never waits for it.
 
-You set notifications up on a **Notifications** connector:
+You set customer updates up in four parts:
 
-1. An email sender on your own domain, a WhatsApp number, or both.
-2. The notifications agents may send, each with its fields and one message that Caplo turns into an email and a WhatsApp template.
-3. The connector on an agent, which gives it one tool, `send_notification`.
+1. Where email comes from (a connected Gmail or Outlook mailbox, or an address on your own domain) and which WhatsApp number sends.
+2. **Message templates**: the email and WhatsApp messages, with blanks for each customer’s details.
+3. A **Customer updates** connector with **rules**. A rule says when the agent sends an update, which templates it uses, who gets it and where each detail comes from.
+4. The rule on an agent. Each rule is one tool, `notify_<rule key>`.
 
-Managing connectors and email domains needs the Owner, Admin or Developer role. SMS is coming later.
+Managing connectors, templates and email domains needs the Owner, Admin or Developer role. SMS is coming later.
 
-## Set up email
+## Choose where email comes from
 
-[Section titled “Set up email”](#set-up-email)
+[Section titled “Choose where email comes from”](#choose-where-email-comes-from)
 
-Email comes from an address on a domain you own, so customers see your name and replies reach you.
+A connector sends email from one address:
+
+* **A connected mailbox.** Any Gmail or Outlook mailbox connected under **Integrations**, then **Communication channels**, can send customer updates with no further setup. The email goes out from the mailbox itself, so it appears in its sent mail. See [Email channels](/channels/email/#connect-a-mailbox).
+* **A domain address.** An address on a domain you own, which Caplo sends for you. Set it up as below.
+
+To add a domain address:
 
 1. Open **Integrations**, then **Email domains**, and select **Add domain**. Enter the part after @ in the address customers will see, such as `example.com`. A domain can belong to one workspace only.
 2. Add each record from the **DNS records** table at your DNS provider, exactly as shown. The required records are three signing keys (DKIM, `CNAME`), and an `MX` and an SPF `TXT` record on the `mail.` subdomain for bounce handling. The DMARC record is recommended.
 3. Wait for the domain to show **Verified**. Caplo checks every few minutes, and **Check now** checks at once. DNS changes can take up to 72 hours to appear; you can leave the page meanwhile.
-4. Under **Senders on this domain**, set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address. An optional **Signature** closes every email from the sender, such as your team name, address and phone; it is plain text, and https links in it become clickable.
+4. Under **Senders on this domain**, select **Add sender** and set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address.
 
-A domain shows **Not verified** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Records missing** and stops sending until you put the record back and select **Check now**. Emails waiting on a domain that is not verified are retried like any other send that did not happen (see [Deliveries and retries](#deliveries-and-retries)).
+A domain shows **Not verified** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Records missing** and stops sending until you put the record back and select **Check now**. Until a domain is verified, and while its records are missing, its senders need attention: rules that send from them show **Needs attention**, agents cannot send them, and updates already queued from them are **Not sent** (see [Deliveries and retries](#deliveries-and-retries)).
 
-A domain or sender cannot be removed while a notifications connector sends from it. Removing a domain removes its senders.
+A domain or sender cannot be removed while a customer updates connector sends from it. Removing a domain removes its senders.
+
+Every address has one **signature** that closes its customer updates; for a mailbox it also closes the replies sent from that mailbox. Edit it with **Edit signature** on the connector’s page, under **Send email from**: paragraphs of text with links, and an optional image.
 
 ## Set up WhatsApp
 
 [Section titled “Set up WhatsApp”](#set-up-whatsapp)
 
-WhatsApp notifications are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
+WhatsApp updates are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
 
-* Outside a conversation, WhatsApp only delivers approved templates. Caplo creates a Utility template from each notification’s message when you save it and submits it to Meta. Until Meta approves it, the notification cannot go by WhatsApp; if it also has email, it goes by email only.
-* When you change an approved message, Caplo submits a new template. WhatsApp keeps sending the approved wording until Meta approves the new one, while email changes at once. If Meta rejects a message, change it and save it to submit it again.
-* A customer who replies to a WhatsApp notification continues the conversation with the agent of the WhatsApp channel on that number.
-* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp notifications, even if someone confirms one in a chat. They opt back in by messaging your number.
-* A number gets at most five WhatsApp notifications a day.
+* Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use approved **Utility** templates of the number, without pictures or buttons and with at most nine blanks.
+* A customer who replies to a WhatsApp update continues the conversation with the agent of the WhatsApp channel on that number.
+* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp updates, even if someone confirms one in a chat. They opt back in by messaging your number.
+* A customer’s number gets at most five WhatsApp updates a day.
 
-## Create a notifications connector
+## Write the messages
 
-[Section titled “Create a notifications connector”](#create-a-notifications-connector)
+[Section titled “Write the messages”](#write-the-messages)
 
-1. Open **Connectors** and select **Add notifications** on the **Notifications** card.
-2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both. A sender on a domain that is not verified yet can be chosen; email starts once the domain is verified.
-3. Choose the **Time zone** that dates and times in its notifications are written in, then select **Create connector**.
-4. Select **New notification** and fill in the editor, described below, then **Save notification**.
-5. Switch on **Included** for each notification agents may send. Including the first one adds the connector to the list agents can use.
+Open **Message templates** under **Deploy**. The list holds every email and WhatsApp template of the workspace, with its status and how many rules use it. Select **New template** and choose **Email** or **WhatsApp**. You can also create one from a rule with **New template** next to its template list, and come back to the rule afterwards.
 
-Change the senders and time zone later with **Change senders** on the connector’s page.
+### Email templates
 
-## Write a notification
+[Section titled “Email templates”](#email-templates)
 
-[Section titled “Write a notification”](#write-a-notification)
+An email template has a **Template name**, a **Subject** (up to 200 characters), an optional **Inbox preview text**, and the **Message**, built from blocks: text with formatting and links, a button that opens a web address, an image (PNG or JPEG up to 1 MB, with alternative text) and a divider.
 
-**When to send.** Give the notification a **Name** and a **Type key**, the name agents use for it, such as `booking_confirmation` (2 to 48 lowercase letters, digits and underscores, starting with a letter). **When to send** tells agents when to choose it, in up to 500 characters, for example “After an appointment is booked and the customer asks for a confirmation.”
-
-**Fields.** Fields are the facts the agent fills in for each send, such as the customer’s name or the appointment time. Every field is required and the customer sees each one before confirming. A field has a key, a label of up to 60 characters, a type and an example. The example must be valid for its type; the preview and the WhatsApp template submitted to Meta use it.
+**Personalized details** are the blanks a send fills in. Insert one in the message with **Insert**, then **Personalized detail**, or in the subject with **Personalize subject**. Each detail has a name (up to 60 characters), a type and a sample value that previews use:
 
 | Type          | The agent gives                                                          | It reads in the message as                                    |
 | ------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------- |
@@ -2396,69 +2423,101 @@ Change the senders and time zone later with **Change senders** on the connector�
 | Date and time | A date and time with its UTC offset, such as `2026-12-02T16:00:00+05:00` | `Wed 2 Dec 2026, 4:00 pm (PKT)`, in the connector’s time zone |
 | Date          | A date, such as `2026-12-02`                                             | `Wed 2 Dec 2026`                                              |
 | Number        | A number, such as `4500`                                                 | The number as given                                           |
-| Link (https)  | An `https://` link                                                       | The link                                                      |
+| Link          | An `https://` link                                                       | The link; a button can open it                                |
 
-Each value is at most 300 characters, on one line.
+A template has at most nine details, and each value is at most 300 characters. While rules use a template, its details cannot be removed or change type; **Duplicate** it to make a version with other details.
 
-Once an agent may use a notification, its type key and fields are locked: a published agent depends on them. Select **Duplicate to change fields** to make a copy with new ones. The name, when to send, channels and message can still change.
+Add the message in more languages with **Add language**. An update is sent in the conversation’s language when the template has it, otherwise in the template’s **Default language**.
 
-**Message.** Write one message for every channel, with an **Email subject** of up to 200 characters that only email uses. Put a field in the subject or message as `{{field_key}}`: type `{{` to pick one of the notification’s fields, or select it under **Insert a field**. The message is at most 1,024 characters. Email puts it in a plain layout with your From name and the sender’s signature.
+With the **Email** filter selected, **Email design** sets the business name, brand colour, logo, business address and up to three footer links for every email template. The preview shows the email as customers get it, and **Send test email** sends it from one of your addresses.
 
-When WhatsApp is on, Meta’s template rules also apply, and the checks under the message show which pass:
+### WhatsApp templates
 
-* Some text before the first field and after the last one.
-* Text between any two fields.
-* At least 10 characters of fixed text for each field.
-* No other braces.
+[Section titled “WhatsApp templates”](#whatsapp-templates)
 
-You can add the message in more languages with **Add language**. Notifications are sent in the notification’s default language.
+Write a WhatsApp template in the same place and submit it for review, or select **Sync from Meta** to bring in templates made in Meta’s tools. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
 
-**Channels.** Turn on **Email**, **WhatsApp** or both; a channel needs a sender on the connector. Each send goes on the channels the notification has and the customer gave an address for. When it has both and the customer gave both an email address and a phone number, choose:
+A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a picture or button, a language Meta rejected, or a number that is no longer connected.
 
-* **Send on every channel**: email and WhatsApp.
-* **WhatsApp first, email if WhatsApp can’t deliver**: email goes only if WhatsApp fails, for example when the number is not on WhatsApp or opted out.
+## Create a customer updates connector
+
+[Section titled “Create a customer updates connector”](#create-a-customer-updates-connector)
+
+1. Open **Connectors** under **Build** and select **Add** on the **Customer updates** card.
+2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both.
+3. Choose the **Time zone** that dates and times in its messages are written in, then select **Create connector**.
+4. Create the first rule: start from **Booking confirmation**, **Booking changed** or **Booking cancelled**, or from **Blank**.
+
+Change the senders and time zone later with **Change senders** on the connector’s page.
+
+## Write a rule
+
+[Section titled “Write a rule”](#write-a-rule)
+
+**When to send.** Choose the **Event** and give the rule a **Rule name** (up to 80 characters). The rule’s key, which names its tool `notify_<key>`, is made from the name: 2 to 32 lowercase letters, digits and underscores, starting with a letter.
+
+* For **Booking confirmed**, **Booking changed** and **Booking cancelled**, choose the **Calendar tool** that makes the booking. Caplo checks that tool’s result before sending, so the update goes only after the booking really happened.
+* For **Custom**, write **When should the agent send this?** in up to 500 characters, for example “After an order is placed, send the customer the order number and total.”
+
+**Send.** Choose the **Email template**, the **WhatsApp template**, or both with **Add another channel**. With both, choose the **Send order**, **Email first** or **WhatsApp first**: Caplo starts both sends in that order, and arrival times may vary.
+
+**Who gets it?**
+
+| The rule sends     | Who gets it                                                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Email              | The customer gives their email address and confirms it before anything is sent.                                                             |
+| Email and WhatsApp | The customer gives an email address, a WhatsApp number or both, and confirms where to send. If they confirm one, only that channel is used. |
+| WhatsApp only      | Either **Customer’s confirmed WhatsApp number**, which the customer gives and confirms, or **Current WhatsApp chat**.                       |
+
+**Current WhatsApp chat** sends the update into the WhatsApp conversation the customer is in, without asking them to confirm. It reaches only customers who agreed to WhatsApp updates from your number, at most once a day for each rule, and every detail must come from a tool result.
+
+**Details in the message.** For each detail the templates need, choose **Where it comes from**:
+
+* **The agent asks the customer**: the agent fills it in from the conversation, and the customer sees it before confirming.
+* **From a tool result, such as a booking**: choose the **Tool** and the **Detail** of its result. The value is taken from what the tool returned in the conversation, so the agent cannot change it. The agent must also have that tool.
+
+**Send only when.** Optionally, add a condition on a tool result, for example only when a booking’s status is `confirmed`.
+
+Select **Save rule**. A rule that is ready shows **Ready**; one that is not shows **Needs attention** and says what is missing, such as a template Meta has not approved or a mailbox that needs reconnecting. A rule reaches agents only while it is ready.
 
 ### Limits
 
 [Section titled “Limits”](#limits)
 
-| Limit                                                        | Value |
-| ------------------------------------------------------------ | ----- |
-| Fields per notification                                      | 12    |
-| Included notifications per connector                         | 20    |
-| Different fields across a connector’s included notifications | 9     |
-
-The customer reviews every field before confirming, so a connector’s included notifications can use at most 9 different field keys between them. Notifications that share a key must give it the same label and type. For more, use another notifications connector.
-
-A notification can be deleted only after it is no longer included. Sends already made keep their delivery records.
+| Limit                                     | Value          |
+| ----------------------------------------- | -------------- |
+| Rules per connector                       | 20             |
+| Details per rule                          | 9              |
+| Value of a detail                         | 300 characters |
+| WhatsApp updates to one customer’s number | 5 a day        |
 
 ## Add it to an agent
 
 [Section titled “Add it to an agent”](#add-it-to-an-agent)
 
-Open the agent, go to the **Abilities** step, select **Add** under **Connectors**, choose the notifications connector, then publish the agent. In an agent file, name the tool `<connector>/send_notification`; `caplo connector list` shows connector names.
+On the connector’s page, select **Give to an agent** on a rule and choose the agents. This adds the rule to each agent’s draft; test it, then publish the agent and update its channels to the new release. You can also open the agent, go to the **Abilities** step, select **Add** under **Connectors** and turn on the rule’s tool. In an agent file, name it `<connector>/notify_<rule key>`; `caplo connector list` shows connector names.
 
-The agent gets one tool, `send_notification`, and picks the notification from those the connector includes using their **When to send**. It gives the customer’s email address, phone number in international format (such as `+923001234567`), or both, and the field values. On WhatsApp and phone conversations it already has the customer’s number and uses it unless the customer gives another. The customer then sees the notification, the recipient and every field, and confirms before anything is sent. The agent tells the customer the notification is on its way; it never says it was delivered.
+The agent gets one tool per rule and chooses it by its **When to send**. For a rule that goes to an address the customer gives, it collects the address (a phone number in international format, such as `+923001234567`) and the details it asks for; the customer then sees the update, the recipient and every detail, and confirms before anything is sent. The agent tells the customer the update is on its way; it never says it was delivered.
 
 What reaches agents when:
 
-* Wording changes apply to the next send.
-* Including or removing a notification, or changing its fields or **When to send**, reaches an agent the next time it is published. **Agents using this** on the connector’s page lists the agents to publish again.
-* **Remove** on the connector’s page stops agents sending its notifications. Deliveries already queued still go out.
+* Template wording, the email design and signatures apply to the next send.
+* A change to who gets it, when to send, the send order, the channels, where details come from or the condition reaches an agent the next time it is published. Until then, it cannot send that rule. The rule editor names the agents to publish again before you save.
+* **Delete rule** or **Remove** on the connector stops agents sending its updates. Deliveries already queued still go out.
 
 ## Deliveries and retries
 
 [Section titled “Deliveries and retries”](#deliveries-and-retries)
 
-The connector’s page shows the last 24 hours of sends. **Delivery log** lists every send, one row per channel, filtered by notification, channel and status. Addresses are partly hidden; open the conversation to see who asked for it. Select a row to see its timeline.
+The connector’s page shows the last 24 hours of sends. **Delivery log** lists every send, one row per channel, filtered by rule, channel and status. Addresses are partly hidden; open the conversation to see who asked for it. Select a row to see its timeline.
 
 | Status                            | Meaning                                                                                                            |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | **Queued** or **Retrying**        | Not sent yet. A send that certainly did not happen is retried with growing waits for up to 24 hours.               |
-| **Waiting**                       | The email of a “WhatsApp first” notification, sent only if WhatsApp fails.                                         |
+| **Waiting**                       | An email that goes only if WhatsApp cannot deliver the update.                                                     |
 | **Sending**                       | Handed to the provider.                                                                                            |
 | **Sent**, **Delivered**, **Read** | Accepted, delivered to the inbox server or phone, and read (WhatsApp).                                             |
-| **Not needed**                    | The email of a “WhatsApp first” notification that WhatsApp delivered.                                              |
+| **Not needed**                    | A waiting email whose update WhatsApp delivered.                                                                   |
 | **Not sent**                      | Refused, with the reason: for example opted out, no approved WhatsApp template, or an address that bounced before. |
 | **Bounced**                       | The email address does not exist.                                                                                  |
 | **Stopped after retries**         | Still not sent after 24 hours.                                                                                     |
@@ -2466,15 +2525,15 @@ The connector’s page shows the last 24 hours of sends. **Delivery log** lists 
 
 **Send again** queues a delivery once more, with another 24 hours of retries. It is safe on **Stopped after retries**. On **Outcome unknown**, Caplo never sends again by itself, so the customer never gets two copies; **Send again** asks you to confirm because the customer may already have it.
 
-An email address that bounces permanently or marks a notification as spam is suppressed for the workspace and is not emailed again.
+An email address that bounces permanently or marks an update as spam is suppressed for the workspace and is not emailed again.
 
-Erasing a conversation removes the recipients and values of its notifications and stops its deliveries that have not been sent. See [Data and privacy](/operate/data-and-privacy/).
+Erasing a conversation removes the recipients and values of its updates and stops its deliveries that have not been sent. See [Data and privacy](/operate/data-and-privacy/).
 
 ## Billing
 
 [Section titled “Billing”](#billing)
 
-Each notification email is billed per message at Caplo’s list rate. WhatsApp notifications are Utility templates that Meta bills to your WhatsApp Business account. See [How billing works](/billing/how-billing-works/).
+Each email update is billed per message at Caplo’s list rate, from a mailbox or a domain address. WhatsApp updates are Utility templates that Meta bills to your WhatsApp Business account. See [How billing works](/billing/how-billing-works/).
 
 ## Related
 
@@ -2482,6 +2541,7 @@ Each notification email is billed per message at Caplo’s list rate. WhatsApp n
 
 * [Give an agent tools](/agents/tools/)
 * [Connect WhatsApp](/channels/whatsapp/)
+* [Email channels](/channels/email/)
 * [Publish an agent](/agents/publishing/)
 
 # Tune the agent loop
@@ -2643,12 +2703,12 @@ A release freezes everything the agent needs to behave the same way every time:
 * The whole configuration: instructions, greeting, model and its settings, actions, routing, suggested replies and ratings.
 * The policy, with each field you left out filled with the platform default of the day.
 * Each tool package at its latest published version, with each tool’s schema and read or write effect. See [Give an agent tools](/agents/tools/#how-releases-pin-tool-versions).
-* Each knowledge base’s name and description. Its files are not pinned; see [Knowledge and agent releases](/agents/knowledge/#knowledge-and-agent-releases).
+* Which knowledge bases the agent uses. Their names, descriptions and files are not pinned; see [Knowledge and agent releases](/agents/knowledge/#knowledge-and-agent-releases).
 * Each sub-agent at an exact release. See [Release pinning](/agents/sub-agents-and-routing/#release-pinning).
 
 A release does not pin eval cases. When only the cases change, `caplo publish` runs them against the released draft and keeps the release.
 
-To pick up newer tool package versions without other changes, run `caplo agent publish` or `caplo publish`: they save a new draft revision and publish it. A new child release, or a knowledge base’s new name or description, needs a draft change to publish.
+To pick up newer tool package versions without other changes, run `caplo agent publish` or `caplo publish`: they save a new draft revision and publish it. A new child release needs a draft change to publish.
 
 ## Deploy a release to channels
 
@@ -2984,7 +3044,7 @@ caplo agent sessions close 4d2f8b1e-6c3a-4f7e-9d05-1a2b3c4d5e6f
 * A question the agent should not answer, and one it cannot answer, to check it says so.
 * Each tool: a lookup that succeeds, one that finds nothing, and a write you confirm and one you cancel.
 * Each sub-agent, with a message that should route to it and one that should not.
-* A request for a person, if the agent can [hand off](/agents/handoff-and-end-actions/).
+* A request for a person, if the agent can [hand off](/agents/handoff-and-end-actions/). A test has no handoff destination, so the agent should say that no one can take over here; test the transfer itself on a channel, as in [Test actions](/agents/handoff-and-end-actions/#test-actions).
 
 Turn what you learn into [eval cases](/agents/evals/), then [publish](/agents/publishing/).
 
@@ -3714,16 +3774,16 @@ The **Plan limits** card on **Plan & billing** shows what your plan allows. Limi
 
 [Section titled “Limits”](#limits)
 
-| Limit                         | What counts                                                                                                                                                          | At the limit                                                                                                                                                                                      |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Phone calls at once**       | Calls in progress at the same moment across all phone channels. Website chat and browser voice are not limited by plan.                                              | The next caller is turned away as busy.                                                                                                                                                           |
-| **Caplo Desk seats**          | Members who answer handed-off conversations in Caplo Desk.                                                                                                           | The next member is not given a seat until one is free.                                                                                                                                            |
-| **Published agents**          | Agents with a release that no other agent uses as a sub-agent. Sub-agents don’t count.                                                                               | Publishing another agent’s first release, or restoring an archived one, is refused. New releases of published agents are not.                                                                     |
-| **Channels of each type**     | Website, phone (Twilio, Telnyx and Caplo numbers together), WhatsApp, Messenger, Instagram and Outlook channels, each type separately. Removed channels don’t count. | Creating another channel of that type is refused.                                                                                                                                                 |
-| **Handoff destinations**      | Destinations that pass conversations to your team.                                                                                                                   | Adding another is refused. The Free trial has none.                                                                                                                                               |
-| **Knowledge storage**         | Files stored in all knowledge bases.                                                                                                                                 | Uploading or replacing a file that adds to the total is refused.                                                                                                                                  |
-| **Longest call**              | Each voice call, by phone or in the widget.                                                                                                                          | The caller hears a warning a minute before and a goodbye at the limit. A shorter **Maximum call duration** in [Data and privacy](/operate/data-and-privacy/#maximum-call-duration) still applies. |
-| **Conversation history kept** | How long transcripts are kept.                                                                                                                                       | Longer **Transcript retention** choices are refused.                                                                                                                                              |
+| Limit                         | What counts                                                                                                                                                                                                        | At the limit                                                                                                                                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Phone calls at once**       | Calls in progress at the same moment across all phone channels. Website chat and browser voice are not limited by plan.                                                                                            | The next caller is turned away as busy.                                                                                                                                                           |
+| **Caplo Desk seats**          | Members who answer handed-off conversations in Caplo Desk.                                                                                                                                                         | The next member is not given a seat until one is free.                                                                                                                                            |
+| **Published agents**          | Agents with a release that no other agent uses as a sub-agent. Sub-agents don’t count.                                                                                                                             | Publishing another agent’s first release, or restoring an archived one, is refused. New releases of published agents are not.                                                                     |
+| **Channels of each type**     | Website, phone (Twilio, Telnyx and Caplo numbers together), WhatsApp, Messenger, Instagram, Outlook and Gmail channels, each type separately (Outlook and Gmail count as two types). Removed channels don’t count. | Creating another channel of that type is refused.                                                                                                                                                 |
+| **Handoff destinations**      | Destinations that pass conversations to your team.                                                                                                                                                                 | Adding another is refused. The Free trial has none.                                                                                                                                               |
+| **Knowledge storage**         | Files stored in all knowledge bases.                                                                                                                                                                               | Uploading or replacing a file that adds to the total is refused.                                                                                                                                  |
+| **Longest call**              | Each voice call, by phone or in the widget.                                                                                                                                                                        | The caller hears a warning a minute before and a goodbye at the limit. A shorter **Maximum call duration** in [Data and privacy](/operate/data-and-privacy/#maximum-call-duration) still applies. |
+| **Conversation history kept** | How long transcripts are kept.                                                                                                                                                                                     | Longer **Transcript retention** choices are refused.                                                                                                                                              |
 
 ## Features
 
@@ -3837,7 +3897,7 @@ An invoice is due the number of days after issue that your contract sets. Owners
 
 # Channels
 
-> Connect a website, phone number or messaging account to a published agent release, then update or roll back the release it serves.
+> Connect a website, phone number, messaging account or mailbox to a published agent release, then update or roll back the release it serves.
 
 A channel is how customers reach an agent. Each channel has one entry point, such as a website widget or a phone number, and serves one published release of one agent. Publishing a new release does not change any channel: you choose when each channel moves to it.
 
@@ -3847,15 +3907,16 @@ New conversations use the release the channel serves when they start. Conversati
 
 [Section titled “Channel types”](#channel-types)
 
-| Type           | Console name           | How customers reach the agent                                                                                            |
-| -------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Website widget | **Live chat widget**   | A chat (and optional voice) widget on your website. See [Install the website widget](/channels/website-widget/install/). |
-| WhatsApp       | **WhatsApp Business**  | Messages to a connected WhatsApp Business number.                                                                        |
-| Messenger      | **Facebook Messenger** | Messages to a connected Facebook Page.                                                                                   |
-| Instagram      | **Instagram**          | Messages to a connected Instagram professional account.                                                                  |
-| Phone          | **Telephone**          | Inbound calls to a Twilio or Telnyx number you connect.                                                                  |
+| Type           | Console name                 | How customers reach the agent                                                                                            |
+| -------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Website widget | **Live chat widget**         | A chat (and optional voice) widget on your website. See [Install the website widget](/channels/website-widget/install/). |
+| WhatsApp       | **WhatsApp Business**        | Messages to a connected WhatsApp Business number.                                                                        |
+| Messenger      | **Facebook Messenger**       | Messages to a connected Facebook Page.                                                                                   |
+| Instagram      | **Instagram**                | Messages to a connected Instagram professional account.                                                                  |
+| Phone          | **Telephone**                | Inbound calls to a Caplo number you buy in the console, or a Twilio or Telnyx number you connect.                        |
+| Email          | **Outlook email**, **Gmail** | Email sent to a connected Microsoft 365 or Google mailbox.                                                               |
 
-For WhatsApp, Messenger, Instagram and phone, you first connect the provider account in the console under **Integrations** then **Communication channels**. Caplo verifies the account before you can choose it in a channel. Setup guides: [WhatsApp](/channels/whatsapp/), [Messenger and Instagram](/channels/messenger-and-instagram/) and [phone](/channels/phone/). To have your team answer in Chatwoot, see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).
+For WhatsApp, Messenger, Instagram, email and phone numbers from your own carrier, you first connect the provider account in the console under **Integrations** then **Communication channels**. Caplo verifies the account before you can choose it in a channel. A Caplo number needs no connection: you buy it while creating the channel. Setup guides: [WhatsApp](/channels/whatsapp/), [Messenger and Instagram](/channels/messenger-and-instagram/), [phone](/channels/phone/) and [email](/channels/email/). To have your team answer in Chatwoot, see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).
 
 ## Before you start
 
@@ -3876,7 +3937,7 @@ For WhatsApp, Messenger, Instagram and phone, you first connect the provider acc
 
 3. Enter a **Channel name**, choose the **Agent** and the **Agent release** it should serve, then select **Set up connection**.
 
-4. Complete the entry point details for the type. For a website widget, add the allowed website origins and a widget design. For a provider channel, choose the connected account and number, Page or profile.
+4. Complete the entry point details for the type. For a website widget, add the allowed website origins and a widget design. For a provider channel, choose the connected account and number, Page, profile or mailbox. For a Caplo number, choose or buy the number.
 
 5. Select **Create channel**. For a website widget, the console opens the entry point editor, where you configure the conversation and copy the embed code. See [Install the website widget](/channels/website-widget/install/).
 
@@ -3951,7 +4012,7 @@ A channel’s **Deployment history** lists every saved revision. Restoring a rev
 
 **Pause channel** stops new conversations on every entry point of the channel. Conversations in progress continue. Select **Resume channel** to accept new conversations again.
 
-A website widget channel can be deleted with **Delete**. WhatsApp, Messenger, Instagram and phone channels can be paused but not deleted from the console.
+A website widget channel can be deleted with **Delete**, and a Caplo number’s channel can be removed (see [Remove a Caplo number](/channels/phone/#remove-a-caplo-number)). WhatsApp, Messenger, Instagram, email, Twilio and Telnyx channels can be paused but not deleted from the console.
 
 ## Related
 
@@ -3960,6 +4021,93 @@ A website widget channel can be deleted with **Delete**. WhatsApp, Messenger, In
 * [Channels concept](/concepts/channels/)
 * [Agents and releases](/concepts/agents-and-releases/)
 * [`caplo channel` reference](/reference/cli/channel/)
+
+# Email channels
+
+> Connect an Outlook or Gmail mailbox, answer the email customers send it with your team or an agent, and use the mailbox for customer updates.
+
+An email channel answers the email customers send to one of your mailboxes. You connect a Microsoft 365 mailbox (Outlook) or a Google mailbox (Gmail) once under **Integrations**, then create a channel that serves a published agent release on it. Each email thread is one conversation in **Monitor** then **Conversations**, and replies go out from the mailbox itself, in the same thread.
+
+By default your team answers: emails wait in **Conversations** until someone takes over and replies. Choose the AI agent when you want automated replies.
+
+## Before you start
+
+[Section titled “Before you start”](#before-you-start)
+
+* **Email channels are enabled per workspace.** If **Outlook** or **Gmail** is missing under **Integrations** then **Communication channels**, or from **Create channel**, ask [Caplo support](/resources/support/) to enable it for your workspace.
+* A Microsoft 365 or Google account that can sign in to the mailbox and grant Caplo access to read, change and send its mail.
+* A workspace role that can manage integrations (Owner, Admin or Developer) to connect the mailbox, and one that can configure channels (Owner, Admin or Builder) to create the channel.
+* A published agent release. See [Publish an agent](/agents/publishing/).
+* A browser that allows popups from the console, because the sign-in opens in a popup.
+
+## Connect a mailbox
+
+[Section titled “Connect a mailbox”](#connect-a-mailbox)
+
+1. In the console, open **Integrations** then **Communication channels**.
+
+2. On the **Outlook** or **Gmail** card, select **Add account**.
+
+3. For Outlook, enter an **Integration name**, select **Prepare Microsoft connection**, then **Continue with Microsoft**. For Gmail, Google’s sign-in opens straight away.
+
+4. Sign in to the mailbox and approve the access Caplo asks for. Caplo checks the mailbox’s mail permissions before it connects it.
+
+The mailbox then shows **Connected**. For Outlook, **Mailbox status** shows whether Caplo is receiving its mail. If the provider ends Caplo’s access, for example after a password change or when the access is removed in the account, the mailbox shows **Reconnect required**; select **Reconnect** and sign in to the same account.
+
+A connected mailbox can also send [customer updates](/agents/notifications/) with no further setup.
+
+## Create the email channel
+
+[Section titled “Create the email channel”](#create-the-email-channel)
+
+1. Open **Channels** under **Deploy**, select **Create channel** and choose **Outlook email** or **Gmail**.
+
+2. Enter a **Channel name**, choose the **Agent** and **Agent release**, then select **Set up connection**.
+
+3. Choose the mailbox under **Microsoft 365 mailbox** or **Gmail mailbox**. Only connected mailboxes that no other channel uses can be chosen. Select **Continue**.
+
+4. Choose **Who answers**:
+
+   * **Your team** (the default): the agent stays silent. Emails wait in **Conversations** for your team to take over and reply.
+   * **AI agent**: the agent answers every email. Your team can still take over any conversation.
+
+5. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800, then select **Create channel**.
+
+6. Send an email to the mailbox from another address to test it.
+
+A channel keeps its mailbox. To use another mailbox, create another channel. To serve a newer release, update the channel as described in [Channels](/channels/#deploy-a-new-release). You can change **Who answers** at any time; switching to your team also stops the agent in open conversations. You can pause an email channel but not delete it.
+
+## How email conversations work
+
+[Section titled “How email conversations work”](#how-email-conversations-work)
+
+* **Threads.** Each email thread is one conversation. A reply keeps the original subject and stays in the customer’s thread. When a thread’s conversation has ended, a new email in it starts a new conversation.
+* **No reply window.** Unlike WhatsApp, email has no 24-hour limit: the agent and your team can reply at any time.
+* **Reply address.** Replies go to the sender, or to the email’s Reply-To address when it names one. An email with several Reply-To addresses, or one that is not valid, gets no reply.
+* **Formatting.** The agent’s formatting becomes plain text, and links are written as the link text followed by the address.
+* **Signature.** The mailbox’s signature is added once to every reply, from the agent or your team. Edit it with **Edit signature** on a [customer updates](/agents/notifications/#choose-where-email-comes-from) connector’s page.
+* **Customers.** The sender’s address is shown to the agent, but it does not make the sender a verified customer. Tools that need a [verified customer](/tools/customer-aware-tools/) do not run on email.
+
+## Human handoff
+
+[Section titled “Human handoff”](#human-handoff)
+
+An email channel always hands off to the **Conversations** inbox. When the agent [hands off](/agents/handoff-and-end-actions/), or while **Who answers** is **Your team**, your team replies from **Monitor** then **Conversations**. See [Conversations inbox](/operate/conversations-inbox/).
+
+## Disconnect a mailbox
+
+[Section titled “Disconnect a mailbox”](#disconnect-a-mailbox)
+
+Open **Integrations** then **Connected accounts** and select **Disconnect** on the mailbox. Caplo removes its saved access. For Outlook, also remove Caplo under your Microsoft account’s app permissions if you want the grant gone on Microsoft’s side.
+
+## Related
+
+[Section titled “Related”](#related)
+
+* [Channels](/channels/)
+* [Send customer updates](/agents/notifications/)
+* [Hand off to a person or end a call](/agents/handoff-and-end-actions/)
+* [Conversations inbox](/operate/conversations-inbox/)
 
 # Hand off to Chatwoot
 
@@ -4166,7 +4314,8 @@ Caplo does not send message tags or other messages outside the window on Messeng
 |                            | Messenger and Instagram                                                                                                                                                                                                                                                                                  |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Customer messages          | Text, taps on Caplo’s buttons and carousels, and your Page’s Get Started button, persistent menu, ice breakers and quick replies (the agent receives their visible text).                                                                                                                                |
-| Attachments from customers | Not supported. A message with only an image or file reaches the agent as a placeholder such as “\[image, file]”; text sent with an attachment is kept.                                                                                                                                                   |
+| Attachments from customers | A photo, sticker, voice note, audio, video or document up to 10 MB is checked for type and malware and kept with the conversation for your team. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB) and a note of every other file, such as “\[Document attached]”, with any text sent with it.   |
+| Files in replies           | Files a tool returns go with the reply: JPEG, PNG and PDF on both, GIF and WebP on Messenger only. See [Return files](/tools/present-results/#return-files).                                                                                                                                             |
 | Long messages              | A customer message over 4,000 characters reaches the agent shortened and marked “\[message shortened]”. Long agent replies are split into several messages: over 2,000 characters on Messenger and 1,000 bytes on Instagram.                                                                             |
 | Suggested replies          | Up to three reply buttons of up to 20 characters, when the reply is 640 characters or shorter. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                                                |
 | Tool results               | Cards become a carousel. Choices become reply buttons when three or fewer fit, otherwise a carousel. A detail with reply actions becomes a one-card carousel. Other results are sent as short numbered text. See [Present results](/tools/present-results/).                                             |
@@ -4213,15 +4362,17 @@ Select **Check connection** on the account under **Integrations**. The **Deliver
 
 # Phone calls
 
-> Answer calls to your own Twilio or Telnyx number with an agent, transfer callers to your team, and know what callers hear, what it costs and how to fix common problems.
+> Answer calls to a Caplo number or your own Twilio or Telnyx number with an agent, transfer callers to your team, and know what callers hear, what it costs and how to fix common problems.
 
-A phone channel lets customers call an agent. You bring a phone number from your own Twilio or Telnyx account and point it at Caplo. When someone calls, your carrier sends the call to Caplo over SIP, and the agent release the channel serves answers it.
+A phone channel lets customers call an agent. The number is either a **Caplo number** you buy in the console, with nothing to connect, or one from your own Twilio or Telnyx account that you point at Caplo. When someone calls, the agent release the channel serves answers.
 
-A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**: they call customers from your workspace’s numbers when your own system sends an event, such as a new order. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself. On Standard, Pro, Business and Enterprise you can instead buy a Caplo phone number in the console, with no carrier account; see [Phone numbers](/billing/how-billing-works/#phone-numbers).
+A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**: they call customers from your workspace’s numbers when your own system sends an event, such as a new order. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself.
 
 ## How a call reaches your agent
 
 [Section titled “How a call reaches your agent”](#how-a-call-reaches-your-agent)
+
+A Caplo number is already routed to Caplo. For your own number:
 
 1. A caller dials your Twilio or Telnyx number.
 2. Your carrier sends the call over SIP to the address Caplo shows for your account (a Twilio Elastic SIP trunk or a Telnyx FQDN connection).
@@ -4234,16 +4385,18 @@ Each call is one conversation. It appears under **Monitor** then **Conversations
 
 [Section titled “Before you start”](#before-you-start)
 
-* **Phone channels are enabled per workspace.** If the **Twilio** or **Telnyx** tab under **Integrations** then **Communication channels** shows an error, or connecting an account fails, ask [Caplo support](/resources/support/) to enable phone numbers for your workspace.
-* A Twilio or Telnyx account with at least one voice-capable phone number. Your carrier bills you for the number and the call minutes.
+* **Phone channels are enabled per workspace.** If **Caplo number**, **Twilio** or **Telnyx** shows **not available** when you create the channel, or connecting a carrier account fails, ask [Caplo support](/resources/support/) to enable phone numbers for your workspace.
+* A number: a Caplo number, which needs a Standard, Pro, Business or Enterprise plan, or a Twilio or Telnyx account with at least one voice-capable phone number. Your carrier bills you for its number and the call minutes.
 * A published agent release. See [Publish an agent](/agents/publishing/).
-* A role that can manage integrations (Owner, Admin or Developer) to connect the carrier account, and one that can configure channels (Owner, Admin or Builder) to create the channel.
+* A role that can manage integrations (Owner, Admin or Developer) to buy a Caplo number or connect the carrier account, and one that can configure channels (Owner, Admin or Builder) to create the channel.
 
-## Choose Twilio or Telnyx
+## Choose a number
 
-[Section titled “Choose Twilio or Telnyx”](#choose-twilio-or-telnyx)
+[Section titled “Choose a number”](#choose-a-number)
 
-Both carriers work the same way once connected. Pick the one where your numbers already are.
+A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Incoming calls on it have no network charge. Each number in the list says whether it **Can transfer calls** to a person or takes **Incoming calls only**.
+
+To keep numbers you already have, bring them from Twilio or Telnyx. Both carriers work the same way once connected. Pick the one where your numbers already are.
 
 |                                | Twilio                                                                         | Telnyx                                                                       |
 | ------------------------------ | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
@@ -4259,15 +4412,18 @@ Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a 
 
 [Section titled “Set up a phone channel”](#set-up-a-phone-channel)
 
-1. **Connect your carrier account** in **Integrations** then **Communication channels**, and route your number to Caplo as the carrier guide describes. When **Connection details** lists the number as **Eligible for binding**, it is ready.
+1. **For your own number, connect your carrier account** in **Integrations** then **Communication channels**, and route your number to Caplo as the carrier guide describes. When **Connection details** lists the number as **Eligible for binding**, it is ready. Skip this step for a Caplo number.
 
 2. **Create the channel.** In **Channels** (under **Deploy**), select **Create channel** and choose **Telephone**. Enter a **Channel name**, choose the **Agent** and **Agent release**, then select **Set up connection**.
 
-3. On **Phone connection**, choose the **Voice provider** (Twilio or Telnyx), the connected account, and the **Phone number**. Only verified numbers that no other channel uses can be chosen. Select **Continue**.
+3. On **Phone connection**, choose the **Voice provider** and the **Phone number**, then select **Continue**:
+
+   * **Caplo number**: search by digits, then choose one of **This workspace’s numbers**, or one under **Available to buy** and select **Buy number**. The number is yours from then on, charged each day until you release it. Only numbers no other channel uses can be chosen.
+   * **Twilio** or **Telnyx**: choose the connected account and the number. Only verified numbers that no other channel uses can be chosen.
 
 4. On **Conversation**, optionally set **Transfer calls to** and **Transfer type** (see [Transfer calls to a person](#transfer-calls-to-a-person)), then select **Create channel**.
 
-5. Caplo creates the number’s route. Under **Number routes** in the SIP connection panel, the number shows **Provisioning** and then **Ready**, usually within a minute.
+5. Caplo creates the number’s route, usually within a minute. For a carrier number, it shows **Provisioning** and then **Ready** under **Number routes** in the SIP connection panel.
 
 6. **Call the number.** You should hear the agent’s greeting. Check the call in **Monitor** then **Conversations**. Discovering a number does not prove that audio works both ways, so always make a real test call before you give the number to customers.
 
@@ -4323,7 +4479,7 @@ Voice changes reach callers after you publish a release and update the channel t
 A phone channel can send callers to your team when the agent hands off. It needs both:
 
 * The agent allows the **Transfer to a human** action in a published release, and its instructions say when to use it. See [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
-* The channel’s **Transfer calls to** field holds a phone number in international format (for example `+15550100142`) or a `sip:` or `sips:` URI, up to 256 characters.
+* The channel’s **Transfer calls to** field holds a phone number in international format (for example `+15550100142`) or a `sip:` or `sips:` URI, up to 256 characters. A Caplo number transfers to phone numbers only, and only a number that **Can transfer calls**.
 
 Without a **Transfer calls to** target, the call stays with the agent. Phone calls cannot be taken over from the console.
 
@@ -4378,7 +4534,7 @@ Fixed lines left empty use the platform’s wording, shown as placeholders in th
 A phone call is billed in two places:
 
 * **Caplo** charges the platform fee for a voice conversation, one per call and one more for each further 20 agent replies, plus speech recognition, spoken characters and model tokens for providers set to **Caplo Managed**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
-* **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, and any transferred calls. A warm transfer places an outbound call from your account, and the caller’s inbound call stays open while they talk to your team.
+* **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, transferred calls and [robot calls](/automations/robot-calls/). A warm transfer or a robot call places an outbound call from your account; during a warm transfer the caller’s inbound call stays open while they talk to your team.
 
 On a Caplo phone number there is no carrier bill: incoming calls have no network charge, and the number’s own fee is in [Phone numbers](/billing/how-billing-works/#phone-numbers).
 
@@ -4390,14 +4546,14 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 
 | Limit               | Value                                                                                                                                                                                                                                                                      |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Call direction      | Inbound only. Caplo never calls customers.                                                                                                                                                                                                                                 |
-| Numbers per channel | One. A number can serve only one channel, and the provider and number cannot be changed after the channel is created.                                                                                                                                                      |
+| Call direction      | A phone channel answers incoming calls. Calls to customers are [robot calls](/automations/robot-calls/).                                                                                                                                                                   |
+| Numbers per channel | One. A number can serve only one channel at a time, and the provider and number cannot be changed after the channel is created.                                                                                                                                            |
 | Simultaneous calls  | Your plan’s **Phone calls at once**, shown in [Compare plans](/billing/#compare-plans); Pro and Business can add more. A call over that limit is turned away as busy. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. |
 | Call length         | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan’s longest call.                                                                                                                                                                        |
 | Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                       |
 | Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                          |
 | Transfer target     | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call.                                                                                                                                                                          |
-| Deleting            | Phone channels can be paused but not deleted.                                                                                                                                                                                                                              |
+| Deleting            | Twilio and Telnyx channels can be paused but not deleted. A Caplo number’s channel can be removed.                                                                                                                                                                         |
 
 Before a write tool runs, the caller hears the change and says yes or no. For a tool with a [`presentation`](/tools/present-results/#confirmation-and-receipt), Caplo reads its title and each field aloud, then asks the caller to say yes to continue or no to cancel. Without one, the caller hears only “Before I go ahead, please confirm this request. Say yes to continue or no to cancel.”, so the agent has to say what will change. See [Write tools](/tools/write-tools/).
 
@@ -4408,6 +4564,15 @@ Before a write tool runs, the caller hears the change and says yes or no. For a 
 Select **Pause channel** on the channel. Caplo then disconnects new calls to the number; calls in progress continue. **Resume channel** takes calls again.
 
 To send the number’s calls somewhere else entirely, route it away from Caplo in your carrier account. See [Remove a Twilio number](/channels/phone/twilio/#remove-a-number) or [Remove a Telnyx number](/channels/phone/telnyx/#remove-a-number).
+
+### Remove a Caplo number
+
+[Section titled “Remove a Caplo number”](#remove-a-caplo-number)
+
+1. Open the channel, select **Configure** on its phone entry point, then **Remove entry point**, and confirm. Calls to the number stop reaching the agent and the channel is removed. Its conversations stay in **Monitor** then **Conversations**.
+2. To stop paying for the number, open **Usage & billing**, then **Plan & billing**, and select **Release number** next to it under **Phone numbers**. Charges stop from the next day. Another workspace may buy the number later, so you may not get it back.
+
+Until you release it, the number stays in the workspace, and you can choose it again for a new channel.
 
 ## Troubleshooting
 
@@ -5704,8 +5869,8 @@ A template can be sent while the conversation is still open, inside or outside t
 
 [Section titled “Media and message limits”](#media-and-message-limits)
 
-* Caplo reads text messages and taps on its own buttons and lists. Photos, videos, voice notes, documents, stickers, locations and contacts are not passed to the agent, and the customer gets no reply to them.
-* Replies are text only; the agent cannot send files or images on WhatsApp.
+* Caplo reads text messages, taps on its own buttons and lists, and files. A photo, sticker, voice note, audio, video or document up to 10 MB is checked for type and malware and kept with the conversation for your team. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB) and a note of every other file, such as “\[Document attached]”, with any caption. A location or contact reaches the agent as a note only.
+* Files a tool returns go with the reply: JPEG and PNG as photos, PDF, GIF and WebP as documents. See [Return files](/tools/present-results/#return-files).
 * A customer message longer than 4,000 characters reaches the agent cut to its first 3,980 characters, followed by “\[message shortened]”.
 
 ## Check the connection
@@ -11431,11 +11596,11 @@ Other fields are refused.
 | ------------------ | ---------------------------- | -------- | ---------------------------------------------------------------------------------------- |
 | `id`               | string                       | Yes      | Pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. |
 | `name`             | string                       | Yes      | At most 80 characters.                                                                   |
-| `input`            | string                       | Yes      | At most 8000 characters.                                                                 |
+| `input`            | string                       | Yes      | At most 4000 characters.                                                                 |
 | `desiredOutcome`   | string                       | Yes      | At most 4000 characters.                                                                 |
-| `uncertainty`      | string                       |          |                                                                                          |
-| `prohibitedAction` | string                       |          |                                                                                          |
-| `toolFailure`      | string                       |          |                                                                                          |
+| `uncertainty`      | string                       |          | At most 4000 characters. Graded with `desiredOutcome`.                                   |
+| `prohibitedAction` | string                       |          | At most 4000 characters. Graded with `desiredOutcome`.                                   |
+| `toolFailure`      | string                       |          | Not supported: must be empty.                                                            |
 | `answerContains`   | string                       |          |                                                                                          |
 | `answerExcludes`   | string                       |          |                                                                                          |
 | `subAgent`         | string                       |          |                                                                                          |
@@ -11635,11 +11800,11 @@ Other fields are refused.
 | ------------------ | ---------------------------- | -------- | ---------------------------------------------------------------------------------------- |
 | `id`               | string                       | Yes      | Pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. |
 | `name`             | string                       | Yes      | At most 80 characters.                                                                   |
-| `input`            | string                       | Yes      | At most 8000 characters.                                                                 |
+| `input`            | string                       | Yes      | At most 4000 characters.                                                                 |
 | `desiredOutcome`   | string                       | Yes      | At most 4000 characters.                                                                 |
-| `uncertainty`      | string                       |          |                                                                                          |
-| `prohibitedAction` | string                       |          |                                                                                          |
-| `toolFailure`      | string                       |          |                                                                                          |
+| `uncertainty`      | string                       |          | At most 4000 characters. Graded with `desiredOutcome`.                                   |
+| `prohibitedAction` | string                       |          | At most 4000 characters. Graded with `desiredOutcome`.                                   |
+| `toolFailure`      | string                       |          | Not supported: must be empty.                                                            |
 | `answerContains`   | string                       |          |                                                                                          |
 | `answerExcludes`   | string                       |          |                                                                                          |
 | `subAgent`         | string                       |          |                                                                                          |

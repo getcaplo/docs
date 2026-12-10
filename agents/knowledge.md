@@ -134,10 +134,10 @@ Upload files in any language. Caplo reads the language each file is written in, 
 
 ## Knowledge and agent releases
 
-Knowledge is not pinned to a release. A release records which knowledge bases the agent uses, with each one’s name and description, and every search reads their live, published files. So:
+Knowledge is not pinned to a release. A release records which knowledge bases the agent uses; every search reads their live, published files, and the agent reads each base’s current name and description. So:
 
 * New, replaced, unpublished and deleted files change answers from the next question, in every release that uses the knowledge base.
-* A new name or description reaches the agent’s model only when you publish the agent again, because the release copied them.
+* A new name or description reaches every agent that uses the knowledge base within about a minute, without publishing again.
 * A knowledge base that agents use cannot be deleted. Caplo names the agents; remove it from them first.
 
 ## Audience

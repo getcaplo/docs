@@ -114,8 +114,8 @@ A template can be sent while the conversation is still open, inside or outside t
 
 ## Media and message limits
 
-* Caplo reads text messages and taps on its own buttons and lists. Photos, videos, voice notes, documents, stickers, locations and contacts are not passed to the agent, and the customer gets no reply to them.
-* Replies are text only; the agent cannot send files or images on WhatsApp.
+* Caplo reads text messages, taps on its own buttons and lists, and files. A photo, sticker, voice note, audio, video or document up to 10 MB is checked for type and malware and kept with the conversation for your team. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB) and a note of every other file, such as “\[Document attached]”, with any caption. A location or contact reaches the agent as a note only.
+* Files a tool returns go with the reply: JPEG and PNG as photos, PDF, GIF and WebP as documents. See [Return files](/tools/present-results/#return-files).
 * A customer message longer than 4,000 characters reaches the agent cut to its first 3,980 characters, followed by “\[message shortened]”.
 
 ## Check the connection

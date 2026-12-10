@@ -25,6 +25,7 @@
 	"/billing/plan-limits/",
 	"/billing/receipts-and-invoices/",
 	"/channels/",
+	"/channels/email/",
 	"/channels/handoff-to-chatwoot/",
 	"/channels/messenger-and-instagram/",
 	"/channels/phone/",

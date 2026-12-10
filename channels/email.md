@@ -1,0 +1,72 @@
+# Email channels
+
+> Connect an Outlook or Gmail mailbox, answer the email customers send it with your team or an agent, and use the mailbox for customer updates.
+
+An email channel answers the email customers send to one of your mailboxes. You connect a Microsoft 365 mailbox (Outlook) or a Google mailbox (Gmail) once under **Integrations**, then create a channel that serves a published agent release on it. Each email thread is one conversation in **Monitor** then **Conversations**, and replies go out from the mailbox itself, in the same thread.
+
+By default your team answers: emails wait in **Conversations** until someone takes over and replies. Choose the AI agent when you want automated replies.
+
+## Before you start
+
+* **Email channels are enabled per workspace.** If **Outlook** or **Gmail** is missing under **Integrations** then **Communication channels**, or from **Create channel**, ask [Caplo support](/resources/support/) to enable it for your workspace.
+* A Microsoft 365 or Google account that can sign in to the mailbox and grant Caplo access to read, change and send its mail.
+* A workspace role that can manage integrations (Owner, Admin or Developer) to connect the mailbox, and one that can configure channels (Owner, Admin or Builder) to create the channel.
+* A published agent release. See [Publish an agent](/agents/publishing/).
+* A browser that allows popups from the console, because the sign-in opens in a popup.
+
+## Connect a mailbox
+
+1. In the console, open **Integrations** then **Communication channels**.
+
+2. On the **Outlook** or **Gmail** card, select **Add account**.
+
+3. For Outlook, enter an **Integration name**, select **Prepare Microsoft connection**, then **Continue with Microsoft**. For Gmail, Google’s sign-in opens straight away.
+
+4. Sign in to the mailbox and approve the access Caplo asks for. Caplo checks the mailbox’s mail permissions before it connects it.
+
+The mailbox then shows **Connected**. For Outlook, **Mailbox status** shows whether Caplo is receiving its mail. If the provider ends Caplo’s access, for example after a password change or when the access is removed in the account, the mailbox shows **Reconnect required**; select **Reconnect** and sign in to the same account.
+
+A connected mailbox can also send [customer updates](/agents/notifications/) with no further setup.
+
+## Create the email channel
+
+1. Open **Channels** under **Deploy**, select **Create channel** and choose **Outlook email** or **Gmail**.
+
+2. Enter a **Channel name**, choose the **Agent** and **Agent release**, then select **Set up connection**.
+
+3. Choose the mailbox under **Microsoft 365 mailbox** or **Gmail mailbox**. Only connected mailboxes that no other channel uses can be chosen. Select **Continue**.
+
+4. Choose **Who answers**:
+
+   * **Your team** (the default): the agent stays silent. Emails wait in **Conversations** for your team to take over and reply.
+   * **AI agent**: the agent answers every email. Your team can still take over any conversation.
+
+5. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800, then select **Create channel**.
+
+6. Send an email to the mailbox from another address to test it.
+
+A channel keeps its mailbox. To use another mailbox, create another channel. To serve a newer release, update the channel as described in [Channels](/channels/#deploy-a-new-release). You can change **Who answers** at any time; switching to your team also stops the agent in open conversations. You can pause an email channel but not delete it.
+
+## How email conversations work
+
+* **Threads.** Each email thread is one conversation. A reply keeps the original subject and stays in the customer’s thread. When a thread’s conversation has ended, a new email in it starts a new conversation.
+* **No reply window.** Unlike WhatsApp, email has no 24-hour limit: the agent and your team can reply at any time.
+* **Reply address.** Replies go to the sender, or to the email’s Reply-To address when it names one. An email with several Reply-To addresses, or one that is not valid, gets no reply.
+* **Formatting.** The agent’s formatting becomes plain text, and links are written as the link text followed by the address.
+* **Signature.** The mailbox’s signature is added once to every reply, from the agent or your team. Edit it with **Edit signature** on a [customer updates](/agents/notifications/#choose-where-email-comes-from) connector’s page.
+* **Customers.** The sender’s address is shown to the agent, but it does not make the sender a verified customer. Tools that need a [verified customer](/tools/customer-aware-tools/) do not run on email.
+
+## Human handoff
+
+An email channel always hands off to the **Conversations** inbox. When the agent [hands off](/agents/handoff-and-end-actions/), or while **Who answers** is **Your team**, your team replies from **Monitor** then **Conversations**. See [Conversations inbox](/operate/conversations-inbox/).
+
+## Disconnect a mailbox
+
+Open **Integrations** then **Connected accounts** and select **Disconnect** on the mailbox. Caplo removes its saved access. For Outlook, also remove Caplo under your Microsoft account’s app permissions if you want the grant gone on Microsoft’s side.
+
+## Related
+
+* [Channels](/channels/)
+* [Send customer updates](/agents/notifications/)
+* [Hand off to a person or end a call](/agents/handoff-and-end-actions/)
+* [Conversations inbox](/operate/conversations-inbox/)

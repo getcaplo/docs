@@ -78,6 +78,6 @@ caplo agent sessions close 4d2f8b1e-6c3a-4f7e-9d05-1a2b3c4d5e6f
 * A question the agent should not answer, and one it cannot answer, to check it says so.
 * Each tool: a lookup that succeeds, one that finds nothing, and a write you confirm and one you cancel.
 * Each sub-agent, with a message that should route to it and one that should not.
-* A request for a person, if the agent can [hand off](/agents/handoff-and-end-actions/).
+* A request for a person, if the agent can [hand off](/agents/handoff-and-end-actions/). A test has no handoff destination, so the agent should say that no one can take over here; test the transfer itself on a channel, as in [Test actions](/agents/handoff-and-end-actions/#test-actions).
 
 Turn what you learn into [eval cases](/agents/evals/), then [publish](/agents/publishing/).

@@ -1,6 +1,6 @@
 # Channels
 
-> Connect a website, phone number or messaging account to a published agent release, then update or roll back the release it serves.
+> Connect a website, phone number, messaging account or mailbox to a published agent release, then update or roll back the release it serves.
 
 A channel is how customers reach an agent. Each channel has one entry point, such as a website widget or a phone number, and serves one published release of one agent. Publishing a new release does not change any channel: you choose when each channel moves to it.
 
@@ -8,15 +8,16 @@ New conversations use the release the channel serves when they start. Conversati
 
 ## Channel types
 
-| Type           | Console name           | How customers reach the agent                                                                                            |
-| -------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Website widget | **Live chat widget**   | A chat (and optional voice) widget on your website. See [Install the website widget](/channels/website-widget/install/). |
-| WhatsApp       | **WhatsApp Business**  | Messages to a connected WhatsApp Business number.                                                                        |
-| Messenger      | **Facebook Messenger** | Messages to a connected Facebook Page.                                                                                   |
-| Instagram      | **Instagram**          | Messages to a connected Instagram professional account.                                                                  |
-| Phone          | **Telephone**          | Inbound calls to a Twilio or Telnyx number you connect.                                                                  |
+| Type           | Console name                 | How customers reach the agent                                                                                            |
+| -------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Website widget | **Live chat widget**         | A chat (and optional voice) widget on your website. See [Install the website widget](/channels/website-widget/install/). |
+| WhatsApp       | **WhatsApp Business**        | Messages to a connected WhatsApp Business number.                                                                        |
+| Messenger      | **Facebook Messenger**       | Messages to a connected Facebook Page.                                                                                   |
+| Instagram      | **Instagram**                | Messages to a connected Instagram professional account.                                                                  |
+| Phone          | **Telephone**                | Inbound calls to a Caplo number you buy in the console, or a Twilio or Telnyx number you connect.                        |
+| Email          | **Outlook email**, **Gmail** | Email sent to a connected Microsoft 365 or Google mailbox.                                                               |
 
-For WhatsApp, Messenger, Instagram and phone, you first connect the provider account in the console under **Integrations** then **Communication channels**. Caplo verifies the account before you can choose it in a channel. Setup guides: [WhatsApp](/channels/whatsapp/), [Messenger and Instagram](/channels/messenger-and-instagram/) and [phone](/channels/phone/). To have your team answer in Chatwoot, see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).
+For WhatsApp, Messenger, Instagram, email and phone numbers from your own carrier, you first connect the provider account in the console under **Integrations** then **Communication channels**. Caplo verifies the account before you can choose it in a channel. A Caplo number needs no connection: you buy it while creating the channel. Setup guides: [WhatsApp](/channels/whatsapp/), [Messenger and Instagram](/channels/messenger-and-instagram/), [phone](/channels/phone/) and [email](/channels/email/). To have your team answer in Chatwoot, see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).
 
 ## Before you start
 
@@ -33,7 +34,7 @@ For WhatsApp, Messenger, Instagram and phone, you first connect the provider acc
 
 3. Enter a **Channel name**, choose the **Agent** and the **Agent release** it should serve, then select **Set up connection**.
 
-4. Complete the entry point details for the type. For a website widget, add the allowed website origins and a widget design. For a provider channel, choose the connected account and number, Page or profile.
+4. Complete the entry point details for the type. For a website widget, add the allowed website origins and a widget design. For a provider channel, choose the connected account and number, Page, profile or mailbox. For a Caplo number, choose or buy the number.
 
 5. Select **Create channel**. For a website widget, the console opens the entry point editor, where you configure the conversation and copy the embed code. See [Install the website widget](/channels/website-widget/install/).
 
@@ -102,7 +103,7 @@ A channel’s **Deployment history** lists every saved revision. Restoring a rev
 
 **Pause channel** stops new conversations on every entry point of the channel. Conversations in progress continue. Select **Resume channel** to accept new conversations again.
 
-A website widget channel can be deleted with **Delete**. WhatsApp, Messenger, Instagram and phone channels can be paused but not deleted from the console.
+A website widget channel can be deleted with **Delete**, and a Caplo number’s channel can be removed (see [Remove a Caplo number](/channels/phone/#remove-a-caplo-number)). WhatsApp, Messenger, Instagram, email, Twilio and Telnyx channels can be paused but not deleted from the console.
 
 ## Related
 

@@ -1,55 +1,56 @@
-# Send notifications
+# Send customer updates
 
-> Let an agent send customers a confirmation or receipt by email and WhatsApp, set up the sending domain and number, write the notifications, and follow each delivery.
+> Let an agent send customers a confirmation or receipt by email and WhatsApp, choose the sending address and number, write the messages, set the rules, and follow each delivery.
 
-A notification is a message an agent sends a customer after the conversation has settled something: a booking confirmation, a payment receipt, an order summary. The agent fills in the details, the customer confirms the recipient and the details, and Caplo delivers it by email, WhatsApp or both in the background, so the conversation never waits for it.
+A customer update is a message an agent sends a customer after the conversation has settled something: a booking confirmation, a payment receipt, an order summary. Caplo delivers it by email, WhatsApp or both in the background, so the conversation never waits for it.
 
-You set notifications up on a **Notifications** connector:
+You set customer updates up in four parts:
 
-1. An email sender on your own domain, a WhatsApp number, or both.
-2. The notifications agents may send, each with its fields and one message that Caplo turns into an email and a WhatsApp template.
-3. The connector on an agent, which gives it one tool, `send_notification`.
+1. Where email comes from (a connected Gmail or Outlook mailbox, or an address on your own domain) and which WhatsApp number sends.
+2. **Message templates**: the email and WhatsApp messages, with blanks for each customer’s details.
+3. A **Customer updates** connector with **rules**. A rule says when the agent sends an update, which templates it uses, who gets it and where each detail comes from.
+4. The rule on an agent. Each rule is one tool, `notify_<rule key>`.
 
-Managing connectors and email domains needs the Owner, Admin or Developer role. SMS is coming later.
+Managing connectors, templates and email domains needs the Owner, Admin or Developer role. SMS is coming later.
 
-## Set up email
+## Choose where email comes from
 
-Email comes from an address on a domain you own, so customers see your name and replies reach you.
+A connector sends email from one address:
+
+* **A connected mailbox.** Any Gmail or Outlook mailbox connected under **Integrations**, then **Communication channels**, can send customer updates with no further setup. The email goes out from the mailbox itself, so it appears in its sent mail. See [Email channels](/channels/email/#connect-a-mailbox).
+* **A domain address.** An address on a domain you own, which Caplo sends for you. Set it up as below.
+
+To add a domain address:
 
 1. Open **Integrations**, then **Email domains**, and select **Add domain**. Enter the part after @ in the address customers will see, such as `example.com`. A domain can belong to one workspace only.
 2. Add each record from the **DNS records** table at your DNS provider, exactly as shown. The required records are three signing keys (DKIM, `CNAME`), and an `MX` and an SPF `TXT` record on the `mail.` subdomain for bounce handling. The DMARC record is recommended.
 3. Wait for the domain to show **Verified**. Caplo checks every few minutes, and **Check now** checks at once. DNS changes can take up to 72 hours to appear; you can leave the page meanwhile.
-4. Under **Senders on this domain**, set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address. An optional **Signature** closes every email from the sender, such as your team name, address and phone; it is plain text, and https links in it become clickable.
+4. Under **Senders on this domain**, select **Add sender** and set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address.
 
-A domain shows **Not verified** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Records missing** and stops sending until you put the record back and select **Check now**. Emails waiting on a domain that is not verified are retried like any other send that did not happen (see [Deliveries and retries](#deliveries-and-retries)).
+A domain shows **Not verified** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Records missing** and stops sending until you put the record back and select **Check now**. Until a domain is verified, and while its records are missing, its senders need attention: rules that send from them show **Needs attention**, agents cannot send them, and updates already queued from them are **Not sent** (see [Deliveries and retries](#deliveries-and-retries)).
 
-A domain or sender cannot be removed while a notifications connector sends from it. Removing a domain removes its senders.
+A domain or sender cannot be removed while a customer updates connector sends from it. Removing a domain removes its senders.
+
+Every address has one **signature** that closes its customer updates; for a mailbox it also closes the replies sent from that mailbox. Edit it with **Edit signature** on the connector’s page, under **Send email from**: paragraphs of text with links, and an optional image.
 
 ## Set up WhatsApp
 
-WhatsApp notifications are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
+WhatsApp updates are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
 
-* Outside a conversation, WhatsApp only delivers approved templates. Caplo creates a Utility template from each notification’s message when you save it and submits it to Meta. Until Meta approves it, the notification cannot go by WhatsApp; if it also has email, it goes by email only.
-* When you change an approved message, Caplo submits a new template. WhatsApp keeps sending the approved wording until Meta approves the new one, while email changes at once. If Meta rejects a message, change it and save it to submit it again.
-* A customer who replies to a WhatsApp notification continues the conversation with the agent of the WhatsApp channel on that number.
-* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp notifications, even if someone confirms one in a chat. They opt back in by messaging your number.
-* A number gets at most five WhatsApp notifications a day.
+* Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use approved **Utility** templates of the number, without pictures or buttons and with at most nine blanks.
+* A customer who replies to a WhatsApp update continues the conversation with the agent of the WhatsApp channel on that number.
+* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp updates, even if someone confirms one in a chat. They opt back in by messaging your number.
+* A customer’s number gets at most five WhatsApp updates a day.
 
-## Create a notifications connector
+## Write the messages
 
-1. Open **Connectors** and select **Add notifications** on the **Notifications** card.
-2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both. A sender on a domain that is not verified yet can be chosen; email starts once the domain is verified.
-3. Choose the **Time zone** that dates and times in its notifications are written in, then select **Create connector**.
-4. Select **New notification** and fill in the editor, described below, then **Save notification**.
-5. Switch on **Included** for each notification agents may send. Including the first one adds the connector to the list agents can use.
+Open **Message templates** under **Deploy**. The list holds every email and WhatsApp template of the workspace, with its status and how many rules use it. Select **New template** and choose **Email** or **WhatsApp**. You can also create one from a rule with **New template** next to its template list, and come back to the rule afterwards.
 
-Change the senders and time zone later with **Change senders** on the connector’s page.
+### Email templates
 
-## Write a notification
+An email template has a **Template name**, a **Subject** (up to 200 characters), an optional **Inbox preview text**, and the **Message**, built from blocks: text with formatting and links, a button that opens a web address, an image (PNG or JPEG up to 1 MB, with alternative text) and a divider.
 
-**When to send.** Give the notification a **Name** and a **Type key**, the name agents use for it, such as `booking_confirmation` (2 to 48 lowercase letters, digits and underscores, starting with a letter). **When to send** tells agents when to choose it, in up to 500 characters, for example “After an appointment is booked and the customer asks for a confirmation.”
-
-**Fields.** Fields are the facts the agent fills in for each send, such as the customer’s name or the appointment time. Every field is required and the customer sees each one before confirming. A field has a key, a label of up to 60 characters, a type and an example. The example must be valid for its type; the preview and the WhatsApp template submitted to Meta use it.
+**Personalized details** are the blanks a send fills in. Insert one in the message with **Insert**, then **Personalized detail**, or in the subject with **Personalize subject**. Each detail has a name (up to 60 characters), a type and a sample value that previews use:
 
 | Type          | The agent gives                                                          | It reads in the message as                                    |
 | ------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------- |
@@ -57,63 +58,89 @@ Change the senders and time zone later with **Change senders** on the connector�
 | Date and time | A date and time with its UTC offset, such as `2026-12-02T16:00:00+05:00` | `Wed 2 Dec 2026, 4:00 pm (PKT)`, in the connector’s time zone |
 | Date          | A date, such as `2026-12-02`                                             | `Wed 2 Dec 2026`                                              |
 | Number        | A number, such as `4500`                                                 | The number as given                                           |
-| Link (https)  | An `https://` link                                                       | The link                                                      |
+| Link          | An `https://` link                                                       | The link; a button can open it                                |
 
-Each value is at most 300 characters, on one line.
+A template has at most nine details, and each value is at most 300 characters. While rules use a template, its details cannot be removed or change type; **Duplicate** it to make a version with other details.
 
-Once an agent may use a notification, its type key and fields are locked: a published agent depends on them. Select **Duplicate to change fields** to make a copy with new ones. The name, when to send, channels and message can still change.
+Add the message in more languages with **Add language**. An update is sent in the conversation’s language when the template has it, otherwise in the template’s **Default language**.
 
-**Message.** Write one message for every channel, with an **Email subject** of up to 200 characters that only email uses. Put a field in the subject or message as `{{field_key}}`: type `{{` to pick one of the notification’s fields, or select it under **Insert a field**. The message is at most 1,024 characters. Email puts it in a plain layout with your From name and the sender’s signature.
+With the **Email** filter selected, **Email design** sets the business name, brand colour, logo, business address and up to three footer links for every email template. The preview shows the email as customers get it, and **Send test email** sends it from one of your addresses.
 
-When WhatsApp is on, Meta’s template rules also apply, and the checks under the message show which pass:
+### WhatsApp templates
 
-* Some text before the first field and after the last one.
-* Text between any two fields.
-* At least 10 characters of fixed text for each field.
-* No other braces.
+Write a WhatsApp template in the same place and submit it for review, or select **Sync from Meta** to bring in templates made in Meta’s tools. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
 
-You can add the message in more languages with **Add language**. Notifications are sent in the notification’s default language.
+A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a picture or button, a language Meta rejected, or a number that is no longer connected.
 
-**Channels.** Turn on **Email**, **WhatsApp** or both; a channel needs a sender on the connector. Each send goes on the channels the notification has and the customer gave an address for. When it has both and the customer gave both an email address and a phone number, choose:
+## Create a customer updates connector
 
-* **Send on every channel**: email and WhatsApp.
-* **WhatsApp first, email if WhatsApp can’t deliver**: email goes only if WhatsApp fails, for example when the number is not on WhatsApp or opted out.
+1. Open **Connectors** under **Build** and select **Add** on the **Customer updates** card.
+2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both.
+3. Choose the **Time zone** that dates and times in its messages are written in, then select **Create connector**.
+4. Create the first rule: start from **Booking confirmation**, **Booking changed** or **Booking cancelled**, or from **Blank**.
+
+Change the senders and time zone later with **Change senders** on the connector’s page.
+
+## Write a rule
+
+**When to send.** Choose the **Event** and give the rule a **Rule name** (up to 80 characters). The rule’s key, which names its tool `notify_<key>`, is made from the name: 2 to 32 lowercase letters, digits and underscores, starting with a letter.
+
+* For **Booking confirmed**, **Booking changed** and **Booking cancelled**, choose the **Calendar tool** that makes the booking. Caplo checks that tool’s result before sending, so the update goes only after the booking really happened.
+* For **Custom**, write **When should the agent send this?** in up to 500 characters, for example “After an order is placed, send the customer the order number and total.”
+
+**Send.** Choose the **Email template**, the **WhatsApp template**, or both with **Add another channel**. With both, choose the **Send order**, **Email first** or **WhatsApp first**: Caplo starts both sends in that order, and arrival times may vary.
+
+**Who gets it?**
+
+| The rule sends     | Who gets it                                                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Email              | The customer gives their email address and confirms it before anything is sent.                                                             |
+| Email and WhatsApp | The customer gives an email address, a WhatsApp number or both, and confirms where to send. If they confirm one, only that channel is used. |
+| WhatsApp only      | Either **Customer’s confirmed WhatsApp number**, which the customer gives and confirms, or **Current WhatsApp chat**.                       |
+
+**Current WhatsApp chat** sends the update into the WhatsApp conversation the customer is in, without asking them to confirm. It reaches only customers who agreed to WhatsApp updates from your number, at most once a day for each rule, and every detail must come from a tool result.
+
+**Details in the message.** For each detail the templates need, choose **Where it comes from**:
+
+* **The agent asks the customer**: the agent fills it in from the conversation, and the customer sees it before confirming.
+* **From a tool result, such as a booking**: choose the **Tool** and the **Detail** of its result. The value is taken from what the tool returned in the conversation, so the agent cannot change it. The agent must also have that tool.
+
+**Send only when.** Optionally, add a condition on a tool result, for example only when a booking’s status is `confirmed`.
+
+Select **Save rule**. A rule that is ready shows **Ready**; one that is not shows **Needs attention** and says what is missing, such as a template Meta has not approved or a mailbox that needs reconnecting. A rule reaches agents only while it is ready.
 
 ### Limits
 
-| Limit                                                        | Value |
-| ------------------------------------------------------------ | ----- |
-| Fields per notification                                      | 12    |
-| Included notifications per connector                         | 20    |
-| Different fields across a connector’s included notifications | 9     |
-
-The customer reviews every field before confirming, so a connector’s included notifications can use at most 9 different field keys between them. Notifications that share a key must give it the same label and type. For more, use another notifications connector.
-
-A notification can be deleted only after it is no longer included. Sends already made keep their delivery records.
+| Limit                                     | Value          |
+| ----------------------------------------- | -------------- |
+| Rules per connector                       | 20             |
+| Details per rule                          | 9              |
+| Value of a detail                         | 300 characters |
+| WhatsApp updates to one customer’s number | 5 a day        |
 
 ## Add it to an agent
 
-Open the agent, go to the **Abilities** step, select **Add** under **Connectors**, choose the notifications connector, then publish the agent. In an agent file, name the tool `<connector>/send_notification`; `caplo connector list` shows connector names.
+On the connector’s page, select **Give to an agent** on a rule and choose the agents. This adds the rule to each agent’s draft; test it, then publish the agent and update its channels to the new release. You can also open the agent, go to the **Abilities** step, select **Add** under **Connectors** and turn on the rule’s tool. In an agent file, name it `<connector>/notify_<rule key>`; `caplo connector list` shows connector names.
 
-The agent gets one tool, `send_notification`, and picks the notification from those the connector includes using their **When to send**. It gives the customer’s email address, phone number in international format (such as `+923001234567`), or both, and the field values. On WhatsApp and phone conversations it already has the customer’s number and uses it unless the customer gives another. The customer then sees the notification, the recipient and every field, and confirms before anything is sent. The agent tells the customer the notification is on its way; it never says it was delivered.
+The agent gets one tool per rule and chooses it by its **When to send**. For a rule that goes to an address the customer gives, it collects the address (a phone number in international format, such as `+923001234567`) and the details it asks for; the customer then sees the update, the recipient and every detail, and confirms before anything is sent. The agent tells the customer the update is on its way; it never says it was delivered.
 
 What reaches agents when:
 
-* Wording changes apply to the next send.
-* Including or removing a notification, or changing its fields or **When to send**, reaches an agent the next time it is published. **Agents using this** on the connector’s page lists the agents to publish again.
-* **Remove** on the connector’s page stops agents sending its notifications. Deliveries already queued still go out.
+* Template wording, the email design and signatures apply to the next send.
+* A change to who gets it, when to send, the send order, the channels, where details come from or the condition reaches an agent the next time it is published. Until then, it cannot send that rule. The rule editor names the agents to publish again before you save.
+* **Delete rule** or **Remove** on the connector stops agents sending its updates. Deliveries already queued still go out.
 
 ## Deliveries and retries
 
-The connector’s page shows the last 24 hours of sends. **Delivery log** lists every send, one row per channel, filtered by notification, channel and status. Addresses are partly hidden; open the conversation to see who asked for it. Select a row to see its timeline.
+The connector’s page shows the last 24 hours of sends. **Delivery log** lists every send, one row per channel, filtered by rule, channel and status. Addresses are partly hidden; open the conversation to see who asked for it. Select a row to see its timeline.
 
 | Status                            | Meaning                                                                                                            |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | **Queued** or **Retrying**        | Not sent yet. A send that certainly did not happen is retried with growing waits for up to 24 hours.               |
-| **Waiting**                       | The email of a “WhatsApp first” notification, sent only if WhatsApp fails.                                         |
+| **Waiting**                       | An email that goes only if WhatsApp cannot deliver the update.                                                     |
 | **Sending**                       | Handed to the provider.                                                                                            |
 | **Sent**, **Delivered**, **Read** | Accepted, delivered to the inbox server or phone, and read (WhatsApp).                                             |
-| **Not needed**                    | The email of a “WhatsApp first” notification that WhatsApp delivered.                                              |
+| **Not needed**                    | A waiting email whose update WhatsApp delivered.                                                                   |
 | **Not sent**                      | Refused, with the reason: for example opted out, no approved WhatsApp template, or an address that bounced before. |
 | **Bounced**                       | The email address does not exist.                                                                                  |
 | **Stopped after retries**         | Still not sent after 24 hours.                                                                                     |
@@ -121,16 +148,17 @@ The connector’s page shows the last 24 hours of sends. **Delivery log** lists 
 
 **Send again** queues a delivery once more, with another 24 hours of retries. It is safe on **Stopped after retries**. On **Outcome unknown**, Caplo never sends again by itself, so the customer never gets two copies; **Send again** asks you to confirm because the customer may already have it.
 
-An email address that bounces permanently or marks a notification as spam is suppressed for the workspace and is not emailed again.
+An email address that bounces permanently or marks an update as spam is suppressed for the workspace and is not emailed again.
 
-Erasing a conversation removes the recipients and values of its notifications and stops its deliveries that have not been sent. See [Data and privacy](/operate/data-and-privacy/).
+Erasing a conversation removes the recipients and values of its updates and stops its deliveries that have not been sent. See [Data and privacy](/operate/data-and-privacy/).
 
 ## Billing
 
-Each notification email is billed per message at Caplo’s list rate. WhatsApp notifications are Utility templates that Meta bills to your WhatsApp Business account. See [How billing works](/billing/how-billing-works/).
+Each email update is billed per message at Caplo’s list rate, from a mailbox or a domain address. WhatsApp updates are Utility templates that Meta bills to your WhatsApp Business account. See [How billing works](/billing/how-billing-works/).
 
 ## Related
 
 * [Give an agent tools](/agents/tools/)
 * [Connect WhatsApp](/channels/whatsapp/)
+* [Email channels](/channels/email/)
 * [Publish an agent](/agents/publishing/)
