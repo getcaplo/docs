@@ -40,7 +40,7 @@ To add a domain address:
 
 </Steps>
 
-A domain shows **Not verified** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Records missing** and stops sending until you put the record back and select **Check now**. Updates waiting on a domain that is not verified are retried like any other send that did not happen (see [Deliveries and retries](#deliveries-and-retries)).
+A domain shows **Not verified** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Records missing** and stops sending until you put the record back and select **Check now**. Until a domain is verified, and while its records are missing, its senders need attention: rules that send from them show **Needs attention**, agents cannot send them, and updates already queued from them are **Not sent** (see [Deliveries and retries](#deliveries-and-retries)).
 
 A domain or sender cannot be removed while a customer updates connector sends from it. Removing a domain removes its senders.
 

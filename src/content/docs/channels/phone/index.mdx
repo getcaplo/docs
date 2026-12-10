@@ -166,7 +166,7 @@ Fixed lines left empty use the platform's wording, shown as placeholders in the 
 A phone call is billed in two places:
 
 - **Caplo** charges the platform fee for a voice conversation, one per call and one more for each further 20 agent replies, plus speech recognition, spoken characters and model tokens for providers set to **Caplo Managed**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
-- **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, and any transferred calls. A warm transfer places an outbound call from your account, and the caller's inbound call stays open while they talk to your team.
+- **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, transferred calls and [robot calls](/automations/robot-calls/). A warm transfer or a robot call places an outbound call from your account; during a warm transfer the caller's inbound call stays open while they talk to your team.
 
 On a Caplo phone number there is no carrier bill: incoming calls have no network charge, and the number's own fee is in [Phone numbers](/billing/how-billing-works/#phone-numbers).
 
