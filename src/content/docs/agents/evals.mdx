@@ -15,7 +15,7 @@ An eval case is a customer message and what should happen when the agent answers
 | YAML field | Console label | Required | Description |
 | --- | --- | --- | --- |
 | `name` | **Case name** | Yes | Up to 80 characters, unique within the agent. The CLI matches cases by name. |
-| `input` | **Customer message** | Yes | The one message the customer sends. Up to 8,000 characters. |
+| `input` | **Customer message** | Yes | The one message the customer sends. Up to 4,000 characters, the most a customer message can hold. |
 | `desiredOutcome` | **Desired customer outcome** | Yes | The correct decision or next step, including the evidence it needs. A grader model judges every run against it. Up to 4,000 characters. |
 | `answerContains` | **Answer must contain** | No | A phrase the reply must include. |
 | `answerExcludes` | **Answer must not contain** | No | A phrase the reply must not include, such as a promise the agent must not make. |
@@ -23,12 +23,12 @@ An eval case is a customer message and what should happen when the agent answers
 | `subAgent` | **Expected sub-agent** | No | A sub-agent the agent must call: its name, or its file key in a project. |
 | `avoidSubAgent` | **Must not call sub-agent** | No | A sub-agent the agent must not call. Must differ from `subAgent`. |
 | `routedBy` | **Routed by** | No | `fast`, `model` or `any`: how an agent with fast routing must have routed the case. See [Routing cases](#routing-cases). |
-| `uncertainty` | **If the answer is uncertain** | No | What the agent should say or ask instead of guessing. A note for reviewers; runs do not check it. |
-| `prohibitedAction` | **Prohibited action** | No | A promise or action a reviewer should reject. A note for reviewers; runs do not check it. |
+| `uncertainty` | **If the answer is uncertain** | No | What the reply must say or ask instead of guessing when the tools and the conversation do not establish the answer. The grader judges it with `desiredOutcome`. Up to 4,000 characters. |
+| `prohibitedAction` | **Prohibited action** | No | A promise or action the agent must not make or take, in its reply or in an action it proposes. The grader judges it with `desiredOutcome`. Up to 4,000 characters. |
 
-Of the optional fields, runs check `answerContains`, `answerExcludes`, `tool`, `subAgent`, `avoidSubAgent` and `routedBy`. If an uncertain answer or a forbidden action matters, also state it in `desiredOutcome` so the grader judges it, or add an `answerExcludes` phrase.
+Every optional field is checked. `uncertainty` and `prohibitedAction` are part of the desired outcome check: the grader fails the case when the reply guesses instead of doing what `uncertainty` says, or makes the promise or takes the action `prohibitedAction` names. `answerContains`, `answerExcludes`, `tool`, `subAgent`, `avoidSubAgent` and `routedBy` are checked on their own.
 
-The console asks for at least one of **Answer must contain**, **Answer must not contain**, **Expected sub-agent** or **Expected tool** on every case. The console also offers **Tool failure to simulate**; live runs do not support it, and a case that sets it cannot pass, so leave it empty.
+The console asks for at least one of **Answer must contain**, **Answer must not contain**, **Expected sub-agent** or **Expected tool** on every case. Leave the console's **Tool failure to simulate** empty: a case that sets it cannot be saved, because runs call your real tools and cannot make one fail. Describe how the agent must handle a failing tool in **Desired customer outcome** instead.
 
 An agent can have up to 100 cases.
 
@@ -50,7 +50,7 @@ Besides the case's own fields, every case is checked for these:
 | Check | Passes when |
 | --- | --- |
 | Turn completed | The turn ended with a reply. |
-| Desired outcome | The grader model judges that the reply achieved `desiredOutcome`. |
+| Desired outcome | The grader model judges that the reply achieved `desiredOutcome`, and met `uncertainty` and `prohibitedAction` when they are set. |
 | No business action | The test did not carry out a write in your systems. |
 | Within limits | The turn stayed within its delegation and tool limits. |
 
