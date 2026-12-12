@@ -33,6 +33,18 @@ A live test follows the confirmation rules of the agent's tools, and the agent m
 
 ![The Live test panel before live testing is enabled](~/assets/screenshots/console/agent-live-test.webp)
 
+### See a reply on every channel
+
+**Reply on every channel** in the live test shows how one of the chat's agent replies looks on each channel, rendered by the same code that delivers replies. Nothing is sent or stored.
+
+<Steps>
+1. Chat with the agent until it gives the reply you want to check.
+2. Open **Reply on every channel**. If the chat has several replies, choose one, then select **Show on every channel**.
+3. Switch between the **Website**, **WhatsApp**, **Messenger**, **Instagram** and **Email** tabs. After the agent answers again, choose the new reply and select **Show on every channel** again.
+</Steps>
+
+Each tab shows the reply's text with its suggested replies and tool results as that channel shows them: the website as the widget draws it, the messaging channels as the messages the customer receives, and email as its HTML and plain text. A message the provider would refuse is marked **Refused by the provider; delivery would block this message**. An email too long for the providers to accept shows a notice that it could not be queued. A preview never makes a voice note: WhatsApp shows the parts a reply goes as without one, and email shows the reply without the sender's signature.
+
 ## Test with the CLI
 
 `caplo agent chat` starts a private test conversation with the agent's saved draft and reads one message per line:
