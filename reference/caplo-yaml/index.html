@@ -329,7 +329,7 @@
 <td><code dir="auto">files</code></td>
 <td>object</td>
 <td></td>
-<td>Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent’s reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result. See <a href="#toolspresentationfiles"><code dir="auto">tools.presentation.files</code></a>.</td>
+<td>Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent’s reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result. See <a href="#toolspresentationfiles"><code dir="auto">tools.presentation.files</code></a>.</td>
 </tr>
 </tbody>
 </table>
@@ -663,7 +663,7 @@
 </table>
 <p>Other fields are refused.</p>
 <div class="sl-heading-wrapper level-h4"><h4 id="toolspresentationfiles"><code dir="auto">tools.presentation.files</code></h4><a class="sl-anchor-link" href="#toolspresentationfiles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “tools.presentation.files”</span></a></div>
-<p>Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent’s reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result.</p>
+<p>Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent’s reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result.</p>
 <table>
 <thead>
 <tr>
@@ -676,9 +676,9 @@
 <tbody>
 <tr>
 <td><code dir="auto">accept</code></td>
-<td>array of <code dir="auto">"image/jpeg"</code>, <code dir="auto">"image/png"</code>, <code dir="auto">"image/gif"</code>, <code dir="auto">"image/webp"</code>, <code dir="auto">"video/mp4"</code>, <code dir="auto">"audio/mpeg"</code>, <code dir="auto">"audio/mp4"</code>, <code dir="auto">"audio/ogg"</code>, <code dir="auto">"application/pdf"</code>, <code dir="auto">"application/vnd.openxmlformats-officedocument.wordprocessingml.document"</code>, <code dir="auto">"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"</code>, <code dir="auto">"text/csv"</code>, <code dir="auto">"text/plain"</code></td>
+<td>array of <code dir="auto">"image/jpeg"</code>, <code dir="auto">"image/png"</code>, <code dir="auto">"image/gif"</code>, <code dir="auto">"image/webp"</code>, <code dir="auto">"application/pdf"</code></td>
 <td>Yes</td>
-<td>At least 1 items. At most 13 items.</td>
+<td>At least 1 items. At most 5 items.</td>
 </tr>
 <tr>
 <td><code dir="auto">maxBytes</code></td>
@@ -836,7 +836,7 @@
 <td><code dir="auto">files</code></td>
 <td>object</td>
 <td></td>
-<td>Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent’s reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result. See <a href="#presentationfiles"><code dir="auto">presentation.files</code></a>.</td>
+<td>Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent’s reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result. See <a href="#presentationfiles"><code dir="auto">presentation.files</code></a>.</td>
 </tr>
 </tbody>
 </table>
@@ -1170,7 +1170,7 @@
 </table>
 <p>Other fields are refused.</p>
 <div class="sl-heading-wrapper level-h4"><h4 id="presentationfiles"><code dir="auto">presentation.files</code></h4><a class="sl-anchor-link" href="#presentationfiles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “presentation.files”</span></a></div>
-<p>Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent’s reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result.</p>
+<p>Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent’s reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result.</p>
 <table>
 <thead>
 <tr>
@@ -1183,9 +1183,9 @@
 <tbody>
 <tr>
 <td><code dir="auto">accept</code></td>
-<td>array of <code dir="auto">"image/jpeg"</code>, <code dir="auto">"image/png"</code>, <code dir="auto">"image/gif"</code>, <code dir="auto">"image/webp"</code>, <code dir="auto">"video/mp4"</code>, <code dir="auto">"audio/mpeg"</code>, <code dir="auto">"audio/mp4"</code>, <code dir="auto">"audio/ogg"</code>, <code dir="auto">"application/pdf"</code>, <code dir="auto">"application/vnd.openxmlformats-officedocument.wordprocessingml.document"</code>, <code dir="auto">"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"</code>, <code dir="auto">"text/csv"</code>, <code dir="auto">"text/plain"</code></td>
+<td>array of <code dir="auto">"image/jpeg"</code>, <code dir="auto">"image/png"</code>, <code dir="auto">"image/gif"</code>, <code dir="auto">"image/webp"</code>, <code dir="auto">"application/pdf"</code></td>
 <td>Yes</td>
-<td>At least 1 items. At most 13 items.</td>
+<td>At least 1 items. At most 5 items.</td>
 </tr>
 <tr>
 <td><code dir="auto">maxBytes</code></td>
@@ -1270,4 +1270,4 @@
 </tbody>
 </table>
 <p>Other fields are refused.</p>
-</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><p>Last updated: <time datetime="2026-12-12T08:23:53.000Z">Dec 12, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/reference/agent-yaml/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Agent YAML</span></span></a><a href="/reference/fixtures/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Tool fixtures</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><p>Last updated: <time datetime="2026-12-12T11:04:32.000Z">Dec 12, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/reference/agent-yaml/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Agent YAML</span></span></a><a href="/reference/fixtures/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Tool fixtures</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
