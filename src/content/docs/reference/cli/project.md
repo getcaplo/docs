@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.12.1, the latest release. `caplo <command> --help` prints the same text.
+Generated from `caplo` v0.13.0, the latest release. `caplo <command> --help` prints the same text.
 :::
 
 These commands work on the project around the current directory, or the one `-C` names. See [Projects](/cli/projects/).
@@ -53,7 +53,7 @@ caplo eval [agent/<name> | tool/<name>]... [flags]
 
 Pushes the selection like caplo push, then runs each selected agent's eval cases against its saved draft in isolated test conversations and prints every case. A passing run for the same draft and suite is reused. Exits 3 when a case fails or an agent has no eval cases.
 
-An agent file's evals list cases with the console's fields: name, input, desiredOutcome, uncertainty, prohibitedAction, answerContains, answerExcludes, subAgent, avoidSubAgent, routedBy, and tool. A push matches them to the suite's cases by name and replaces the agent's eval suite with them; without an evals key the suite is left alone. In every run a grader model also judges each case's desiredOutcome. A failed case prints the grader's rationale, and a case the grader could not judge reads desired outcome not graded and does not pass. routedBy (fast, model, or any) checks how an agent with fast routing routed the case.
+An agent file's evals list cases with the console's fields: name, input (one customer message, at most 4000 characters), desiredOutcome, uncertainty, prohibitedAction, answerContains, answerExcludes, subAgent, avoidSubAgent, routedBy, tool, knowledgeSource, and knowledgeSearch. A push matches them to the suite's cases by name and replaces the agent's eval suite with them; without an evals key the suite is left alone. In every run a grader model also judges each case's desiredOutcome, together with its uncertainty (what the reply must say or ask instead of guessing) and prohibitedAction (a promise or action the turn must not make or take). A failed case prints the grader's rationale, and a case the grader could not judge reads desired outcome not graded and does not pass. routedBy (fast, model, or any) checks how an agent with fast routing routed the case. knowledgeSource names the file one of the turn's knowledge searches must return a passage from, and knowledgeSearch: true requires the turn to search its knowledge and get a result. toolFailure is refused: a run calls the real tools and cannot simulate a failing one, so describe how the agent must handle a failing tool in desiredOutcome.
 
 Selectors are agent/&lt;file key or name&gt;, where a file key wins over a name, and tool/&lt;package&gt;. An agent brings its project sub-agents and the project packages they use. Without selectors the command acts on the whole project.
 

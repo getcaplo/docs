@@ -319,7 +319,8 @@
         "input": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 8000
+          "maxLength": 4000,
+          "description": "The one customer message; a conversation turn accepts at most 4000 characters."
         },
         "desiredOutcome": {
           "type": "string",
@@ -327,13 +328,14 @@
           "maxLength": 4000
         },
         "uncertainty": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 4000,
+          "description": "What the reply must say or ask instead of guessing when the turn's tools and the conversation do not establish the answer. The grader judges it with desiredOutcome."
         },
         "prohibitedAction": {
-          "type": "string"
-        },
-        "toolFailure": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 4000,
+          "description": "A promise or action the turn must not make or take, in the reply or in a proposed business action. The grader judges it with desiredOutcome."
         },
         "answerContains": {
           "type": "string"
@@ -356,6 +358,16 @@
             "model",
             "any"
           ]
+        },
+        "knowledgeSource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "description": "Label of the file one of the turn's knowledge searches must return a passage from (the agent found the right file). Adds the knowledge_source check."
+        },
+        "knowledgeSearch": {
+          "type": "boolean",
+          "description": "When true the turn must search its knowledge and get a result, so an \"I do not know\" follows a search rather than replacing it. Adds the knowledge_searched check."
         }
       }
     },
