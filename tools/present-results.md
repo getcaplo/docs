@@ -405,6 +405,16 @@ A page never decides an outcome. After it closes, have the agent check the resul
 
 ![The page open in a panel over the chat, with buttons to open it in a new tab or close it](/_astro/widget-page-open.DJ_4N6-F_xxaYK.webp)
 
+### Preview a result on every channel
+
+Tool Studio shows how a call’s result looks in an agent reply on every channel, rendered by the same code that delivers replies. Nothing is sent or stored.
+
+1. In the **Tools** view, select **Call Tool** on a tool of the latest build, fill in the arguments and select **Send Call**.
+2. In the call document’s title bar, select **Preview Reply on Every Channel**.
+3. Enter the agent’s words to show with the result, such as “Here is what I found.”
+
+The **Reply on Every Channel** panel shows the reply with the latest call’s result through the tool’s `presentation`: the website as the widget draws it, WhatsApp, Messenger and Instagram as the messages the customer receives, and email as its HTML and text. A message the provider would refuse is marked. WhatsApp shows no voice note, since one is made only for a delivered reply. To see a whole agent reply, with its suggested replies and every tool’s result, use **Reply on every channel** in the agent’s [live test](/agents/testing/#see-a-reply-on-every-channel).
+
 ## Return files
 
 A read tool can hand the customer up to three files per call, such as an invoice PDF or a floor plan. Declare the types and the largest size:

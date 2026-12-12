@@ -2398,7 +2398,7 @@ Every address has one **signature** that closes its customer updates; for a mail
 
 WhatsApp updates are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
 
-* Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use approved **Utility** templates of the number, without pictures or buttons and with at most nine blanks.
+* Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use approved **Utility** templates of the number with at most nine blanks. A template can have a text or media header and link, copy-code, phone or quick-reply buttons; see [Header and button values](/channels/whatsapp/#header-and-button-values).
 * A customer who replies to a WhatsApp update continues the conversation with the agent of the WhatsApp channel on that number.
 * A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp updates, even if someone confirms one in a chat. They opt back in by messaging your number.
 * A customer’s number gets at most five WhatsApp updates a day.
@@ -2437,7 +2437,9 @@ With the **Email** filter selected, **Email design** sets the business name, bra
 
 Write a WhatsApp template in the same place and submit it for review, or select **Sync from Meta** to bring in templates made in Meta’s tools. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
 
-A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a picture or button, a language Meta rejected, or a number that is no longer connected.
+A template’s blanks include its header and buttons as well as its body: first the header’s (its text variable, or the link of an image, video or document), then the body’s, then one for each link button ending in a variable and each copy-code button. Caplo names them **Header**, **Header image link** (**Header video link**, **Header document link**), **Link ending** and **Offer code** until you rename them, and they count toward the nine. A media header’s blank must be a **Link**. Quick replies, phone buttons and fixed links are sent as approved, and a customer’s tap on a quick reply reaches the agent of the WhatsApp channel on that number as their reply.
+
+A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a carousel, location header or Flow, more than nine blanks, a language Meta rejected, or a number that is no longer connected.
 
 ## Create a customer updates connector
 
@@ -2471,7 +2473,7 @@ Change the senders and time zone later with **Change senders** on the connector�
 
 **Current WhatsApp chat** sends the update into the WhatsApp conversation the customer is in, without asking them to confirm. It reaches only customers who agreed to WhatsApp updates from your number, at most once a day for each rule, and every detail must come from a tool result.
 
-**Details in the message.** For each detail the templates need, choose **Where it comes from**:
+**Details in the message.** For each detail the templates need, including a WhatsApp template’s header link, link ending and code, choose **Where it comes from**:
 
 * **The agent asks the customer**: the agent fills it in from the conversation, and the customer sees it before confirming.
 * **From a tool result, such as a booking**: choose the **Tool** and the **Detail** of its result. The value is taken from what the tool returned in the conversation, so the agent cannot change it. The agent must also have that tool.
@@ -2770,9 +2772,9 @@ Channels that serve a revoked release and parent agents that pin it can no longe
 
 # Offer suggested replies and collect ratings
 
-> Turn on suggested replies under an agent's messages and let website visitors rate its replies, and find the ratings in Conversations.
+> Turn on suggested replies under an agent's messages, let customers rate its replies on the website and with reactions on WhatsApp, Messenger and Instagram, and find the ratings in Conversations.
 
-Two optional agent settings shape what visitors see under the agent’s replies: suggested replies they can tap instead of typing, and a thumbs up or down to rate a reply. Both are off by default. Both are part of the agent’s draft, so they reach customers when you publish a release and a channel serves it.
+Two optional agent settings shape what visitors see under the agent’s replies: suggested replies they can tap instead of typing, and ratings of a reply, with a thumbs up or down on the website or a reaction on WhatsApp, Messenger and Instagram. Both are off by default. Both are part of the agent’s draft, so they reach customers when you publish a release and a channel serves it.
 
 ## Suggested replies
 
@@ -2817,13 +2819,27 @@ visitorFeedback: true
 
 Leave the field out to turn ratings off.
 
-Ratings apply to the website widget only. The setting is frozen into a channel when the channel is deployed with a release, so after you publish, [deploy the website channel](/agents/publishing/#deploy-a-release-to-channels) to the new release to start collecting ratings.
+The setting is frozen into a channel when the channel is deployed with a release, so after you publish, [deploy the channel](/agents/publishing/#deploy-a-release-to-channels) to the new release to start collecting ratings.
+
+### Reactions on WhatsApp, Messenger and Instagram
+
+[Section titled “Reactions on WhatsApp, Messenger and Instagram”](#reactions-on-whatsapp-messenger-and-instagram)
+
+The same setting turns on ratings in WhatsApp, Messenger and Instagram, where there are no thumbs buttons. A customer rates a reply by reacting to it:
+
+* 👍, in any skin tone, rates the reply helpful, and 👎 rates it not helpful.
+* Any other emoji, or removing the reaction, clears the rating.
+* A later reaction replaces an earlier one.
+
+Only reactions to the agent’s replies in the customer’s own conversation count; a reaction to anything else is ignored. A reaction is not a message: it starts no turn, the agent sends nothing back, and the transcript gains no line. Reactions carry no reason.
 
 ### Where operators see ratings
 
 [Section titled “Where operators see ratings”](#where-operators-see-ratings)
 
-Open **Monitor > Conversations** and select a conversation. A rated reply shows **Rated helpful by the visitor** or **Rated not helpful by the visitor**, with the visitor’s reason when they gave one. The rating shown is the visitor’s current one, so a changed vote replaces the earlier rating.
+Open **Monitor > Conversations** and select a conversation. A rated reply shows **Rated helpful by the visitor** or **Rated not helpful by the visitor**, with the visitor’s reason when they gave one. Ratings from reactions show the same way. The rating shown is the visitor’s current one, so a changed vote replaces the earlier rating, and a cleared rating shows nothing.
+
+**Analytics** counts current ratings from every channel under **Customer satisfaction** and **Helpful replies**. A cleared rating is not counted.
 
 The agent never sees ratings; they do not change its replies. Use them to find answers to fix, then turn those conversations into [eval cases](/agents/evals/) so the fix stays fixed.
 
@@ -2981,6 +2997,18 @@ The **Live test** panel sits beside the agent editor.
 A live test follows the confirmation rules of the agent’s tools, and the agent may treat a plain “yes” typed in the chat as confirmation of a write it asked about. Use the buttons when you want an explicit decision.
 
 ![The Live test panel before live testing is enabled](/_astro/agent-live-test.BxSfDutx_Z2rYcEB.webp)
+
+### See a reply on every channel
+
+[Section titled “See a reply on every channel”](#see-a-reply-on-every-channel)
+
+**Reply on every channel** in the live test shows how one of the chat’s agent replies looks on each channel, rendered by the same code that delivers replies. Nothing is sent or stored.
+
+1. Chat with the agent until it gives the reply you want to check.
+2. Open **Reply on every channel**. If the chat has several replies, choose one, then select **Show on every channel**.
+3. Switch between the **Website**, **WhatsApp**, **Messenger**, **Instagram** and **Email** tabs. After the agent answers again, choose the new reply and select **Show on every channel** again.
+
+Each tab shows the reply’s text with its suggested replies and tool results as that channel shows them: the website as the widget draws it, the messaging channels as the messages the customer receives, and email as its HTML and plain text. A message the provider would refuse is marked **Refused by the provider; delivery would block this message**. An email too long for the providers to accept shows a notice that it could not be queued. A preview never makes a voice note: WhatsApp shows the parts a reply goes as without one, and email shows the reply without the sender’s signature.
 
 ## Test with the CLI
 
@@ -4332,6 +4360,7 @@ Caplo does not send message tags or other messages outside the window on Messeng
 | Files in replies           | Files a tool returns go with the reply: every type on Messenger, as a native image, video, audio or file attachment; on Instagram JPEG and PNG images up to 8 MB, MP4 video, M4A audio and PDF files only. See [Return files](/tools/present-results/#return-files).                                     |
 | Long messages              | A customer message over 4,000 characters reaches the agent shortened and marked “\[message shortened]”. Long agent replies are split into several messages: over 2,000 characters on Messenger and 1,000 bytes on Instagram.                                                                             |
 | Suggested replies          | Up to three reply buttons of up to 20 characters, when the reply is 640 characters or shorter. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                                                |
+| Ratings                    | With reply ratings on, a customer rates a reply by reacting to it with 👍 or 👎. See [Reactions](/agents/replies-and-feedback/#reactions-on-whatsapp-messenger-and-instagram).                                                                                                                           |
 | Tool results               | Cards become a carousel. Choices become reply buttons when three or fewer fit, otherwise a carousel. A detail with reply actions becomes a one-card carousel. Other results are sent as short numbered text. See [Present results](/tools/present-results/).                                             |
 | Confirmations              | A message with the details, “Confirm to approve these details, or Cancel.”, and **Confirm** and **Cancel** buttons. A confirmation that does not fit in 640 characters, or that needs editing, is not offered; the customer is told it cannot be confirmed here. See [Write tools](/tools/write-tools/). |
 | Handoff                    | The channel chooses where the agent hands a conversation to a person: the **Conversations** inbox (the default for a new channel), a Chatwoot or Caplo Desk inbox, or nowhere. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).                                                               |
@@ -5837,7 +5866,7 @@ WhatsApp lets a business reply freely for 24 hours after the customer’s last m
 * Your team’s replies from the console are also bound to the window. After it closes, the console refuses a typed reply and asks you to send an approved template.
 * An open conversation in **Conversations** shows **WhatsApp reply window closes in** with the time left, or **WhatsApp reply window closed. Only approved templates can be sent.**
 
-The agent never sends templates. Templates are sent by a person on your team, from a conversation they have taken over.
+The agent sends templates only as [customer updates](/agents/notifications/). Otherwise a person on your team sends them, from a conversation they have taken over or with **Send WhatsApp** in **Conversations**, which starts a conversation with a template.
 
 ## Message templates
 
@@ -5847,7 +5876,13 @@ The agent never sends templates. Templates are sent by a person on your team, fr
 
 [Section titled “Create or sync templates”](#create-or-sync-templates)
 
-Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. The **Templates** tab lists every template with its status. Caplo can send a template when it is approved, its category is utility or marketing, and it has a text body with optional fixed text header and footer. Templates with media, buttons or variables outside the body are listed but cannot be sent.
+Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. The **Templates** tab lists every template with its status. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
+
+* A header: fixed text, text with one variable, or an image, video or document.
+* A fixed footer.
+* Buttons within Meta’s limits: quick replies, up to two link buttons (fixed, or ending in a variable), one phone number and one copy-code button.
+
+Templates with a carousel, a location header, a Flow, or one-time password or WhatsApp call buttons are listed but cannot be sent.
 
 To create a template from Caplo:
 
@@ -5871,7 +5906,7 @@ Authentication templates cannot be created or sent from Caplo.
 
 2. Open **More actions** and select **Send approved template**.
 
-3. Choose the **Approved template** and fill in each **Body parameter**. The **Message preview** shows exactly what the customer will receive.
+3. Choose the **Approved template** and fill in each **Body parameter**, and the header and button values the template needs (see [Header and button values](#header-and-button-values)). The **Message preview** shows exactly what the customer will receive.
 
 4. Record the customer’s opt-in for the template’s category: under **Customer message with explicit opt-in**, pick the customer’s message that gives permission, confirm the check box, and select **Record customer opt-in**. A booking request or an ordinary reply is not an opt-in.
 
@@ -5879,12 +5914,30 @@ Authentication templates cannot be created or sent from Caplo.
 
 A template can be sent while the conversation is still open, inside or outside the window. Each body parameter is sent as one line of at most 512 characters: line breaks and repeated spaces are collapsed. An opt-in lasts until the conversation ends, and you can revoke it with **Revoke selected opt-in**. Meta charges your WhatsApp Business account for template messages under its own pricing.
 
+### Header and button values
+
+[Section titled “Header and button values”](#header-and-button-values)
+
+A template with a media header, a header variable, a link button ending in a variable or a copy-code button needs a value for each when it is sent. The send dialogs in **Conversations** show a field for each, and a [customer update](/agents/notifications/) rule maps each to a detail.
+
+| Part                             | Value you give                                                                                                                                                                                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Image, video or document header  | **Header image link**, **Header video link** or **Header document link**: an HTTPS link WhatsApp downloads the file from. A document can also have a **Document file name**, the name the customer sees.                                                                 |
+| Text header with a variable      | **Header text**, which fills `{{1}}`. The whole header must stay within 60 characters.                                                                                                                                                                                   |
+| Link button ending in a variable | **Link ending**, added to the approved link. It can add to the approved path but cannot leave it: `.` and `..` parts are refused, and every character other than letters, digits, `-._~` and `/` is percent-encoded, so it cannot add a query, fragment or another site. |
+| Copy-code button                 | **Code to copy**: up to 20 printable characters without spaces.                                                                                                                                                                                                          |
+
+Quick replies, phone buttons and fixed links are sent as approved. Caplo gives each quick reply its own payload, so a tap reaches the conversation as the customer sending the button’s text. The tap goes to the customer’s current conversation on that number, which may be a later one than the conversation the template was sent in.
+
+A send that lacks a value the template needs is refused with `template_components_missing` before anything reaches Meta. A value that does not fit its part, such as a header over 60 characters, a link ending with a space or a code over 20 characters, is refused with `template_parameters_invalid`.
+
 ## What customers see
 
 [Section titled “What customers see”](#what-customers-see)
 
 * **Replies** arrive as text from your business number, or as voice notes when the channel is set to them.
 * **Suggested replies** appear as up to three reply buttons of up to 20 characters, when the reply is short enough to carry buttons. Otherwise the reply is sent as text alone. See [Replies and feedback](/agents/replies-and-feedback/).
+* **Ratings**: with reply ratings on, a customer rates a reply by reacting to it with 👍 or 👎. See [Reactions](/agents/replies-and-feedback/#reactions-on-whatsapp-messenger-and-instagram).
 * **Tool results**: cards with a reply action become a WhatsApp list; choices become reply buttons when three or fewer fit, otherwise a list; a detail with reply actions becomes reply buttons. Other results are sent as short numbered text. See [Present results](/tools/present-results/).
 * **Confirmations**: before a write tool runs, the customer gets a message with the details and “Confirm to approve these details, or Cancel.”, with **Confirm** and **Cancel** buttons. Only a tap on that message’s **Confirm** approves the request, and the buttons expire after 10 minutes or when the window closes. Fields cannot be edited on WhatsApp. A confirmation WhatsApp cannot show, such as one that needs editing or a stronger sign-in, is not sent; the customer is told the request has not been confirmed and to use your website or contact your team. See [Write tools](/tools/write-tools/).
 * **Handoff**: the channel chooses where the agent hands a conversation to a person: the **Conversations** inbox (the default for a new channel), a Chatwoot or Caplo Desk inbox, or nowhere. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Your team can also take over any conversation from **Conversations**. Your team’s replies arrive from the same number.
@@ -5925,20 +5978,22 @@ Caplo never resends a message whose outcome is unknown, because the customer may
 
 [Section titled “Troubleshooting”](#troubleshooting)
 
-| Problem                                                                         | What to do                                                                                                                                                                             |
-| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| “WhatsApp signup isn’t available for this workspace yet.”                       | Embedded Signup is not enabled for your workspace. Contact [support](/resources/support/).                                                                                             |
-| “The Meta popup was blocked.” or “Meta could not load.”                         | Allow popups for `app.caplo.si`, turn off blockers for `facebook.com`, then select **Continue with Meta** again.                                                                       |
-| “This WhatsApp account needs the Caplo app subscription before it can connect.” | Meta refused Caplo’s webhook subscription for the account. Check in Meta Business Settings that the account is shared with the Caplo app, then select **Reconnect**.                   |
-| “Meta did not return a Cloud API number for this account.”                      | You chose **Already on the WhatsApp Cloud API** but the number is not on it. Start again and choose **A new number for WhatsApp**, or pick another number.                             |
-| A number shows **Needs the number’s two-step PIN**                              | Enter the PIN on the **Numbers** tab and select **Register number**. If you do not know it, reset it in WhatsApp Manager first.                                                        |
-| A number is **unavailable** when creating a channel                             | It is not registered yet, it is already used by another channel, it is on the WhatsApp Business app, or the account needs to be reconnected. Check **Numbers** and the account status. |
-| Account shows **Reconnect required** or **Authorization expired**               | Meta access was revoked or expired. Select **Reconnect** and finish the Meta popup.                                                                                                    |
-| “Add a payment method in Meta Business Settings to continue.”                   | Meta blocks the account until it has a payment method. Add one in Meta Business Settings, then select **Check connection and templates**.                                              |
-| Delivery failed with `provider rejected 131047`                                 | The customer service window had closed. Send an approved template instead.                                                                                                             |
-| Delivery failed with `provider rejected 131026`                                 | Meta could not deliver to that number, for example because it is not on WhatsApp.                                                                                                      |
-| Delivery failed with `provider rejected 131049`                                 | Meta chose not to deliver a marketing message to keep engagement healthy. Try later or rely on a customer-initiated conversation.                                                      |
-| The agent does not answer                                                       | Check that the channel is not paused, **Who answers** is **AI agent**, and the customer’s message is text sent within the last 24 hours.                                               |
+| Problem                                                                             | What to do                                                                                                                                                                             |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| “WhatsApp signup isn’t available for this workspace yet.”                           | Embedded Signup is not enabled for your workspace. Contact [support](/resources/support/).                                                                                             |
+| “The Meta popup was blocked.” or “Meta could not load.”                             | Allow popups for `app.caplo.si`, turn off blockers for `facebook.com`, then select **Continue with Meta** again.                                                                       |
+| “This WhatsApp account needs the Caplo app subscription before it can connect.”     | Meta refused Caplo’s webhook subscription for the account. Check in Meta Business Settings that the account is shared with the Caplo app, then select **Reconnect**.                   |
+| “Meta did not return a Cloud API number for this account.”                          | You chose **Already on the WhatsApp Cloud API** but the number is not on it. Start again and choose **A new number for WhatsApp**, or pick another number.                             |
+| A number shows **Needs the number’s two-step PIN**                                  | Enter the PIN on the **Numbers** tab and select **Register number**. If you do not know it, reset it in WhatsApp Manager first.                                                        |
+| A number is **unavailable** when creating a channel                                 | It is not registered yet, it is already used by another channel, it is on the WhatsApp Business app, or the account needs to be reconnected. Check **Numbers** and the account status. |
+| Account shows **Reconnect required** or **Authorization expired**                   | Meta access was revoked or expired. Select **Reconnect** and finish the Meta popup.                                                                                                    |
+| “Add a payment method in Meta Business Settings to continue.”                       | Meta blocks the account until it has a payment method. Add one in Meta Business Settings, then select **Check connection and templates**.                                              |
+| `template_components_missing` or “This template needs its header or button values.” | The template has a media or text header with a variable, a link button ending in a variable or a copy-code button. Fill in every field shown for it.                                   |
+| `template_parameters_invalid` or “Check the template values”                        | A value does not fit the approved template. Check the limits in [Header and button values](#header-and-button-values).                                                                 |
+| Delivery failed with `provider rejected 131047`                                     | The customer service window had closed. Send an approved template instead.                                                                                                             |
+| Delivery failed with `provider rejected 131026`                                     | Meta could not deliver to that number, for example because it is not on WhatsApp.                                                                                                      |
+| Delivery failed with `provider rejected 131049`                                     | Meta chose not to deliver a marketing message to keep engagement healthy. Try later or rely on a customer-initiated conversation.                                                      |
+| The agent does not answer                                                           | Check that the channel is not paused, **Who answers** is **AI agent**, and the customer’s message is text sent within the last 24 hours.                                               |
 
 **Disconnect** on the account stops new messages and replies for every channel that uses it; existing conversations are kept. Select **Reconnect** to use it again.
 
@@ -10392,6 +10447,18 @@ A page never decides an outcome. After it closes, have the agent check the resul
 ![A page result in the website widget: a card with the notice’s title, description, host and button](/_astro/widget-page.9t6xIp6Q_1Ku4wp.webp)
 
 ![The page open in a panel over the chat, with buttons to open it in a new tab or close it](/_astro/widget-page-open.DJ_4N6-F_xxaYK.webp)
+
+### Preview a result on every channel
+
+[Section titled “Preview a result on every channel”](#preview-a-result-on-every-channel)
+
+Tool Studio shows how a call’s result looks in an agent reply on every channel, rendered by the same code that delivers replies. Nothing is sent or stored.
+
+1. In the **Tools** view, select **Call Tool** on a tool of the latest build, fill in the arguments and select **Send Call**.
+2. In the call document’s title bar, select **Preview Reply on Every Channel**.
+3. Enter the agent’s words to show with the result, such as “Here is what I found.”
+
+The **Reply on Every Channel** panel shows the reply with the latest call’s result through the tool’s `presentation`: the website as the widget draws it, WhatsApp, Messenger and Instagram as the messages the customer receives, and email as its HTML and text. A message the provider would refuse is marked. WhatsApp shows no voice note, since one is made only for a delivered reply. To see a whole agent reply, with its suggested replies and every tool’s result, use **Reply on every channel** in the agent’s [live test](/agents/testing/#see-a-reply-on-every-channel).
 
 ## Return files
 

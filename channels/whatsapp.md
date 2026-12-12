@@ -76,13 +76,19 @@ WhatsApp lets a business reply freely for 24 hours after the customer’s last m
 * Your team’s replies from the console are also bound to the window. After it closes, the console refuses a typed reply and asks you to send an approved template.
 * An open conversation in **Conversations** shows **WhatsApp reply window closes in** with the time left, or **WhatsApp reply window closed. Only approved templates can be sent.**
 
-The agent never sends templates. Templates are sent by a person on your team, from a conversation they have taken over.
+The agent sends templates only as [customer updates](/agents/notifications/). Otherwise a person on your team sends them, from a conversation they have taken over or with **Send WhatsApp** in **Conversations**, which starts a conversation with a template.
 
 ## Message templates
 
 ### Create or sync templates
 
-Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. The **Templates** tab lists every template with its status. Caplo can send a template when it is approved, its category is utility or marketing, and it has a text body with optional fixed text header and footer. Templates with media, buttons or variables outside the body are listed but cannot be sent.
+Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. The **Templates** tab lists every template with its status. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
+
+* A header: fixed text, text with one variable, or an image, video or document.
+* A fixed footer.
+* Buttons within Meta’s limits: quick replies, up to two link buttons (fixed, or ending in a variable), one phone number and one copy-code button.
+
+Templates with a carousel, a location header, a Flow, or one-time password or WhatsApp call buttons are listed but cannot be sent.
 
 To create a template from Caplo:
 
@@ -104,7 +110,7 @@ Authentication templates cannot be created or sent from Caplo.
 
 2. Open **More actions** and select **Send approved template**.
 
-3. Choose the **Approved template** and fill in each **Body parameter**. The **Message preview** shows exactly what the customer will receive.
+3. Choose the **Approved template** and fill in each **Body parameter**, and the header and button values the template needs (see [Header and button values](#header-and-button-values)). The **Message preview** shows exactly what the customer will receive.
 
 4. Record the customer’s opt-in for the template’s category: under **Customer message with explicit opt-in**, pick the customer’s message that gives permission, confirm the check box, and select **Record customer opt-in**. A booking request or an ordinary reply is not an opt-in.
 
@@ -112,10 +118,26 @@ Authentication templates cannot be created or sent from Caplo.
 
 A template can be sent while the conversation is still open, inside or outside the window. Each body parameter is sent as one line of at most 512 characters: line breaks and repeated spaces are collapsed. An opt-in lasts until the conversation ends, and you can revoke it with **Revoke selected opt-in**. Meta charges your WhatsApp Business account for template messages under its own pricing.
 
+### Header and button values
+
+A template with a media header, a header variable, a link button ending in a variable or a copy-code button needs a value for each when it is sent. The send dialogs in **Conversations** show a field for each, and a [customer update](/agents/notifications/) rule maps each to a detail.
+
+| Part                             | Value you give                                                                                                                                                                                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Image, video or document header  | **Header image link**, **Header video link** or **Header document link**: an HTTPS link WhatsApp downloads the file from. A document can also have a **Document file name**, the name the customer sees.                                                                 |
+| Text header with a variable      | **Header text**, which fills `{{1}}`. The whole header must stay within 60 characters.                                                                                                                                                                                   |
+| Link button ending in a variable | **Link ending**, added to the approved link. It can add to the approved path but cannot leave it: `.` and `..` parts are refused, and every character other than letters, digits, `-._~` and `/` is percent-encoded, so it cannot add a query, fragment or another site. |
+| Copy-code button                 | **Code to copy**: up to 20 printable characters without spaces.                                                                                                                                                                                                          |
+
+Quick replies, phone buttons and fixed links are sent as approved. Caplo gives each quick reply its own payload, so a tap reaches the conversation as the customer sending the button’s text. The tap goes to the customer’s current conversation on that number, which may be a later one than the conversation the template was sent in.
+
+A send that lacks a value the template needs is refused with `template_components_missing` before anything reaches Meta. A value that does not fit its part, such as a header over 60 characters, a link ending with a space or a code over 20 characters, is refused with `template_parameters_invalid`.
+
 ## What customers see
 
 * **Replies** arrive as text from your business number, or as voice notes when the channel is set to them.
 * **Suggested replies** appear as up to three reply buttons of up to 20 characters, when the reply is short enough to carry buttons. Otherwise the reply is sent as text alone. See [Replies and feedback](/agents/replies-and-feedback/).
+* **Ratings**: with reply ratings on, a customer rates a reply by reacting to it with 👍 or 👎. See [Reactions](/agents/replies-and-feedback/#reactions-on-whatsapp-messenger-and-instagram).
 * **Tool results**: cards with a reply action become a WhatsApp list; choices become reply buttons when three or fewer fit, otherwise a list; a detail with reply actions becomes reply buttons. Other results are sent as short numbered text. See [Present results](/tools/present-results/).
 * **Confirmations**: before a write tool runs, the customer gets a message with the details and “Confirm to approve these details, or Cancel.”, with **Confirm** and **Cancel** buttons. Only a tap on that message’s **Confirm** approves the request, and the buttons expire after 10 minutes or when the window closes. Fields cannot be edited on WhatsApp. A confirmation WhatsApp cannot show, such as one that needs editing or a stronger sign-in, is not sent; the customer is told the request has not been confirmed and to use your website or contact your team. See [Write tools](/tools/write-tools/).
 * **Handoff**: the channel chooses where the agent hands a conversation to a person: the **Conversations** inbox (the default for a new channel), a Chatwoot or Caplo Desk inbox, or nowhere. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Your team can also take over any conversation from **Conversations**. Your team’s replies arrive from the same number.
@@ -148,20 +170,22 @@ Caplo never resends a message whose outcome is unknown, because the customer may
 
 ## Troubleshooting
 
-| Problem                                                                         | What to do                                                                                                                                                                             |
-| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| “WhatsApp signup isn’t available for this workspace yet.”                       | Embedded Signup is not enabled for your workspace. Contact [support](/resources/support/).                                                                                             |
-| “The Meta popup was blocked.” or “Meta could not load.”                         | Allow popups for `app.caplo.si`, turn off blockers for `facebook.com`, then select **Continue with Meta** again.                                                                       |
-| “This WhatsApp account needs the Caplo app subscription before it can connect.” | Meta refused Caplo’s webhook subscription for the account. Check in Meta Business Settings that the account is shared with the Caplo app, then select **Reconnect**.                   |
-| “Meta did not return a Cloud API number for this account.”                      | You chose **Already on the WhatsApp Cloud API** but the number is not on it. Start again and choose **A new number for WhatsApp**, or pick another number.                             |
-| A number shows **Needs the number’s two-step PIN**                              | Enter the PIN on the **Numbers** tab and select **Register number**. If you do not know it, reset it in WhatsApp Manager first.                                                        |
-| A number is **unavailable** when creating a channel                             | It is not registered yet, it is already used by another channel, it is on the WhatsApp Business app, or the account needs to be reconnected. Check **Numbers** and the account status. |
-| Account shows **Reconnect required** or **Authorization expired**               | Meta access was revoked or expired. Select **Reconnect** and finish the Meta popup.                                                                                                    |
-| “Add a payment method in Meta Business Settings to continue.”                   | Meta blocks the account until it has a payment method. Add one in Meta Business Settings, then select **Check connection and templates**.                                              |
-| Delivery failed with `provider rejected 131047`                                 | The customer service window had closed. Send an approved template instead.                                                                                                             |
-| Delivery failed with `provider rejected 131026`                                 | Meta could not deliver to that number, for example because it is not on WhatsApp.                                                                                                      |
-| Delivery failed with `provider rejected 131049`                                 | Meta chose not to deliver a marketing message to keep engagement healthy. Try later or rely on a customer-initiated conversation.                                                      |
-| The agent does not answer                                                       | Check that the channel is not paused, **Who answers** is **AI agent**, and the customer’s message is text sent within the last 24 hours.                                               |
+| Problem                                                                             | What to do                                                                                                                                                                             |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| “WhatsApp signup isn’t available for this workspace yet.”                           | Embedded Signup is not enabled for your workspace. Contact [support](/resources/support/).                                                                                             |
+| “The Meta popup was blocked.” or “Meta could not load.”                             | Allow popups for `app.caplo.si`, turn off blockers for `facebook.com`, then select **Continue with Meta** again.                                                                       |
+| “This WhatsApp account needs the Caplo app subscription before it can connect.”     | Meta refused Caplo’s webhook subscription for the account. Check in Meta Business Settings that the account is shared with the Caplo app, then select **Reconnect**.                   |
+| “Meta did not return a Cloud API number for this account.”                          | You chose **Already on the WhatsApp Cloud API** but the number is not on it. Start again and choose **A new number for WhatsApp**, or pick another number.                             |
+| A number shows **Needs the number’s two-step PIN**                                  | Enter the PIN on the **Numbers** tab and select **Register number**. If you do not know it, reset it in WhatsApp Manager first.                                                        |
+| A number is **unavailable** when creating a channel                                 | It is not registered yet, it is already used by another channel, it is on the WhatsApp Business app, or the account needs to be reconnected. Check **Numbers** and the account status. |
+| Account shows **Reconnect required** or **Authorization expired**                   | Meta access was revoked or expired. Select **Reconnect** and finish the Meta popup.                                                                                                    |
+| “Add a payment method in Meta Business Settings to continue.”                       | Meta blocks the account until it has a payment method. Add one in Meta Business Settings, then select **Check connection and templates**.                                              |
+| `template_components_missing` or “This template needs its header or button values.” | The template has a media or text header with a variable, a link button ending in a variable or a copy-code button. Fill in every field shown for it.                                   |
+| `template_parameters_invalid` or “Check the template values”                        | A value does not fit the approved template. Check the limits in [Header and button values](#header-and-button-values).                                                                 |
+| Delivery failed with `provider rejected 131047`                                     | The customer service window had closed. Send an approved template instead.                                                                                                             |
+| Delivery failed with `provider rejected 131026`                                     | Meta could not deliver to that number, for example because it is not on WhatsApp.                                                                                                      |
+| Delivery failed with `provider rejected 131049`                                     | Meta chose not to deliver a marketing message to keep engagement healthy. Try later or rely on a customer-initiated conversation.                                                      |
+| The agent does not answer                                                           | Check that the channel is not paused, **Who answers** is **AI agent**, and the customer’s message is text sent within the last 24 hours.                                               |
 
 **Disconnect** on the account stops new messages and replies for every channel that uses it; existing conversations are kept. Select **Reconnect** to use it again.
 
