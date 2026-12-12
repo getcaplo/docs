@@ -52,9 +52,17 @@ For a new number, Caplo registers the number for messaging after setup. If the n
    * **AI agent**: the agent answers every customer. Your team can still take over any conversation.
    * **Your team**: the agent stays silent, also in open conversations. Messages wait in **Conversations** for your team to take over and reply.
 
-5. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800. The default, 86400, starts a new conversation when the customer writes again after a day of silence.
+5. With **AI agent**, choose how the agent replies in **Reply as**:
 
-6. Select **Create channel**, then send a message to the number from your own WhatsApp to test it.
+   * **Text replies** (the default).
+   * **Voice notes always**: every reply goes as a voice note.
+   * **Voice notes when the customer sends one**: a reply to a customer’s voice note goes as a voice note.
+
+   With voice notes, select **Also send the text** to send the reply as text after its voice note too; WhatsApp shows a transcript only as the customer’s own setting allows. See [Voice note replies](#voice-note-replies).
+
+6. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800. The default, 86400, starts a new conversation when the customer writes again after a day of silence.
+
+7. Select **Create channel**, then send a message to the number from your own WhatsApp to test it.
 
 A channel keeps its number. To use another number, create another channel. To serve a newer release, update the channel as described in [Channels](/channels/#deploy-a-new-release). You can pause a WhatsApp channel but not delete it.
 
@@ -106,16 +114,24 @@ A template can be sent while the conversation is still open, inside or outside t
 
 ## What customers see
 
-* **Replies** arrive as text from your business number.
+* **Replies** arrive as text from your business number, or as voice notes when the channel is set to them.
 * **Suggested replies** appear as up to three reply buttons of up to 20 characters, when the reply is short enough to carry buttons. Otherwise the reply is sent as text alone. See [Replies and feedback](/agents/replies-and-feedback/).
 * **Tool results**: cards with a reply action become a WhatsApp list; choices become reply buttons when three or fewer fit, otherwise a list; a detail with reply actions becomes reply buttons. Other results are sent as short numbered text. See [Present results](/tools/present-results/).
 * **Confirmations**: before a write tool runs, the customer gets a message with the details and “Confirm to approve these details, or Cancel.”, with **Confirm** and **Cancel** buttons. Only a tap on that message’s **Confirm** approves the request, and the buttons expire after 10 minutes or when the window closes. Fields cannot be edited on WhatsApp. A confirmation WhatsApp cannot show, such as one that needs editing or a stronger sign-in, is not sent; the customer is told the request has not been confirmed and to use your website or contact your team. See [Write tools](/tools/write-tools/).
 * **Handoff**: the channel chooses where the agent hands a conversation to a person: the **Conversations** inbox (the default for a new channel), a Chatwoot or Caplo Desk inbox, or nowhere. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Your team can also take over any conversation from **Conversations**. Your team’s replies arrive from the same number.
 
+## Voice note replies
+
+A voice note speaks the agent’s reply in the customer’s language, with the agent’s voice when it is set for that language, otherwise Caplo’s voice for the language. Only the reply text is spoken: buttons, lists, cards and forms are sent as they are, after it. Your team still reads the reply as text in **Conversations**.
+
+A reply goes as text instead when it is longer than 1,000 characters, contains a link, code or a table, hands the conversation to your team, is written in another script than the customer’s language, or is in a language without a voice, and when a voice note cannot be made or WhatsApp refuses it. Voice notes add speech usage, charged per character like the speech of a call; on [your own key](/providers/bring-your-own-key/) your provider bills it instead. The conversation is still billed as a text conversation.
+
+The setting applies to new conversations. A conversation already open keeps the setting it started with.
+
 ## Media and message limits
 
-* Caplo reads text messages, taps on its own buttons and lists, and files. A photo, sticker, voice note, audio, video or document up to 10 MB is checked for type and malware and kept with the conversation for your team. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB) and a note of every other file, such as “\[Document attached]”, with any caption. A location or contact reaches the agent as a note only.
-* Files a tool returns go with the reply: JPEG and PNG as photos, PDF, GIF and WebP as documents. See [Return files](/tools/present-results/#return-files).
+* Caplo reads text messages, taps on its own buttons and lists, and files. A photo, sticker, voice note, audio, video or document up to 10 MB is checked for type and malware and kept with the conversation for your team. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB) and a note of every other file, such as “\[Document attached]”, with any caption. A location or contact reaches the agent as a note only; a location shared while a tool [asks for one](/tools/present-results/#ask-for-a-location) answers that request.
+* Files a tool returns go with the reply: JPEG, PNG and static WebP up to 5 MB as images (other images as documents), MP4 as video, MP3, M4A and Ogg Opus as audio without a caption, and PDF, Word, Excel, CSV and text files as documents with their file name. See [Return files](/tools/present-results/#return-files).
 * A customer message longer than 4,000 characters reaches the agent cut to its first 3,980 characters, followed by “\[message shortened]”.
 
 ## Check the connection

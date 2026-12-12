@@ -53,11 +53,12 @@ connect-src https://api.caplo.si;
 font-src https://api.caplo.si;
 img-src blob:;
 worker-src blob:;
+media-src blob:;
 ```
 
 * A missing `script-src` stops the widget loading.
 * A missing `connect-src` shows **Chat unavailable**, or the widget opens but cannot send messages.
-* A missing `font-src` falls back to the device font. A missing `img-src blob:` hides your logo and avatar. A missing `worker-src blob:` stops map results rendering.
+* A missing `font-src` falls back to the device font. A missing `img-src blob:` hides your logo and avatar. A missing `worker-src blob:` stops map results rendering. A missing `media-src blob:` stops video and audio files playing.
 * For voice, also allow `wss://livekit.caplo.si` in `connect-src`.
 * If your policy uses nonces, add `nonce="<NONCE>"` to the loader script tag. The widget applies the same nonce to its styles.
 
