@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.12.1, the latest release. `caplo connector --help` prints the same text.
+Generated from `caplo` v0.13.0, the latest release. `caplo connector --help` prints the same text.
 
 Let agents use your connected accounts, such as a Google, Outlook, or Calendly calendar.
 

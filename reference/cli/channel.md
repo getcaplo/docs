@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.12.1, the latest release. `caplo channel --help` prints the same text.
+Generated from `caplo` v0.13.0, the latest release. `caplo channel --help` prints the same text.
 
 List channels and deploy agent releases to them.
 

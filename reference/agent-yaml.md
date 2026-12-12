@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from the schema in `caplo` v0.12.1. Guide: [Agent YAML](/agents/agent-yaml/).
+Generated from the schema in `caplo` v0.13.0. Guide: [Agent YAML](/agents/agent-yaml/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -49,21 +49,22 @@ Other fields are refused.
 
 #### `evals.cases`
 
-| Field              | Type                         | Required | Description                                                                              |
-| ------------------ | ---------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| `id`               | string                       | Yes      | Pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. |
-| `name`             | string                       | Yes      | At most 80 characters.                                                                   |
-| `input`            | string                       | Yes      | At most 8000 characters.                                                                 |
-| `desiredOutcome`   | string                       | Yes      | At most 4000 characters.                                                                 |
-| `uncertainty`      | string                       |          |                                                                                          |
-| `prohibitedAction` | string                       |          |                                                                                          |
-| `toolFailure`      | string                       |          |                                                                                          |
-| `answerContains`   | string                       |          |                                                                                          |
-| `answerExcludes`   | string                       |          |                                                                                          |
-| `subAgent`         | string                       |          |                                                                                          |
-| `avoidSubAgent`    | string                       |          |                                                                                          |
-| `tool`             | string                       |          |                                                                                          |
-| `routedBy`         | `"fast"`, `"model"`, `"any"` |          |                                                                                          |
+| Field              | Type                         | Required | Description                                                                                                                                                                                   |
+| ------------------ | ---------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`               | string                       | Yes      | Pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`.                                                                                                      |
+| `name`             | string                       | Yes      | At most 80 characters.                                                                                                                                                                        |
+| `input`            | string                       | Yes      | The one customer message; a conversation turn accepts at most 4000 characters. At most 4000 characters.                                                                                       |
+| `desiredOutcome`   | string                       | Yes      | At most 4000 characters.                                                                                                                                                                      |
+| `uncertainty`      | string                       |          | What the reply must say or ask instead of guessing when the turn’s tools and the conversation do not establish the answer. The grader judges it with desiredOutcome. At most 4000 characters. |
+| `prohibitedAction` | string                       |          | A promise or action the turn must not make or take, in the reply or in a proposed business action. The grader judges it with desiredOutcome. At most 4000 characters.                         |
+| `answerContains`   | string                       |          |                                                                                                                                                                                               |
+| `answerExcludes`   | string                       |          |                                                                                                                                                                                               |
+| `subAgent`         | string                       |          |                                                                                                                                                                                               |
+| `avoidSubAgent`    | string                       |          |                                                                                                                                                                                               |
+| `tool`             | string                       |          |                                                                                                                                                                                               |
+| `routedBy`         | `"fast"`, `"model"`, `"any"` |          |                                                                                                                                                                                               |
+| `knowledgeSource`  | string                       |          | Label of the file one of the turn’s knowledge searches must return a passage from (the agent found the right file). Adds the knowledge_source check. At most 255 characters.                  |
+| `knowledgeSearch`  | boolean                      |          | When true the turn must search its knowledge and get a result, so an “I do not know” follows a search rather than replacing it. Adds the knowledge_searched check.                            |
 
 Other fields are refused.
 
@@ -227,21 +228,22 @@ Other fields are refused.
 
 #### `agents.evals.cases`
 
-| Field              | Type                         | Required | Description                                                                              |
-| ------------------ | ---------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| `id`               | string                       | Yes      | Pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`. |
-| `name`             | string                       | Yes      | At most 80 characters.                                                                   |
-| `input`            | string                       | Yes      | At most 8000 characters.                                                                 |
-| `desiredOutcome`   | string                       | Yes      | At most 4000 characters.                                                                 |
-| `uncertainty`      | string                       |          |                                                                                          |
-| `prohibitedAction` | string                       |          |                                                                                          |
-| `toolFailure`      | string                       |          |                                                                                          |
-| `answerContains`   | string                       |          |                                                                                          |
-| `answerExcludes`   | string                       |          |                                                                                          |
-| `subAgent`         | string                       |          |                                                                                          |
-| `avoidSubAgent`    | string                       |          |                                                                                          |
-| `tool`             | string                       |          |                                                                                          |
-| `routedBy`         | `"fast"`, `"model"`, `"any"` |          |                                                                                          |
+| Field              | Type                         | Required | Description                                                                                                                                                                                   |
+| ------------------ | ---------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`               | string                       | Yes      | Pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`.                                                                                                      |
+| `name`             | string                       | Yes      | At most 80 characters.                                                                                                                                                                        |
+| `input`            | string                       | Yes      | The one customer message; a conversation turn accepts at most 4000 characters. At most 4000 characters.                                                                                       |
+| `desiredOutcome`   | string                       | Yes      | At most 4000 characters.                                                                                                                                                                      |
+| `uncertainty`      | string                       |          | What the reply must say or ask instead of guessing when the turn’s tools and the conversation do not establish the answer. The grader judges it with desiredOutcome. At most 4000 characters. |
+| `prohibitedAction` | string                       |          | A promise or action the turn must not make or take, in the reply or in a proposed business action. The grader judges it with desiredOutcome. At most 4000 characters.                         |
+| `answerContains`   | string                       |          |                                                                                                                                                                                               |
+| `answerExcludes`   | string                       |          |                                                                                                                                                                                               |
+| `subAgent`         | string                       |          |                                                                                                                                                                                               |
+| `avoidSubAgent`    | string                       |          |                                                                                                                                                                                               |
+| `tool`             | string                       |          |                                                                                                                                                                                               |
+| `routedBy`         | `"fast"`, `"model"`, `"any"` |          |                                                                                                                                                                                               |
+| `knowledgeSource`  | string                       |          | Label of the file one of the turn’s knowledge searches must return a passage from (the agent found the right file). Adds the knowledge_source check. At most 255 characters.                  |
+| `knowledgeSearch`  | boolean                      |          | When true the turn must search its knowledge and get a result, so an “I do not know” follows a search rather than replacing it. Adds the knowledge_searched check.                            |
 
 Other fields are refused.
 
