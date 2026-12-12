@@ -85,7 +85,7 @@ Public form and receipt metadata. Only listed fields are ever shown; it grants n
 | `fields` | array of object | Yes | At least 1 items. At most 12 items. See [`tools.presentation.fields`](#toolspresentationfields). |
 | `receipt` | object |  | Display fields selected from structuredContent; never decides whether the operation succeeded. See [`tools.presentation.receipt`](#toolspresentationreceipt). |
 | `result` | object |  | Items of structuredContent shown with the reply: up to 20 of one array property as a list, table or cards, up to 10 as choices, up to 4 side by side as a comparison, up to 12 as timeline steps, up to 20 as places on a map, or one object as a detail (the output itself, or the direct object property path names), or as a page: a link the visitor opens over the chat (read tools only). Columns are direct primitive properties of an item; nothing else of the result is shown. Column roles and item actions depend on the layout. See [`tools.presentation.result`](#toolspresentationresult). |
-| `files` | object |  | Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result. See [`tools.presentation.files`](#toolspresentationfiles). |
+| `files` | object |  | Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result. See [`tools.presentation.files`](#toolspresentationfiles). |
 
 Other fields are refused.
 
@@ -205,11 +205,11 @@ Other fields are refused.
 
 #### `tools.presentation.files`
 
-Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result.
+Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `accept` | array of `"image/jpeg"`, `"image/png"`, `"image/gif"`, `"image/webp"`, `"application/pdf"` | Yes | At least 1 items. At most 5 items. |
+| `accept` | array of `"image/jpeg"`, `"image/png"`, `"image/gif"`, `"image/webp"`, `"video/mp4"`, `"audio/mpeg"`, `"audio/mp4"`, `"audio/ogg"`, `"application/pdf"`, `"application/vnd.openxmlformats-officedocument.wordprocessingml.document"`, `"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"`, `"text/csv"`, `"text/plain"` | Yes | At least 1 items. At most 13 items. |
 | `maxBytes` | integer | Yes | From 1024 to 10485760. |
 
 Other fields are refused.
@@ -271,7 +271,7 @@ Function packages only.
 | `fields` | array of object | Yes | At least 1 items. At most 12 items. See [`presentation.fields`](#presentationfields). |
 | `receipt` | object |  | Display fields selected from structuredContent; never decides whether the operation succeeded. See [`presentation.receipt`](#presentationreceipt). |
 | `result` | object |  | Items of structuredContent shown with the reply: up to 20 of one array property as a list, table or cards, up to 10 as choices, up to 4 side by side as a comparison, up to 12 as timeline steps, up to 20 as places on a map, or one object as a detail (the output itself, or the direct object property path names), or as a page: a link the visitor opens over the chat (read tools only). Columns are direct primitive properties of an item; nothing else of the result is shown. Column roles and item actions depend on the layout. See [`presentation.result`](#presentationresult). |
-| `files` | object |  | Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result. See [`presentation.files`](#presentationfiles). |
+| `files` | object |  | Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result. See [`presentation.files`](#presentationfiles). |
 
 Other fields are refused.
 
@@ -391,11 +391,11 @@ Other fields are refused.
 
 #### `presentation.files`
 
-Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result.
+Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `accept` | array of `"image/jpeg"`, `"image/png"`, `"image/gif"`, `"image/webp"`, `"application/pdf"` | Yes | At least 1 items. At most 5 items. |
+| `accept` | array of `"image/jpeg"`, `"image/png"`, `"image/gif"`, `"image/webp"`, `"video/mp4"`, `"audio/mpeg"`, `"audio/mp4"`, `"audio/ogg"`, `"application/pdf"`, `"application/vnd.openxmlformats-officedocument.wordprocessingml.document"`, `"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"`, `"text/csv"`, `"text/plain"` | Yes | At least 1 items. At most 13 items. |
 | `maxBytes` | integer | Yes | From 1024 to 10485760. |
 
 Other fields are refused.

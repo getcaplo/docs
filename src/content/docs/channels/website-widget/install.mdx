@@ -171,9 +171,10 @@ connect-src https://api.caplo.si;
 font-src https://api.caplo.si;
 img-src blob:;
 worker-src blob:;
+media-src blob:;
 ```
 
-The console shows the same list under **Content Security Policy additions** on the Install tab. Brand logos and avatars render from `blob:` URLs, and map results start a worker from a `blob:` URL.
+The console shows the same list under **Content Security Policy additions** on the Install tab. Brand logos and avatars render from `blob:` URLs, map results start a worker from a `blob:` URL, and video and audio files play from `blob:` URLs.
 
 If the channel allows voice, the browser also connects to Caplo's media server for the call. Add it to `connect-src`:
 
