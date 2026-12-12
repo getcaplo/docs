@@ -360,11 +360,11 @@
         "title",
         "columns"
       ],
-      "description": "Items of structuredContent shown with the reply: up to 20 of one array property as a list, table or cards, up to 10 as choices, up to 4 side by side as a comparison, up to 12 as timeline steps, up to 20 as places on a map, or one object as a detail (the output itself, or the direct object property path names), or as a page: a link the visitor opens over the chat (read tools only). Columns are direct primitive properties of an item; nothing else of the result is shown. Column roles and item actions depend on the layout.",
+      "description": "Items of structuredContent shown with the reply: up to 20 of one array property as a list, table or cards, up to 10 as choices, up to 4 side by side as a comparison, up to 12 as timeline steps, up to 20 as places on a map, or one object as a detail (the output itself, or the direct object property path names), as a contact (a name, which its object must require, with a phone number, an email address or both), or as a page: a link the visitor opens over the chat (read tools only). Columns are direct primitive properties of an item; nothing else of the result is shown. Column roles and item actions depend on the layout.",
       "properties": {
         "path": {
           "$ref": "#/$defs/presentationPath",
-          "description": "The array property of the items; for a detail or a page, a direct object property, or omitted for the output itself."
+          "description": "The array property of the items; for a detail, a contact or a page, a direct object property, or omitted for the output itself."
         },
         "layout": {
           "enum": [
@@ -376,7 +376,8 @@
             "comparison",
             "timeline",
             "page",
-            "map"
+            "map",
+            "contact"
           ]
         },
         "title": {
@@ -389,7 +390,7 @@
           "items": {
             "$ref": "#/$defs/presentationResultColumn"
           },
-          "description": "At most 6, or 12 for a detail, comparison or map."
+          "description": "At most 6, or 12 for a detail, comparison or map, and 5 for a contact."
         },
         "actions": {
           "type": "array",
@@ -442,7 +443,8 @@
               "layout": {
                 "enum": [
                   "detail",
-                  "page"
+                  "page",
+                  "contact"
                 ]
               }
             }
@@ -550,6 +552,24 @@
           "if": {
             "properties": {
               "layout": {
+                "const": "contact"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "actions": false,
+              "columns": {
+                "type": "array",
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "layout": {
                 "const": "page"
               }
             }
@@ -605,9 +625,12 @@
             "status",
             "latitude",
             "longitude",
-            "address"
+            "address",
+            "phone",
+            "email",
+            "organization"
           ],
-          "description": "How the layout shows the column. image and link need https URLs, money a currency, time a date or date-time string, status a string enum mapped by statuses, and latitude and longitude (map) numbers in degrees."
+          "description": "How the layout shows the column. image and link need https URLs, money a currency, time a date or date-time string, status a string enum mapped by statuses, latitude and longitude (map) numbers in degrees, and email (contact) a string property with format email. A contact shows a phone number only in E.164 form (+ and 7 to 15 digits)."
         },
         "currency": {
           "$ref": "#/$defs/presentationCurrency"
@@ -926,7 +949,7 @@
       "required": [
         "fields"
       ],
-      "description": "Read tools only. While it runs, the tool may ask the visitor for missing details with MCP form elicitation (elicitation/create). A request may name only these fields; Caplo refuses one that asks for a credential, and offers elicitation only where the visitor can answer, so the tool must handle a client without the capability.",
+      "description": "Read tools only. While it runs, the tool may ask the visitor for missing details with MCP form elicitation (elicitation/create). A request may name only these fields; Caplo refuses one that asks for a credential, and offers elicitation only where the visitor can answer, so the tool must handle a client without the capability. A location field (a string property with contentMediaType application/geo+json) is asked alone and required; its answer is a GeoJSON Feature string: a Point with an optional name and address, or an address alone that the visitor typed.",
       "properties": {
         "style": {
           "type": "string",
@@ -934,7 +957,7 @@
             "form",
             "questions"
           ],
-          "description": "form (default) shows each request as a form on the website widget. questions asks one tapped question per request, on the website and in WhatsApp, Messenger and Instagram: each request names one field as a required single choice of 2 to 9 options with labels of at most 20 characters, and the tool may ask as many questions per call as it declares fields, up to 8."
+          "description": "form (default) shows each request as a form on the website widget. questions asks one tapped question per request, on the website and in WhatsApp, Messenger and Instagram: each request names one field as a required single choice of 2 to 9 options with labels of at most 20 characters, or as a location, and the tool may ask as many questions per call as it declares fields, up to 8."
         },
         "fields": {
           "type": "array",
@@ -964,12 +987,12 @@
         "accept",
         "maxBytes"
       ],
-      "description": "Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply as a download where the channel can; elsewhere the model is told they were not delivered. At most 3 files per result.",
+      "description": "Read tools only. The tool may return files for the visitor as MCP embedded resources with a blob (resource.uri names the file, resource.mimeType its type). Caplo takes them out of the result so the model never sees the bytes, proves the type from the content, scans them and shows them with the agent's reply where the channel can: images and documents as downloads, video and audio as players, and on messaging channels as native media where the provider takes the type; elsewhere the model is told they were not delivered. At most 3 files per result.",
       "properties": {
         "accept": {
           "type": "array",
           "minItems": 1,
-          "maxItems": 5,
+          "maxItems": 13,
           "uniqueItems": true,
           "items": {
             "enum": [
@@ -977,7 +1000,15 @@
               "image/png",
               "image/gif",
               "image/webp",
-              "application/pdf"
+              "video/mp4",
+              "audio/mpeg",
+              "audio/mp4",
+              "audio/ogg",
+              "application/pdf",
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "text/csv",
+              "text/plain"
             ]
           }
         },
