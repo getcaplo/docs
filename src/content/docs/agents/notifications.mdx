@@ -50,7 +50,7 @@ Every address has one **signature** that closes its customer updates; for a mail
 
 WhatsApp updates are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
 
-- Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use approved **Utility** templates of the number, without pictures or buttons and with at most nine blanks.
+- Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use approved **Utility** templates of the number with at most nine blanks. A template can have a text or media header and link, copy-code, phone or quick-reply buttons; see [Header and button values](/channels/whatsapp/#header-and-button-values).
 - A customer who replies to a WhatsApp update continues the conversation with the agent of the WhatsApp channel on that number.
 - A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp updates, even if someone confirms one in a chat. They opt back in by messaging your number.
 - A customer's number gets at most five WhatsApp updates a day.
@@ -83,7 +83,9 @@ With the **Email** filter selected, **Email design** sets the business name, bra
 
 Write a WhatsApp template in the same place and submit it for review, or select **Sync from Meta** to bring in templates made in Meta's tools. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
 
-A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a picture or button, a language Meta rejected, or a number that is no longer connected.
+A template's blanks include its header and buttons as well as its body: first the header's (its text variable, or the link of an image, video or document), then the body's, then one for each link button ending in a variable and each copy-code button. Caplo names them **Header**, **Header image link** (**Header video link**, **Header document link**), **Link ending** and **Offer code** until you rename them, and they count toward the nine. A media header's blank must be a **Link**. Quick replies, phone buttons and fixed links are sent as approved, and a customer's tap on a quick reply reaches the agent of the WhatsApp channel on that number as their reply.
+
+A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a carousel, location header or Flow, more than nine blanks, a language Meta rejected, or a number that is no longer connected.
 
 ## Create a customer updates connector
 
@@ -117,7 +119,7 @@ Change the senders and time zone later with **Change senders** on the connector'
 
 **Current WhatsApp chat** sends the update into the WhatsApp conversation the customer is in, without asking them to confirm. It reaches only customers who agreed to WhatsApp updates from your number, at most once a day for each rule, and every detail must come from a tool result.
 
-**Details in the message.** For each detail the templates need, choose **Where it comes from**:
+**Details in the message.** For each detail the templates need, including a WhatsApp template's header link, link ending and code, choose **Where it comes from**:
 
 - **The agent asks the customer**: the agent fills it in from the conversation, and the customer sees it before confirming.
 - **From a tool result, such as a booking**: choose the **Tool** and the **Detail** of its result. The value is taken from what the tool returned in the conversation, so the agent cannot change it. The agent must also have that tool.
