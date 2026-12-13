@@ -11721,7 +11721,7 @@ Each tab reads all its charts and tables from one snapshot, shown at the bottom 
 
 Generated reference
 
-Generated from the schema in `caplo` v0.13.0. Guide: [Agent YAML](/agents/agent-yaml/).
+Generated from the schema in `caplo` v0.13.1. Guide: [Agent YAML](/agents/agent-yaml/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -11737,24 +11737,25 @@ The schema is also published at [/schemas/agent-2.0.0.json](/schemas/agent-2.0.0
 
 A file with `kind: Agent` edits or creates one agent.
 
-| Field              | Type                           | Required | Description                                                                                                                                                                               |
-| ------------------ | ------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apiVersion`       | string                         | Yes      | Pattern `^v2(?:\.0(?:\.0)?)?$`.                                                                                                                                                           |
-| `kind`             | `"Agent"`                      | Yes      |                                                                                                                                                                                           |
-| `evals`            | object                         |          | See [`evals`](#evals).                                                                                                                                                                    |
-| `name`             | string                         | Yes      | Agent name shown throughout the workspace. At most 80 characters.                                                                                                                         |
-| `description`      | string                         |          | Short explanation of what the agent helps with. At most 240 characters.                                                                                                                   |
-| `instructions`     | string                         | Yes      | Reusable behavior, tone, and boundaries. No voice or channel settings.                                                                                                                    |
-| `greeting`         | string                         | Yes      | Opening message when this agent serves a channel.                                                                                                                                         |
-| `model`            | object                         | Yes      | Language model and response limits for this agent. See [`model`](#model).                                                                                                                 |
-| `tools`            | array of string                |          | Stable IDs of workspace tools.                                                                                                                                                            |
-| `knowledgeBases`   | array of string                |          | IDs of ready workspace knowledge bases referenced by this agent.                                                                                                                          |
-| `actions`          | array of `"transfer"`, `"end"` |          | Agent-level conversation actions. Channel-specific workflows stay on the entry point.                                                                                                     |
-| `subAgents`        | array of object                |          | Links to reusable agents. A linked agent may have sub-agents of its own. See [`subAgents`](#subagents).                                                                                   |
-| `routing`          | object                         |          | How this agent picks a sub-agent. Omitted means model. See [`routing`](#routing).                                                                                                         |
-| `policy`           | object                         |          | How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off. See [`policy`](#policy).                                   |
-| `suggestedReplies` | object                         |          | Short next messages offered under the replies this agent writes itself, on channels that can show them. Omit to turn them off. See [`suggestedReplies`](#suggestedreplies).               |
-| `visitorFeedback`  | boolean                        |          | Let website visitors rate this agent’s replies with a thumbs up or down and an optional reason; operators see the ratings in Conversations and the agent never does. Omit to turn it off. |
+| Field              | Type                           | Required | Description                                                                                                                                                                                                                                                              |
+| ------------------ | ------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `apiVersion`       | string                         | Yes      | Pattern `^v2(?:\.0(?:\.0)?)?$`.                                                                                                                                                                                                                                          |
+| `kind`             | `"Agent"`                      | Yes      |                                                                                                                                                                                                                                                                          |
+| `evals`            | object                         |          | See [`evals`](#evals).                                                                                                                                                                                                                                                   |
+| `name`             | string                         | Yes      | Agent name shown throughout the workspace. At most 80 characters.                                                                                                                                                                                                        |
+| `description`      | string                         |          | Short explanation of what the agent helps with. At most 240 characters.                                                                                                                                                                                                  |
+| `instructions`     | string                         | Yes      | Reusable behavior, tone, and boundaries. No voice or channel settings.                                                                                                                                                                                                   |
+| `greeting`         | string                         | Yes      | Opening message when this agent serves a channel.                                                                                                                                                                                                                        |
+| `model`            | object                         | Yes      | Language model and response limits for this agent. See [`model`](#model).                                                                                                                                                                                                |
+| `tools`            | array of string                |          | Stable IDs of workspace tools.                                                                                                                                                                                                                                           |
+| `knowledgeBases`   | array of string                |          | IDs of the workspace knowledge bases this agent searches. Every search reads their live files, so nothing is pinned at publish.                                                                                                                                          |
+| `actions`          | array of `"transfer"`, `"end"` |          | Agent-level conversation actions. Channel-specific workflows stay on the entry point.                                                                                                                                                                                    |
+| `subAgents`        | array of object                |          | Links to reusable agents. A linked agent may have sub-agents of its own. See [`subAgents`](#subagents).                                                                                                                                                                  |
+| `routing`          | object                         |          | How this agent picks a sub-agent. Omitted means model. See [`routing`](#routing).                                                                                                                                                                                        |
+| `policy`           | object                         |          | How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off. See [`policy`](#policy).                                                                                                                  |
+| `suggestedReplies` | object                         |          | Short next messages offered under the replies this agent writes itself, on channels that can show them. Omit to turn them off. See [`suggestedReplies`](#suggestedreplies).                                                                                              |
+| `visitorFeedback`  | boolean                        |          | Let customers rate this agent’s replies: a thumbs up or down with an optional reason in website chat, or a 👍 or 👎 reaction on WhatsApp, Messenger and Instagram; operators see the ratings in Conversations and the agent never does. Omit to turn it off.             |
+| `webSearch`        | object                         |          | Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off. See [`webSearch`](#websearch). |
 
 Other fields are refused.
 
@@ -11842,19 +11843,21 @@ Other fields are refused.
 
 How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off.
 
-| Field               | Type    | Required | Description                                                               |
-| ------------------- | ------- | -------- | ------------------------------------------------------------------------- |
-| `guidance`          | string  |          | Platform guidance that follows the instructions. At most 4000 characters. |
-| `chatStyle`         | string  |          | Reply style for chat turns. At most 2000 characters.                      |
-| `voiceStyle`        | string  |          | Reply style for voice calls. At most 2000 characters.                     |
-| `language`          | string  |          | Which language and writing system replies use. At most 2000 characters.   |
-| `history`           | object  |          | See [`policy.history`](#policyhistory).                                   |
-| `knowledgePassages` | integer |          | Passages one knowledge search returns. Default 6. From 1 to 8.            |
-| `maxModelCalls`     | integer |          | Model calls of the whole agent graph per turn. Default 16. From 1 to 48.  |
-| `maxReads`          | integer |          | Tool lookups per turn. Default 8. From 1 to 32.                           |
-| `maxSearches`       | integer |          | Knowledge searches per turn. Default 4. From 1 to 16.                     |
-| `maxDepth`          | integer |          | Linked agent depth. Default 3. From 1 to 4.                               |
-| `maxParallelReads`  | integer |          | Lookups run at once. Default 4. From 1 to 8.                              |
+| Field               | Type    | Required | Description                                                                               |
+| ------------------- | ------- | -------- | ----------------------------------------------------------------------------------------- |
+| `guidance`          | string  |          | Platform guidance that follows the instructions. At most 4000 characters.                 |
+| `chatStyle`         | string  |          | Reply style for chat turns. At most 2000 characters.                                      |
+| `emailStyle`        | string  |          | Reply style for email turns. At most 2000 characters.                                     |
+| `voiceStyle`        | string  |          | Reply style for voice calls. At most 2000 characters.                                     |
+| `language`          | string  |          | Which language and writing system replies use. At most 2000 characters.                   |
+| `history`           | object  |          | See [`policy.history`](#policyhistory).                                                   |
+| `knowledgePassages` | integer |          | Passages one knowledge search returns. Default 6. From 1 to 8.                            |
+| `textTurnSeconds`   | integer |          | Claimed text turn time in seconds, including the final reply. Default 40. From 30 to 120. |
+| `maxModelCalls`     | integer |          | Model calls of the whole agent graph per turn. Default 16. From 1 to 48.                  |
+| `maxReads`          | integer |          | Tool lookups per turn. Default 8. From 1 to 32.                                           |
+| `maxSearches`       | integer |          | Knowledge searches per turn. Default 4. From 1 to 16.                                     |
+| `maxDepth`          | integer |          | Linked agent depth. Default 3. From 1 to 4.                                               |
+| `maxParallelReads`  | integer |          | Lookups run at once. Default 4. From 1 to 8.                                              |
 
 Other fields are refused.
 
@@ -11880,6 +11883,20 @@ Short next messages offered under the replies this agent writes itself, on chann
 
 Other fields are refused.
 
+### `webSearch`
+
+[Section titled “webSearch”](#websearch)
+
+Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off.
+
+| Field            | Type            | Required | Description                                                                                                     |
+| ---------------- | --------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| `maxUses`        | integer         |          | Most searches in one reply; 3 when omitted. From 1 to 10.                                                       |
+| `allowedDomains` | array of string |          | Search only these domains, such as example.com or docs.example.com/help. At least 1 items. At most 20 items.    |
+| `blockedDomains` | array of string |          | Never search these domains. Use allowedDomains or blockedDomains, not both. At least 1 items. At most 20 items. |
+
+Other fields are refused.
+
 ## Bundle file
 
 [Section titled “Bundle file”](#bundle-file)
@@ -11898,23 +11915,24 @@ Other fields are refused.
 
 [Section titled “agents”](#agents)
 
-| Field              | Type                           | Required | Description                                                                                                                                                                               |
-| ------------------ | ------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `key`              | string                         | Yes      | Local key used by other agents in this bundle. Pattern `^[a-z][a-z0-9-]*$`.                                                                                                               |
-| `name`             | string                         | Yes      | Agent name shown throughout the workspace. At most 80 characters.                                                                                                                         |
-| `description`      | string                         |          | Short explanation of what the agent helps with. At most 240 characters.                                                                                                                   |
-| `instructions`     | string                         | Yes      | Reusable behavior, tone, and boundaries. No voice or channel settings.                                                                                                                    |
-| `greeting`         | string                         | Yes      | Opening message when this agent serves a channel.                                                                                                                                         |
-| `model`            | object                         | Yes      | Language model and response limits for this agent. See [`agents.model`](#agentsmodel).                                                                                                    |
-| `tools`            | array of string                |          | Stable IDs of workspace tools.                                                                                                                                                            |
-| `knowledgeBases`   | array of string                |          | IDs of ready workspace knowledge bases referenced by this agent.                                                                                                                          |
-| `actions`          | array of `"transfer"`, `"end"` |          | Agent-level conversation actions. Channel-specific workflows stay on the entry point.                                                                                                     |
-| `subAgents`        | array of object                |          | Links to reusable agents. A linked agent may have sub-agents of its own. See [`agents.subAgents`](#agentssubagents).                                                                      |
-| `routing`          | object                         |          | How this agent picks a sub-agent. Omitted means model. See [`agents.routing`](#agentsrouting).                                                                                            |
-| `evals`            | object                         |          | See [`agents.evals`](#agentsevals).                                                                                                                                                       |
-| `policy`           | object                         |          | How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off. See [`agents.policy`](#agentspolicy).                      |
-| `suggestedReplies` | object                         |          | Short next messages offered under the replies this agent writes itself, on channels that can show them. Omit to turn them off. See [`agents.suggestedReplies`](#agentssuggestedreplies).  |
-| `visitorFeedback`  | boolean                        |          | Let website visitors rate this agent’s replies with a thumbs up or down and an optional reason; operators see the ratings in Conversations and the agent never does. Omit to turn it off. |
+| Field              | Type                           | Required | Description                                                                                                                                                                                                                                                                           |
+| ------------------ | ------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `key`              | string                         | Yes      | Local key used by other agents in this bundle. Pattern `^[a-z][a-z0-9-]*$`.                                                                                                                                                                                                           |
+| `name`             | string                         | Yes      | Agent name shown throughout the workspace. At most 80 characters.                                                                                                                                                                                                                     |
+| `description`      | string                         |          | Short explanation of what the agent helps with. At most 240 characters.                                                                                                                                                                                                               |
+| `instructions`     | string                         | Yes      | Reusable behavior, tone, and boundaries. No voice or channel settings.                                                                                                                                                                                                                |
+| `greeting`         | string                         | Yes      | Opening message when this agent serves a channel.                                                                                                                                                                                                                                     |
+| `model`            | object                         | Yes      | Language model and response limits for this agent. See [`agents.model`](#agentsmodel).                                                                                                                                                                                                |
+| `tools`            | array of string                |          | Stable IDs of workspace tools.                                                                                                                                                                                                                                                        |
+| `knowledgeBases`   | array of string                |          | IDs of the workspace knowledge bases this agent searches. Every search reads their live files, so nothing is pinned at publish.                                                                                                                                                       |
+| `actions`          | array of `"transfer"`, `"end"` |          | Agent-level conversation actions. Channel-specific workflows stay on the entry point.                                                                                                                                                                                                 |
+| `subAgents`        | array of object                |          | Links to reusable agents. A linked agent may have sub-agents of its own. See [`agents.subAgents`](#agentssubagents).                                                                                                                                                                  |
+| `routing`          | object                         |          | How this agent picks a sub-agent. Omitted means model. See [`agents.routing`](#agentsrouting).                                                                                                                                                                                        |
+| `evals`            | object                         |          | See [`agents.evals`](#agentsevals).                                                                                                                                                                                                                                                   |
+| `policy`           | object                         |          | How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off. See [`agents.policy`](#agentspolicy).                                                                                                                  |
+| `suggestedReplies` | object                         |          | Short next messages offered under the replies this agent writes itself, on channels that can show them. Omit to turn them off. See [`agents.suggestedReplies`](#agentssuggestedreplies).                                                                                              |
+| `visitorFeedback`  | boolean                        |          | Let customers rate this agent’s replies: a thumbs up or down with an optional reason in website chat, or a 👍 or 👎 reaction on WhatsApp, Messenger and Instagram; operators see the ratings in Conversations and the agent never does. Omit to turn it off.                          |
+| `webSearch`        | object                         |          | Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off. See [`agents.webSearch`](#agentswebsearch). |
 
 Other fields are refused.
 
@@ -12002,19 +12020,21 @@ Other fields are refused.
 
 How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off.
 
-| Field               | Type    | Required | Description                                                               |
-| ------------------- | ------- | -------- | ------------------------------------------------------------------------- |
-| `guidance`          | string  |          | Platform guidance that follows the instructions. At most 4000 characters. |
-| `chatStyle`         | string  |          | Reply style for chat turns. At most 2000 characters.                      |
-| `voiceStyle`        | string  |          | Reply style for voice calls. At most 2000 characters.                     |
-| `language`          | string  |          | Which language and writing system replies use. At most 2000 characters.   |
-| `history`           | object  |          | See [`agents.policy.history`](#agentspolicyhistory).                      |
-| `knowledgePassages` | integer |          | Passages one knowledge search returns. Default 6. From 1 to 8.            |
-| `maxModelCalls`     | integer |          | Model calls of the whole agent graph per turn. Default 16. From 1 to 48.  |
-| `maxReads`          | integer |          | Tool lookups per turn. Default 8. From 1 to 32.                           |
-| `maxSearches`       | integer |          | Knowledge searches per turn. Default 4. From 1 to 16.                     |
-| `maxDepth`          | integer |          | Linked agent depth. Default 3. From 1 to 4.                               |
-| `maxParallelReads`  | integer |          | Lookups run at once. Default 4. From 1 to 8.                              |
+| Field               | Type    | Required | Description                                                                               |
+| ------------------- | ------- | -------- | ----------------------------------------------------------------------------------------- |
+| `guidance`          | string  |          | Platform guidance that follows the instructions. At most 4000 characters.                 |
+| `chatStyle`         | string  |          | Reply style for chat turns. At most 2000 characters.                                      |
+| `emailStyle`        | string  |          | Reply style for email turns. At most 2000 characters.                                     |
+| `voiceStyle`        | string  |          | Reply style for voice calls. At most 2000 characters.                                     |
+| `language`          | string  |          | Which language and writing system replies use. At most 2000 characters.                   |
+| `history`           | object  |          | See [`agents.policy.history`](#agentspolicyhistory).                                      |
+| `knowledgePassages` | integer |          | Passages one knowledge search returns. Default 6. From 1 to 8.                            |
+| `textTurnSeconds`   | integer |          | Claimed text turn time in seconds, including the final reply. Default 40. From 30 to 120. |
+| `maxModelCalls`     | integer |          | Model calls of the whole agent graph per turn. Default 16. From 1 to 48.                  |
+| `maxReads`          | integer |          | Tool lookups per turn. Default 8. From 1 to 32.                                           |
+| `maxSearches`       | integer |          | Knowledge searches per turn. Default 4. From 1 to 16.                                     |
+| `maxDepth`          | integer |          | Linked agent depth. Default 3. From 1 to 4.                                               |
+| `maxParallelReads`  | integer |          | Lookups run at once. Default 4. From 1 to 8.                                              |
 
 Other fields are refused.
 
@@ -12040,13 +12060,27 @@ Short next messages offered under the replies this agent writes itself, on chann
 
 Other fields are refused.
 
+#### `agents.webSearch`
+
+[Section titled “agents.webSearch”](#agentswebsearch)
+
+Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off.
+
+| Field            | Type            | Required | Description                                                                                                     |
+| ---------------- | --------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| `maxUses`        | integer         |          | Most searches in one reply; 3 when omitted. From 1 to 10.                                                       |
+| `allowedDomains` | array of string |          | Search only these domains, such as example.com or docs.example.com/help. At least 1 items. At most 20 items.    |
+| `blockedDomains` | array of string |          | Never search these domains. Use allowedDomains or blockedDomains, not both. At least 1 items. At most 20 items. |
+
+Other fields are refused.
+
 # caplo.yaml (tool package)
 
 > Every field of a tool package caplo.yaml, generated from the schema the CLI and builder validate against.
 
 Generated reference
 
-Generated from the schema in `caplo` v0.13.0. Guides: [Tools](/tools/).
+Generated from the schema in `caplo` v0.13.1. Guides: [Tools](/tools/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -12510,7 +12544,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo --help` prints the same text.
 
 Install the CLI with the [installation guide](/cli/install/). Task guides are under [CLI](/cli/workflow/).
 
@@ -12813,7 +12847,7 @@ caplo version -o json
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo agent --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo agent --help` prints the same text.
 
 Build, test, evaluate, and publish one agent.
 
@@ -13308,7 +13342,7 @@ caplo agent validate -f agents/orders.yaml
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo auth --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo auth --help` prints the same text.
 
 Log in, log out, and show the session.
 
@@ -13412,7 +13446,7 @@ caplo auth status -o json
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo billing --help` prints the same text.
 
 See and change the workspace’s plan, balance, billing details and documents.
 
@@ -13837,7 +13871,7 @@ caplo billing status -o json
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo channel --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo channel --help` prints the same text.
 
 List channels and deploy agent releases to them.
 
@@ -13964,7 +13998,7 @@ caplo channel rollback Website --yes
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo config --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo config --help` prints the same text.
 
 Show and change CLI settings.
 
@@ -14054,7 +14088,7 @@ caplo config set console-url https://app.staging.example.com
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo connector --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo connector --help` prints the same text.
 
 Let agents use your connected accounts, such as a Google, Outlook, or Calendly calendar.
 
@@ -14214,7 +14248,7 @@ caplo connector tools sales-calendar --enable check_availability,find_slots
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo identity --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo identity --help` prints the same text.
 
 Generate keys and sign or check host sign-in assertions locally.
 
@@ -14347,7 +14381,7 @@ caplo identity sign-assertion ... | caplo identity verify-assertion --jwks https
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo knowledge --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo knowledge --help` prints the same text.
 
 Manage knowledge bases and their files, and search them.
 
@@ -14737,7 +14771,7 @@ caplo knowledge update "Returns policy" --name Returns --description "Return, re
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo mcp --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo mcp --help` prints the same text.
 
 Connect remote MCP servers and publish their reviewed tools.
 
@@ -15069,7 +15103,7 @@ printf %s "$NEW_TOKEN" | caplo mcp update erp --secret-stdin
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo <command> --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo <command> --help` prints the same text.
 
 These commands work on the project around the current directory, or the one `-C` names. See [Projects](/cli/projects/).
 
@@ -15381,7 +15415,7 @@ caplo validate -C ~/src/shop
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo secret --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo secret --help` prints the same text.
 
 Manage workspace secrets that package secrets bind to.
 
@@ -15504,7 +15538,7 @@ caplo secret usage orders-api-key
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo tool --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo tool --help` prints the same text.
 
 Build, test, publish, and run tool packages.
 
@@ -16230,7 +16264,7 @@ caplo tool version revoke orders@3 --reason "leaks order notes"
 
 Generated reference
 
-Generated from `caplo` v0.13.0, the latest release. `caplo workspace --help` prints the same text.
+Generated from `caplo` v0.13.1, the latest release. `caplo workspace --help` prints the same text.
 
 List, show, create, and select workspaces.
 
@@ -16475,7 +16509,7 @@ caplo workspace use "Shop staging"
 
 Generated reference
 
-Generated from the schema in `caplo` v0.13.0. Guide: [Test tools](/tools/testing/).
+Generated from the schema in `caplo` v0.13.1. Guide: [Test tools](/tools/testing/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
