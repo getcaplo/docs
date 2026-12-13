@@ -16517,7 +16517,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from `@caplo/tools` 0.1.9 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools`. Guides: [Tools](/tools/).
+Generated from `@caplo/tools` 0.1.10 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools`. Guides: [Tools](/tools/).
 
 ## Functions
 
@@ -16606,6 +16606,58 @@ function defineTool<Args, Result>(definition): FunctionTool<Args, Result>;
 
 ***
 
+### locationProperty()
+
+[Section titled “locationProperty()”](#locationproperty)
+
+```plaintext
+function locationProperty(options?): LocationProperty;
+```
+
+#### Parameters
+
+[Section titled “Parameters”](#parameters-3)
+
+| Parameter              | Type                                              |
+| ---------------------- | ------------------------------------------------- |
+| `options?`             | { `description?`: `string`; `title?`: `string`; } |
+| `options.description?` | `string`                                          |
+| `options.title?`       | `string`                                          |
+
+#### Returns
+
+[Section titled “Returns”](#returns-3)
+
+[`LocationProperty`](#locationproperty)
+
+***
+
+### parseLocation()
+
+[Section titled “parseLocation()”](#parselocation)
+
+```plaintext
+function parseLocation(value): Location | undefined;
+```
+
+Reads a location answer, or returns undefined when the value is not one: a GeoJSON Feature (RFC 7946) with exactly its type, geometry and properties members. The geometry is a Point of two coordinates in range, or null with an address; the properties are only a name (one line of at most 200 characters) and an address (at most 500, on several lines).
+
+#### Parameters
+
+[Section titled “Parameters”](#parameters-4)
+
+| Parameter | Type      |
+| --------- | --------- |
+| `value`   | `unknown` |
+
+#### Returns
+
+[Section titled “Returns”](#returns-4)
+
+[`Location`](#location) | `undefined`
+
+***
+
 ### pending()
 
 [Section titled “pending()”](#pending)
@@ -16618,7 +16670,7 @@ Reports that the provider accepted the change but has not finished it. The runne
 
 #### Parameters
 
-[Section titled “Parameters”](#parameters-3)
+[Section titled “Parameters”](#parameters-5)
 
 | Parameter      | Type     |
 | -------------- | -------- |
@@ -16627,7 +16679,7 @@ Reports that the provider accepted the change but has not finished it. The runne
 
 #### Returns
 
-[Section titled “Returns”](#returns-3)
+[Section titled “Returns”](#returns-5)
 
 [`Pending`](#pending)
 
@@ -16645,7 +16697,7 @@ Reports that the provider definitively did not apply the change, for example bec
 
 #### Parameters
 
-[Section titled “Parameters”](#parameters-4)
+[Section titled “Parameters”](#parameters-6)
 
 | Parameter | Type     |
 | --------- | -------- |
@@ -16653,7 +16705,7 @@ Reports that the provider definitively did not apply the change, for example bec
 
 #### Returns
 
-[Section titled “Returns”](#returns-4)
+[Section titled “Returns”](#returns-6)
 
 [`Rejected`](#rejected)
 
@@ -16671,7 +16723,7 @@ Runs a package over stdio so local MCP clients and MCP Inspector can use it.
 
 #### Parameters
 
-[Section titled “Parameters”](#parameters-5)
+[Section titled “Parameters”](#parameters-7)
 
 | Parameter      | Type                                    |
 | -------------- | --------------------------------------- |
@@ -16680,7 +16732,7 @@ Runs a package over stdio so local MCP clients and MCP Inspector can use it.
 
 #### Returns
 
-[Section titled “Returns”](#returns-5)
+[Section titled “Returns”](#returns-7)
 
 `Promise`<`void`>
 
@@ -16698,7 +16750,7 @@ Maps a client API’s RFC 9470 step-up challenge (`WWW-Authenticate: Bearer erro
 
 #### Parameters
 
-[Section titled “Parameters”](#parameters-6)
+[Section titled “Parameters”](#parameters-8)
 
 | Parameter | Type                              |
 | --------- | --------------------------------- |
@@ -16706,7 +16758,7 @@ Maps a client API’s RFC 9470 step-up challenge (`WWW-Authenticate: Bearer erro
 
 #### Returns
 
-[Section titled “Returns”](#returns-6)
+[Section titled “Returns”](#returns-8)
 
 [`StepUpRequired`](#stepuprequired) | `undefined`
 
@@ -16724,7 +16776,7 @@ Reports that the provider refused the call until the customer authenticates agai
 
 #### Parameters
 
-[Section titled “Parameters”](#parameters-7)
+[Section titled “Parameters”](#parameters-9)
 
 | Parameter      | Type                                                      |
 | -------------- | --------------------------------------------------------- |
@@ -16732,7 +16784,7 @@ Reports that the provider refused the call until the customer authenticates agai
 
 #### Returns
 
-[Section titled “Returns”](#returns-7)
+[Section titled “Returns”](#returns-9)
 
 [`StepUpRequired`](#stepuprequired)
 
@@ -16866,7 +16918,7 @@ createServer(): McpServerLike;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-8)
+[Section titled “Returns”](#returns-10)
 
 [`McpServerLike`](#mcpserverlike)
 
@@ -16905,7 +16957,7 @@ handler(args, ctx): Result | Promise<Result>;
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-8)
+[Section titled “Parameters”](#parameters-10)
 
 | Parameter | Type                          |
 | --------- | ----------------------------- |
@@ -16914,7 +16966,7 @@ handler(args, ctx): Result | Promise<Result>;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-9)
+[Section titled “Returns”](#returns-11)
 
 `Result` | `Promise`<`Result`>
 
@@ -16932,7 +16984,7 @@ Answers whether an earlier write was applied, for a write whose outcome is unkno
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-9)
+[Section titled “Parameters”](#parameters-11)
 
 | Parameter             | Type                           |
 | --------------------- | ------------------------------ |
@@ -16942,7 +16994,7 @@ Answers whether an earlier write was applied, for a write whose outcome is unkno
 
 ###### Returns
 
-[Section titled “Returns”](#returns-10)
+[Section titled “Returns”](#returns-12)
 
 \| [`StatusAnswer`](#statusanswer) | `Promise`<[`StatusAnswer`](#statusanswer)>
 
@@ -17001,6 +17053,44 @@ The parts of an MCP request handler’s `extra` argument that `context` reads.
 
 ***
 
+### Location
+
+[Section titled “Location”](#location)
+
+A shared position with its optional place name and address, or only an address the visitor typed.
+
+#### Properties
+
+[Section titled “Properties”](#properties-8)
+
+| Property         | Type     |
+| ---------------- | -------- |
+| []()`address?`   | `string` |
+| []()`latitude?`  | `number` |
+| []()`longitude?` | `number` |
+| []()`name?`      | `string` |
+
+***
+
+### LocationProperty
+
+[Section titled “LocationProperty”](#locationproperty-1)
+
+A location field of an elicitation request. Caplo asks it alone and required.
+
+#### Properties
+
+[Section titled “Properties”](#properties-9)
+
+| Property               | Type                     |
+| ---------------------- | ------------------------ |
+| []()`contentMediaType` | `"application/geo+json"` |
+| []()`description?`     | `string`                 |
+| []()`title?`           | `string`                 |
+| []()`type`             | `"string"`               |
+
+***
+
 ### Logger
 
 [Section titled “Logger”](#logger)
@@ -17019,52 +17109,6 @@ debug(message, data?): void;
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-10)
-
-| Parameter | Type                          |
-| --------- | ----------------------------- |
-| `message` | `string`                      |
-| `data?`   | `Record`<`string`, `unknown`> |
-
-###### Returns
-
-[Section titled “Returns”](#returns-11)
-
-`void`
-
-##### error()
-
-[Section titled “error()”](#error)
-
-```plaintext
-error(message, data?): void;
-```
-
-###### Parameters
-
-[Section titled “Parameters”](#parameters-11)
-
-| Parameter | Type                          |
-| --------- | ----------------------------- |
-| `message` | `string`                      |
-| `data?`   | `Record`<`string`, `unknown`> |
-
-###### Returns
-
-[Section titled “Returns”](#returns-12)
-
-`void`
-
-##### info()
-
-[Section titled “info()”](#info)
-
-```plaintext
-info(message, data?): void;
-```
-
-###### Parameters
-
 [Section titled “Parameters”](#parameters-12)
 
 | Parameter | Type                          |
@@ -17078,12 +17122,12 @@ info(message, data?): void;
 
 `void`
 
-##### warn()
+##### error()
 
-[Section titled “warn()”](#warn)
+[Section titled “error()”](#error)
 
 ```plaintext
-warn(message, data?): void;
+error(message, data?): void;
 ```
 
 ###### Parameters
@@ -17098,6 +17142,52 @@ warn(message, data?): void;
 ###### Returns
 
 [Section titled “Returns”](#returns-14)
+
+`void`
+
+##### info()
+
+[Section titled “info()”](#info)
+
+```plaintext
+info(message, data?): void;
+```
+
+###### Parameters
+
+[Section titled “Parameters”](#parameters-14)
+
+| Parameter | Type                          |
+| --------- | ----------------------------- |
+| `message` | `string`                      |
+| `data?`   | `Record`<`string`, `unknown`> |
+
+###### Returns
+
+[Section titled “Returns”](#returns-15)
+
+`void`
+
+##### warn()
+
+[Section titled “warn()”](#warn)
+
+```plaintext
+warn(message, data?): void;
+```
+
+###### Parameters
+
+[Section titled “Parameters”](#parameters-15)
+
+| Parameter | Type                          |
+| --------- | ----------------------------- |
+| `message` | `string`                      |
+| `data?`   | `Record`<`string`, `unknown`> |
+
+###### Returns
+
+[Section titled “Returns”](#returns-16)
 
 `void`
 
@@ -17121,7 +17211,7 @@ connect(transport): Promise<void>;
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-14)
+[Section titled “Parameters”](#parameters-16)
 
 | Parameter   | Type                      |
 | ----------- | ------------------------- |
@@ -17129,7 +17219,7 @@ connect(transport): Promise<void>;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-15)
+[Section titled “Returns”](#returns-17)
 
 `Promise`<`void`>
 
@@ -17141,7 +17231,7 @@ connect(transport): Promise<void>;
 
 #### Properties
 
-[Section titled “Properties”](#properties-8)
+[Section titled “Properties”](#properties-10)
 
 | Property           | Modifier   | Type        |
 | ------------------ | ---------- | ----------- |
@@ -17157,7 +17247,7 @@ connect(transport): Promise<void>;
 
 #### Properties
 
-[Section titled “Properties”](#properties-9)
+[Section titled “Properties”](#properties-11)
 
 | Property        | Modifier   | Type            |
 | --------------- | ---------- | --------------- |
@@ -17186,7 +17276,7 @@ Returns a declared secret; throws when the runner did not supply it.
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-15)
+[Section titled “Parameters”](#parameters-17)
 
 | Parameter | Type     |
 | --------- | -------- |
@@ -17194,7 +17284,7 @@ Returns a declared secret; throws when the runner did not supply it.
 
 ###### Returns
 
-[Section titled “Returns”](#returns-16)
+[Section titled “Returns”](#returns-18)
 
 `string`
 
@@ -17208,7 +17298,7 @@ has(name): boolean;
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-16)
+[Section titled “Parameters”](#parameters-18)
 
 | Parameter | Type     |
 | --------- | -------- |
@@ -17216,7 +17306,7 @@ has(name): boolean;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-17)
+[Section titled “Returns”](#returns-19)
 
 `boolean`
 
@@ -17230,7 +17320,7 @@ has(name): boolean;
 
 #### Properties
 
-[Section titled “Properties”](#properties-10)
+[Section titled “Properties”](#properties-12)
 
 | Property            | Type                          |
 | ------------------- | ----------------------------- |
@@ -17246,7 +17336,7 @@ has(name): boolean;
 
 #### Properties
 
-[Section titled “Properties”](#properties-11)
+[Section titled “Properties”](#properties-13)
 
 | Property       | Type        | Description                                                                                                          |
 | -------------- | ----------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -17260,7 +17350,7 @@ has(name): boolean;
 
 #### Properties
 
-[Section titled “Properties”](#properties-12)
+[Section titled “Properties”](#properties-14)
 
 | Property          | Modifier   | Type                                                      |
 | ----------------- | ---------- | --------------------------------------------------------- |
@@ -17277,7 +17367,7 @@ A verified customer: the Caplo subject and binding, and the namespace-scoped ide
 
 #### Properties
 
-[Section titled “Properties”](#properties-13)
+[Section titled “Properties”](#properties-15)
 
 | Property                  | Type                                | Description                                                                                                                                                                                                                     |
 | ------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -17298,7 +17388,7 @@ A verified customer: the Caplo subject and binding, and the namespace-scoped ide
 
 #### Properties
 
-[Section titled “Properties”](#properties-14)
+[Section titled “Properties”](#properties-16)
 
 | Property               | Type      |
 | ---------------------- | --------- |
@@ -17330,7 +17420,7 @@ Asks the visitor for missing details with an MCP form-mode elicitation (function
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-17)
+[Section titled “Parameters”](#parameters-19)
 
 | Parameter | Type                            |
 | --------- | ------------------------------- |
@@ -17338,7 +17428,7 @@ Asks the visitor for missing details with an MCP form-mode elicitation (function
 
 ###### Returns
 
-[Section titled “Returns”](#returns-18)
+[Section titled “Returns”](#returns-20)
 
 `Promise`<[`ElicitResult`](#elicitresult)>
 
@@ -17354,13 +17444,13 @@ Returns the verified customer; throws when the call carries none, so a tool can 
 
 ###### Returns
 
-[Section titled “Returns”](#returns-19)
+[Section titled “Returns”](#returns-21)
 
 `Readonly`<[`Subject`](#subject)>
 
 #### Properties
 
-[Section titled “Properties”](#properties-15)
+[Section titled “Properties”](#properties-17)
 
 | Property                | Type                              | Description                                                                                                         |
 | ----------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -17400,7 +17490,7 @@ close(): Promise<void>;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-20)
+[Section titled “Returns”](#returns-22)
 
 `Promise`<`void`>
 
@@ -17414,7 +17504,7 @@ onclose?(): void;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-21)
+[Section titled “Returns”](#returns-23)
 
 `void`
 
@@ -17428,7 +17518,7 @@ onerror?(error): void;
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-18)
+[Section titled “Parameters”](#parameters-20)
 
 | Parameter | Type    |
 | --------- | ------- |
@@ -17436,7 +17526,7 @@ onerror?(error): void;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-22)
+[Section titled “Returns”](#returns-24)
 
 `void`
 
@@ -17450,7 +17540,7 @@ onmessage?(message): void;
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-19)
+[Section titled “Parameters”](#parameters-21)
 
 | Parameter | Type                                |
 | --------- | ----------------------------------- |
@@ -17458,7 +17548,7 @@ onmessage?(message): void;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-23)
+[Section titled “Returns”](#returns-25)
 
 `void`
 
@@ -17472,7 +17562,7 @@ send(message): Promise<void>;
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-20)
+[Section titled “Parameters”](#parameters-22)
 
 | Parameter | Type                                |
 | --------- | ----------------------------------- |
@@ -17480,7 +17570,7 @@ send(message): Promise<void>;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-24)
+[Section titled “Returns”](#returns-26)
 
 `Promise`<`void`>
 
@@ -17494,7 +17584,7 @@ start(): Promise<void>;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-25)
+[Section titled “Returns”](#returns-27)
 
 `Promise`<`void`>
 
@@ -17531,6 +17621,7 @@ type EffectOutcome =
 
 ```plaintext
 type ElicitProperty =
+  | LocationProperty
   | {
   default?: string;
   description?: string;
@@ -17585,7 +17676,7 @@ type ElicitProperty =
 };
 ```
 
-A primitive property of a form-mode elicitation schema (MCP `PrimitiveSchemaDefinition`).
+A primitive property of a form-mode elicitation schema (MCP `PrimitiveSchemaDefinition`), or a Caplo location.
 
 ***
 
@@ -17607,7 +17698,7 @@ type JsonSchema = object;
 
 #### Properties
 
-[Section titled “Properties”](#properties-16)
+[Section titled “Properties”](#properties-18)
 
 ##### type
 
@@ -17718,6 +17809,18 @@ Caplo assurance levels, weakest first.
 
 ***
 
+### LOCATION_MEDIA_TYPE
+
+[Section titled “LOCATION_MEDIA_TYPE”](#location_media_type)
+
+```plaintext
+const LOCATION_MEDIA_TYPE: "application/geo+json" = "application/geo+json";
+```
+
+The contentMediaType that makes an elicitation property a location: its answer is a GeoJSON Feature (RFC 7946) as text.
+
+***
+
 ### MAX_AUTH_AGE_SECONDS
 
 [Section titled “MAX_AUTH_AGE_SECONDS”](#max_auth_age_seconds)
@@ -17810,7 +17913,7 @@ new ElicitationUnavailableError(): ElicitationUnavailableError;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-26)
+[Section titled “Returns”](#returns-28)
 
 [`ElicitationUnavailableError`](#elicitationunavailableerror)
 
@@ -17846,7 +17949,7 @@ new MissingSecretError(name): MissingSecretError;
 
 ###### Parameters
 
-[Section titled “Parameters”](#parameters-21)
+[Section titled “Parameters”](#parameters-23)
 
 | Parameter | Type     |
 | --------- | -------- |
@@ -17854,7 +17957,7 @@ new MissingSecretError(name): MissingSecretError;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-27)
+[Section titled “Returns”](#returns-29)
 
 [`MissingSecretError`](#missingsecreterror)
 
@@ -17890,7 +17993,7 @@ new MissingSubjectError(): MissingSubjectError;
 
 ###### Returns
 
-[Section titled “Returns”](#returns-28)
+[Section titled “Returns”](#returns-30)
 
 [`MissingSubjectError`](#missingsubjecterror)
 
@@ -17906,7 +18009,7 @@ new MissingSubjectError(): MissingSubjectError;
 
 Generated reference
 
-Generated from `@caplo/tools` 0.1.9 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools/verify`. Guides: [Tools](/tools/).
+Generated from `@caplo/tools` 0.1.10 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools/verify`. Guides: [Tools](/tools/).
 
 ## Functions
 
