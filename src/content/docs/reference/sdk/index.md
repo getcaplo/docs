@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `@caplo/tools` 0.1.9 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools`. Guides: [Tools](/tools/).
+Generated from `@caplo/tools` 0.1.10 on npm. Install with `npm install @caplo/tools`; import from `@caplo/tools`. Guides: [Tools](/tools/).
 :::
 
 ## Functions
@@ -74,6 +74,48 @@ function defineTool<Args, Result>(definition): FunctionTool<Args, Result>;
 #### Returns
 
 [`FunctionTool`](#functiontool)\<`Args`, `Result`\>
+
+***
+
+### locationProperty()
+
+```ts
+function locationProperty(options?): LocationProperty;
+```
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `options?` | \{ `description?`: `string`; `title?`: `string`; \} |
+| `options.description?` | `string` |
+| `options.title?` | `string` |
+
+#### Returns
+
+[`LocationProperty`](#locationproperty)
+
+***
+
+### parseLocation()
+
+```ts
+function parseLocation(value): Location | undefined;
+```
+
+Reads a location answer, or returns undefined when the value is not one: a GeoJSON Feature (RFC 7946) with exactly its
+type, geometry and properties members. The geometry is a Point of two coordinates in range, or null with an address;
+the properties are only a name (one line of at most 200 characters) and an address (at most 500, on several lines).
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `unknown` |
+
+#### Returns
+
+[`Location`](#location) \| `undefined`
 
 ***
 
@@ -387,6 +429,36 @@ The parts of an MCP request handler's `extra` argument that `context` reads.
 
 ***
 
+### Location
+
+A shared position with its optional place name and address, or only an address the visitor typed.
+
+#### Properties
+
+| Property | Type |
+| ------ | ------ |
+| <a id="property-address"></a> `address?` | `string` |
+| <a id="property-latitude"></a> `latitude?` | `number` |
+| <a id="property-longitude"></a> `longitude?` | `number` |
+| <a id="property-name-1"></a> `name?` | `string` |
+
+***
+
+### LocationProperty
+
+A location field of an elicitation request. Caplo asks it alone and required.
+
+#### Properties
+
+| Property | Type |
+| ------ | ------ |
+| <a id="property-contentmediatype"></a> `contentMediaType` | `"application/geo+json"` |
+| <a id="property-description-1"></a> `description?` | `string` |
+| <a id="property-title"></a> `title?` | `string` |
+| <a id="property-type"></a> `type` | `"string"` |
+
+***
+
 ### Logger
 
 #### Methods
@@ -555,7 +627,7 @@ has(name): boolean;
 | Property | Type |
 | ------ | ------ |
 | <a id="property-_meta-1"></a> `_meta?` | `Record`\<`string`, `unknown`\> |
-| <a id="property-name-1"></a> `name` | `string` |
+| <a id="property-name-2"></a> `name` | `string` |
 | <a id="property-operationref-1"></a> `operationRef?` | `string` |
 
 ***
@@ -610,7 +682,7 @@ A verified customer: the Caplo subject and binding, and the namespace-scoped ide
 | <a id="property-idempotenthint"></a> `idempotentHint?` | `boolean` |
 | <a id="property-openworldhint"></a> `openWorldHint?` | `boolean` |
 | <a id="property-readonlyhint"></a> `readOnlyHint?` | `boolean` |
-| <a id="property-title"></a> `title?` | `string` |
+| <a id="property-title-1"></a> `title?` | `string` |
 
 ***
 
@@ -781,6 +853,7 @@ type EffectOutcome =
 
 ```ts
 type ElicitProperty = 
+  | LocationProperty
   | {
   default?: string;
   description?: string;
@@ -835,7 +908,7 @@ type ElicitProperty =
 };
 ```
 
-A primitive property of a form-mode elicitation schema (MCP `PrimitiveSchemaDefinition`).
+A primitive property of a form-mode elicitation schema (MCP `PrimitiveSchemaDefinition`), or a Caplo location.
 
 ***
 
@@ -939,6 +1012,16 @@ const LEVELS: readonly ["low", "standard", "high"];
 ```
 
 Caplo assurance levels, weakest first.
+
+***
+
+### LOCATION\_MEDIA\_TYPE
+
+```ts
+const LOCATION_MEDIA_TYPE: "application/geo+json" = "application/geo+json";
+```
+
+The contentMediaType that makes an elicitation property a location: its answer is a GeoJSON Feature (RFC 7946) as text.
 
 ***
 
