@@ -7,7 +7,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from the schema in `caplo` v0.13.0. Guide: [Agent YAML](/agents/agent-yaml/).
+Generated from the schema in `caplo` v0.13.1. Guide: [Agent YAML](/agents/agent-yaml/).
 :::
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
@@ -33,13 +33,14 @@ A file with `kind: Agent` edits or creates one agent.
 | `greeting` | string | Yes | Opening message when this agent serves a channel. |
 | `model` | object | Yes | Language model and response limits for this agent. See [`model`](#model). |
 | `tools` | array of string |  | Stable IDs of workspace tools. |
-| `knowledgeBases` | array of string |  | IDs of ready workspace knowledge bases referenced by this agent. |
+| `knowledgeBases` | array of string |  | IDs of the workspace knowledge bases this agent searches. Every search reads their live files, so nothing is pinned at publish. |
 | `actions` | array of `"transfer"`, `"end"` |  | Agent-level conversation actions. Channel-specific workflows stay on the entry point. |
 | `subAgents` | array of object |  | Links to reusable agents. A linked agent may have sub-agents of its own. See [`subAgents`](#subagents). |
 | `routing` | object |  | How this agent picks a sub-agent. Omitted means model. See [`routing`](#routing). |
 | `policy` | object |  | How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off. See [`policy`](#policy). |
 | `suggestedReplies` | object |  | Short next messages offered under the replies this agent writes itself, on channels that can show them. Omit to turn them off. See [`suggestedReplies`](#suggestedreplies). |
-| `visitorFeedback` | boolean |  | Let website visitors rate this agent's replies with a thumbs up or down and an optional reason; operators see the ratings in Conversations and the agent never does. Omit to turn it off. |
+| `visitorFeedback` | boolean |  | Let customers rate this agent's replies: a thumbs up or down with an optional reason in website chat, or a 👍 or 👎 reaction on WhatsApp, Messenger and Instagram; operators see the ratings in Conversations and the agent never does. Omit to turn it off. |
+| `webSearch` | object |  | Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off. See [`webSearch`](#websearch). |
 
 Other fields are refused.
 
@@ -125,10 +126,12 @@ How the agent loop runs. Omitted fields take the platform defaults; an empty gui
 | --- | --- | --- | --- |
 | `guidance` | string |  | Platform guidance that follows the instructions. At most 4000 characters. |
 | `chatStyle` | string |  | Reply style for chat turns. At most 2000 characters. |
+| `emailStyle` | string |  | Reply style for email turns. At most 2000 characters. |
 | `voiceStyle` | string |  | Reply style for voice calls. At most 2000 characters. |
 | `language` | string |  | Which language and writing system replies use. At most 2000 characters. |
 | `history` | object |  |  See [`policy.history`](#policyhistory). |
 | `knowledgePassages` | integer |  | Passages one knowledge search returns. Default 6. From 1 to 8. |
+| `textTurnSeconds` | integer |  | Claimed text turn time in seconds, including the final reply. Default 40. From 30 to 120. |
 | `maxModelCalls` | integer |  | Model calls of the whole agent graph per turn. Default 16. From 1 to 48. |
 | `maxReads` | integer |  | Tool lookups per turn. Default 8. From 1 to 32. |
 | `maxSearches` | integer |  | Knowledge searches per turn. Default 4. From 1 to 16. |
@@ -158,6 +161,19 @@ Short next messages offered under the replies this agent writes itself, on chann
 Other fields are refused.
 
 
+### `webSearch`
+
+Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `maxUses` | integer |  | Most searches in one reply; 3 when omitted. From 1 to 10. |
+| `allowedDomains` | array of string |  | Search only these domains, such as example.com or docs.example.com/help. At least 1 items. At most 20 items. |
+| `blockedDomains` | array of string |  | Never search these domains. Use allowedDomains or blockedDomains, not both. At least 1 items. At most 20 items. |
+
+Other fields are refused.
+
+
 ## Bundle file
 
 A bundle holds several agents in one file, as the console exports them.
@@ -182,14 +198,15 @@ Other fields are refused.
 | `greeting` | string | Yes | Opening message when this agent serves a channel. |
 | `model` | object | Yes | Language model and response limits for this agent. See [`agents.model`](#agentsmodel). |
 | `tools` | array of string |  | Stable IDs of workspace tools. |
-| `knowledgeBases` | array of string |  | IDs of ready workspace knowledge bases referenced by this agent. |
+| `knowledgeBases` | array of string |  | IDs of the workspace knowledge bases this agent searches. Every search reads their live files, so nothing is pinned at publish. |
 | `actions` | array of `"transfer"`, `"end"` |  | Agent-level conversation actions. Channel-specific workflows stay on the entry point. |
 | `subAgents` | array of object |  | Links to reusable agents. A linked agent may have sub-agents of its own. See [`agents.subAgents`](#agentssubagents). |
 | `routing` | object |  | How this agent picks a sub-agent. Omitted means model. See [`agents.routing`](#agentsrouting). |
 | `evals` | object |  |  See [`agents.evals`](#agentsevals). |
 | `policy` | object |  | How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off. See [`agents.policy`](#agentspolicy). |
 | `suggestedReplies` | object |  | Short next messages offered under the replies this agent writes itself, on channels that can show them. Omit to turn them off. See [`agents.suggestedReplies`](#agentssuggestedreplies). |
-| `visitorFeedback` | boolean |  | Let website visitors rate this agent's replies with a thumbs up or down and an optional reason; operators see the ratings in Conversations and the agent never does. Omit to turn it off. |
+| `visitorFeedback` | boolean |  | Let customers rate this agent's replies: a thumbs up or down with an optional reason in website chat, or a 👍 or 👎 reaction on WhatsApp, Messenger and Instagram; operators see the ratings in Conversations and the agent never does. Omit to turn it off. |
+| `webSearch` | object |  | Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off. See [`agents.webSearch`](#agentswebsearch). |
 
 Other fields are refused.
 
@@ -275,10 +292,12 @@ How the agent loop runs. Omitted fields take the platform defaults; an empty gui
 | --- | --- | --- | --- |
 | `guidance` | string |  | Platform guidance that follows the instructions. At most 4000 characters. |
 | `chatStyle` | string |  | Reply style for chat turns. At most 2000 characters. |
+| `emailStyle` | string |  | Reply style for email turns. At most 2000 characters. |
 | `voiceStyle` | string |  | Reply style for voice calls. At most 2000 characters. |
 | `language` | string |  | Which language and writing system replies use. At most 2000 characters. |
 | `history` | object |  |  See [`agents.policy.history`](#agentspolicyhistory). |
 | `knowledgePassages` | integer |  | Passages one knowledge search returns. Default 6. From 1 to 8. |
+| `textTurnSeconds` | integer |  | Claimed text turn time in seconds, including the final reply. Default 40. From 30 to 120. |
 | `maxModelCalls` | integer |  | Model calls of the whole agent graph per turn. Default 16. From 1 to 48. |
 | `maxReads` | integer |  | Tool lookups per turn. Default 8. From 1 to 32. |
 | `maxSearches` | integer |  | Knowledge searches per turn. Default 4. From 1 to 16. |
@@ -304,6 +323,19 @@ Short next messages offered under the replies this agent writes itself, on chann
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `maxCount` | integer |  | Most suggestions under one reply; 3 when omitted. WhatsApp, Messenger and Instagram show at most 3. From 1 to 4. |
+
+Other fields are refused.
+
+
+#### `agents.webSearch`
+
+Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `maxUses` | integer |  | Most searches in one reply; 3 when omitted. From 1 to 10. |
+| `allowedDomains` | array of string |  | Search only these domains, such as example.com or docs.example.com/help. At least 1 items. At most 20 items. |
+| `blockedDomains` | array of string |  | Never search these domains. Use allowedDomains or blockedDomains, not both. At least 1 items. At most 20 items. |
 
 Other fields are refused.
 

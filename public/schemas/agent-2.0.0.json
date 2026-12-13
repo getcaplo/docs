@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.caplo.example/agents/2.0.0/manifest.json",
+  "$id": "https://app.caplo.si/agent-schemas/2.0.0/manifest.json",
   "title": "Caplo agent manifest",
   "oneOf": [
     {
@@ -188,7 +188,7 @@
           "items": {
             "type": "string"
           },
-          "description": "IDs of ready workspace knowledge bases referenced by this agent."
+          "description": "IDs of the workspace knowledge bases this agent searches. Every search reads their live files, so nothing is pinned at publish."
         },
         "actions": {
           "type": "array",
@@ -222,7 +222,10 @@
         },
         "visitorFeedback": {
           "type": "boolean",
-          "description": "Let website visitors rate this agent's replies with a thumbs up or down and an optional reason; operators see the ratings in Conversations and the agent never does. Omit to turn it off."
+          "description": "Let customers rate this agent's replies: a thumbs up or down with an optional reason in website chat, or a 👍 or 👎 reaction on WhatsApp, Messenger and Instagram; operators see the ratings in Conversations and the agent never does. Omit to turn it off."
+        },
+        "webSearch": {
+          "$ref": "#/$defs/webSearch"
         }
       }
     },
@@ -400,6 +403,47 @@
         }
       }
     },
+    "webSearch": {
+      "type": "object",
+      "description": "Lets the agent search the web through its model provider when a question needs current or outside information; text replies list the pages they cite. Only models that support it accept it. Each search is charged. Omit to turn it off.",
+      "additionalProperties": false,
+      "not": {
+        "required": [
+          "allowedDomains",
+          "blockedDomains"
+        ]
+      },
+      "properties": {
+        "maxUses": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Most searches in one reply; 3 when omitted."
+        },
+        "allowedDomains": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,62}(/[A-Za-z0-9._~!$&'()*+,;=:@%/-]*)?$"
+          },
+          "description": "Search only these domains, such as example.com or docs.example.com/help."
+        },
+        "blockedDomains": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z][a-z0-9-]{0,62}(/[A-Za-z0-9._~!$&'()*+,;=:@%/-]*)?$"
+          },
+          "description": "Never search these domains. Use allowedDomains or blockedDomains, not both."
+        }
+      }
+    },
     "policy": {
       "type": "object",
       "description": "How the agent loop runs. Omitted fields take the platform defaults; an empty guidance, style or language turns that block off.",
@@ -414,6 +458,11 @@
           "type": "string",
           "maxLength": 2000,
           "description": "Reply style for chat turns."
+        },
+        "emailStyle": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Reply style for email turns."
         },
         "voiceStyle": {
           "type": "string",
@@ -445,6 +494,12 @@
           "minimum": 1,
           "maximum": 8,
           "description": "Passages one knowledge search returns. Default 6."
+        },
+        "textTurnSeconds": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 120,
+          "description": "Claimed text turn time in seconds, including the final reply. Default 40."
         },
         "maxModelCalls": {
           "type": "integer",
