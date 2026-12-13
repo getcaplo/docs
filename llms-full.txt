@@ -8686,11 +8686,11 @@ If you need a specific conversation erased before then, for example to honor a c
 
 Caplo records what your agents do on every turn: which models and tools they called, how long each step took, what failed and what it cost. The console shows this in three places:
 
-| Where                                  | What it shows                                                                      | Data           |
-| -------------------------------------- | ---------------------------------------------------------------------------------- | -------------- |
-| **Overview**, **Operational outcomes** | Outcome rates, first response time and estimated cost for production conversations | Live           |
-| **Conversations**                      | Each production conversation with its transcript, tool calls and turn activity     | Live           |
-| **Monitor**, beside a live test        | Every step of a test chat as it happens, as a timeline, waterfall or event log     | Your test only |
+| Where                                  | What it shows                                                                                        | Data           |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------- |
+| **Overview**, **Operational outcomes** | Outcome rates, helpful feedback, first response time and estimated cost for production conversations | Live           |
+| **Conversations**                      | Each production conversation with its transcript, tool calls and turn activity                       | Live           |
+| **Monitor**, beside a live test        | Every step of a test chat as it happens, as a timeline, waterfall or event log                       | Your test only |
 
 Reading outcomes and conversations needs a role that can read conversations: Owner, Admin, Builder, Supervisor, Auditor or Viewer. For money spent, use [Usage and billing](/usage/) instead; the cost figures here are estimates.
 
@@ -8702,13 +8702,14 @@ Open **Overview**. The **Operational outcomes** card covers production conversat
 
 ![The Operational outcomes card on the Overview page](/_astro/operational-outcomes.BdA274zq_z3eLt.webp)
 
-| Figure             | Meaning                                                                                                                                 |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Resolved**       | Completed conversations as a share of the closed ones.                                                                                  |
-| **Transferred**    | Conversations handed to a person, as a share of all.                                                                                    |
-| **Failed**         | Conversations whose last turn failed, as a share of all.                                                                                |
-| **First response** | The median time to the first reply, with the 95th percentile. It includes time waiting in the queue and the whole first turn.           |
-| **Estimated cost** | The estimated model cost of the agents’ turns in the range. It is not split by channel, so it shows a dash while a channel is selected. |
+| Figure               | Meaning                                                                                                                                                                                                                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Resolved**         | Completed conversations as a share of the closed ones.                                                                                                                                                                                                                                       |
+| **Transferred**      | Conversations handed to a person, as a share of all.                                                                                                                                                                                                                                         |
+| **Failed**           | Conversations whose last turn failed, as a share of all.                                                                                                                                                                                                                                     |
+| **Helpful feedback** | The share of rated replies that customers found helpful, from the thumbs in website chat and reactions on WhatsApp, Messenger and Instagram. It counts each reply’s current rating, as **Analytics** does. See [Offer suggested replies and collect ratings](/agents/replies-and-feedback/). |
+| **First response**   | The median time to the first reply, with the 95th percentile. It includes time waiting in the queue and the whole first turn.                                                                                                                                                                |
+| **Estimated cost**   | The estimated model cost of the agents’ turns in the range. It is not split by channel, so it shows a dash while a channel is selected.                                                                                                                                                      |
 
 **Review poor outcomes** links to the latest failed conversations, with the agent, channel and error code of each. **Needs attention** on the same page also counts failed conversations in the range and links to them.
 
@@ -8722,7 +8723,6 @@ Only some of the **Overview** page reads live traffic:
 
 * Live: the **Conversations** tile, **Operational outcomes**, **Review poor outcomes** and the failed conversations under **Needs attention**.
 * Built from your configuration, not from traffic: the **Agents** and **Channels** tiles, the **Preview setup checklist** and **Channel readiness**. Badges such as **Sample connection state**, **Provider unverified** and **Live health unavailable** mark figures that do not come from live provider or health checks.
-* **Helpful feedback** under **Operational outcomes** shows **Unavailable**. To read ratings, open the rated conversations in **Conversations**.
 
 **Estimated cost** figures, on **Overview** and on each conversation, come from Caplo’s rate card for model calls. They can be marked partial when a model has no price, and they are not what you are charged. What you are charged is on **Plan & billing**; see [How your bill works](/billing/how-billing-works/).
 
