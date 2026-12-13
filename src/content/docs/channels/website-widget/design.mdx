@@ -39,9 +39,17 @@ The editor groups settings into sections. The preview beside them updates as you
 
 ### Brand and colours
 
-- **Header**: the **Widget title** and **Subtitle** visitors see at the top of the widget.
-- **Colours**: pick from the **Brand palette** or set **Brand colour** and **Soft surface** yourself.
-- **Style**: **Colour mode** (Light or Dark) and **Corner radius (px)**.
+- **Header**: the **Widget title** and **Subtitle** visitors see at the top of the widget, and how the header looks:
+  - **Header controls**: **Separate buttons** shows expand, minimize and a new conversation button. **Menu (⋯) and one button** puts expand and **New conversation** in a ⋯ menu beside a single hide button.
+  - **Hide button**: **Minimize (–)** or **Close (✕)**. Either one hides the widget; the conversation stays.
+  - **Header size**: **Comfortable** or **Compact**.
+  - **Header logo**: **Show** or **Hide** the logo beside the title.
+- **Colours**: pick from the **Brand palette** or set **Brand colour** and **Soft surface** yourself. Select **Use my own background colour** to set the widget's **Background**; text, borders and shadows follow it. In dark mode the background must be dark and in light mode light, so text stays readable: the editor refuses a background that does not keep enough contrast.
+- **Style**: **Colour mode** (Light or Dark), **Corner radius (px)** and how messages look:
+  - **Assistant messages**: **Plain text** or in a **Bubble**.
+  - **Visitor messages**: on the **Soft surface** or in the **Brand colour**.
+  - **Message corners**: **Rounded** or **Square**.
+  - **Assistant avatar**: **Show** or **Hide** the avatar beside replies.
 
 ### Logo and fonts
 
@@ -56,7 +64,7 @@ Each upload is kept as its own version, and published revisions keep the version
 What visitors see before their first message:
 
 - **Welcome heading** and **Welcome description**.
-- **Suggested questions**: up to 4 shortcuts. Each has a **Suggestion label**, a **Suggestion description** and the **Message to send** when a visitor taps it.
+- **Suggested questions**: up to 4 shortcuts. Each has a **Suggestion label**, a **Suggestion description** and the **Message to send** when a visitor taps it. **Suggestion style** shows them as a **List with descriptions** or as **Compact buttons** with the label only.
 - **Message placeholder**: the hint text in the message box.
 
 The agent's own greeting is set on the agent, not in the design.
@@ -66,12 +74,14 @@ The agent's own greeting is set on the agent, not in the design.
 - **Display mode**: **Floating popup** opens from a launcher button in a corner of the page. **Inline container** renders inside an element on your page, with no launcher button.
 - **Width (px)** and **Height (px)** of the widget.
 - For a popup: **Corner** (Bottom right or Bottom left) and **Edge spacing (px)**.
-- **Launcher button**: **Launcher label** and **Launcher icon** (Message or Sparkles).
+- **Launcher button**: **Launcher label**, **Launcher icon** (Message or Sparkles) and **Launcher style**: **Icon and label**, or **Icon only**, where the label is still read out by screen readers.
 - **Open automatically on desktop**, with an **Opening delay (seconds)** from 0 to 60.
 
 <Aside type="caution">
 Popup and inline need different embed code. If you change **Display mode** and apply the revision to a live channel, update the markup on your site at the same time. See [Install the website widget](/channels/website-widget/install/).
 </Aside>
+
+Header, message, launcher and background styles need brand settings: a design from before them shows **Enable brand settings** under **Logo and fonts** first. Publishing a design that uses them needs the current widget release; websites keep the revision applied to them until you apply a new one.
 
 ### Language
 
