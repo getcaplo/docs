@@ -1050,6 +1050,39 @@
       {
         "banded": false,
         "biller": "deepgram",
+        "meter": "audio_processed_monolingual",
+        "model": "nova-3",
+        "product": "deepgram_listen",
+        "serviceTier": "",
+        "unit": "second",
+        "unitPrice": "0.004300000000000000",
+        "unitSize": "60.000000000000000000"
+      },
+      {
+        "banded": false,
+        "biller": "deepgram",
+        "meter": "audio_processed_multilingual",
+        "model": "nova-3",
+        "product": "deepgram_listen",
+        "serviceTier": "",
+        "unit": "second",
+        "unitPrice": "0.005200000000000000",
+        "unitSize": "60.000000000000000000"
+      },
+      {
+        "banded": false,
+        "biller": "deepgram",
+        "meter": "keyterm_audio_processed",
+        "model": "nova-3",
+        "product": "deepgram_listen",
+        "serviceTier": "",
+        "unit": "second",
+        "unitPrice": "0.001300000000000000",
+        "unitSize": "60.000000000000000000"
+      },
+      {
+        "banded": false,
+        "biller": "deepgram",
         "meter": "text_submitted_base",
         "model": "aura-2-agathe-fr",
         "product": "deepgram-speak",
