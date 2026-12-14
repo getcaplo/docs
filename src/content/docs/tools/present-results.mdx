@@ -358,7 +358,7 @@ A contact shows one person or desk the customer can reach, with buttons to call 
             role: organization
 ```
 
-The name's property must be required (here `required: [name]` on the `agent` object in `outputSchema`). Return the phone in E.164 (`+` and the country code, no spaces) and a bare email address. A value in another form is left off, and a contact left without a name, or without a phone or an email, is not shown. On WhatsApp the customer also gets a contact card they can save; Messenger and Instagram show the details as text, and email replies show them with call and email links.
+The name's property must be required (here `required: [name]` on the `agent` object in `outputSchema`). Return the phone in E.164 (`+` and the country code, no spaces) and a bare email address. A value in another form is left off, and a contact left without a name, or without a phone or an email, is not shown. On WhatsApp the customer also gets a contact card they can save; on Messenger the details come with a button that calls the phone number; Instagram shows the details as text, and email replies show them with call and email links.
 
 ### Page
 
