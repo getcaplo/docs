@@ -10,7 +10,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 An email channel answers the email customers send to one of your mailboxes. You connect a Microsoft 365 mailbox (Outlook) or a Google mailbox (Gmail) once under **Integrations**, then create a channel that serves a published agent release on it. Each email thread is one conversation in **Monitor** then **Conversations**, and replies go out from the mailbox itself, in the same thread.
 
-By default your team answers: emails wait in **Conversations** until someone takes over and replies. Choose the AI agent when you want automated replies.
+By default your team answers: emails wait in **Conversations** until someone takes over and replies, or go to the Caplo Desk or Chatwoot inbox you choose under **Human handoff**. Choose the AI agent when you want automated replies.
 
 ## Before you start
 
@@ -49,7 +49,7 @@ A connected mailbox can also send [customer updates](/agents/notifications/) wit
 3. Choose the mailbox under **Microsoft 365 mailbox** or **Gmail mailbox**. Only connected mailboxes that no other channel uses can be chosen. Select **Continue**.
 
 4. Choose **Who answers**:
-   - **Your team** (the default): the agent stays silent. Emails wait in **Conversations** for your team to take over and reply.
+   - **Your team** (the default): the agent stays silent. Emails wait in **Conversations** for your team to take over and reply, or go to the inbox chosen under **Human handoff**.
    - **AI agent**: the agent answers every email. Your team can still take over any conversation.
 
 5. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800, then select **Create channel**.
@@ -71,7 +71,13 @@ A channel keeps its mailbox. To use another mailbox, create another channel. To 
 
 ## Human handoff
 
-An email channel always hands off to the **Conversations** inbox. When the agent [hands off](/agents/handoff-and-end-actions/), or while **Who answers** is **Your team**, your team replies from **Monitor** then **Conversations**. See [Conversations inbox](/operate/conversations-inbox/).
+Under **Human handoff**, choose where the channel's emails go when a person should answer: the **Conversations** inbox (the default), a [Caplo Desk or Chatwoot inbox](/channels/handoff-to-chatwoot/), or nowhere.
+
+- When the agent [hands off](/agents/handoff-and-end-actions/), the conversation goes to that inbox.
+- While **Who answers** is **Your team** and the channel uses a Caplo Desk or Chatwoot inbox, each new email conversation goes there as soon as it arrives. Your team's replies there are sent from the mailbox as replies in the customer's thread.
+- With the Conversations inbox, your team replies from **Monitor** then **Conversations**. See [Conversations inbox](/operate/conversations-inbox/).
+
+A change applies to conversations that start afterwards.
 
 ## Disconnect a mailbox
 
