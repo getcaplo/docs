@@ -745,7 +745,7 @@ A **conversation** is one customer’s chat or call on a channel. It starts when
 Who sees what depends on the [role](/concepts/workspaces-and-roles/):
 
 * Owners, Admins, Builders, Supervisors, Auditors and Viewers can read conversations.
-* The customer’s identity is hidden as **Participant hidden** until someone with permission selects **Reveal** and gives a reason. Every reveal is recorded in the workspace audit log.
+* Each conversation shows who it is with: the customer’s name, and their email address, phone number or Instagram handle when the channel has one. Everyone who can read conversations sees it.
 * Tool activity behind a reply is visible to Supervisors, Admins and Owners.
 * **Internal notes** are visible only to your team, never to the customer or the agent.
 
@@ -753,7 +753,7 @@ Who sees what depends on the [role](/concepts/workspaces-and-roles/):
 
 [Section titled “Taking over”](#taking-over)
 
-Owners, Admins and Supervisors can step into an open text conversation at any time. Select **Take over**: the agent stops replying, the transcript notes “A member of our team has joined and will reply here.” (website visitors see it; on WhatsApp, Messenger and Instagram it is not sent), and you reply from the console. When you are done, select **Return to agent** and the agent answers the customer’s next message.
+Owners, Admins and Supervisors can step into an open text conversation at any time. Select **Take over**: the agent stops replying, the customer is told “A member of our team has joined and will reply here.” (except on a channel whose **Who answers** is **Your team**, which sends no automatic messages), and you reply from the console. When you are done, select **Return to agent** and the agent answers the customer’s next message.
 
 Taking over needs no setup. Voice calls cannot be taken over from the console.
 
@@ -763,11 +763,10 @@ Taking over needs no setup. Voice calls cannot be taken over from the console.
 
 An agent can also decide to hand a conversation to your team, for example when the customer asks for a person or the request is outside what the agent should handle. This works only when the agent allows the **Transfer to a human** action and the channel chooses where handoffs go:
 
-| Channel                                        | Destination                                                                                      | What happens                                                                                                                                                                           |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Website widget, WhatsApp, Messenger, Instagram | The **Conversations** inbox, or a Chatwoot or Caplo Desk inbox connected under **Human handoff** | In Conversations, your team takes the conversation over. In Chatwoot or Caplo Desk, the conversation opens with a summary and messages are relayed both ways until your team finishes. |
-| Email                                          | The **Conversations** inbox                                                                      | Your team takes the conversation over in Conversations.                                                                                                                                |
-| Telephone                                      | A phone number or SIP address set in **Transfer calls to**                                       | The call is transferred, either straight away (cold) or after briefing the person who answers (warm).                                                                                  |
+| Channel                                               | Destination                                                                                      | What happens                                                                                                                                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Website widget, WhatsApp, Messenger, Instagram, email | The **Conversations** inbox, or a Chatwoot or Caplo Desk inbox connected under **Human handoff** | In Conversations, your team takes the conversation over. In Chatwoot or Caplo Desk, the conversation opens with a summary and messages are relayed both ways until your team finishes. |
+| Telephone                                             | A phone number or SIP address set in **Transfer calls to**                                       | The call is transferred, either straight away (cold) or after briefing the person who answers (warm).                                                                                  |
 
 What the customer sees during a text handoff:
 
@@ -776,6 +775,15 @@ What the customer sees during a text handoff:
 3. When your team finishes: “Our team has finished here. I’m back to help with anything else.”
 
 In the console inbox, a handed-off conversation shows **External inbox** while the destination has it. Without a handoff destination, the agent cannot hand off on its own, but your team can still take over from the console.
+
+## Channels your team answers
+
+[Section titled “Channels your team answers”](#channels-your-team-answers)
+
+On a WhatsApp, Messenger, Instagram or email channel whose **Who answers** is **Your team**, the agent stays silent and Caplo sends the customer no automatic messages. Where the customer’s messages go depends on the channel’s handoff choice:
+
+* **Conversations inbox**, or no handoff: they wait in Conversations until your team takes over and replies.
+* **A Caplo Desk or Chatwoot inbox**: each new conversation goes to that inbox as soon as the customer writes, and your team answers there. It stays there while the conversation is open. After your team resolves it, the customer’s next message starts a new conversation in the inbox. If the inbox cannot take a conversation, it waits in Conversations and the console tells your team once.
 
 ## Related
 
@@ -1033,7 +1041,7 @@ Each member has exactly one role in a workspace. Owners and Admins invite people
 | Connect integrations, such as messaging accounts, phone providers and handoff destinations | Yes   | Yes   |         | Yes       |            |         |        |         |
 | Manage AI provider keys                                                                    | Yes   | Yes   |         | Yes       |            |         |        |         |
 | Read conversations                                                                         | Yes   | Yes   | Yes     |           | Yes        | Yes     | Yes    |         |
-| Take over conversations, add notes, reveal participants                                    | Yes   | Yes   |         |           | Yes        |         |        |         |
+| Take over conversations and add notes                                                      | Yes   | Yes   |         |           | Yes        |         |        |         |
 | View usage                                                                                 | Yes   | Yes   |         |           |            | Yes     |        | Yes     |
 | Manage the plan, payments, billing details and spend budgets                               | Yes   |       |         |           |            |         |        | Yes     |
 | Invite and manage members                                                                  | Yes   | Yes   |         |           |            |         |        |         |
@@ -4070,7 +4078,7 @@ A website widget channel can be deleted with **Delete**, and a Caplo number’s 
 
 An email channel answers the email customers send to one of your mailboxes. You connect a Microsoft 365 mailbox (Outlook) or a Google mailbox (Gmail) once under **Integrations**, then create a channel that serves a published agent release on it. Each email thread is one conversation in **Monitor** then **Conversations**, and replies go out from the mailbox itself, in the same thread.
 
-By default your team answers: emails wait in **Conversations** until someone takes over and replies. Choose the AI agent when you want automated replies.
+By default your team answers: emails wait in **Conversations** until someone takes over and replies, or go to the Caplo Desk or Chatwoot inbox you choose under **Human handoff**. Choose the AI agent when you want automated replies.
 
 ## Before you start
 
@@ -4110,7 +4118,7 @@ A connected mailbox can also send [customer updates](/agents/notifications/) wit
 
 4. Choose **Who answers**:
 
-   * **Your team** (the default): the agent stays silent. Emails wait in **Conversations** for your team to take over and reply.
+   * **Your team** (the default): the agent stays silent. Emails wait in **Conversations** for your team to take over and reply, or go to the inbox chosen under **Human handoff**.
    * **AI agent**: the agent answers every email. Your team can still take over any conversation.
 
 5. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800, then select **Create channel**.
@@ -4134,7 +4142,13 @@ A channel keeps its mailbox. To use another mailbox, create another channel. To 
 
 [Section titled “Human handoff”](#human-handoff)
 
-An email channel always hands off to the **Conversations** inbox. When the agent [hands off](/agents/handoff-and-end-actions/), or while **Who answers** is **Your team**, your team replies from **Monitor** then **Conversations**. See [Conversations inbox](/operate/conversations-inbox/).
+Under **Human handoff**, choose where the channel’s emails go when a person should answer: the **Conversations** inbox (the default), a [Caplo Desk or Chatwoot inbox](/channels/handoff-to-chatwoot/), or nowhere.
+
+* When the agent [hands off](/agents/handoff-and-end-actions/), the conversation goes to that inbox.
+* While **Who answers** is **Your team** and the channel uses a Caplo Desk or Chatwoot inbox, each new email conversation goes there as soon as it arrives. Your team’s replies there are sent from the mailbox as replies in the customer’s thread.
+* With the Conversations inbox, your team replies from **Monitor** then **Conversations**. See [Conversations inbox](/operate/conversations-inbox/).
+
+A change applies to conversations that start afterwards.
 
 ## Disconnect a mailbox
 
@@ -4153,13 +4167,13 @@ Open **Integrations** then **Connected accounts** and select **Disconnect** on t
 
 # Hand off to Chatwoot
 
-> Connect a Chatwoot API inbox so your team receives agent handoffs from the website widget, WhatsApp, Messenger and Instagram.
+> Connect a Chatwoot API inbox so your team receives agent handoffs from the website widget, WhatsApp, Messenger, Instagram and email.
 
 Chatwoot is a customer support inbox. Connecting it lets your team answer customers from Chatwoot while Caplo keeps the conversation on the channel the customer started on.
 
-A Chatwoot destination receives a conversation only when the agent hands it to a person, from any website, WhatsApp, Messenger or Instagram channel that chooses it. Caplo then opens a conversation in the Chatwoot inbox and relays messages both ways until your team resolves it. Conversations that are not handed off stay in Caplo, where your team can follow them in [Conversations](/operate/conversations-inbox/).
+A Chatwoot destination receives a conversation only when the agent hands it to a person, from any website, WhatsApp, Messenger, Instagram or email channel that chooses it. A channel whose **Who answers** is **Your team** sends it every new conversation as soon as the customer writes. Caplo then opens a conversation in the Chatwoot inbox and relays messages both ways until your team resolves it. Conversations that are not handed off stay in Caplo, where your team can follow them in [Conversations](/operate/conversations-inbox/).
 
-Email channels always hand off to the Conversations inbox. Phone channels transfer calls to a phone number or SIP address instead; see [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
+Phone channels transfer calls to a phone number or SIP address instead; see [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
 
 ## Before you start
 
@@ -4243,7 +4257,7 @@ During an agent handoff, on every channel:
 2. If nobody replies within 3 minutes: “No one from our team is available right now, so I’ll keep helping here.”
 3. When your team resolves the conversation: “Our team has finished here. I’m back to help with anything else.”
 
-On WhatsApp, Messenger and Instagram, your team’s replies arrive from the same number, Page or account as the agent’s.
+On WhatsApp, Messenger and Instagram, your team’s replies arrive from the same number, Page or account as the agent’s. On email, they are sent from the channel’s mailbox as replies in the customer’s thread.
 
 In the Caplo console, a conversation that Chatwoot holds shows **External inbox** in [Conversations](/operate/conversations-inbox/), with **Waiting to be accepted** or **Transfer accepted**. Your team cannot take it over or send a WhatsApp template from the console until it is handed back.
 
@@ -4327,7 +4341,7 @@ A Page or Instagram account can be connected to one Caplo workspace at a time.
 
 3. Choose the connection, then the **Facebook Page** or **Instagram professional account**. Only verified accounts that no other channel uses can be selected. Select **Continue**.
 
-4. Choose **Who answers**: **AI agent** (the agent answers every customer) or **Your team** (the agent stays silent, also in open conversations, and messages wait in **Conversations** for your team).
+4. Choose **Who answers**: **AI agent** (the agent answers every customer) or **Your team** (the agent stays silent, also in open conversations, and messages wait in **Conversations** for your team, or go to the Caplo Desk or Chatwoot inbox the channel hands off to).
 
 5. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800. The default is 86400, one day.
 
@@ -4353,18 +4367,18 @@ Caplo does not send message tags or other messages outside the window on Messeng
 
 [Section titled “What is supported”](#what-is-supported)
 
-|                            | Messenger and Instagram                                                                                                                                                                                                                                                                                  |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Customer messages          | Text, taps on Caplo’s buttons and carousels, and your Page’s Get Started button, persistent menu, ice breakers and quick replies (the agent receives their visible text).                                                                                                                                |
-| Attachments from customers | A photo, sticker, voice note, audio, video or document up to 10 MB is checked for type and malware and kept with the conversation for your team. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB) and a note of every other file, such as “\[Document attached]”, with any text sent with it.   |
-| Files in replies           | Files a tool returns go with the reply: every type on Messenger, as a native image, video, audio or file attachment; on Instagram JPEG and PNG images up to 8 MB, MP4 video, M4A audio and PDF files only. See [Return files](/tools/present-results/#return-files).                                     |
-| Long messages              | A customer message over 4,000 characters reaches the agent shortened and marked “\[message shortened]”. Long agent replies are split into several messages: over 2,000 characters on Messenger and 1,000 bytes on Instagram.                                                                             |
-| Suggested replies          | Up to three reply buttons of up to 20 characters, when the reply is 640 characters or shorter. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                                                |
-| Ratings                    | With reply ratings on, a customer rates a reply by reacting to it with 👍 or 👎. See [Reactions](/agents/replies-and-feedback/#reactions-on-whatsapp-messenger-and-instagram).                                                                                                                           |
-| Tool results               | Cards become a carousel. Choices become reply buttons when three or fewer fit, otherwise a carousel. A detail with reply actions becomes a one-card carousel. Other results are sent as short numbered text. See [Present results](/tools/present-results/).                                             |
-| Confirmations              | A message with the details, “Confirm to approve these details, or Cancel.”, and **Confirm** and **Cancel** buttons. A confirmation that does not fit in 640 characters, or that needs editing, is not offered; the customer is told it cannot be confirmed here. See [Write tools](/tools/write-tools/). |
-| Handoff                    | The channel chooses where the agent hands a conversation to a person: the **Conversations** inbox (the default for a new channel), a Chatwoot or Caplo Desk inbox, or nowhere. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).                                                               |
-| Sending rate               | One message a second per Page or account. Replies queue behind each other in order.                                                                                                                                                                                                                      |
+|                            | Messenger and Instagram                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Customer messages          | Text, taps on Caplo’s buttons and carousels, and your Page’s Get Started button, persistent menu, ice breakers and quick replies (the agent receives their visible text).                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Attachments from customers | A photo, sticker, voice note, audio, video or document up to 10 MB is checked for type and malware and kept with the conversation for your team. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB) and a note of every other file, such as “\[Document attached]”, with any text sent with it.                                                                                                                                                                                                                                                                                       |
+| Files in replies           | Files a tool returns go with the reply: every type on Messenger, as a native image, video, audio or file attachment; on Instagram JPEG and PNG images up to 8 MB, MP4 video, M4A audio and PDF files only. See [Return files](/tools/present-results/#return-files).                                                                                                                                                                                                                                                                                                                         |
+| Long messages              | A customer message over 4,000 characters reaches the agent shortened and marked “\[message shortened]”. Long agent replies are split into several messages: over 2,000 characters on Messenger and 1,000 bytes on Instagram.                                                                                                                                                                                                                                                                                                                                                                 |
+| Suggested replies          | Up to three reply buttons of up to 20 characters, when the reply is 640 characters or shorter. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Ratings                    | With reply ratings on, a customer rates a reply by reacting to it with 👍 or 👎. See [Reactions](/agents/replies-and-feedback/#reactions-on-whatsapp-messenger-and-instagram).                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Tool results               | Cards become a carousel. Choices become reply buttons under the message. Those disappear once another message arrives, so choices followed by another question become buttons on their message when three or fewer fit, otherwise a carousel with a **Choose** button on each. A detail with reply actions, and a page, become a one-card carousel. On Messenger a contact with a phone number comes with a button that calls it; Instagram has no call button and shows the contact as text. Other results are sent as short numbered text. See [Present results](/tools/present-results/). |
+| Confirmations              | A message with the details, “Confirm to approve these details, or Cancel.”, and **Confirm** and **Cancel** buttons. A confirmation that does not fit in 640 characters, or that needs editing, is not offered; the customer is told it cannot be confirmed here. See [Write tools](/tools/write-tools/).                                                                                                                                                                                                                                                                                     |
+| Handoff                    | The channel chooses where the agent hands a conversation to a person: the **Conversations** inbox (the default for a new channel), a Chatwoot or Caplo Desk inbox, or nowhere. See [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).                                                                                                                                                                                                                                                                                                                                                   |
+| Sending rate               | One message a second per Page or account. Replies queue behind each other in order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 Note
 
@@ -5853,7 +5867,7 @@ For a new number, Caplo registers the number for messaging after setup. If the n
 4. Choose **Who answers**:
 
    * **AI agent**: the agent answers every customer. Your team can still take over any conversation.
-   * **Your team**: the agent stays silent, also in open conversations. Messages wait in **Conversations** for your team to take over and reply.
+   * **Your team**: the agent stays silent, also in open conversations. Messages wait in **Conversations** for your team to take over and reply, or go to the Caplo Desk or Chatwoot inbox the channel hands off to.
 
 5. With **AI agent**, choose how the agent replies in **Reply as**:
 
@@ -8472,12 +8486,12 @@ Each entry shows the action, who did it, what it changed, when, and whether it w
 | Sign-in and SSO          | Sign-in policy changes, identity connections created, changed, activated and removed, domains added, verified and removed, SCIM settings, token rotations and provisioned users, members who joined through SSO. |
 | API access               | API clients created, keys created and revoked.                                                                                                                                                                   |
 | Secrets and integrations | Workspace secrets created, rotated and deleted; package secrets set, removed, bound and unbound; remote MCP server connections created, changed, removed and authorized.                                         |
-| Conversations            | Participants revealed, conversations taken over and returned, team replies sent, notes added, files opened, conversation erasures.                                                                               |
+| Conversations            | Conversations taken over and returned, team replies sent, notes added, files opened, conversation erasures.                                                                                                      |
 | Data and voice           | Data retention changes, maximum call duration changes.                                                                                                                                                           |
 | Billing                  | Spend budgets created, changed and deleted.                                                                                                                                                                      |
 | Customer identity        | Changes to customer identity connections, policies and settings, account links created, and revocations.                                                                                                         |
 
-Retention changes, call duration changes and participant reveals are recorded before they take effect. If Caplo cannot write the entry, the action is refused and the console says that nothing was changed.
+Retention changes and call duration changes are recorded before they take effect. If Caplo cannot write the entry, the action is refused and the console says that nothing was changed.
 
 ## Filter the log
 
@@ -8485,7 +8499,7 @@ Retention changes, call duration changes and participant reveals are recorded be
 
 The page loads 50 entries at a time; select **Load more activity** for older ones. Narrow it with:
 
-* **Action**: one of the listed actions, such as **Member role changed**, **Participant revealed** or **API key revoked**.
+* **Action**: one of the listed actions, such as **Member role changed**, **Conversation taken over** or **API key revoked**.
 * **Resource**: the kind of thing changed, such as **Member**, **Conversation**, **API client** or **Data retention**.
 * **Date range**: whole days in the workspace time zone, set in [General settings](/admin/workspace-settings/).
 * **Search audit log**: searches the entries already loaded by actor, action, target or reason.
@@ -8502,15 +8516,15 @@ The console has no export of the audit log. On Enterprise, ask [Caplo support](/
 
 * [Workspaces and roles](/concepts/workspaces-and-roles/)
 * [Data retention and privacy](/operate/data-and-privacy/)
-* [Work in the Conversations inbox](/operate/conversations-inbox/#reveal-a-participant)
+* [Work in the Conversations inbox](/operate/conversations-inbox/)
 
 # Work in the Conversations inbox
 
-> Find and read customer conversations, step in and reply as your team, leave internal notes, reveal a participant, and send WhatsApp templates from the console.
+> Find and read customer conversations, step in and reply as your team, leave internal notes, and send WhatsApp templates from the console.
 
 **Conversations** (under **Monitor** in the console) lists the calls and chats your customers have on every channel. Test chats from the agent builder and the CLI never appear here. For what a conversation is and how handoff works, see [Conversations and handoff](/concepts/conversations-and-handoff/).
 
-Owners, Admins, Builders, Supervisors, Auditors and Viewers can read conversations. Only Owners, Admins and Supervisors can take over, reply, add notes and reveal participants. See [Workspaces and roles](/concepts/workspaces-and-roles/).
+Owners, Admins, Builders, Supervisors, Auditors and Viewers can read conversations. Only Owners, Admins and Supervisors can take over, reply and add notes. See [Workspaces and roles](/concepts/workspaces-and-roles/).
 
 ## Find a conversation
 
@@ -8542,7 +8556,7 @@ Each row shows who is handling the conversation: **AI agent**, **Your team** (ta
 
 [Section titled “Read a conversation”](#read-a-conversation)
 
-Select a row to open it beside the list. The header shows the channel and **Participant hidden**: the customer’s identity stays masked until someone reveals it. Below it are the agent and release, start time, length, first response time and estimated cost.
+Select a row to open it beside the list. The header shows the channel and who the conversation is with: the customer’s name and, under **From**, their email address, phone number or Instagram handle when the channel has one. Below it are the agent and release, start time, length, first response time and estimated cost.
 
 * **Transcript** shows the messages from the customer, the agent and your team, with times in UTC. A voice call shows its transcript, which updates while the call is in progress, and why each call ended, such as **Caller hung up** or **Time limit reached**.
 * On messaging channels, your team’s and the agent’s messages show their delivery state, such as **Sent**, **Delivered**, **Read** or **Delivery failed**.
@@ -8575,25 +8589,13 @@ After **Return to agent**, the agent answers the customer’s next message.
 
 A conversation accepts new messages only while it is open. Once it ends or reaches the channel’s inactivity timeout, **Take over** and the composer disappear.
 
-On a WhatsApp, Messenger or Instagram channel whose **Who answers** setting is **Your team**, the agent stays silent and customer messages wait here for your team to take over. See [Channels](/channels/).
+On a WhatsApp, Messenger, Instagram or email channel whose **Who answers** setting is **Your team**, the agent stays silent. Customer messages wait here for your team to take over, unless the channel hands off to a Caplo Desk or Chatwoot inbox, where they go instead. See [Conversations and handoff](/concepts/conversations-and-handoff/#channels-your-team-answers).
 
 ## Internal notes
 
 [Section titled “Internal notes”](#internal-notes)
 
 The **Notes** tab holds notes for your team, up to 4,000 characters each. The customer and the agent never see them. Notes show their author and time, and adding one is recorded in the [audit log](/operate/audit-log/).
-
-## Reveal a participant
-
-[Section titled “Reveal a participant”](#reveal-a-participant)
-
-Owners, Admins and Supervisors can see who the customer is, such as the account ID of a verified customer.
-
-1. Open **More actions** and select **Reveal participant · audited**.
-2. Enter the reason you need to see it, up to 1,000 characters.
-3. Select **Reveal**.
-
-The identity replaces **Participant hidden** for you until you reload the page. Every reveal is recorded in the workspace [audit log](/operate/audit-log/) with your reason.
 
 ## Send a WhatsApp template
 
@@ -8632,7 +8634,7 @@ Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conve
 
 | Data                          | What it holds                                                                                                                                                                                                                                | Kept for                                          |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **Transcripts**               | The messages between the customer, the agent and your team, internal notes, and the customer’s identity, which the console masks until someone [reveals](/operate/conversations-inbox/#reveal-a-participant) it.                             | **Transcript retention**                          |
+| **Transcripts**               | The messages between the customer, the agent and your team, internal notes, and who the customer is (their name, email address, phone number or Instagram handle), which everyone who can read conversations sees.                           | **Transcript retention**                          |
 | **Traces**                    | What each turn did: steps, models, tools and sub-agents called, statuses, error codes, timings, token counts and cost estimates. The conversation list, its counts and the [analytics](/operate/monitor-and-analytics/) are built from them. | **Trace retention**                               |
 | **Test traces**               | The trace data of live tests and eval runs.                                                                                                                                                                                                  | 7 days                                            |
 | **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/).                                                                                                                                               | Kept for billing, separately from these settings  |
@@ -10409,7 +10411,7 @@ A contact shows one person or desk the customer can reach, with buttons to call 
             role: organization
 ```
 
-The name’s property must be required (here `required: [name]` on the `agent` object in `outputSchema`). Return the phone in E.164 (`+` and the country code, no spaces) and a bare email address. A value in another form is left off, and a contact left without a name, or without a phone or an email, is not shown. On WhatsApp the customer also gets a contact card they can save; Messenger and Instagram show the details as text, and email replies show them with call and email links.
+The name’s property must be required (here `required: [name]` on the `agent` object in `outputSchema`). Return the phone in E.164 (`+` and the country code, no spaces) and a bare email address. A value in another form is left off, and a contact left without a name, or without a phone or an email, is not shown. On WhatsApp the customer also gets a contact card they can save; on Messenger the details come with a button that calls the phone number; Instagram shows the details as text, and email replies show them with call and email links.
 
 ### Page
 

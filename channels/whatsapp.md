@@ -50,7 +50,7 @@ For a new number, Caplo registers the number for messaging after setup. If the n
 4. Choose **Who answers**:
 
    * **AI agent**: the agent answers every customer. Your team can still take over any conversation.
-   * **Your team**: the agent stays silent, also in open conversations. Messages wait in **Conversations** for your team to take over and reply.
+   * **Your team**: the agent stays silent, also in open conversations. Messages wait in **Conversations** for your team to take over and reply, or go to the Caplo Desk or Chatwoot inbox the channel hands off to.
 
 5. With **AI agent**, choose how the agent replies in **Reply as**:
 

@@ -1,12 +1,12 @@
 # Hand off to Chatwoot
 
-> Connect a Chatwoot API inbox so your team receives agent handoffs from the website widget, WhatsApp, Messenger and Instagram.
+> Connect a Chatwoot API inbox so your team receives agent handoffs from the website widget, WhatsApp, Messenger, Instagram and email.
 
 Chatwoot is a customer support inbox. Connecting it lets your team answer customers from Chatwoot while Caplo keeps the conversation on the channel the customer started on.
 
-A Chatwoot destination receives a conversation only when the agent hands it to a person, from any website, WhatsApp, Messenger or Instagram channel that chooses it. Caplo then opens a conversation in the Chatwoot inbox and relays messages both ways until your team resolves it. Conversations that are not handed off stay in Caplo, where your team can follow them in [Conversations](/operate/conversations-inbox/).
+A Chatwoot destination receives a conversation only when the agent hands it to a person, from any website, WhatsApp, Messenger, Instagram or email channel that chooses it. A channel whose **Who answers** is **Your team** sends it every new conversation as soon as the customer writes. Caplo then opens a conversation in the Chatwoot inbox and relays messages both ways until your team resolves it. Conversations that are not handed off stay in Caplo, where your team can follow them in [Conversations](/operate/conversations-inbox/).
 
-Email channels always hand off to the Conversations inbox. Phone channels transfer calls to a phone number or SIP address instead; see [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
+Phone channels transfer calls to a phone number or SIP address instead; see [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
 
 ## Before you start
 
@@ -80,7 +80,7 @@ During an agent handoff, on every channel:
 2. If nobody replies within 3 minutes: “No one from our team is available right now, so I’ll keep helping here.”
 3. When your team resolves the conversation: “Our team has finished here. I’m back to help with anything else.”
 
-On WhatsApp, Messenger and Instagram, your team’s replies arrive from the same number, Page or account as the agent’s.
+On WhatsApp, Messenger and Instagram, your team’s replies arrive from the same number, Page or account as the agent’s. On email, they are sent from the channel’s mailbox as replies in the customer’s thread.
 
 In the Caplo console, a conversation that Chatwoot holds shows **External inbox** in [Conversations](/operate/conversations-inbox/), with **Waiting to be accepted** or **Transfer accepted**. Your team cannot take it over or send a WhatsApp template from the console until it is handed back.
 

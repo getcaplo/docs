@@ -1,10 +1,10 @@
 # Work in the Conversations inbox
 
-> Find and read customer conversations, step in and reply as your team, leave internal notes, reveal a participant, and send WhatsApp templates from the console.
+> Find and read customer conversations, step in and reply as your team, leave internal notes, and send WhatsApp templates from the console.
 
 **Conversations** (under **Monitor** in the console) lists the calls and chats your customers have on every channel. Test chats from the agent builder and the CLI never appear here. For what a conversation is and how handoff works, see [Conversations and handoff](/concepts/conversations-and-handoff/).
 
-Owners, Admins, Builders, Supervisors, Auditors and Viewers can read conversations. Only Owners, Admins and Supervisors can take over, reply, add notes and reveal participants. See [Workspaces and roles](/concepts/workspaces-and-roles/).
+Owners, Admins, Builders, Supervisors, Auditors and Viewers can read conversations. Only Owners, Admins and Supervisors can take over, reply and add notes. See [Workspaces and roles](/concepts/workspaces-and-roles/).
 
 ## Find a conversation
 
@@ -32,7 +32,7 @@ Each row shows who is handling the conversation: **AI agent**, **Your team** (ta
 
 ## Read a conversation
 
-Select a row to open it beside the list. The header shows the channel and **Participant hidden**: the customer’s identity stays masked until someone reveals it. Below it are the agent and release, start time, length, first response time and estimated cost.
+Select a row to open it beside the list. The header shows the channel and who the conversation is with: the customer’s name and, under **From**, their email address, phone number or Instagram handle when the channel has one. Below it are the agent and release, start time, length, first response time and estimated cost.
 
 * **Transcript** shows the messages from the customer, the agent and your team, with times in UTC. A voice call shows its transcript, which updates while the call is in progress, and why each call ended, such as **Caller hung up** or **Time limit reached**.
 * On messaging channels, your team’s and the agent’s messages show their delivery state, such as **Sent**, **Delivered**, **Read** or **Delivery failed**.
@@ -63,21 +63,11 @@ After **Return to agent**, the agent answers the customer’s next message.
 
 A conversation accepts new messages only while it is open. Once it ends or reaches the channel’s inactivity timeout, **Take over** and the composer disappear.
 
-On a WhatsApp, Messenger or Instagram channel whose **Who answers** setting is **Your team**, the agent stays silent and customer messages wait here for your team to take over. See [Channels](/channels/).
+On a WhatsApp, Messenger, Instagram or email channel whose **Who answers** setting is **Your team**, the agent stays silent. Customer messages wait here for your team to take over, unless the channel hands off to a Caplo Desk or Chatwoot inbox, where they go instead. See [Conversations and handoff](/concepts/conversations-and-handoff/#channels-your-team-answers).
 
 ## Internal notes
 
 The **Notes** tab holds notes for your team, up to 4,000 characters each. The customer and the agent never see them. Notes show their author and time, and adding one is recorded in the [audit log](/operate/audit-log/).
-
-## Reveal a participant
-
-Owners, Admins and Supervisors can see who the customer is, such as the account ID of a verified customer.
-
-1. Open **More actions** and select **Reveal participant · audited**.
-2. Enter the reason you need to see it, up to 1,000 characters.
-3. Select **Reveal**.
-
-The identity replaces **Participant hidden** for you until you reload the page. Every reveal is recorded in the workspace [audit log](/operate/audit-log/) with your reason.
 
 ## Send a WhatsApp template
 

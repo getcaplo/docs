@@ -20,7 +20,7 @@ Each member has exactly one role in a workspace. Owners and Admins invite people
 | Connect integrations, such as messaging accounts, phone providers and handoff destinations | Yes   | Yes   |         | Yes       |            |         |        |         |
 | Manage AI provider keys                                                                    | Yes   | Yes   |         | Yes       |            |         |        |         |
 | Read conversations                                                                         | Yes   | Yes   | Yes     |           | Yes        | Yes     | Yes    |         |
-| Take over conversations, add notes, reveal participants                                    | Yes   | Yes   |         |           | Yes        |         |        |         |
+| Take over conversations and add notes                                                      | Yes   | Yes   |         |           | Yes        |         |        |         |
 | View usage                                                                                 | Yes   | Yes   |         |           |            | Yes     |        | Yes     |
 | Manage the plan, payments, billing details and spend budgets                               | Yes   |       |         |           |            |         |        | Yes     |
 | Invite and manage members                                                                  | Yes   | Yes   |         |           |            |         |        |         |
