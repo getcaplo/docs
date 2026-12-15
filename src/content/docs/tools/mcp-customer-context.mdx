@@ -1,0 +1,103 @@
+---
+title: Know which customer is talking on your MCP server
+description: Opt your MCP server in to Caplo's customer context, scope records by the customer Caplo names, and link that customer to an account of yours once.
+sidebar:
+  order: 12
+requires:
+  tool-catalog: ">=1.4.2"
+  tool-runner: ">=1.0.56"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Caplo calls a [remote MCP server](/tools/remote-mcp/) with one workspace credential for every conversation, so on its own the server cannot tell one customer from another. If an agent on your website or WhatsApp has a tool that changes data, any customer could ask it to change records that are not theirs.
+
+Customer context fixes that. Your server opts in, and from then on Caplo tells it on every tool call which customer is talking. The customer comes from the channel: the WhatsApp number, the phone line, the authenticated email sender. Never from the AI.
+
+## Opt in
+
+Declare `io.caplo/customer` under `experimental` in the capabilities of your `initialize` result:
+
+```json
+{
+  "capabilities": {
+    "tools": {},
+    "experimental": {
+      "io.caplo/customer": { "version": 1 }
+    }
+  }
+}
+```
+
+Caplo reads it when it connects to your server. After you deploy the change, select **Check now** on the server in **Connectors**, or run `caplo mcp refresh <name>`. The server's panel then says **Knows which customer is talking**.
+
+A server that does not declare it receives nothing, and the console warns when an agent on a public channel uses its write tools.
+
+## What each call carries
+
+Every `tools/call` to a server that opted in carries the customer in `params._meta["io.caplo/customer"]`:
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "cancel_appointment",
+    "arguments": { "appointmentId": "apt_2291" },
+    "_meta": {
+      "io.caplo/customer": {
+        "version": 1,
+        "workspaceId": "0b6f5a3e-1111-4c4c-8888-123456789abc",
+        "conversationId": "7d2c9e41-5a08-4b6f-9c3e-2f1a8d6b4e70",
+        "channel": "whatsapp",
+        "customerId": "cus_8Kq2RmX7vT",
+        "verified": { "phone": "+923001234567" }
+      }
+    }
+  }
+}
+```
+
+| Field | What it is |
+| --- | --- |
+| `version` | `1`. |
+| `workspaceId` | The Caplo workspace the conversation belongs to. |
+| `conversationId` | The conversation the call comes from. |
+| `channel` | Where the customer is talking: `website`, `whatsapp`, `messenger`, `instagram`, `gmail`, `outlook`, `phone`, or `test` for a test in the console. |
+| `customerId` | The customer. Opaque: do not parse it. It stays the same for the same customer in the same workspace. |
+| `verified` | Contacts the channel proved: `phone` for a WhatsApp or phone caller's number, `email` for an authenticated email sender. A contact the channel did not prove is left out. |
+
+**Scope every record by `customerId`.** Look up, list and change only what belongs to that customer. If your server serves several Caplo workspaces, key by `workspaceId` and `customerId` together.
+
+Never take whose records to touch from the tool's arguments. A model can be talked into passing someone else's email address or booking number; `customerId` comes from the channel and the model cannot change it.
+
+## When there is no customer
+
+Sometimes Caplo cannot tell who is writing: an email whose sender could not be authenticated, or a reply-all from someone who was only copied in. On those calls `customerId` and `verified` are missing.
+
+Then act for no one. Answer what needs no customer, such as opening hours, and refuse anything that reads or changes a customer's records, with an error message the agent can pass on, such as "I can't change bookings from this message."
+
+## Link a customer to an account once
+
+If your server keeps its own accounts, such as patients or members, a new `customerId` is not yet linked to one. Link it once, then remember it:
+
+<Steps>
+
+1. On a call whose `customerId` you have not seen, ask for something that identifies the account, such as the email address on it.
+
+2. Verify it outside the conversation, for example by emailing a sign-in link or a code to that address. A contact in `verified` was already proven by the channel: if it matches the account, you can decide that is enough.
+
+3. When the customer confirms, store `customerId` with the account.
+
+4. From then on, look the account up by `customerId`, and never ask again.
+
+</Steps>
+
+## Trust it only from Caplo
+
+`_meta` is part of the request, and anyone who can reach your server can put whatever they like in it. Trust `io.caplo/customer` only on requests that come in on Caplo's authenticated connection: with the bearer token, header value or OAuth client you gave Caplo in **Connectors**. Ignore it on every other request, and use that credential for Caplo alone.
+
+<Aside type="caution">
+A server that trusts `io.caplo/customer` from any caller lets anyone act as any of your customers. Check the credential first.
+</Aside>

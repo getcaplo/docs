@@ -2,7 +2,7 @@
 title: Tool limits
 description: The runtime, time, memory, size, network, concurrency and log limits that apply to tool packages and remote MCP tools.
 sidebar:
-  order: 12
+  order: 13
 ---
 
 These limits apply to every workspace. A call or build that exceeds one fails with the error code shown, which `caplo tool logs`, test output or the build log reports.
