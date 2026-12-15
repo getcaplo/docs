@@ -1,6 +1,6 @@
 # Website widget settings
 
-> Configure a website entry point's allowed origins, text and voice modes, customer verification and visitor file uploads.
+> Configure a website entry point's allowed origins, text and voice modes, customer verification, visitor file uploads and analytics consent.
 
 Entry point settings decide where the widget may run and how visitors talk to the agent. They are separate from the [widget design](/channels/website-widget/design/), which only controls appearance.
 
@@ -83,6 +83,15 @@ Select **Let visitors send files during a handoff**, then choose:
 
 * **Accepted files**: **Images (JPEG, PNG, GIF, WebP)** and **PDF documents**. Both are selected by default.
 * **Largest file**: 1 MB, 5 MB (the default) or 10 MB.
+
+## Analytics consent
+
+The widget can keep the page a visitor’s tab first landed on, and the site that referred it, in the visitor’s browser so [analytics](/operate/monitor-and-analytics/) can show where conversations began. The **Analytics consent** card on the **Install** tab decides whether it waits for your website to say the visitor agreed:
+
+* **Wait for your website’s consent (recommended)**: the default for every website channel. Nothing is stored until your page calls `setConsent({ analytics: true })` or the script tag has `data-analytics-consent="granted"`.
+* **Store unless your website denies consent**: stored from the first page unless your page signals a denial. To choose it, confirm that your site obtains visitors’ consent, or has another lawful basis, for this storage.
+
+Select **Save analytics consent** to apply it; it takes effect on the next page load and is separate from **Save entry point**. Every change is recorded in the [audit log](/operate/audit-log/) with who made it and, for the second option, their confirmation. See [Analytics consent](/channels/website-widget/javascript-api/#analytics-consent) for the code your consent tool calls.
 
 ## Related
 

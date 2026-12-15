@@ -50,14 +50,15 @@ An inline design (the conversation sits inside an element on your page) adds a c
 
 Always copy the code from the console rather than typing it: the console escapes the container selector when the widget ID contains a dot.
 
-| Attribute          | Required                  | What it does                                                                                                                                                       |
-| ------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src`              | Yes                       | The widget loader. Load it from Caplo; a self-hosted copy cannot reach the widget service.                                                                         |
-| `data-widget-id`   | Yes                       | The widget ID from the Install tab.                                                                                                                                |
-| `data-container`   | Inline designs            | A CSS selector for the element the widget renders into. The element must exist on the page when the loader runs.                                                   |
-| `data-persistence` | No                        | By default the widget restores the visitor’s conversation after a reload in the same browser tab. Set `data-persistence="none"` to start fresh on every page load. |
-| `nonce`            | When your CSP uses nonces | Add your page’s nonce. The widget applies it to the styles it adds.                                                                                                |
-| `async`            | Recommended               | Loads the widget without blocking your page.                                                                                                                       |
+| Attribute                | Required                  | What it does                                                                                                                                                                                              |
+| ------------------------ | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src`                    | Yes                       | The widget loader. Load it from Caplo; a self-hosted copy cannot reach the widget service.                                                                                                                |
+| `data-widget-id`         | Yes                       | The widget ID from the Install tab.                                                                                                                                                                       |
+| `data-container`         | Inline designs            | A CSS selector for the element the widget renders into. The element must exist on the page when the loader runs.                                                                                          |
+| `data-persistence`       | No                        | By default the widget restores the visitor’s conversation after a reload in the same browser tab. Set `data-persistence="none"` to start fresh on every page load.                                        |
+| `data-analytics-consent` | No                        | `granted` or `denied`: the visitor’s analytics consent for this page, for consent tools that load the widget script. See [Analytics consent](/channels/website-widget/javascript-api/#analytics-consent). |
+| `nonce`                  | When your CSP uses nonces | Add your page’s nonce. The widget applies it to the styles it adds.                                                                                                                                       |
+| `async`                  | Recommended               | Loads the widget without blocking your page.                                                                                                                                                              |
 
 The widget ID stays the same when you apply a new design revision, so you do not need to change your site when the appearance changes. Switching a design between popup and inline is the exception: inline needs the container element and `data-container`.
 
