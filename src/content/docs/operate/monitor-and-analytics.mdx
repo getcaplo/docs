@@ -36,6 +36,22 @@ Open **Overview**. The **Operational outcomes** card covers production conversat
 
 The **Conversations** page adds live counts at the top: conversations in the range, **Live now**, **Needs attention** and the median **First response**. See [Work in the Conversations inbox](/operate/conversations-inbox/).
 
+## Website widget funnel
+
+On **Analytics**, the **Website widget** card follows page views of your site that loaded the website widget: how many opened the chat, started a conversation and engaged, meaning the visitor sent a message. It shows each rate against the previous period, the rates by day, and a table by **Installation**, **Page**, **Device** or **Country**. Filter it by **Agent**, **Channel** and **Date range** like the rest of the page.
+
+| Figure | Meaning |
+| --- | --- |
+| **Page views** | Page loads that loaded the widget. A page that continues a conversation already open in its browser tab is listed apart and not counted, and bots are left out. |
+| **Opened** | Page views where the chat was opened, by the visitor, by your page through the widget API, or by auto-open. Each page view counts at most once. |
+| **Started** | Website conversations started. Opening the chat is what starts a conversation, so this is close to **Opened**. |
+| **Opened, then didn't start** | Opens that started no conversation because the start failed: the widget didn't load or the start was refused. It does not mean visitors chose not to chat. |
+| **Engaged** | Started conversations in which the visitor sent a message. |
+
+Pages are shown without their query. On a single-page site, a page view counts at the page the widget first loaded on. When auto-open is on, the card says for how many page views, since those opens include automatic ones. Conversations are compared only from the first page view the widget reported.
+
+Page views are counted on a best-effort basis: a few may be lost when the service is busy, which makes the open rate read slightly high. Caplo is alerted when that happens.
+
 ## What is live and what is preview
 
 Only some of the **Overview** page reads live traffic:
