@@ -66,6 +66,7 @@ Always copy the code from the console rather than typing it: the console escapes
 | `data-widget-id` | Yes | The widget ID from the Install tab. |
 | `data-container` | Inline designs | A CSS selector for the element the widget renders into. The element must exist on the page when the loader runs. |
 | `data-persistence` | No | By default the widget restores the visitor's conversation after a reload in the same browser tab. Set `data-persistence="none"` to start fresh on every page load. |
+| `data-analytics-consent` | No | `granted` or `denied`: the visitor's analytics consent for this page, for consent tools that load the widget script. See [Analytics consent](/channels/website-widget/javascript-api/#analytics-consent). |
 | `nonce` | When your CSP uses nonces | Add your page's nonce. The widget applies it to the styles it adds. |
 | `async` | Recommended | Loads the widget without blocking your page. |
 

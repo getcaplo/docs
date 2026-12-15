@@ -38,6 +38,7 @@ function withCaplo(widgetId, callback) {
 | `open()` | Opens the popup widget. If the widget is still loading, it opens when it mounts. |
 | `close()` | Closes the popup widget. |
 | `setVisitorHints(hints)` | Passes unverified hints about the visitor to the conversation. Pass `null` to clear them. |
+| `setConsent({ analytics })` | Tells the widget whether the visitor consents to analytics storage on this page: `true` or `false`. See [Analytics consent](#analytics-consent). |
 | `unmount()` | Removes the widget from the page and closes its connection. To show it again, add the loader script again. |
 | `identity.configure({ getToken, when })` | Registers your page as a sign-in provider. See [Sign visitors in from your page](#sign-visitors-in-from-your-page). |
 | `identity.refresh()` | Tells the widget your page's signed-in user changed. Returns a promise. |
@@ -74,6 +75,25 @@ chat.setVisitorHints({
 | `timeZone` | An IANA time zone, such as `Europe/London`. |
 
 Any other field throws a `TypeError`. A value that breaks these rules throws a `TypeError`; if you set it before the widget has loaded, the widget fails to load and shows **Chat unavailable · Try again**. Check values before you pass them, and leave a field out rather than sending an empty string. Each call replaces the previous hints. Hints travel with the visitor's messages, so call `setVisitorHints` again when the page changes in a single page app.
+
+### Analytics consent
+
+To show where visits begin, the widget keeps the page a visitor's tab first landed on, and the site that referred it, in the tab's session storage. Your channel's [analytics consent setting](/channels/website-widget/settings/#analytics-consent) decides what happens before your page says anything:
+
+- **Wait for your website's consent** (the default): nothing is stored until you call `setConsent({ analytics: true })`.
+- **Store unless your website denies consent**: the widget stores it unless you call `setConsent({ analytics: false })`.
+
+Call `setConsent` from your consent tool on every page load, as soon as it knows the visitor's choice. The latest call on a page wins. Withdrawing consent deletes what the widget stored, unless another Caplo widget on the same page still has consent.
+
+```js
+withCaplo('<WIDGET_ID>', (chat) => {
+  chat.setConsent({ analytics: visitorAllowsAnalytics });
+});
+```
+
+If your consent tool loads the widget script itself, add `data-analytics-consent="granted"` or `"denied"` to the script tag instead. With `data-persistence="none"` the widget stores nothing for analytics, whatever the consent.
+
+Only a page the visitor reached from another site, or directly, is recorded as the landing page. If consent arrives on a later page of the visit, the landing page stays unknown rather than being recorded wrongly. Consent does not affect the chat itself: the conversation a visitor started keeps working across reloads either way. `setConsent` with anything but `{ analytics: true }` or `{ analytics: false }` throws a `TypeError`.
 
 ## Sign visitors in from your page
 

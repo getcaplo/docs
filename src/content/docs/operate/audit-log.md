@@ -20,6 +20,7 @@ Each entry shows the action, who did it, what it changed, when, and whether it w
 | Sign-in and SSO | Sign-in policy changes, identity connections created, changed, activated and removed, domains added, verified and removed, SCIM settings, token rotations and provisioned users, members who joined through SSO. |
 | API access | API clients created, keys created and revoked. |
 | Secrets and integrations | Workspace secrets created, rotated and deleted; package secrets set, removed, bound and unbound; remote MCP server connections created, changed, removed and authorized. |
+| Channels | Website channel analytics consent changes, with the member's confirmation when storage no longer waits for consent. |
 | Conversations | Conversations taken over and returned, team replies sent, notes added, files opened, conversation erasures. |
 | Data and voice | Data retention changes, maximum call duration changes. |
 | Billing | Spend budgets created, changed and deleted. |

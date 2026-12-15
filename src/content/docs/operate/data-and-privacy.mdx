@@ -20,6 +20,15 @@ Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conve
 | **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/). | Kept for billing, separately from these settings |
 | **Audit log** | Administrative and sensitive actions. | Append-only: entries cannot be changed or deleted |
 
+## Browser storage
+
+The website widget keeps two entries in the visitor's browser, both in the tab's session storage, which the browser clears when the tab closes. It sets no cookies.
+
+| Name | What it holds | Purpose | Consent |
+| --- | --- | --- | --- |
+| `caplo:widget:v2:<origin>:<widget ID>` | The visitor's current conversation session. | Restores the chat the visitor started after a reload or on the next page. | Not needed: it keeps the conversation the visitor asked for. `data-persistence="none"` turns it off. |
+| `caplo:landing` | The page the tab first landed on (without its query, except `utm_` parameters) and the site that referred it. | Shows where conversations began in analytics. | Follows the channel's [analytics consent](/channels/website-widget/settings/#analytics-consent) and your page's [consent signal](/channels/website-widget/javascript-api/#analytics-consent). Withdrawing consent deletes it. `data-persistence="none"` turns it off. |
+
 ## Where your data is hosted
 
 Caplo runs on Microsoft Azure in the United States (East US). Caplo does not use your agents' conversations or your business data to train AI models, and Caplo staff do not read those conversations. To answer, the AI and speech providers your agents use process the conversation content they are given; see [Providers](/providers/). A data processing agreement is available on request from [Caplo support](/resources/support/).
