@@ -14,13 +14,13 @@ A **conversation** is one customer's chat or call on a channel. It starts when t
 Who sees what depends on the [role](/concepts/workspaces-and-roles/):
 
 - Owners, Admins, Builders, Supervisors, Auditors and Viewers can read conversations.
-- The customer's identity is hidden as **Participant hidden** until someone with permission selects **Reveal** and gives a reason. Every reveal is recorded in the workspace audit log.
+- Each conversation shows who it is with: the customer's name, and their email address, phone number or Instagram handle when the channel has one. Everyone who can read conversations sees it.
 - Tool activity behind a reply is visible to Supervisors, Admins and Owners.
 - **Internal notes** are visible only to your team, never to the customer or the agent.
 
 ## Taking over
 
-Owners, Admins and Supervisors can step into an open text conversation at any time. Select **Take over**: the agent stops replying, the transcript notes "A member of our team has joined and will reply here." (website visitors see it; on WhatsApp, Messenger and Instagram it is not sent), and you reply from the console. When you are done, select **Return to agent** and the agent answers the customer's next message.
+Owners, Admins and Supervisors can step into an open text conversation at any time. Select **Take over**: the agent stops replying, the customer is told "A member of our team has joined and will reply here." (except on a channel whose **Who answers** is **Your team**, which sends no automatic messages), and you reply from the console. When you are done, select **Return to agent** and the agent answers the customer's next message.
 
 Taking over needs no setup. Voice calls cannot be taken over from the console.
 
@@ -30,8 +30,7 @@ An agent can also decide to hand a conversation to your team, for example when t
 
 | Channel | Destination | What happens |
 | --- | --- | --- |
-| Website widget, WhatsApp, Messenger, Instagram | The **Conversations** inbox, or a Chatwoot or Caplo Desk inbox connected under **Human handoff** | In Conversations, your team takes the conversation over. In Chatwoot or Caplo Desk, the conversation opens with a summary and messages are relayed both ways until your team finishes. |
-| Email | The **Conversations** inbox | Your team takes the conversation over in Conversations. |
+| Website widget, WhatsApp, Messenger, Instagram, email | The **Conversations** inbox, or a Chatwoot or Caplo Desk inbox connected under **Human handoff** | In Conversations, your team takes the conversation over. In Chatwoot or Caplo Desk, the conversation opens with a summary and messages are relayed both ways until your team finishes. |
 | Telephone | A phone number or SIP address set in **Transfer calls to** | The call is transferred, either straight away (cold) or after briefing the person who answers (warm). |
 
 What the customer sees during a text handoff:
@@ -41,6 +40,13 @@ What the customer sees during a text handoff:
 3. When your team finishes: "Our team has finished here. I'm back to help with anything else."
 
 In the console inbox, a handed-off conversation shows **External inbox** while the destination has it. Without a handoff destination, the agent cannot hand off on its own, but your team can still take over from the console.
+
+## Channels your team answers
+
+On a WhatsApp, Messenger, Instagram or email channel whose **Who answers** is **Your team**, the agent stays silent and Caplo sends the customer no automatic messages. Where the customer's messages go depends on the channel's handoff choice:
+
+- **Conversations inbox**, or no handoff: they wait in Conversations until your team takes over and replies.
+- **A Caplo Desk or Chatwoot inbox**: each new conversation goes to that inbox as soon as the customer writes, and your team answers there. It stays there while the conversation is open. After your team resolves it, the customer's next message starts a new conversation in the inbox. If the inbox cannot take a conversation, it waits in Conversations and the console tells your team once.
 
 ## Related
 
