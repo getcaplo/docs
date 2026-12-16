@@ -23,8 +23,7 @@
         "name": "Free trial",
         "rates": {
           "conversationUsd": "0.006",
-          "voiceConversationUsd": "0.007",
-          "whatsappCallUsd": "0.006"
+          "voiceConversationUsd": "0.007"
         },
         "selfServe": false,
         "trialCreditUsd": "5",
@@ -58,8 +57,7 @@
         "rates": {
           "conversationUsd": "0.006",
           "numberMonthlyUsd": "9",
-          "voiceConversationUsd": "0.007",
-          "whatsappCallUsd": "0.006"
+          "voiceConversationUsd": "0.007"
         },
         "selfServe": true,
         "version": 4,
@@ -97,8 +95,7 @@
         "rates": {
           "conversationUsd": "0.004",
           "numberMonthlyUsd": "9",
-          "voiceConversationUsd": "0.006",
-          "whatsappCallUsd": "0.004"
+          "voiceConversationUsd": "0.006"
         },
         "selfServe": true,
         "version": 4,
@@ -136,8 +133,7 @@
         "rates": {
           "conversationUsd": "0.004",
           "numberMonthlyUsd": "9",
-          "voiceConversationUsd": "0.005",
-          "whatsappCallUsd": "0.004"
+          "voiceConversationUsd": "0.005"
         },
         "selfServe": true,
         "version": 3,
