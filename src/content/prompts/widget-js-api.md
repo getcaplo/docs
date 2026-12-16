@@ -20,7 +20,7 @@ Steps:
 3. Attach a click handler to <BUTTON_SELECTOR_OR_COMPONENT> that calls `open()` on the control. In a framework, attach it in the component's mount effect and detach it on cleanup.
 4. Call `setVisitorHints({ name, locale, page })` with values from <USER_SOURCE> and `window.location.href`. Only include a field when its value is valid: `name` 1 to 80 characters, `locale` a BCP 47 tag such as `en-GB`, `page` an http(s) URL without credentials, up to 512 characters. An invalid value throws a TypeError and can stop the widget loading. In a single page app, call it again after each route change.
 5. If <CONSENT_SOURCE> is set, call `setConsent({ analytics: true })` or `setConsent({ analytics: false })` on every page load as soon as the consent tool knows the visitor's choice, and again when the visitor changes it. Pass a boolean only; anything else throws a TypeError.
-6. If my site has a "forget me" or privacy request flow, call `forgetVisitor()` from it and wait for the promise; it rejects when Caplo could not be reached, so show the visitor an error and let them retry.
+6. If my site has a "forget me" or privacy request flow, call `forgetVisitor()` from it and wait for the promise before anything withdraws analytics consent, because withdrawing deletes the key forget needs. It rejects when Caplo could not be reached, so show the visitor an error and let them retry; an error whose `code` is `"no-visitor-key"` means this browser holds no key and there is nothing to forget.
 7. Listen for `caplo:error` on `document` and log `event.detail` so failures are visible during testing.
 
 Verify:
