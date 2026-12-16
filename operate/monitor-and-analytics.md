@@ -43,9 +43,25 @@ On **Analytics**, the **Website widget** card follows page views of your site th
 | **Opened, then didn’t start** | Opens that started no conversation because the start failed: the widget didn’t load or the start was refused. It does not mean visitors chose not to chat.      |
 | **Engaged**                   | Started conversations in which the visitor sent a message.                                                                                                      |
 
+**Returning visitors** shows how many started conversations came from returning visitors, and how many of those engaged. See [Visitors](#visitors).
+
 Pages are shown without their query. On a single-page site, a page view counts at the page the widget first loaded on. When auto-open is on, the card says for how many page views, since those opens include automatic ones. Conversations are compared only from the first page view the widget reported.
 
 Page views are counted on a best-effort basis: a few may be lost when the service is busy, which makes the open rate read slightly high. Caplo is alerted when that happens.
+
+## Visitors
+
+**Visitors** counts website conversations by whether Caplo recognised the visitor. A visitor is recognised when they consented to analytics and the channel [recognises returning visitors](/channels/website-widget/settings/#recognise-returning-visitors), or when they signed in.
+
+| Figure           | Meaning                                                                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Recognised**   | Conversations whose visitor Caplo recognised.                                                                                          |
+| **Returning**    | Recognised conversations whose visitor had an earlier conversation with your workspace, on any channel, still within its retention.    |
+| **New**          | Recognised conversations that are not returning.                                                                                       |
+| **Unrecognised** | Conversations without a visitor key: no consent, recognition off or an older widget.                                                   |
+| **Visitors**     | Distinct recognised visitors. **Conversations per visitor** shows how many had 1, 2, 3 to 5, or 6 or more conversations in the period. |
+
+The card counts from your first website conversation that carried a visitor key, and says from which date. Signing in, `forgetVisitor()` or erasing that conversation never moves this date. Until a visitor key is first used, the card shows no counts. A visitor whose key expired, who cleared their browser or who used another device counts as new again; a visitor who signs in is counted under their sign-in, separately from their earlier anonymous conversations. The visitor type control above **Countries** limits the location, device, arrival and page cards to new, returning or unrecognised website visitors, and **Conversation volume** can be grouped by **Visitor type**. **Customers** counts only customers identified by a sign-in, phone number or messaging account, never visitor keys. In the [inbox](/operate/conversations-inbox/#read-a-conversation), a returning visitor’s conversation shows how many earlier conversations they had, without linking to them.
 
 ## What is live and what is preview
 
