@@ -102,6 +102,10 @@ The widget can keep the page a visitor's tab first landed on, and the site that 
 
 Select **Save analytics consent** to apply it; it takes effect on the next page load and is separate from **Save entry point**. Every change is recorded in the [audit log](/operate/audit-log/) with who made it and, for the second option, their confirmation. See [Analytics consent](/channels/website-widget/javascript-api/#analytics-consent) for the code your consent tool calls.
 
+## Recognise returning visitors
+
+**Recognise returning visitors**, a switch on the same card that applies at once, lets [analytics](/operate/monitor-and-analytics/#visitors) tell new visitors from returning ones. It is on for every website channel and still follows analytics consent: a visitor key is stored only for visitors who consented, and only when they start a conversation. Turning it off stops new keys from being stored and deletes stored ones on the visitor's next page load; conversations already linked stay linked. The change is not recorded in the audit log. See [Returning visitors](/channels/website-widget/javascript-api/#returning-visitors).
+
 ## Related
 
 - [Install the website widget](/channels/website-widget/install/)

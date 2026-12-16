@@ -39,6 +39,7 @@ function withCaplo(widgetId, callback) {
 | `close()` | Closes the popup widget. |
 | `setVisitorHints(hints)` | Passes unverified hints about the visitor to the conversation. Pass `null` to clear them. |
 | `setConsent({ analytics })` | Tells the widget whether the visitor consents to analytics storage on this page: `true` or `false`. See [Analytics consent](#analytics-consent). |
+| `forgetVisitor()` | Unlinks this visitor's earlier conversations from each other and deletes the stored visitor key. Returns a promise. See [Returning visitors](#returning-visitors). |
 | `unmount()` | Removes the widget from the page and closes its connection. To show it again, add the loader script again. |
 | `identity.configure({ getToken, when })` | Registers your page as a sign-in provider. See [Sign visitors in from your page](#sign-visitors-in-from-your-page). |
 | `identity.refresh()` | Tells the widget your page's signed-in user changed. Returns a promise. |
@@ -94,6 +95,24 @@ withCaplo('<WIDGET_ID>', (chat) => {
 If your consent tool loads the widget script itself, add `data-analytics-consent="granted"` or `"denied"` to the script tag instead. With `data-persistence="none"` the widget stores nothing for analytics, whatever the consent.
 
 Only a page the visitor reached from another site, or directly, is recorded as the landing page. If consent arrives on a later page of the visit, the landing page stays unknown rather than being recorded wrongly. Consent does not affect the chat itself: the conversation a visitor started keeps working across reloads either way. `setConsent` with anything but `{ analytics: true }` or `{ analytics: false }` throws a `TypeError`.
+
+### Returning visitors
+
+When a visitor who consented to analytics starts a conversation, the widget stores a visitor key for your channel in the browser's local storage, so their next conversation on your site counts as returning. A visitor who never chats stores nothing. The key follows the same consent as the landing page:
+
+- It is stored only while the visitor consents and [Recognise returning visitors](/channels/website-widget/settings/#recognise-returning-visitors) is on, and never with `data-persistence="none"`.
+- Withdrawing consent, or turning recognition off, deletes it. Conversations already linked stay linked.
+- It expires 13 months after it was issued and is never extended. After that the visitor counts as new.
+
+The key only tells Caplo that two conversations came from the same browser. Agents, tools and your inbox never see it, and it never identifies the visitor to a tool. A visitor who [signs in](#sign-visitors-in-from-your-page) is recognised by their sign-in instead; their earlier anonymous conversations are not linked to the signed-in person.
+
+To honour a visitor's request to be forgotten, call `forgetVisitor()`. Caplo unlinks every conversation that carries their key, then the widget deletes the key. The promise rejects if Caplo could not be reached, and the key is kept so you can try again.
+
+```js
+withCaplo('<WIDGET_ID>', async (chat) => {
+  await chat.forgetVisitor();
+});
+```
 
 ## Sign visitors in from your page
 
