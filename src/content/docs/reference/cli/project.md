@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.13.1, the latest release. `caplo <command> --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo <command> --help` prints the same text.
 :::
 
 These commands work on the project around the current directory, or the one `-C` names. See [Projects](/cli/projects/).
@@ -220,7 +220,7 @@ caplo push [agent/<name> | tool/<name>]... [flags]
 
 Prints the plan, then uploads and builds each changed package as its workspace draft, and saves each agent file as its agent's draft and its evals as the agent's eval suite, children before parents. A missing package or agent is created. Nothing is published.
 
-A live test runs linked sub-agents from their releases, so push names the project sub-agents that have no release yet and the caplo publish that releases them. --dry-run prints the plan and diffs without pushing.
+A live test runs linked sub-agents from their releases and tools from their published versions, so push names the project sub-agents with no release and project packages with no published version, and the caplo publish for each. --dry-run prints the plan and diffs without pushing.
 
 Selectors are agent/&lt;file key or name&gt;, where a file key wins over a name, and tool/&lt;package&gt;. An agent brings its project sub-agents and the project packages they use. Without selectors the command acts on the whole project.
 

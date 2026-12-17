@@ -1,5 +1,5 @@
 {
-  "version": "0.13.1",
+  "version": "0.14.0",
   "commands": [
     {
       "path": "caplo",
@@ -2842,7 +2842,7 @@
       "path": "caplo push",
       "use": "caplo push [agent/<name> | tool/<name>]... [flags]",
       "short": "Create or update the workspace drafts, children first, so you can live test them",
-      "long": "Prints the plan, then uploads and builds each changed package as its workspace draft, and saves each agent file\nas its agent's draft and its evals as the agent's eval suite, children before parents. A missing package or agent is\ncreated. Nothing is published.\n\nA live test runs linked sub-agents from their releases, so push names the project sub-agents that have no release\nyet and the caplo publish that releases them. --dry-run prints the plan and diffs without pushing.\n\nSelectors are agent/<file key or name>, where a file key wins over a name, and tool/<package>. An agent brings\nits project sub-agents and the project packages they use. Without selectors the command acts on the whole project.\n\nWith -o json or yaml the plan is one document: the project, workspace, environment, whether anything changes,\nand per resource its steps (create, update, save-evals, build, test, evaluate, publish, archive, deploy; none when\nunchanged), summary, changed files, reasons, current and next versions, and diff. A pipeline can post it on a pull\nrequest or check it with a policy. push and publish print it only with --dry-run.",
+      "long": "Prints the plan, then uploads and builds each changed package as its workspace draft, and saves each agent file\nas its agent's draft and its evals as the agent's eval suite, children before parents. A missing package or agent is\ncreated. Nothing is published.\n\nA live test runs linked sub-agents from their releases and tools from their published versions, so push names the\nproject sub-agents with no release and project packages with no published version, and the caplo publish for each. --dry-run prints the plan and diffs without pushing.\n\nSelectors are agent/<file key or name>, where a file key wins over a name, and tool/<package>. An agent brings\nits project sub-agents and the project packages they use. Without selectors the command acts on the whole project.\n\nWith -o json or yaml the plan is one document: the project, workspace, environment, whether anything changes,\nand per resource its steps (create, update, save-evals, build, test, evaluate, publish, archive, deploy; none when\nunchanged), summary, changed files, reasons, current and next versions, and diff. A pipeline can post it on a pull\nrequest or check it with a policy. push and publish print it only with --dry-run.",
       "example": "caplo push\n  caplo push agent/concierge\n  caplo push --dry-run -o json",
       "group": "Project",
       "runnable": true,
