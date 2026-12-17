@@ -11880,7 +11880,7 @@ Each tab reads all its charts and tables from one snapshot, shown at the bottom 
 
 Generated reference
 
-Generated from the schema in `caplo` v0.13.1. Guide: [Agent YAML](/agents/agent-yaml/).
+Generated from the schema in `caplo` v0.14.0. Guide: [Agent YAML](/agents/agent-yaml/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -12239,7 +12239,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from the schema in `caplo` v0.13.1. Guides: [Tools](/tools/).
+Generated from the schema in `caplo` v0.14.0. Guides: [Tools](/tools/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -12703,7 +12703,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo --help` prints the same text.
 
 Install the CLI with the [installation guide](/cli/install/). Task guides are under [CLI](/cli/workflow/).
 
@@ -13006,7 +13006,7 @@ caplo version -o json
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo agent --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo agent --help` prints the same text.
 
 Build, test, evaluate, and publish one agent.
 
@@ -13501,7 +13501,7 @@ caplo agent validate -f agents/orders.yaml
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo auth --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo auth --help` prints the same text.
 
 Log in, log out, and show the session.
 
@@ -13605,7 +13605,7 @@ caplo auth status -o json
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo billing --help` prints the same text.
 
 See and change the workspace’s plan, balance, billing details and documents.
 
@@ -14030,7 +14030,7 @@ caplo billing status -o json
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo channel --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo channel --help` prints the same text.
 
 List channels and deploy agent releases to them.
 
@@ -14157,7 +14157,7 @@ caplo channel rollback Website --yes
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo config --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo config --help` prints the same text.
 
 Show and change CLI settings.
 
@@ -14247,7 +14247,7 @@ caplo config set console-url https://app.staging.example.com
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo connector --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo connector --help` prints the same text.
 
 Let agents use your connected accounts, such as a Google, Outlook, or Calendly calendar.
 
@@ -14407,7 +14407,7 @@ caplo connector tools sales-calendar --enable check_availability,find_slots
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo identity --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo identity --help` prints the same text.
 
 Generate keys and sign or check host sign-in assertions locally.
 
@@ -14540,7 +14540,7 @@ caplo identity sign-assertion ... | caplo identity verify-assertion --jwks https
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo knowledge --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo knowledge --help` prints the same text.
 
 Manage knowledge bases and their files, and search them.
 
@@ -14930,7 +14930,7 @@ caplo knowledge update "Returns policy" --name Returns --description "Return, re
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo mcp --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo mcp --help` prints the same text.
 
 Connect remote MCP servers and publish their reviewed tools.
 
@@ -15262,7 +15262,7 @@ printf %s "$NEW_TOKEN" | caplo mcp update erp --secret-stdin
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo <command> --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo <command> --help` prints the same text.
 
 These commands work on the project around the current directory, or the one `-C` names. See [Projects](/cli/projects/).
 
@@ -15485,7 +15485,7 @@ caplo push [agent/<name> | tool/<name>]... [flags]
 
 Prints the plan, then uploads and builds each changed package as its workspace draft, and saves each agent file as its agent’s draft and its evals as the agent’s eval suite, children before parents. A missing package or agent is created. Nothing is published.
 
-A live test runs linked sub-agents from their releases, so push names the project sub-agents that have no release yet and the caplo publish that releases them. –dry-run prints the plan and diffs without pushing.
+A live test runs linked sub-agents from their releases and tools from their published versions, so push names the project sub-agents with no release and project packages with no published version, and the caplo publish for each. –dry-run prints the plan and diffs without pushing.
 
 Selectors are agent/\<file key or name>, where a file key wins over a name, and tool/\<package>. An agent brings its project sub-agents and the project packages they use. Without selectors the command acts on the whole project.
 
@@ -15574,7 +15574,7 @@ caplo validate -C ~/src/shop
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo secret --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo secret --help` prints the same text.
 
 Manage workspace secrets that package secrets bind to.
 
@@ -15697,7 +15697,7 @@ caplo secret usage orders-api-key
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo tool --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo tool --help` prints the same text.
 
 Build, test, publish, and run tool packages.
 
@@ -16423,7 +16423,7 @@ caplo tool version revoke orders@3 --reason "leaks order notes"
 
 Generated reference
 
-Generated from `caplo` v0.13.1, the latest release. `caplo workspace --help` prints the same text.
+Generated from `caplo` v0.14.0, the latest release. `caplo workspace --help` prints the same text.
 
 List, show, create, and select workspaces.
 
@@ -16668,7 +16668,7 @@ caplo workspace use "Shop staging"
 
 Generated reference
 
-Generated from the schema in `caplo` v0.13.1. Guide: [Test tools](/tools/testing/).
+Generated from the schema in `caplo` v0.14.0. Guide: [Test tools](/tools/testing/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 

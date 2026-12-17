@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from the schema in `caplo` v0.13.1. Guide: [Test tools](/tools/testing/).
+Generated from the schema in `caplo` v0.14.0. Guide: [Test tools](/tools/testing/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
