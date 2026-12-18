@@ -37,7 +37,6 @@ Each change to a list makes a new version of it. A campaign copies who is in its
    - **List name**: optional. Without one, the list takes the file's name.
    - **Numbers without a country code are from**: the country for numbers written without one. Numbers can be in any format.
    - **Where these people agreed to hear from you**: a form on your website, at checkout, in person, a WhatsApp message to you, or another way. It is kept with each person as proof of consent.
-   - **Count opt-outs on**: the WhatsApp number whose opt-outs the report counts.
    - **Everyone in the file agreed to WhatsApp messages from you**: ticked, every person gets WhatsApp consent. A WhatsApp consent column, if you match one, decides for each person instead.
 
 4. Select **Match columns** and choose what each column of the file is:
@@ -82,12 +81,12 @@ So a column such as `appointment_date` lets the agent answer "Can I move it?" wi
 
 ## Opt-outs
 
-**Opt-outs** lists the workspace's WhatsApp opt-outs, newest first: the number, what it stops (**All messages** or **Promotions**), why, and when. People opt out by:
+**Opt-outs** lists the workspace's WhatsApp opt-outs, newest first: the number, what it stops (**All messages** or **Promotions**), why, and when. An opt-out applies to every WhatsApp number of the workspace, whichever number the person wrote to. People opt out by:
 
-- Replying STOP, or one of your [opt-out words](/campaigns/run-a-campaign/#senders-and-rules), as the whole message. This stops all messages to them from the WhatsApp number they replied to.
+- Replying STOP, or one of your [opt-out words](/campaigns/run-a-campaign/#senders-and-rules), as the whole message. This stops all messages to them.
 - Selecting WhatsApp's **Stop promotions** button. This stops promotions; service updates still reach them.
 
-Owners and Admins can also add a number by hand and choose whether it stops all messages or promotions only. A number added by hand applies to every WhatsApp number of the workspace. Only numbers added by hand can be removed. A person who opted out themselves opts back in by messaging your business on WhatsApp.
+Owners and Admins can also add a number by hand and choose whether it stops all messages or promotions only. Only numbers added by hand can be removed. A person who opted out themselves opts back in by messaging your business on WhatsApp.
 
 Opt-outs recorded before Caplo kept their numbers show **number not stored**, with what they stop and when; they still apply. Members whose role can read conversations see full numbers; everyone else sees them masked.
 
