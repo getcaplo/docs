@@ -24,6 +24,7 @@ Each member has exactly one role in a workspace. Owners and Admins invite people
 | Manage AI provider keys | Yes | Yes | | Yes | | | | |
 | Read conversations | Yes | Yes | Yes | | Yes | Yes | Yes | |
 | Take over conversations and add notes | Yes | Yes | | | Yes | | | |
+| Create and run campaigns, import lists, change opt-outs and sending rules | Yes | Yes | | | | | | |
 | View usage | Yes | Yes | | | | Yes | | Yes |
 | Manage the plan, payments, billing details and spend budgets | Yes | | | | | | | Yes |
 | Invite and manage members | Yes | Yes | | | | | | |
@@ -32,7 +33,7 @@ Each member has exactly one role in a workspace. Owners and Admins invite people
 | Read the audit log | Yes | Yes | | | | Yes | | |
 | Transfer ownership | Yes | | | | | | | |
 
-Every role except Auditor can also read agents, tools, channels and integration status. Auditor reads agents, channels, conversations, usage and the audit log, but not tools or integrations.
+Every role except Auditor can also read agents, tools, channels and integration status. Auditor reads agents, channels, conversations, usage and the audit log, but not tools or integrations. Every role can see [campaigns](/campaigns/run-a-campaign/), their lists and opt-outs; full phone numbers there are shown only to roles that read conversations.
 
 A few combinations are worth knowing:
 
