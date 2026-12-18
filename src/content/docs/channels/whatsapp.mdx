@@ -100,21 +100,14 @@ Templates you create in Meta's WhatsApp Manager are synced to Caplo automaticall
 
 Templates with a carousel, a location header, a Flow, or one-time password or WhatsApp call buttons are listed but cannot be sent.
 
-To create a template from Caplo:
+Create a template in Caplo where it is used, and submit it to Meta for review there. Each template has one use:
 
-<Steps>
+- **Customer updates**: Utility templates, made and edited on the customer updates connector's page. See [Write the messages](/agents/notifications/#write-the-messages).
+- **Other messages**, such as marketing and other outreach: made and edited in **Message templates** under **Deploy**.
 
-1. On the **Templates** tab, select **New template**.
+A template's name uses lowercase letters, digits and underscores, and its message is up to 1024 characters. A marketing template must tell people how to opt out, for example "Reply STOP to opt out". Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
 
-2. Enter the **Template name** (lowercase letters, digits and underscores; other characters become underscores), the **Language** (for example `en_US`) and the **Purpose**: **Updates about an order, booking or account** (utility) or **Offers and promotions** (marketing).
-
-3. Write the **Message**, up to 1024 characters. Use `{{1}}`, `{{2}}` and so on for values you fill in when sending, numbered in order. A variable cannot start or end the message. Give an **Example** for each variable for Meta's review.
-
-4. Optionally add a **Header** and **Footer** of up to 60 characters each, without variables. A marketing template must tell people how to opt out, for example "Reply STOP to opt out".
-
-5. Select **Submit to Meta for review**. Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
-
-</Steps>
+A template made in WhatsApp Manager reaches Caplo unassigned. Take it for customer updates on the connector's page, or for other messages in **Message templates**. A template's use never changes. The inbox can send any approved template, whatever its use.
 
 Authentication templates cannot be created or sent from Caplo.
 
