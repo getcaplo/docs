@@ -68,7 +68,7 @@ Whether a number has WhatsApp can't be checked ahead of time. The first WhatsApp
 
 ## Consent and proof
 
-Promotions reach only people with recorded WhatsApp consent. Each person's consent is kept with its source, the column it came from and its date. When you schedule a campaign, you confirm that the people agreed to hear from your business on WhatsApp and that you can show it; Caplo keeps who confirmed and when with the campaign. Import only people who gave your business their number and agreed to hear from it.
+Promotions reach only people with recorded WhatsApp consent. Each person's consent is kept with its source, the column it came from and its date. When you schedule a campaign, you confirm that the people agreed to hear from your business on WhatsApp and that you can show it; Caplo keeps who confirmed and when with the campaign. Import only people who gave your business their number and agreed to hear from it. Consent in a list never overrides an opt-out: a person on the opt-out list is left out whatever their list says.
 
 ## What the agent reads
 
@@ -86,8 +86,12 @@ So a column such as `appointment_date` lets the agent answer "Can I move it?" wi
 - Replying STOP, or one of your [opt-out words](/campaigns/run-a-campaign/#senders-and-rules), as the whole message. This stops all messages to them.
 - Selecting WhatsApp's **Stop promotions** button. This stops promotions; service updates still reach them.
 - Stopping marketing messages from your business in WhatsApp's own settings. Caplo records it as an opt-out from promotions.
+- Asking the agent in the conversation to stop messaging them. The agent records it as all messages or promotions only, depending on what they asked.
+- A teammate who can take over conversations opting them out from the conversation, with **Opt out of messages** in its **More actions** menu in **Conversations**, as all messages or promotions only.
 
-Owners and Admins can also add a number by hand and choose whether it stops all messages or promotions only. Only numbers added by hand can be removed. A person who opted out of all messages opts back in by messaging you again later, in a new conversation; replies right after opting out don't count. Promotions stay off until they resume promotions in WhatsApp.
+These are the person's own opt-outs, so nobody can remove them. Owners and Admins can also add a number by hand and choose whether it stops all messages or promotions only; only numbers added by hand can be removed. A person who opted out of all messages opts back in by messaging you again later, in a new conversation; replies right after opting out don't count. Promotions stay off until they resume promotions in WhatsApp.
+
+Tick **Show opted back in** to also list people who opted back in, marked **No longer in force**, with when and how: by messaging you, or by resuming promotions in WhatsApp.
 
 Opt-outs recorded before Caplo kept their numbers show **number not stored**, with what they stop and when; they still apply. Members whose role can read conversations see full numbers; everyone else sees them masked.
 
