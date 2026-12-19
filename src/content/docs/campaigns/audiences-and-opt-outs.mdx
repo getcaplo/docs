@@ -19,6 +19,7 @@ Open a list to see:
 - **Consent**: the share who agreed to WhatsApp messages and to calls, and how many have no known time zone.
 - **Used by**: the campaigns that haven't finished and send to the list or leave it out.
 - **Columns for messages**: the columns a campaign's blanks can use, with how many people have each one empty.
+- **Latest import**: the file, when it was added, its rows not imported by reason with their download, and how many were already opted out. While an import is committing, the list says so and shows its people once it's done.
 - **People**: each person's number, name, when they agreed to WhatsApp, their time zone and when they were added. Search by a whole number in international form. Members whose role can read conversations can tick **Show full numbers**; everyone else sees numbers masked.
 
 Each change to a list makes a new version of it. A campaign copies who is in its lists when a run starts and keeps that copy for the whole run, so importing into a list or deleting it never changes a run already sending. A repeating campaign copies the lists again at each run.
@@ -48,19 +49,21 @@ Each change to a list makes a new version of it. A campaign copies who is in its
    | **A column for messages** | Anything a template blank or the agent should use, such as an appliance or a due date. Its name becomes lower case with underscores, such as `appliance`. |
    | **Time zone** | A time zone name such as `Asia/Karachi`. It replaces the zones worked out from the number. |
    | **Consent: WhatsApp**, **Consent: calls** | Whether the person agreed: yes, y, true or 1, or no, n, false, 0 or empty. |
-   | **When they agreed** | The date of their consent. Without it, consent is dated when you import. |
+   | **When they agreed** | The date of their consent. Without it, consent is dated when you import. A date in the future isn't imported. |
    | **Don't import** | A column you don't need. |
 
    Use at most 20 columns for first name, messages and time zone together. Each value can be up to 256 characters.
 
 5. Select the button that checks the rows, such as **Check 1,200 rows**. Caplo checks every row and shows the report:
-   - The rows in the file, the rows **Not imported** with the reason for each kind, such as **Not a phone number**, **Not a mobile number**, **Unknown time zone**, **Consent isn't yes or no** or **A value is too long**, and numbers that appear twice. When a number appears twice, the last row wins.
+   - The rows in the file, the rows **Not imported** with the reason for each kind, such as **Not a phone number**, **Not a mobile number**, **Unknown time zone**, **Consent isn't yes or no**, **Consent date is in the future** or **A value is too long**, and numbers that appear twice. When a number appears twice, the last row wins.
    - How many agreed to WhatsApp messages and how many have no name. People without a name get the blank's **If empty** text, such as "there".
-   - How many are already on your opt-out list. They are imported but never contacted.
+   - How many are already on your opt-out list. They are imported but never contacted. While Caplo checks the opt-out list, the report shows **Checking opt-outs** and the import button waits. If the list can't be checked, the report says so and you can still import; people on it are still never contacted.
 
    Select **Download the rows not imported** for a CSV of those rows with each one's reason, to fix and import again.
 
 6. Select the import button, such as **Import 1,180 people**. Nothing reaches the list before this. Adding to an existing list adds the file's people and replaces anyone already in it with the same number; everyone else stays.
+
+   The import finishes in the background and shows **Committing** until it's done; you can close it and the list shows its progress. Caplo checks the rows and the opt-out list once more as it imports. When that finds more rows not imported or more people already opted out than the report did, it shows the final numbers with the download before you select **Done**, and the list's **Latest import** keeps them.
 
 </Steps>
 
