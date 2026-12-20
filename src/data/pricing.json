@@ -921,6 +921,7 @@
     }
   },
   "listPrices": {
+    "allowances": [],
     "items": [
       {
         "banded": true,
