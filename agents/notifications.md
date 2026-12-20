@@ -7,8 +7,8 @@ A customer update is a message an agent sends a customer after the conversation 
 You set customer updates up in four parts:
 
 1. Where email comes from (a connected Gmail or Outlook mailbox, or an address on your own domain) and which WhatsApp number sends.
-2. **Message templates**: the email and WhatsApp messages, with blanks for each customer’s details.
-3. A **Customer updates** connector with **rules**. A rule says when the agent sends an update, which templates it uses, who gets it and where each detail comes from.
+2. A **Customer updates** connector that sends from them.
+3. The connector’s **templates** and **rules**. A template is an email or WhatsApp message with blanks for each customer’s details. A rule says when the agent sends an update, which templates it uses, who gets it and where each detail comes from.
 4. The rule on an agent. Each rule is one tool, `notify_<rule key>`.
 
 Managing connectors, templates and email domains needs the Owner, Admin or Developer role. SMS is coming later.
@@ -37,14 +37,25 @@ Every address has one **signature** that closes its customer updates; for a mail
 
 WhatsApp updates are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
 
-* Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use approved **Utility** templates of the number with at most nine blanks. A template can have a text or media header and link, copy-code, phone or quick-reply buttons; see [Header and button values](/channels/whatsapp/#header-and-button-values).
+* Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use the number’s approved **Utility** templates made for customer updates (see [WhatsApp templates](#whatsapp-templates)), with at most nine blanks. A template can have a text or media header and link, copy-code, phone or quick-reply buttons; see [Header and button values](/channels/whatsapp/#header-and-button-values).
 * A customer who replies to a WhatsApp update continues the conversation with the agent of the WhatsApp channel on that number.
-* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp updates, even if someone confirms one in a chat. They opt back in by messaging your number.
+* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp updates, even if someone confirms one in a chat. They opt back in by messaging you again later, in a new conversation; replies right after opting out don’t count.
 * A customer’s number gets at most five WhatsApp updates a day.
+
+## Create a customer updates connector
+
+1. Open **Connectors** under **Build** and select **Add** on the **Customer updates** card.
+2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both.
+3. Choose the **Time zone** that dates and times in its messages are written in, then select **Create connector**.
+4. Create the first rule: start from **Booking confirmation**, **Booking changed** or **Booking cancelled**, or from **Blank**.
+
+Change the senders and time zone later with **Change senders** on the connector’s page.
 
 ## Write the messages
 
-Open **Message templates** under **Deploy**. The list holds every email and WhatsApp template of the workspace, with its status and how many rules use it. Select **New template** and choose **Email** or **WhatsApp**. You can also create one from a rule with **New template** next to its template list, and come back to the rule afterwards.
+The **Templates** card on the connector’s page lists the email templates and the customer update WhatsApp templates of the connector’s number, with their status and how many rules use each. Select **New template** and choose **Email** or **WhatsApp**. You can also create one from a rule with **New template** next to its template list, and come back to the rule afterwards.
+
+Customer update templates are made and edited only here. **Campaigns** > **Templates** holds the WhatsApp templates [campaigns](/campaigns/run-a-campaign/) send; each WhatsApp template is used for one or the other.
 
 ### Email templates
 
@@ -64,24 +75,17 @@ A template has at most nine details, and each value is at most 300 characters. W
 
 Add the message in more languages with **Add language**. An update is sent in the conversation’s language when the template has it, otherwise in the template’s **Default language**.
 
-With the **Email** filter selected, **Email design** sets the business name, brand colour, logo, business address and up to three footer links for every email template. The preview shows the email as customers get it, and **Send test email** sends it from one of your addresses.
+**Email design** on the **Templates** card sets the business name, brand colour, logo, business address and up to three footer links for every email template. The preview shows the email as customers get it, and **Send test email** sends it from one of your addresses.
 
 ### WhatsApp templates
 
-Write a WhatsApp template in the same place and submit it for review, or select **Sync from Meta** to bring in templates made in Meta’s tools. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
+Write a WhatsApp template in the same place and submit it to Meta for review. Customer update templates are **Utility** templates. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
+
+Templates made directly in Meta’s WhatsApp Manager reach Caplo unassigned. They are listed under **Unassigned** on the connector’s **Templates** card; select **Use for customer updates** to use one. A template’s use never changes, so one used for campaigns in **Campaigns** > **Templates** cannot send customer updates.
 
 A template’s blanks include its header and buttons as well as its body: first the header’s (its text variable, or the link of an image, video or document), then the body’s, then one for each link button ending in a variable and each copy-code button. Caplo names them **Header**, **Header image link** (**Header video link**, **Header document link**), **Link ending** and **Offer code** until you rename them, and they count toward the nine. A media header’s blank must be a **Link**. Quick replies, phone buttons and fixed links are sent as approved, and a customer’s tap on a quick reply reaches the agent of the WhatsApp channel on that number as their reply.
 
 A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a carousel, location header or Flow, more than nine blanks, a language Meta rejected, or a number that is no longer connected.
-
-## Create a customer updates connector
-
-1. Open **Connectors** under **Build** and select **Add** on the **Customer updates** card.
-2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both.
-3. Choose the **Time zone** that dates and times in its messages are written in, then select **Create connector**.
-4. Create the first rule: start from **Booking confirmation**, **Booking changed** or **Booking cancelled**, or from **Blank**.
-
-Change the senders and time zone later with **Change senders** on the connector’s page.
 
 ## Write a rule
 

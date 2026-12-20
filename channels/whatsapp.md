@@ -1,6 +1,6 @@
 # Connect WhatsApp
 
-> Connect a WhatsApp Business number through Meta, serve an agent release on it, and send approved templates when the 24-hour customer service window has closed.
+> Connect a WhatsApp Business number through Meta, serve an agent release on it, and make and send approved templates for when the 24-hour customer service window has closed.
 
 A WhatsApp channel answers messages sent to one of your WhatsApp Business numbers. Caplo uses Meta’s WhatsApp Cloud API: you connect your WhatsApp Business account once under **Integrations**, then create a channel that serves a published agent release on one of its numbers.
 
@@ -76,13 +76,13 @@ WhatsApp lets a business reply freely for 24 hours after the customer’s last m
 * Your team’s replies from the console are also bound to the window. After it closes, the console refuses a typed reply and asks you to send an approved template.
 * An open conversation in **Conversations** shows **WhatsApp reply window closes in** with the time left, or **WhatsApp reply window closed. Only approved templates can be sent.**
 
-The agent sends templates only as [customer updates](/agents/notifications/). Otherwise a person on your team sends them, from a conversation they have taken over or with **Send WhatsApp** in **Conversations**, which starts a conversation with a template.
+The agent sends templates only as [customer updates](/agents/notifications/). A person on your team can send one in a conversation they have taken over. To message someone who has no open conversation with you, even one person, use a [campaign](/campaigns/run-a-campaign/).
 
 ## Message templates
 
 ### Create or sync templates
 
-Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. The **Templates** tab lists every template with its status. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
+Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. **Templates**, under **Engage**, then **Campaigns**, lists the account’s campaign templates with their status, and the connector’s **Templates** card lists its customer update templates. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
 
 * A header: fixed text, text with one variable, or an image, video or document.
 * A fixed footer.
@@ -90,17 +90,16 @@ Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatica
 
 Templates with a carousel, a location header, a Flow, or one-time password or WhatsApp call buttons are listed but cannot be sent.
 
-To create a template from Caplo:
+Create a template in Caplo where it is used, and submit it to Meta for review there. Each template has one use:
 
-1. On the **Templates** tab, select **New template**.
+* **Customer updates**: Utility templates, made and edited on the customer updates connector’s page. See [Write the messages](/agents/notifications/#write-the-messages).
+* **Campaigns**: **Utility** or **Marketing** templates, made and edited in **Campaigns** > **Templates**. Choose the **Category**: Utility for updates about an order, booking or account, Marketing for offers, news and anything else promotional. Meta doesn’t allow changing the category of an approved template.
 
-2. Enter the **Template name** (lowercase letters, digits and underscores; other characters become underscores), the **Language** (for example `en_US`) and the **Purpose**: **Updates about an order, booking or account** (utility) or **Offers and promotions** (marketing).
+Select **New template**, then give the template a name and language and write its message, up to 1024 characters. Add a personalized detail for each value filled in when sending, with a sample value for Meta’s review. A marketing template must tell people how to opt out, for example “Reply STOP to opt out”. Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
 
-3. Write the **Message**, up to 1024 characters. Use `{{1}}`, `{{2}}` and so on for values you fill in when sending, numbered in order. A variable cannot start or end the message. Give an **Example** for each variable for Meta’s review.
+A template made in WhatsApp Manager reaches Caplo under **Unassigned**. Select **Use for customer updates** on the connector’s **Templates** card, or **Use for campaigns** in **Campaigns** > **Templates**. A template’s use never changes. The inbox can send any approved template, whatever its use.
 
-4. Optionally add a **Header** and **Footer** of up to 60 characters each, without variables. A marketing template must tell people how to opt out, for example “Reply STOP to opt out”.
-
-5. Select **Submit to Meta for review**. Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
+**Campaigns** > **Templates** shows in every workspace with WhatsApp, even where campaigns are not turned on. It replaces the **Message templates** page, and links to that page open it. Under each template’s name, **Used by** names the campaigns that haven’t finished and send it. A template can’t be deleted while one of them uses it: wait until the campaign finishes, stop it, or delete the draft. See [Run a campaign](/campaigns/run-a-campaign/).
 
 Authentication templates cannot be created or sent from Caplo.
 
@@ -116,7 +115,7 @@ Authentication templates cannot be created or sent from Caplo.
 
 5. Choose the recorded opt-in under **Customer opt-in** and select **Queue template**. Follow its delivery in the transcript.
 
-A template can be sent while the conversation is still open, inside or outside the window. Each body parameter is sent as one line of at most 512 characters: line breaks and repeated spaces are collapsed. An opt-in lasts until the conversation ends, and you can revoke it with **Revoke selected opt-in**. Meta charges your WhatsApp Business account for template messages under its own pricing.
+A template can be sent while the conversation is still open, inside or outside the window. Each body parameter is sent as one line of at most 512 characters: line breaks and repeated spaces are collapsed. An opt-in lasts until the conversation ends, and you can revoke it with **Revoke selected opt-in**. Meta charges your WhatsApp Business account for template messages under its own pricing; see [WhatsApp charges](/billing/how-billing-works/#whatsapp-charges).
 
 ### Header and button values
 

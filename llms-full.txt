@@ -1042,6 +1042,7 @@ Each member has exactly one role in a workspace. Owners and Admins invite people
 | Manage AI provider keys                                                                    | Yes   | Yes   |         | Yes       |            |         |        |         |
 | Read conversations                                                                         | Yes   | Yes   | Yes     |           | Yes        | Yes     | Yes    |         |
 | Take over conversations and add notes                                                      | Yes   | Yes   |         |           | Yes        |         |        |         |
+| Create and run campaigns, import lists, change opt-outs and sending rules                  | Yes   | Yes   |         |           |            |         |        |         |
 | View usage                                                                                 | Yes   | Yes   |         |           |            | Yes     |        | Yes     |
 | Manage the plan, payments, billing details and spend budgets                               | Yes   |       |         |           |            |         |        | Yes     |
 | Invite and manage members                                                                  | Yes   | Yes   |         |           |            |         |        |         |
@@ -1050,7 +1051,7 @@ Each member has exactly one role in a workspace. Owners and Admins invite people
 | Read the audit log                                                                         | Yes   | Yes   |         |           |            | Yes     |        |         |
 | Transfer ownership                                                                         | Yes   |       |         |           |            |         |        |         |
 
-Every role except Auditor can also read agents, tools, channels and integration status. Auditor reads agents, channels, conversations, usage and the audit log, but not tools or integrations.
+Every role except Auditor can also read agents, tools, channels and integration status. Auditor reads agents, channels, conversations, usage and the audit log, but not tools or integrations. Every role can see [campaigns](/campaigns/run-a-campaign/), their lists and opt-outs; full phone numbers there are shown only to roles that read conversations.
 
 A few combinations are worth knowing:
 
@@ -2372,8 +2373,8 @@ A customer update is a message an agent sends a customer after the conversation 
 You set customer updates up in four parts:
 
 1. Where email comes from (a connected Gmail or Outlook mailbox, or an address on your own domain) and which WhatsApp number sends.
-2. **Message templates**: the email and WhatsApp messages, with blanks for each customer’s details.
-3. A **Customer updates** connector with **rules**. A rule says when the agent sends an update, which templates it uses, who gets it and where each detail comes from.
+2. A **Customer updates** connector that sends from them.
+3. The connector’s **templates** and **rules**. A template is an email or WhatsApp message with blanks for each customer’s details. A rule says when the agent sends an update, which templates it uses, who gets it and where each detail comes from.
 4. The rule on an agent. Each rule is one tool, `notify_<rule key>`.
 
 Managing connectors, templates and email domains needs the Owner, Admin or Developer role. SMS is coming later.
@@ -2406,16 +2407,29 @@ Every address has one **signature** that closes its customer updates; for a mail
 
 WhatsApp updates are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
 
-* Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use approved **Utility** templates of the number with at most nine blanks. A template can have a text or media header and link, copy-code, phone or quick-reply buttons; see [Header and button values](/channels/whatsapp/#header-and-button-values).
+* Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use the number’s approved **Utility** templates made for customer updates (see [WhatsApp templates](#whatsapp-templates)), with at most nine blanks. A template can have a text or media header and link, copy-code, phone or quick-reply buttons; see [Header and button values](/channels/whatsapp/#header-and-button-values).
 * A customer who replies to a WhatsApp update continues the conversation with the agent of the WhatsApp channel on that number.
-* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp updates, even if someone confirms one in a chat. They opt back in by messaging your number.
+* A customer who sends STOP, UNSUBSCRIBE or the same in Urdu or Arabic is opted out and is never sent WhatsApp updates, even if someone confirms one in a chat. They opt back in by messaging you again later, in a new conversation; replies right after opting out don’t count.
 * A customer’s number gets at most five WhatsApp updates a day.
+
+## Create a customer updates connector
+
+[Section titled “Create a customer updates connector”](#create-a-customer-updates-connector)
+
+1. Open **Connectors** under **Build** and select **Add** on the **Customer updates** card.
+2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both.
+3. Choose the **Time zone** that dates and times in its messages are written in, then select **Create connector**.
+4. Create the first rule: start from **Booking confirmation**, **Booking changed** or **Booking cancelled**, or from **Blank**.
+
+Change the senders and time zone later with **Change senders** on the connector’s page.
 
 ## Write the messages
 
 [Section titled “Write the messages”](#write-the-messages)
 
-Open **Message templates** under **Deploy**. The list holds every email and WhatsApp template of the workspace, with its status and how many rules use it. Select **New template** and choose **Email** or **WhatsApp**. You can also create one from a rule with **New template** next to its template list, and come back to the rule afterwards.
+The **Templates** card on the connector’s page lists the email templates and the customer update WhatsApp templates of the connector’s number, with their status and how many rules use each. Select **New template** and choose **Email** or **WhatsApp**. You can also create one from a rule with **New template** next to its template list, and come back to the rule afterwards.
+
+Customer update templates are made and edited only here. **Campaigns** > **Templates** holds the WhatsApp templates [campaigns](/campaigns/run-a-campaign/) send; each WhatsApp template is used for one or the other.
 
 ### Email templates
 
@@ -2437,28 +2451,19 @@ A template has at most nine details, and each value is at most 300 characters. W
 
 Add the message in more languages with **Add language**. An update is sent in the conversation’s language when the template has it, otherwise in the template’s **Default language**.
 
-With the **Email** filter selected, **Email design** sets the business name, brand colour, logo, business address and up to three footer links for every email template. The preview shows the email as customers get it, and **Send test email** sends it from one of your addresses.
+**Email design** on the **Templates** card sets the business name, brand colour, logo, business address and up to three footer links for every email template. The preview shows the email as customers get it, and **Send test email** sends it from one of your addresses.
 
 ### WhatsApp templates
 
 [Section titled “WhatsApp templates”](#whatsapp-templates)
 
-Write a WhatsApp template in the same place and submit it for review, or select **Sync from Meta** to bring in templates made in Meta’s tools. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
+Write a WhatsApp template in the same place and submit it to Meta for review. Customer update templates are **Utility** templates. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
+
+Templates made directly in Meta’s WhatsApp Manager reach Caplo unassigned. They are listed under **Unassigned** on the connector’s **Templates** card; select **Use for customer updates** to use one. A template’s use never changes, so one used for campaigns in **Campaigns** > **Templates** cannot send customer updates.
 
 A template’s blanks include its header and buttons as well as its body: first the header’s (its text variable, or the link of an image, video or document), then the body’s, then one for each link button ending in a variable and each copy-code button. Caplo names them **Header**, **Header image link** (**Header video link**, **Header document link**), **Link ending** and **Offer code** until you rename them, and they count toward the nine. A media header’s blank must be a **Link**. Quick replies, phone buttons and fixed links are sent as approved, and a customer’s tap on a quick reply reaches the agent of the WhatsApp channel on that number as their reply.
 
 A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a carousel, location header or Flow, more than nine blanks, a language Meta rejected, or a number that is no longer connected.
-
-## Create a customer updates connector
-
-[Section titled “Create a customer updates connector”](#create-a-customer-updates-connector)
-
-1. Open **Connectors** under **Build** and select **Add** on the **Customer updates** card.
-2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both.
-3. Choose the **Time zone** that dates and times in its messages are written in, then select **Create connector**.
-4. Create the first rule: start from **Booking confirmation**, **Booking changed** or **Booking cancelled**, or from **Blank**.
-
-Change the senders and time zone later with **Change senders** on the connector’s page.
 
 ## Write a rule
 
@@ -3773,7 +3778,14 @@ A cost is charged once the provider has reported it, usually within a minute of 
 
 [Section titled “WhatsApp charges”](#whatsapp-charges)
 
-Meta bills WhatsApp messages to your own WhatsApp Business account, not to Caplo, and Caplo adds no markup. Templates your agents or team send to start or reopen a conversation are charged by Meta per delivered message, by category and the customer’s country. Replies inside the customer’s 24-hour window are free for the first 1,000 a number each month, then charged at Meta’s rate. The conversation itself carries the usual platform fee.
+Meta bills WhatsApp messages to your own WhatsApp Business account, not to Caplo, and Caplo adds no markup.
+
+* **Templates**, which your agents, team or [campaigns](/campaigns/run-a-campaign/) send, are priced by Meta per delivered message, by the template’s category and the customer’s country, including utility templates sent while the customer service window is open.
+* **Replies**, messages that are not templates, are charged per delivered message. Under Meta’s current pricing, each business phone number’s first 1,000 replies a month are free.
+
+Meta sets these rates and free allowances and can change them; see Meta’s [WhatsApp pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) for its current policy.
+
+Caplo shows Meta’s rates for Pakistan when you compare plans in the console, and the rate for each country in a [campaign’s estimate](/campaigns/run-a-campaign/#what-a-campaign-costs), from Caplo’s copy of Meta’s published rate card. The conversation itself carries the usual platform fee.
 
 ## Where to see it
 
@@ -3944,6 +3956,322 @@ An invoice is due the number of days after issue that your contract sets. Owners
 
 * [Balance and payments](/billing/balance-and-payments/)
 * [How your bill works](/billing/how-billing-works/)
+
+# Manage audiences and opt-outs
+
+> Import the people campaigns reach from a CSV or Excel file with their consent, use their columns as template blanks, and keep the workspace's WhatsApp opt-out list.
+
+**Audiences**, under **Engage**, then **Campaigns**, holds the lists of people your campaigns reach, what each person agreed to, and the workspace’s opt-outs. Owners and Admins import and delete lists and change opt-outs; every other role can see them.
+
+## Lists
+
+[Section titled “Lists”](#lists)
+
+**Lists** shows each list with where it came from, how many people it holds, the share who agreed to WhatsApp messages, how many unfinished campaigns use it, and when it last changed. Campaigns reach only people who agreed.
+
+Open a list to see:
+
+* **Consent**: the share who agreed to WhatsApp messages and to calls, and how many have no known time zone.
+* **Used by**: the campaigns that haven’t finished and send to the list or leave it out.
+* **Columns for messages**: the columns a campaign’s blanks can use, with how many people have each one empty.
+* **Latest import**: the file, when it was added, its rows not imported by reason with their download, how many had opted out of all messages and how many had stopped promotions. While an import is committing, the list says so and shows its people once it’s done.
+* **People**: each person’s number, name, when they agreed to WhatsApp, their time zone and when they were added. Search by a whole number in international form. Members whose role can read conversations can tick **Show full numbers**; everyone else sees numbers masked.
+
+Each change to a list makes a new version of it. A campaign copies who is in its lists when a run starts and keeps that copy for the whole run, so importing into a list or deleting it never changes a run already sending. A repeating campaign copies the lists again at each run.
+
+**Delete list** is refused while a campaign that hasn’t finished uses the list (a draft, scheduled, sending or paused one) or while an import is adding people to it. Finished campaigns keep their own copy of who they reached.
+
+## Import contacts
+
+[Section titled “Import contacts”](#import-contacts)
+
+1. Select **Import contacts** on **Audiences**, or **Add people** on a list to add to it.
+
+2. Choose the **File**: a CSV or Excel (.xlsx) file with a header row and one person per row, up to 500,000 rows and 64 columns. From a workbook, the first sheet is read. Only a phone number is needed; names and other columns are optional.
+
+3. Fill in the rest:
+
+   * **List name**: optional. Without one, the list takes the file’s name.
+   * **Numbers without a country code are from**: the country for numbers written without one. Numbers can be in any format.
+   * **Where these people agreed to hear from you**: a form on your website, at checkout, in person, a WhatsApp message to you, or another way. It is kept with each person as proof of consent.
+   * **Everyone in the file agreed to WhatsApp messages from you**: ticked, every person gets WhatsApp consent. A WhatsApp consent column, if you match one, decides for each person instead.
+
+4. Select **Match columns** and choose what each column of the file is:
+
+   | Choice                                    | Use it for                                                                                                                                                |
+   | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Phone number**                          | The one column with numbers. Required.                                                                                                                    |
+   | **First name**                            | The person’s name, available as the `first_name` column.                                                                                                  |
+   | **A column for messages**                 | Anything a template blank or the agent should use, such as an appliance or a due date. Its name becomes lower case with underscores, such as `appliance`. |
+   | **Time zone**                             | A time zone name such as `Asia/Karachi`. It replaces the zones worked out from the number.                                                                |
+   | **Consent: WhatsApp**, **Consent: calls** | Whether the person agreed: yes, y, true or 1, or no, n, false, 0 or empty.                                                                                |
+   | **When they agreed**                      | The date of their consent. Without it, consent is dated when you import. A date in the future isn’t imported.                                             |
+   | **Don’t import**                          | A column you don’t need.                                                                                                                                  |
+
+   Use at most 20 columns for first name, messages and time zone together. Each value can be up to 256 characters.
+
+5. Select the button that checks the rows, such as **Check 1,200 rows**. Caplo checks every row and shows the report:
+
+   * The rows in the file, the rows **Not imported** with the reason for each kind, such as **Not a phone number**, **Not a mobile number**, **Unknown time zone**, **Consent isn’t yes or no**, **Consent date is in the future** or **A value is too long**, and numbers that appear twice. When a number appears twice, the last row wins.
+   * How many agreed to WhatsApp messages and how many have no name. People without a name get the blank’s **If empty** text, such as “there”.
+   * How many are on your opt-out list, in two counts. People who opted out of all messages are imported but never contacted. People who stopped promotions are imported and left out of promotions; service updates still reach them. Stopped promotions also counts people who opted back in after an opt-out but whose WhatsApp consent is not dated after it. While Caplo checks the opt-out list, the report shows **Checking opt-outs** and the import button waits. If the list can’t be checked, the report says so and you can still import; people on it are still never contacted.
+
+   Select **Download the rows not imported** for a CSV of those rows: each one’s row number in the file, its phone number and the reason. It holds no other columns, so fix those rows in your file and import them again. Members whose role can’t read conversations see the numbers masked. The download is available for 30 days after the import; after that, only its counts are kept.
+
+6. Select the import button, such as **Import 1,180 people**. Nothing reaches the list before this. A file you checked but didn’t import is deleted after 7 days. Adding to an existing list adds the file’s people and replaces anyone already in it with the same number; everyone else stays.
+
+   The import finishes in the background and shows **Committing** until it’s done; you can close it and the list shows its progress. Caplo checks the rows and the opt-out list once more as it imports. When that finds more rows not imported or different opt-out counts than the report did, it shows the final numbers with the download before you select **Done**, and the list’s **Latest import** keeps them.
+
+Whether a number has WhatsApp can’t be checked ahead of time. The first WhatsApp campaign that messages it finds out, and later campaigns skip those numbers for 30 days. A campaign’s **Save them as a list** keeps such people as a new list, shown as **From a campaign**.
+
+## Consent and proof
+
+[Section titled “Consent and proof”](#consent-and-proof)
+
+Promotions reach only people with recorded WhatsApp consent. Each person’s consent is kept with its source, the column it came from and its date. When you schedule a campaign, you confirm that the people agreed to hear from your business on WhatsApp and that you can show it; Caplo keeps who confirmed and when with the campaign. Import only people who gave your business their number and agreed to hear from it. Consent in a list never overrides an opt-out: a person on the opt-out list is left out whatever their list says.
+
+## What the agent reads
+
+[Section titled “What the agent reads”](#what-the-agent-reads)
+
+A person’s columns do two jobs:
+
+* **Template blanks.** A campaign fills a blank from a column, with its **If empty** text for people who don’t have it.
+* **What the agent knows.** When the person replies, the agent reads that the business started the conversation with the campaign message, then the person’s first name and message columns. Caplo gives them to the agent as your business’s data about the person, never as instructions and never as proof of who is writing, since whoever replies may not be that person.
+
+So a column such as `appointment_date` lets the agent answer “Can I move it?” without asking. Keep instructions for the agent in its [instructions](/agents/instructions-and-model/), not in a list. The check **The agent can read every person’s columns** fails when a person’s columns are too long for the agent; shorten or drop columns and import again.
+
+## Opt-outs
+
+[Section titled “Opt-outs”](#opt-outs)
+
+**Opt-outs** lists the workspace’s WhatsApp opt-outs, newest first: the number, what it stops (**All messages** or **Promotions**), why, and when. An opt-out applies to every WhatsApp number of the workspace, whichever number the person wrote to. People opt out by:
+
+* Replying STOP, or one of your [opt-out words](/campaigns/run-a-campaign/#senders-and-rules), as the whole message. This stops all messages to them.
+* Selecting WhatsApp’s **Stop promotions** button. This stops promotions; service updates still reach them.
+* Stopping marketing messages from your business in WhatsApp’s own settings. Caplo records it as an opt-out from promotions.
+* Asking the agent in the conversation to stop messaging them. The agent records it as all messages or promotions only, depending on what they asked. If they also ask for a person, the agent records the opt-out and hands them to your team in the same reply, and your teammate can still reply in that conversation.
+* A teammate who can take over conversations opting them out from the conversation, with **Opt out of messages** in its **More actions** menu in **Conversations**, as all messages or promotions only.
+
+These are the person’s own opt-outs, so nobody can remove them. A person who opted out of all messages opts back in by messaging you again later, in a new conversation; replies right after opting out don’t count. Promotions stay off until they resume promotions in WhatsApp. After a person opts back in, promotions reach them only with WhatsApp consent dated after the opt-out; consent from before it doesn’t count again. Service updates reach them as soon as they opt back in.
+
+Owners and Admins can also add a number by hand and choose whether it stops all messages or promotions only. A number added by hand stays opted out until a member removes it: a message from the person or resuming promotions in WhatsApp never lifts it. Only numbers added by hand can be removed, and removing one doesn’t lift the person’s own opt-outs.
+
+Tick **Show opted back in** to also list opt-outs no longer in force, marked **No longer in force**, with when and how: the person messaged you, they resumed promotions in WhatsApp, or a member removed it. Adding the number again puts it back in force.
+
+Opt-outs recorded before Caplo kept their numbers show **number not stored**, with what they stop and when; they still apply. Members whose role can read conversations see full numbers; everyone else sees them masked.
+
+Every campaign checks opt-outs before each message, whatever its lists say. Opt-outs cover all of the workspace’s WhatsApp messages, including [customer updates](/agents/notifications/) and templates sent from the inbox, so they are kept and apply whether or not campaigns are turned on for the workspace. The list itself is the **Opt-outs** tab of **Audiences**, under **Engage**, then **Campaigns**, which the console shows only while campaigns are turned on for the workspace. While they are off, opt-outs still apply but the list isn’t shown.
+
+Note
+
+When a WhatsApp conversation is erased at a person’s request, whether or not a campaign started it, Caplo also removes that number from your lists and from every campaign’s people, and campaigns leave it out from then on. Campaign counts stay. See [Data retention and privacy](/operate/data-and-privacy/#deleting-conversation-data).
+
+## Related
+
+[Section titled “Related”](#related)
+
+* [Run a campaign](/campaigns/run-a-campaign/)
+* [Connect WhatsApp](/channels/whatsapp/)
+* [Send customer updates](/agents/notifications/)
+
+# Run a campaign
+
+> Send an approved WhatsApp template to the people in your lists, once, at a set time or on repeat, inside the hours you allow, then follow who was reached and what they said while your agent answers every reply.
+
+A campaign sends one approved WhatsApp template to many people at once, from one of your WhatsApp numbers. Each message starts a conversation, and the agent that answers on that number takes every reply, as it does when a customer writes first. Campaigns currently send WhatsApp messages; the other channels in the console show **Coming later**.
+
+Reaching someone who has no open conversation with you is always a campaign, even when it is one person, so consent, opt-outs and limits are checked in one place.
+
+Campaigns are under **Engage**, then **Campaigns**, in the console: **Overview**, **All campaigns**, **Audiences**, **Templates**, **Calendar** and **Senders and rules**. If **Campaigns** shows only **Templates**, campaigns are not turned on for your workspace; ask [Caplo support](/resources/support/).
+
+## Before you start
+
+[Section titled “Before you start”](#before-you-start)
+
+* **A WhatsApp number with an agent.** A number connected under **Integrations** and a WhatsApp channel serving a published agent on it. See [Connect WhatsApp](/channels/whatsapp/).
+* **A handoff to your team.** WhatsApp requires that people can reach a person. The number’s channel must hand conversations to your team (the **Conversations** inbox or a handoff destination), and every agent answering on it must be allowed to transfer to a human. See [Hand off to a person](/agents/handoff-and-end-actions/#allow-an-action).
+* **An approved campaign template** for that number’s account, made in **Campaigns** > **Templates**. See [Message templates](/channels/whatsapp/#message-templates).
+* **A list of people who agreed** to hear from you on WhatsApp. See [Audiences and opt-outs](/campaigns/audiences-and-opt-outs/).
+* **A role that can manage campaigns.** Owners and Admins create, schedule, pause and stop campaigns, import lists and change the sending rules. Every other role can see campaigns and their results. See [Workspaces and roles](/concepts/workspaces-and-roles/).
+
+## Create a campaign
+
+[Section titled “Create a campaign”](#create-a-campaign)
+
+Select **New campaign** on **Overview** or **All campaigns**. The campaign is saved as a draft at each step, and **Save and close** keeps it for later. Nothing is sent until you schedule it.
+
+1. **Channel.** Enter a **Campaign name**, which only your team sees, and keep **WhatsApp message**.
+
+2. **Message.**
+
+   * **Send from**: the WhatsApp number. If its quality or setup limits it, the reason shows under the field.
+   * **Template**: an approved campaign template of that number’s account. Its category sets the campaign’s purpose: a **Marketing** template is a promotion, a **Utility** template is a service update. A promotion goes only to people with recorded WhatsApp consent who haven’t stopped promotions, and never to US numbers.
+   * **Agent**: the agent that answers replies on the number, from its channel. It is recorded when you schedule the campaign.
+   * **Fill the blanks**: every blank in the template takes a column from your lists, or **The same text for everyone**. A column can be empty for some people, so give it an **If empty, use** text; WhatsApp refuses an empty blank. The first blank starts as `first_name` with “there” when your lists have names. A media header takes the HTTPS link WhatsApp downloads it from, and a button’s link ending or code to copy is filled like a blank.
+
+   The **Preview** shows the message with each column blank named, such as `[first_name]`.
+
+3. **Audience.** Tick the lists under **Send to** and any under **Leave out**, then select **Count who it reaches**. See [Who is reached](#who-is-reached).
+
+4. **Start.**
+
+   * **When**: **Start now**, **At a set time**, or **Repeat** on chosen weekdays from a **First send**. Times are in your browser’s time zone, and a repeat sends at the first send’s time on each chosen weekday.
+   * **Hours people may be reached, in their own time zone**: they start as your [sending rules](#senders-and-rules) and can only be narrowed, in hours and in days.
+   * Tick the consent confirmation: that these people gave your business their number and agreed to hear from it on WhatsApp (for a marketing template, including offers), that you can show their consent if asked, and that nothing in the campaign breaks WhatsApp’s [Business Messaging Policy](https://business.whatsapp.com/policy), such as offers for products it doesn’t allow or asking for card or ID numbers.
+   * Read **Before it starts** and the **Estimated cost**, then select **Start campaign** or **Schedule campaign**.
+
+Scheduling fixes the campaign’s setup: the number, template, agent, blanks, lists, schedule and hours. To change any of it, select **Duplicate** and schedule the copy. Who confirmed consent, and when, is kept with the campaign and shown in its **Details**.
+
+### Checks before it starts
+
+[Section titled “Checks before it starts”](#checks-before-it-starts)
+
+**Before it starts** lists what the campaign needs. It can’t be scheduled until every item marked to fix is fixed:
+
+* The WhatsApp number is ready, a channel answers on it, and its quality is not low. Medium quality is a warning: if people block or report the campaign, WhatsApp can lower your limit or stop the number.
+* The number’s WhatsApp business profile lists an email, a website or an address, so people can tell who is messaging them. Add one to the number’s profile in WhatsApp Manager; Caplo reads the profile when it syncs the account.
+* WhatsApp approved the template, its category is **Marketing** or **Utility**, and you chose its current wording. A note says when WhatsApp paces the template, sending to a first group and waiting for their reactions before the rest.
+* The number’s channel hands people to your team, and every agent answering on it can transfer to a person.
+* The blanks match the template’s and every one is filled: a column blank that is empty for some people has an **If empty** text, the chosen lists have every column a blank uses, and every fixed or **If empty** text is one WhatsApp accepts (for example, at most 512 characters, without `{{` or `}}`).
+* The hours fit your sending rules, and the schedule is complete and not in the past.
+* You counted who it reaches with its current setup, and at least one person can be reached.
+* New conversations aren’t paused for the workspace or the campaign’s agent or channel, by the balance, the plan or a [spend budget](/usage/spend-budgets/). When your workspace pays from a prepaid balance, the balance also covers what the estimate charges to it.
+* The agent can read every person’s columns. See [What the agent reads](/campaigns/audiences-and-opt-outs/#what-the-agent-reads).
+* How many days WhatsApp’s daily limit for your business makes it take, when that is more than one.
+
+**Start now** on a scheduled campaign runs the checks again.
+
+## Who is reached
+
+[Section titled “Who is reached”](#who-is-reached)
+
+**Count who it reaches** shows how many people the chosen lists hold and who is left out, in this order:
+
+| Left out                       | Why                                                                                                                                                      |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Listed more than once**      | Each number is reached once per run, even when it is in several lists.                                                                                   |
+| **No consent for WhatsApp**    | Promotions reach only people with recorded WhatsApp consent.                                                                                             |
+| **In a list you left out**     | It is in a list under **Leave out**.                                                                                                                     |
+| **Opted out**                  | They stopped all messages. See [Opt-outs](/campaigns/audiences-and-opt-outs/#opt-outs).                                                                  |
+| **Stopped promotions**         | They stopped promotions, or opted back in after opting out and their WhatsApp consent is not dated after that opt-out. Service updates still reach them. |
+| **Reached too often**          | More promotions than your [frequency rule](#senders-and-rules) allows. Service updates don’t count.                                                      |
+| **US numbers**                 | WhatsApp doesn’t deliver marketing messages to US numbers.                                                                                               |
+| **Not on WhatsApp**            | An earlier campaign found the number has no WhatsApp in the last 30 days.                                                                                |
+| **No time zone the hours fit** | The number’s time zones never fall inside the campaign’s hours.                                                                                          |
+
+The count is from the lists as they are now. A campaign copies the people in its lists when each run starts, so people added later are included and people who opted out meanwhile are not. Opt-outs and the frequency rule are checked again before each message.
+
+## Hours and time zones
+
+[Section titled “Hours and time zones”](#hours-and-time-zones)
+
+Each person is messaged only inside the campaign’s hours and weekdays and the workspace’s current [sending rules](#senders-and-rules), in their own time zone: the one in the list’s time zone column, or else the zones of their number. A number that may be in more than one time zone is messaged only at a time inside the hours in all of them. A send can run past its start day, as people are reached when their hours open.
+
+Messages go as fast as the number and WhatsApp allow. WhatsApp limits how many new people your business reaches in 24 hours, shared by all its numbers and campaigns. Once the limit is reached, campaigns carry the rest over and go on as people reached more than 24 hours ago leave the count. If WhatsApp raises the limit meanwhile, campaigns use it within minutes. A message held back by the limit that wasn’t sent within its day is tried once more.
+
+## Pause, resume and stop
+
+[Section titled “Pause, resume and stop”](#pause-resume-and-stop)
+
+The campaign’s page shows the actions its status allows:
+
+| Status        | Actions                                         | What happens                                                                                                                                                                                                     |
+| ------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Draft**     | **Continue editing**, **Duplicate**, **Delete** | Nothing is sent.                                                                                                                                                                                                 |
+| **Scheduled** | **Start now**, **Cancel schedule**              | Waits for its time. **Start now** sends the next run at once; a repeating campaign keeps its later runs. **Cancel schedule** returns it to draft. A repeating campaign that already ran offers **Stop** instead. |
+| **Sending**   | **Pause**, **Stop**                             | People are messaged as their hours open.                                                                                                                                                                         |
+| **Paused**    | **Resume**, **Stop**                            | Nobody new is messaged, and messages not yet handed to WhatsApp are held back. Replies still reach your agent. **Resume** goes on with the people not reached yet.                                               |
+| **Completed** | **Duplicate**                                   | Everyone was reached or ran out of tries.                                                                                                                                                                        |
+| **Stopped**   | **Duplicate**                                   | Final. People not reached by then never are, and a repeating campaign runs no more.                                                                                                                              |
+
+A repeating campaign sends on each chosen weekday until you stop it. If a repeat comes while the previous run is still sending, that repeat is skipped and the **Activity** says so.
+
+### Automatic pauses
+
+[Section titled “Automatic pauses”](#automatic-pauses)
+
+A campaign pauses itself, and its page says why, when:
+
+* WhatsApp pauses or rejects its template, or moves it to another category.
+* WhatsApp lowers its number’s quality to low, or the number can’t send.
+* Its number’s channel now answers with another agent than the one recorded when it was scheduled. A new release of the same agent goes on sending.
+* Its number’s channel can no longer hand people to your team.
+* The workspace’s balance or plan is holding new sends. See [Balance and payments](/billing/balance-and-payments/).
+* Campaigns were turned off for the workspace.
+
+Fix the cause, then select **Resume**. Resume checks the number, its handoff and the template again, and the campaign stays paused while one of them fails. It goes on with the template’s current approved wording when its blanks still fit, and the template’s current category sets the rules: if WhatsApp moved the template to **Marketing**, the people not reached yet are reached only as for a promotion (with WhatsApp consent, not on US numbers, and within the frequency rule).
+
+Some holds don’t pause the campaign: it waits and goes on by itself, and **Senders and rules** shows until when.
+
+* When WhatsApp asks a number to send more slowly, its campaign sends wait a minute.
+* When WhatsApp’s spam rate limit refuses a number’s sends, its campaign sends stop for 24 hours. The people it refused are tried once more after that.
+
+## Results and people
+
+[Section titled “Results and people”](#results-and-people)
+
+**Overview** shows the last 30 days: people in campaigns, people reached (delivered), conversations, opt-outs and what was spent. Below are **Needs attention** (paused campaigns, numbers that can’t send at full pace, templates WhatsApp refused), **Sending now** and **Coming up**. **Calendar** shows each week’s sends, including the planned repeats of scheduled campaigns.
+
+A campaign’s page shows **In the campaign**, **Sent**, **Read** (of messages delivered), **Replied** and **Spent**, with its progress. For a repeating campaign, choose one run or **Every run**.
+
+* **Results** shows **How far people got**: in the campaign, sent, delivered, read and replied, each step counting everyone who got at least that far. Below are the other outcomes: not on WhatsApp, not delivered, held by WhatsApp’s daily limit or a pause on the number (not sent within its day because the limit was reached or WhatsApp paused the number’s sends), stopped promotions (a promotion to someone who had stopped promotions), opted out in the conversation, had opted out before (of all messages), reached too often, wrote to you first, skipped, and not reached before it stopped. **Messages per hour** follows the sends. **What people said** counts the people who wrote back, and of them those who agreed, were handed to a person or opted out.
+* **Not on WhatsApp.** WhatsApp can’t be asked ahead of time whether a number has WhatsApp; a failed send is the answer. WhatsApp doesn’t charge for those messages, and your other WhatsApp campaigns skip the numbers for 30 days. Select **Save them as a list** to keep those people, with their columns and consent, as a new list.
+* **People** lists each person’s latest status, why a message failed or was skipped, the tries, and a link to the **Conversation**. Search by a whole number in international form, filter by status, or select **Download as CSV**. People are kept for 30 days after a run ends; the counts stay.
+* **Details** shows the fixed setup, **What people get**, and the **Activity**: who made, scheduled, paused, resumed or stopped the campaign, automatic pauses with their reason, and when each run started and finished. Member actions and automatic pauses are also in the [audit log](/operate/audit-log/), where an automatic pause shows **Caplo** as who did it.
+
+| Person status                                  | Meaning                                                      |
+| ---------------------------------------------- | ------------------------------------------------------------ |
+| **Waiting**                                    | Not messaged yet, or waiting for their hours or another try. |
+| **Sending**, **Sent**, **Delivered**, **Read** | The message’s latest status from WhatsApp.                   |
+| **Replied**                                    | They wrote back, and your agent answers them.                |
+| **Opted out**                                  | They opted out in the conversation.                          |
+| **Not delivered**                              | WhatsApp couldn’t deliver it; the reason says why.           |
+| **Reached too often**                          | The frequency rule left them out when their turn came.       |
+| **Wrote to you first**                         | They messaged you before the campaign reached them.          |
+| **Skipped**                                    | Not sent; the reason says why, for example opted out.        |
+| **Not reached**                                | The campaign stopped first.                                  |
+
+When WhatsApp holds back a promotion because the person already had many from businesses, the campaign tries once more after 24 hours, inside their hours, then skips them.
+
+Members whose role can read conversations can tick **Show full numbers**; everyone else sees numbers masked. **What people said** is shown to them too.
+
+### What a campaign costs
+
+[Section titled “What a campaign costs”](#what-a-campaign-costs)
+
+**Estimated cost**, on the **Start** step and on the page of a draft or scheduled campaign before its first run, or of a repeating campaign, prices the people the campaign can reach now, at today’s prices:
+
+* **Caplo**: your plan’s conversation fee times the conversations, one for each person. It shows **Not priced** when no conversation fee applies to your workspace.
+* **Meta**: for each recipient country, the people times Meta’s charge for the template’s category there. Meta bills this to your WhatsApp Business account. A country with no published rate is listed with **No rate** and left out of the total.
+
+The estimate counts one conversation for each person and leaves out the AI your agent uses to answer replies, so **Spent** can be higher: a person whose thread goes past 20 agent replies or 24 hours counts as another [conversation](/billing/how-billing-works/#platform-fees).
+
+The estimate is counted again each time it is shown. When your workspace pays from a prepaid balance, a campaign can’t be scheduled while the balance is less than what the estimate charges to it.
+
+**Spent** is what the campaign’s conversations have cost so far: Caplo’s charges, plus what is billed to your own accounts, which is Meta’s fees on your WhatsApp Business account and AI on your own provider keys. It says “At least” while Meta hasn’t reported the price of some messages. Members who can view usage see it. See [How billing works](/billing/how-billing-works/#whatsapp-charges).
+
+## Senders and rules
+
+[Section titled “Senders and rules”](#senders-and-rules)
+
+**Senders** lists your WhatsApp numbers with how many messages a second WhatsApp lets each send, its latest quality report, and **Ready**, **Limited** or **Not ready**. Each business shows how many new people it reached in the last 24 hours against WhatsApp’s daily limit. Campaign sends wait until WhatsApp has reported that limit.
+
+**Sending rules** apply to every campaign in the workspace. Owners and Admins change them:
+
+* **Hours people may be reached, in their own time zone**, and the weekdays. An end before the start runs past midnight, and the same start and end allows the whole day. Narrowing them also narrows campaigns already scheduled or sending; widening them leaves each campaign’s own hours as they are.
+* **Don’t send the same person too many promotions**: at most 1 to 10 promotions in 1 to 30 days, counted across every campaign. Service updates don’t count, so a booking or payment reminder is never held back by last week’s offer.
+* **Opt-out words**: a reply that is only one of these words, in any letter case, opts the person out of every campaign. STOP always does, and so does WhatsApp’s **Stop promotions** button for promotions. Add up to 20 words of your own.
+
+The page also lists the rules WhatsApp sets, which every campaign follows.
+
+## Related
+
+[Section titled “Related”](#related)
+
+* [Audiences and opt-outs](/campaigns/audiences-and-opt-outs/)
+* [Connect WhatsApp](/channels/whatsapp/)
+* [Work in the Conversations inbox](/operate/conversations-inbox/)
 
 # Channels
 
@@ -5882,7 +6210,7 @@ Collect the widget ID, the page URL, the `caplo:error` detail and the failing re
 
 # Connect WhatsApp
 
-> Connect a WhatsApp Business number through Meta, serve an agent release on it, and send approved templates when the 24-hour customer service window has closed.
+> Connect a WhatsApp Business number through Meta, serve an agent release on it, and make and send approved templates for when the 24-hour customer service window has closed.
 
 A WhatsApp channel answers messages sent to one of your WhatsApp Business numbers. Caplo uses Meta’s WhatsApp Cloud API: you connect your WhatsApp Business account once under **Integrations**, then create a channel that serves a published agent release on one of its numbers.
 
@@ -5966,7 +6294,7 @@ WhatsApp lets a business reply freely for 24 hours after the customer’s last m
 * Your team’s replies from the console are also bound to the window. After it closes, the console refuses a typed reply and asks you to send an approved template.
 * An open conversation in **Conversations** shows **WhatsApp reply window closes in** with the time left, or **WhatsApp reply window closed. Only approved templates can be sent.**
 
-The agent sends templates only as [customer updates](/agents/notifications/). Otherwise a person on your team sends them, from a conversation they have taken over or with **Send WhatsApp** in **Conversations**, which starts a conversation with a template.
+The agent sends templates only as [customer updates](/agents/notifications/). A person on your team can send one in a conversation they have taken over. To message someone who has no open conversation with you, even one person, use a [campaign](/campaigns/run-a-campaign/).
 
 ## Message templates
 
@@ -5976,7 +6304,7 @@ The agent sends templates only as [customer updates](/agents/notifications/). Ot
 
 [Section titled “Create or sync templates”](#create-or-sync-templates)
 
-Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. The **Templates** tab lists every template with its status. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
+Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. **Templates**, under **Engage**, then **Campaigns**, lists the account’s campaign templates with their status, and the connector’s **Templates** card lists its customer update templates. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
 
 * A header: fixed text, text with one variable, or an image, video or document.
 * A fixed footer.
@@ -5984,17 +6312,16 @@ Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatica
 
 Templates with a carousel, a location header, a Flow, or one-time password or WhatsApp call buttons are listed but cannot be sent.
 
-To create a template from Caplo:
+Create a template in Caplo where it is used, and submit it to Meta for review there. Each template has one use:
 
-1. On the **Templates** tab, select **New template**.
+* **Customer updates**: Utility templates, made and edited on the customer updates connector’s page. See [Write the messages](/agents/notifications/#write-the-messages).
+* **Campaigns**: **Utility** or **Marketing** templates, made and edited in **Campaigns** > **Templates**. Choose the **Category**: Utility for updates about an order, booking or account, Marketing for offers, news and anything else promotional. Meta doesn’t allow changing the category of an approved template.
 
-2. Enter the **Template name** (lowercase letters, digits and underscores; other characters become underscores), the **Language** (for example `en_US`) and the **Purpose**: **Updates about an order, booking or account** (utility) or **Offers and promotions** (marketing).
+Select **New template**, then give the template a name and language and write its message, up to 1024 characters. Add a personalized detail for each value filled in when sending, with a sample value for Meta’s review. A marketing template must tell people how to opt out, for example “Reply STOP to opt out”. Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
 
-3. Write the **Message**, up to 1024 characters. Use `{{1}}`, `{{2}}` and so on for values you fill in when sending, numbered in order. A variable cannot start or end the message. Give an **Example** for each variable for Meta’s review.
+A template made in WhatsApp Manager reaches Caplo under **Unassigned**. Select **Use for customer updates** on the connector’s **Templates** card, or **Use for campaigns** in **Campaigns** > **Templates**. A template’s use never changes. The inbox can send any approved template, whatever its use.
 
-4. Optionally add a **Header** and **Footer** of up to 60 characters each, without variables. A marketing template must tell people how to opt out, for example “Reply STOP to opt out”.
-
-5. Select **Submit to Meta for review**. Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
+**Campaigns** > **Templates** shows in every workspace with WhatsApp, even where campaigns are not turned on. It replaces the **Message templates** page, and links to that page open it. Under each template’s name, **Used by** names the campaigns that haven’t finished and send it. A template can’t be deleted while one of them uses it: wait until the campaign finishes, stop it, or delete the draft. See [Run a campaign](/campaigns/run-a-campaign/).
 
 Authentication templates cannot be created or sent from Caplo.
 
@@ -6012,7 +6339,7 @@ Authentication templates cannot be created or sent from Caplo.
 
 5. Choose the recorded opt-in under **Customer opt-in** and select **Queue template**. Follow its delivery in the transcript.
 
-A template can be sent while the conversation is still open, inside or outside the window. Each body parameter is sent as one line of at most 512 characters: line breaks and repeated spaces are collapsed. An opt-in lasts until the conversation ends, and you can revoke it with **Revoke selected opt-in**. Meta charges your WhatsApp Business account for template messages under its own pricing.
+A template can be sent while the conversation is still open, inside or outside the window. Each body parameter is sent as one line of at most 512 characters: line breaks and repeated spaces are collapsed. An opt-in lasts until the conversation ends, and you can revoke it with **Revoke selected opt-in**. Meta charges your WhatsApp Business account for template messages under its own pricing; see [WhatsApp charges](/billing/how-billing-works/#whatsapp-charges).
 
 ### Header and button values
 
@@ -8548,7 +8875,7 @@ Owners, Admins and Auditors can read it. Nobody can change or delete an entry, a
 
 [Section titled “What is recorded”](#what-is-recorded)
 
-Each entry shows the action, who did it, what it changed, when, and whether it was **Allowed** or **Denied**. The actor is a member’s name, an API client (by the start of its ID), or **Workspace retention policy** for deletions made by retention. A participant reveal also shows the reason the member gave.
+Each entry shows the action, who did it, what it changed, when, and whether it was **Allowed** or **Denied**. The actor is a member’s name, an API client (by the start of its ID), **Workspace retention policy** for deletions made by retention, or **Caplo** for what Caplo did on its own, such as a campaign pausing itself. A participant reveal also shows the reason the member gave.
 
 | Area                     | Actions recorded                                                                                                                                                                                                 |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -8559,6 +8886,7 @@ Each entry shows the action, who did it, what it changed, when, and whether it w
 | Secrets and integrations | Workspace secrets created, rotated and deleted; package secrets set, removed, bound and unbound; remote MCP server connections created, changed, removed and authorized.                                         |
 | Channels                 | Website channel analytics consent changes, with the member’s confirmation when storage no longer waits for consent.                                                                                              |
 | Conversations            | Conversations taken over and returned, team replies sent, notes added, files opened, conversation erasures.                                                                                                      |
+| Campaigns                | Campaigns created, scheduled, started, paused by a member or automatically, resumed, stopped, unscheduled and deleted; lists created, imported and deleted; sending rules changed.                               |
 | Data and voice           | Data retention changes, maximum call duration changes.                                                                                                                                                           |
 | Billing                  | Spend budgets created, changed and deleted.                                                                                                                                                                      |
 | Customer identity        | Changes to customer identity connections, policies and settings, account links created, and revocations.                                                                                                         |
@@ -8641,7 +8969,7 @@ Select a row to open it beside the list. The header shows the channel and who th
 
 Tool details are visible to Owners, Admins and Supervisors; other roles see **Detail restricted**. To work through a wrong answer step by step, see [Monitor and analytics](/operate/monitor-and-analytics/#investigate-a-bad-answer).
 
-**More actions** offers **Download transcript** (a text file), **Copy link** and **Copy conversation ID**.
+**More actions** offers **Download transcript** (a text file), **Copy link** and **Copy conversation ID**. On a WhatsApp conversation, Owners, Admins and Supervisors also see **Opt out of messages**, which records that the person asked you to stop, for all messages or promotions only; see [Opt-outs](/campaigns/audiences-and-opt-outs/#opt-outs).
 
 ## Take over and reply
 
@@ -8657,7 +8985,7 @@ While your team has the conversation:
 
 * The agent does not reply. Customer messages are recorded in the transcript and start no agent turn.
 * Any Owner, Admin or Supervisor can reply or return it, not only the person who took over. If someone else changed the conversation in the meantime, the console refuses the command and reloads it; check the transcript and try again.
-* On WhatsApp, Messenger and Instagram, replies are queued and delivered in order. These channels allow free replies only within 24 hours of the customer’s last message; the panel shows when the WhatsApp reply window closes.
+* On WhatsApp, Messenger and Instagram, replies are queued and delivered in order. These channels allow replies only within 24 hours of the customer’s last message, and on WhatsApp Meta charges replies beyond its monthly free allowance for each number; the panel shows when the WhatsApp reply window closes.
 
 After **Return to agent**, the agent answers the customer’s next message.
 
@@ -8682,7 +9010,9 @@ Outside the 24-hour window, WhatsApp only delivers templates that Meta has appro
 3. Choose a recorded **Customer opt-in** for the template’s category. If there is none, pick the **Customer message with explicit opt-in**, check that it really grants permission, and select **Record customer opt-in**.
 4. Select **Queue template**. Its delivery state appears in the transcript.
 
-Only body-text templates synchronized from your WhatsApp account are offered. **Revoke selected opt-in** withdraws a recorded opt-in. If the dialog says a previous send has an unconfirmed outcome, select **Check pending command** before you send again, so the customer does not get the template twice. For connecting WhatsApp and managing templates, see [WhatsApp](/channels/whatsapp/).
+The dialog offers the number’s approved templates, those for campaigns and those for customer updates alike. **Revoke selected opt-in** withdraws a recorded opt-in. If the dialog says a previous send has an unconfirmed outcome, select **Check pending command** before you send again, so the customer does not get the template twice. For connecting WhatsApp and managing templates, see [WhatsApp](/channels/whatsapp/).
+
+The inbox does not start new conversations. To message someone who has no open conversation with you, even one person, use a [campaign](/campaigns/run-a-campaign/).
 
 Caution
 
@@ -8706,15 +9036,18 @@ Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conve
 
 [Section titled “What Caplo stores”](#what-caplo-stores)
 
-| Data                          | What it holds                                                                                                                                                                                                                                                                                                     | Kept for                                          |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **Transcripts**               | The messages between the customer, the agent and your team, internal notes, and who the customer is (their name, email address, phone number or Instagram handle), which everyone who can read conversations sees.                                                                                                | **Transcript retention**                          |
-| **Traces**                    | What each turn did: steps, models, tools and sub-agents called, statuses, error codes, timings, token counts and cost estimates. The conversation list, its counts and the [analytics](/operate/monitor-and-analytics/) are built from them.                                                                      | **Trace retention**                               |
-| **Widget page views**         | For the [website widget funnel](/operate/monitor-and-analytics/#website-widget-funnel): each page view that loaded the widget and whether its chat was opened, with the page without its query, the visitor’s country and device type, and the time to the minute. No visitor or conversation identifier is kept. | **Trace retention**                               |
-| **Test traces**               | The trace data of live tests and eval runs.                                                                                                                                                                                                                                                                       | 7 days                                            |
-| **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/).                                                                                                                                                                                                                    | Kept for billing, separately from these settings  |
-| **Audit log**                 | Administrative and sensitive actions.                                                                                                                                                                                                                                                                             | Append-only: entries cannot be changed or deleted |
-| **Visitor details**           | Where a conversation came from, recorded once when it starts. See [Visitor details](#visitor-details).                                                                                                                                                                                                            | With the conversation                             |
+| Data                          | What it holds                                                                                                                                                                                                                                                                                                                        | Kept for                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| **Transcripts**               | The messages between the customer, the agent and your team, internal notes, and who the customer is (their name, email address, phone number or Instagram handle), which everyone who can read conversations sees.                                                                                                                   | **Transcript retention**                                                  |
+| **Traces**                    | What each turn did: steps, models, tools and sub-agents called, statuses, error codes, timings, token counts and cost estimates. The conversation list, its counts and the [analytics](/operate/monitor-and-analytics/) are built from them.                                                                                         | **Trace retention**                                                       |
+| **Widget page views**         | For the [website widget funnel](/operate/monitor-and-analytics/#website-widget-funnel): each page view that loaded the widget and whether its chat was opened, with the page without its query, the visitor’s country and device type, and the time to the minute. No visitor or conversation identifier is kept.                    | **Trace retention**                                                       |
+| **Test traces**               | The trace data of live tests and eval runs.                                                                                                                                                                                                                                                                                          | 7 days                                                                    |
+| **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/).                                                                                                                                                                                                                                       | Kept for billing, separately from these settings                          |
+| **Audit log**                 | Administrative and sensitive actions.                                                                                                                                                                                                                                                                                                | Append-only: entries cannot be changed or deleted                         |
+| **Visitor details**           | Where a conversation came from, recorded once when it starts. See [Visitor details](#visitor-details).                                                                                                                                                                                                                               | With the conversation                                                     |
+| **Campaign people**           | Each person a [campaign](/campaigns/run-a-campaign/) run reached: their number, columns, status and conversation. The campaign’s counts are kept apart from them.                                                                                                                                                                    | 30 days after the run ends                                                |
+| **Audience lists**            | The people in your [lists](/campaigns/audiences-and-opt-outs/), with their columns and consent.                                                                                                                                                                                                                                      | Until you delete the list                                                 |
+| **Imported rows**             | The rows of each file you [import](/campaigns/audiences-and-opt-outs/#import-contacts), as Caplo checked them: a row it imports keeps its number, columns and consent; a row it doesn’t import keeps only the number as written and the reason, for the download of rows not imported. The import’s counts are kept apart from them. | 30 days after the import; 7 days for a file you checked but didn’t import |
 
 ## Visitor details
 
@@ -8793,7 +9126,7 @@ The caller hears a warning one minute before the limit and a goodbye when the ca
 
 The console has no control to delete a single conversation or one customer’s data. Conversations are removed when their retention period ends. To shorten how long everything is kept, lower **Transcript retention** and **Trace retention**.
 
-If you need a specific conversation erased before then, for example to honor a customer’s request, contact [support](/resources/support/) with its conversation ID; **Copy conversation ID** is in the conversation’s **More actions** menu. To remove what Caplo holds about a verified customer’s link to your accounts, see [Account links and revocation](/identity/account-links-and-revocation/).
+If you need a specific conversation erased before then, for example to honor a customer’s request, contact [support](/resources/support/) with its conversation ID; **Copy conversation ID** is in the conversation’s **More actions** menu. Erasing a WhatsApp conversation, whether or not a campaign started it, also removes that number from your audience lists, your imported rows and every campaign’s people, and campaigns leave it out from then on; campaign counts stay. To remove what Caplo holds about a verified customer’s link to your accounts, see [Account links and revocation](/identity/account-links-and-revocation/).
 
 ## Related
 
@@ -18490,6 +18823,7 @@ Release notes for the CLI, with downloads and checksums, are on [GitHub](https:/
 
 [Section titled “December 2026”](#december-2026)
 
+* **Campaigns.** Send an approved WhatsApp template to the people in your lists, once, at a set time or on repeat, inside the hours you allow in each person’s time zone; your agent answers every reply. Message templates moved to **Campaigns** > **Templates**, and reaching someone new is now a campaign. See [Run a campaign](/campaigns/run-a-campaign/) and [Audiences and opt-outs](/campaigns/audiences-and-opt-outs/).
 * **MCP clients.** Claude Code and other MCP clients can build, test and publish agents, tools, knowledge and channels as you through `https://mcp.caplo.si/mcp`. See [Build with an MCP client](/get-started/mcp-clients/).
 
 ## November 2026

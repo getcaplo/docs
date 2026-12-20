@@ -47,7 +47,14 @@ A cost is charged once the provider has reported it, usually within a minute of 
 
 ## WhatsApp charges
 
-Meta bills WhatsApp messages to your own WhatsApp Business account, not to Caplo, and Caplo adds no markup. Templates your agents or team send to start or reopen a conversation are charged by Meta per delivered message, by category and the customer’s country. Replies inside the customer’s 24-hour window are free for the first 1,000 a number each month, then charged at Meta’s rate. The conversation itself carries the usual platform fee.
+Meta bills WhatsApp messages to your own WhatsApp Business account, not to Caplo, and Caplo adds no markup.
+
+* **Templates**, which your agents, team or [campaigns](/campaigns/run-a-campaign/) send, are priced by Meta per delivered message, by the template’s category and the customer’s country, including utility templates sent while the customer service window is open.
+* **Replies**, messages that are not templates, are charged per delivered message. Under Meta’s current pricing, each business phone number’s first 1,000 replies a month are free.
+
+Meta sets these rates and free allowances and can change them; see Meta’s [WhatsApp pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) for its current policy.
+
+Caplo shows Meta’s rates for Pakistan when you compare plans in the console, and the rate for each country in a [campaign’s estimate](/campaigns/run-a-campaign/#what-a-campaign-costs), from Caplo’s copy of Meta’s published rate card. The conversation itself carries the usual platform fee.
 
 ## Where to see it
 
