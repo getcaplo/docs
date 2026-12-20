@@ -19,7 +19,7 @@ Open a list to see:
 - **Consent**: the share who agreed to WhatsApp messages and to calls, and how many have no known time zone.
 - **Used by**: the campaigns that haven't finished and send to the list or leave it out.
 - **Columns for messages**: the columns a campaign's blanks can use, with how many people have each one empty.
-- **Latest import**: the file, when it was added, its rows not imported by reason with their download, and how many were already opted out. While an import is committing, the list says so and shows its people once it's done.
+- **Latest import**: the file, when it was added, its rows not imported by reason with their download, how many had opted out of all messages and how many had stopped promotions. While an import is committing, the list says so and shows its people once it's done.
 - **People**: each person's number, name, when they agreed to WhatsApp, their time zone and when they were added. Search by a whole number in international form. Members whose role can read conversations can tick **Show full numbers**; everyone else sees numbers masked.
 
 Each change to a list makes a new version of it. A campaign copies who is in its lists when a run starts and keeps that copy for the whole run, so importing into a list or deleting it never changes a run already sending. A repeating campaign copies the lists again at each run.
@@ -57,13 +57,13 @@ Each change to a list makes a new version of it. A campaign copies who is in its
 5. Select the button that checks the rows, such as **Check 1,200 rows**. Caplo checks every row and shows the report:
    - The rows in the file, the rows **Not imported** with the reason for each kind, such as **Not a phone number**, **Not a mobile number**, **Unknown time zone**, **Consent isn't yes or no**, **Consent date is in the future** or **A value is too long**, and numbers that appear twice. When a number appears twice, the last row wins.
    - How many agreed to WhatsApp messages and how many have no name. People without a name get the blank's **If empty** text, such as "there".
-   - How many are already on your opt-out list. They are imported but never contacted. While Caplo checks the opt-out list, the report shows **Checking opt-outs** and the import button waits. If the list can't be checked, the report says so and you can still import; people on it are still never contacted.
+   - How many are on your opt-out list, in two counts. People who opted out of all messages are imported but never contacted. People who stopped promotions are imported and left out of promotions; service updates still reach them. Stopped promotions also counts people who opted back in after an opt-out but whose WhatsApp consent is not dated after it. While Caplo checks the opt-out list, the report shows **Checking opt-outs** and the import button waits. If the list can't be checked, the report says so and you can still import; people on it are still never contacted.
 
-   Select **Download the rows not imported** for a CSV of those rows with each one's reason, to fix and import again.
+   Select **Download the rows not imported** for a CSV of those rows: each one's row number in the file, its phone number and the reason. It holds no other columns, so fix those rows in your file and import them again. Members whose role can't read conversations see the numbers masked. The download is available for 30 days after the import; after that, only its counts are kept.
 
-6. Select the import button, such as **Import 1,180 people**. Nothing reaches the list before this. Adding to an existing list adds the file's people and replaces anyone already in it with the same number; everyone else stays.
+6. Select the import button, such as **Import 1,180 people**. Nothing reaches the list before this. A file you checked but didn't import is deleted after 7 days. Adding to an existing list adds the file's people and replaces anyone already in it with the same number; everyone else stays.
 
-   The import finishes in the background and shows **Committing** until it's done; you can close it and the list shows its progress. Caplo checks the rows and the opt-out list once more as it imports. When that finds more rows not imported or more people already opted out than the report did, it shows the final numbers with the download before you select **Done**, and the list's **Latest import** keeps them.
+   The import finishes in the background and shows **Committing** until it's done; you can close it and the list shows its progress. Caplo checks the rows and the opt-out list once more as it imports. When that finds more rows not imported or different opt-out counts than the report did, it shows the final numbers with the download before you select **Done**, and the list's **Latest import** keeps them.
 
 </Steps>
 
@@ -89,19 +89,21 @@ So a column such as `appointment_date` lets the agent answer "Can I move it?" wi
 - Replying STOP, or one of your [opt-out words](/campaigns/run-a-campaign/#senders-and-rules), as the whole message. This stops all messages to them.
 - Selecting WhatsApp's **Stop promotions** button. This stops promotions; service updates still reach them.
 - Stopping marketing messages from your business in WhatsApp's own settings. Caplo records it as an opt-out from promotions.
-- Asking the agent in the conversation to stop messaging them. The agent records it as all messages or promotions only, depending on what they asked.
+- Asking the agent in the conversation to stop messaging them. The agent records it as all messages or promotions only, depending on what they asked. If they also ask for a person, the agent records the opt-out and hands them to your team in the same reply, and your teammate can still reply in that conversation.
 - A teammate who can take over conversations opting them out from the conversation, with **Opt out of messages** in its **More actions** menu in **Conversations**, as all messages or promotions only.
 
-These are the person's own opt-outs, so nobody can remove them. Owners and Admins can also add a number by hand and choose whether it stops all messages or promotions only; only numbers added by hand can be removed. A person who opted out of all messages opts back in by messaging you again later, in a new conversation; replies right after opting out don't count. Promotions stay off until they resume promotions in WhatsApp.
+These are the person's own opt-outs, so nobody can remove them. A person who opted out of all messages opts back in by messaging you again later, in a new conversation; replies right after opting out don't count. Promotions stay off until they resume promotions in WhatsApp. After a person opts back in, promotions reach them only with WhatsApp consent dated after the opt-out; consent from before it doesn't count again. Service updates reach them as soon as they opt back in.
 
-Tick **Show opted back in** to also list people who opted back in, marked **No longer in force**, with when and how: by messaging you, or by resuming promotions in WhatsApp.
+Owners and Admins can also add a number by hand and choose whether it stops all messages or promotions only. A number added by hand stays opted out until a member removes it: a message from the person or resuming promotions in WhatsApp never lifts it. Only numbers added by hand can be removed, and removing one doesn't lift the person's own opt-outs.
+
+Tick **Show opted back in** to also list opt-outs no longer in force, marked **No longer in force**, with when and how: the person messaged you, they resumed promotions in WhatsApp, or a member removed it. Adding the number again puts it back in force.
 
 Opt-outs recorded before Caplo kept their numbers show **number not stored**, with what they stop and when; they still apply. Members whose role can read conversations see full numbers; everyone else sees them masked.
 
-Every campaign checks opt-outs before each message, whatever its lists say.
+Every campaign checks opt-outs before each message, whatever its lists say. Opt-outs cover all of the workspace's WhatsApp messages, including [customer updates](/agents/notifications/) and templates sent from the inbox, so they are kept and apply whether or not campaigns are turned on for the workspace.
 
 <Aside>
-When a campaign conversation is erased at a person's request, Caplo also removes that number from your lists and from every campaign's people, and campaigns leave it out from then on. Campaign counts stay. See [Data retention and privacy](/operate/data-and-privacy/#deleting-conversation-data).
+When a WhatsApp conversation is erased at a person's request, whether or not a campaign started it, Caplo also removes that number from your lists and from every campaign's people, and campaigns leave it out from then on. Campaign counts stay. See [Data retention and privacy](/operate/data-and-privacy/#deleting-conversation-data).
 </Aside>
 
 ## Related

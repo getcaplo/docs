@@ -55,10 +55,13 @@ Scheduling fixes the campaign's setup: the number, template, agent, blanks, list
 **Before it starts** lists what the campaign needs. It can't be scheduled until every item marked to fix is fixed:
 
 - The WhatsApp number is ready, a channel answers on it, and its quality is not low. Medium quality is a warning: if people block or report the campaign, WhatsApp can lower your limit or stop the number.
-- WhatsApp approved the template, and you chose its current wording. A note says when WhatsApp paces the template, sending to a first group and waiting for their reactions before the rest.
+- The number's WhatsApp business profile lists an email, a website or an address, so people can tell who is messaging them. Add one to the number's profile in WhatsApp Manager; Caplo reads the profile when it syncs the account.
+- WhatsApp approved the template, its category is **Marketing** or **Utility**, and you chose its current wording. A note says when WhatsApp paces the template, sending to a first group and waiting for their reactions before the rest.
 - The number's channel hands people to your team, and every agent answering on it can transfer to a person.
-- Every blank is filled, a column blank that is empty for some people has an **If empty** text, and the chosen lists have every column a blank uses.
-- The hours fit your sending rules, the schedule is complete and not in the past, and at least one person can be reached.
+- The blanks match the template's and every one is filled: a column blank that is empty for some people has an **If empty** text, the chosen lists have every column a blank uses, and every fixed or **If empty** text is one WhatsApp accepts (for example, at most 512 characters, without `{{` or `}}`).
+- The hours fit your sending rules, and the schedule is complete and not in the past.
+- You counted who it reaches with its current setup, and at least one person can be reached.
+- New conversations aren't paused for the workspace or the campaign's agent or channel, by the balance, the plan or a [spend budget](/usage/spend-budgets/). When your workspace pays from a prepaid balance, the balance also covers what the estimate charges to it.
 - The agent can read every person's columns. See [What the agent reads](/campaigns/audiences-and-opt-outs/#what-the-agent-reads).
 - How many days WhatsApp's daily limit for your business makes it take, when that is more than one.
 
@@ -74,7 +77,7 @@ Scheduling fixes the campaign's setup: the number, template, agent, blanks, list
 | **No consent for WhatsApp** | Promotions reach only people with recorded WhatsApp consent. |
 | **In a list you left out** | It is in a list under **Leave out**. |
 | **Opted out** | They stopped all messages. See [Opt-outs](/campaigns/audiences-and-opt-outs/#opt-outs). |
-| **Stopped promotions** | They stopped promotions. Service updates still reach them. |
+| **Stopped promotions** | They stopped promotions, or opted back in after opting out and their WhatsApp consent is not dated after that opt-out. Service updates still reach them. |
 | **Reached too often** | More promotions than your [frequency rule](#senders-and-rules) allows. Service updates don't count. |
 | **US numbers** | WhatsApp doesn't deliver marketing messages to US numbers. |
 | **Not on WhatsApp** | An earlier campaign found the number has no WhatsApp in the last 30 days. |
@@ -84,9 +87,9 @@ The count is from the lists as they are now. A campaign copies the people in its
 
 ## Hours and time zones
 
-Each person is messaged only inside the campaign's hours and weekdays, in their own time zone: the one in the list's time zone column, or else the zones of their number. A number that may be in more than one time zone is messaged only at a time inside the hours in all of them. A send can run past its start day, as people are reached when their hours open.
+Each person is messaged only inside the campaign's hours and weekdays and the workspace's current [sending rules](#senders-and-rules), in their own time zone: the one in the list's time zone column, or else the zones of their number. A number that may be in more than one time zone is messaged only at a time inside the hours in all of them. A send can run past its start day, as people are reached when their hours open.
 
-Messages go as fast as the number and WhatsApp allow. WhatsApp limits how many new people your business reaches in 24 hours, shared by all its numbers and campaigns; campaigns carry the rest to the next day.
+Messages go as fast as the number and WhatsApp allow. WhatsApp limits how many new people your business reaches in 24 hours, shared by all its numbers and campaigns. Once the limit is reached, campaigns carry the rest over and go on as people reached more than 24 hours ago leave the count. If WhatsApp raises the limit meanwhile, campaigns use it within minutes. A message held back by the limit that wasn't sent within its day is tried once more.
 
 ## Pause, resume and stop
 
@@ -114,7 +117,12 @@ A campaign pauses itself, and its page says why, when:
 - The workspace's balance or plan is holding new sends. See [Balance and payments](/billing/balance-and-payments/).
 - Campaigns were turned off for the workspace.
 
-Fix the cause, then select **Resume**. When WhatsApp briefly holds a number's sends, for its spam rate limit or to send more slowly, the campaign doesn't pause: it waits and goes on by itself, and **Senders and rules** shows until when.
+Fix the cause, then select **Resume**. Resume checks the number, its handoff and the template again, and the campaign stays paused while one of them fails. It goes on with the template's current approved wording when its blanks still fit, and the template's current category sets the rules: if WhatsApp moved the template to **Marketing**, the people not reached yet are reached only as for a promotion (with WhatsApp consent, not on US numbers, and within the frequency rule).
+
+Some holds don't pause the campaign: it waits and goes on by itself, and **Senders and rules** shows until when.
+
+- When WhatsApp asks a number to send more slowly, its campaign sends wait a minute.
+- When WhatsApp's spam rate limit refuses a number's sends, its campaign sends stop for 24 hours. The people it refused are tried once more after that.
 
 ## Results and people
 
@@ -122,10 +130,10 @@ Fix the cause, then select **Resume**. When WhatsApp briefly holds a number's se
 
 A campaign's page shows **In the campaign**, **Sent**, **Read** (of messages delivered), **Replied** and **Spent**, with its progress. For a repeating campaign, choose one run or **Every run**.
 
-- **Results** shows **How far people got**: in the campaign, sent, delivered, read and replied, each step counting everyone who got at least that far. Below are the other outcomes: not on WhatsApp, not delivered, held by WhatsApp's daily limit, stopped promotions, opted out in the conversation, had opted out before, reached too often, wrote to you first, skipped, and not reached before it stopped. **Messages per hour** follows the sends. **What people said** counts the people who wrote back, and of them those who agreed, were handed to a person or opted out.
+- **Results** shows **How far people got**: in the campaign, sent, delivered, read and replied, each step counting everyone who got at least that far. Below are the other outcomes: not on WhatsApp, not delivered, held by WhatsApp's daily limit, stopped promotions (a promotion to someone who had stopped promotions), opted out in the conversation, had opted out before (of all messages), reached too often, wrote to you first, skipped, and not reached before it stopped. **Messages per hour** follows the sends. **What people said** counts the people who wrote back, and of them those who agreed, were handed to a person or opted out.
 - **Not on WhatsApp.** WhatsApp can't be asked ahead of time whether a number has WhatsApp; a failed send is the answer. WhatsApp doesn't charge for those messages, and your other WhatsApp campaigns skip the numbers for 30 days. Select **Save them as a list** to keep those people, with their columns and consent, as a new list.
 - **People** lists each person's latest status, why a message failed or was skipped, the tries, and a link to the **Conversation**. Search by a whole number in international form, filter by status, or select **Download as CSV**. People are kept for 30 days after a run ends; the counts stay.
-- **Details** shows the fixed setup, **What people get**, and the **Activity**: who made, scheduled, paused, resumed or stopped the campaign, automatic pauses with their reason, and when each run started and finished. Member actions are also in the [audit log](/operate/audit-log/).
+- **Details** shows the fixed setup, **What people get**, and the **Activity**: who made, scheduled, paused, resumed or stopped the campaign, automatic pauses with their reason, and when each run started and finished. Member actions and automatic pauses are also in the [audit log](/operate/audit-log/), where an automatic pause shows **Caplo** as who did it.
 
 | Person status | Meaning |
 | --- | --- |
@@ -150,7 +158,9 @@ Members whose role can read conversations can tick **Show full numbers**; everyo
 - **Caplo**: your plan's conversation fee times the conversations, one for each person. It shows **Not priced** when no conversation fee applies to your workspace.
 - **Meta**: for each recipient country, the people times Meta's charge for the template's category there. Meta bills this to your WhatsApp Business account. A country with no published rate is listed with **No rate** and left out of the total.
 
-The estimate is counted again each time it is shown and never keeps you from scheduling.
+The estimate counts one conversation for each person and leaves out the AI your agent uses to answer replies, so **Spent** can be higher: a person whose thread goes past 20 agent replies or 24 hours counts as another [conversation](/billing/how-billing-works/#platform-fees).
+
+The estimate is counted again each time it is shown. When your workspace pays from a prepaid balance, a campaign can't be scheduled while the balance is less than what the estimate charges to it.
 
 **Spent** is what the campaign's conversations have cost so far: Caplo's charges, plus what is billed to your own accounts, which is Meta's fees on your WhatsApp Business account and AI on your own provider keys. It says "At least" while Meta hasn't reported the price of some messages. Members who can view usage see it. See [How billing works](/billing/how-billing-works/#whatsapp-charges).
 
@@ -160,7 +170,7 @@ The estimate is counted again each time it is shown and never keeps you from sch
 
 **Sending rules** apply to every campaign in the workspace. Owners and Admins change them:
 
-- **Hours people may be reached, in their own time zone**, and the weekdays. An end before the start runs past midnight, and the same start and end allows the whole day. Campaigns already scheduled keep their own hours.
+- **Hours people may be reached, in their own time zone**, and the weekdays. An end before the start runs past midnight, and the same start and end allows the whole day. Narrowing them also narrows campaigns already scheduled or sending; widening them leaves each campaign's own hours as they are.
 - **Don't send the same person too many promotions**: at most 1 to 10 promotions in 1 to 30 days, counted across every campaign. Service updates don't count, so a booking or payment reminder is never held back by last week's offer.
 - **Opt-out words**: a reply that is only one of these words, in any letter case, opts the person out of every campaign. STOP always does, and so does WhatsApp's **Stop promotions** button for promotions. Add up to 20 words of your own.
 
