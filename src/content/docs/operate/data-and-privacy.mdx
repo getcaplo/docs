@@ -20,6 +20,9 @@ Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conve
 | **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/). | Kept for billing, separately from these settings |
 | **Audit log** | Administrative and sensitive actions. | Append-only: entries cannot be changed or deleted |
 | **Visitor details** | Where a conversation came from, recorded once when it starts. See [Visitor details](#visitor-details). | With the conversation |
+| **Campaign people** | Each person a [campaign](/campaigns/run-a-campaign/) run reached: their number, columns, status and conversation. The campaign's counts are kept apart from them. | 30 days after the run ends |
+| **Audience lists** | The people in your [lists](/campaigns/audiences-and-opt-outs/), with their columns and consent. | Until you delete the list |
+| **Imported rows** | The rows of each file you [import](/campaigns/audiences-and-opt-outs/#import-contacts), as Caplo checked them: a row it imports keeps its number, columns and consent; a row it doesn't import keeps only the number as written and the reason, for the download of rows not imported. The import's counts are kept apart from them. | 30 days after the import; 7 days for a file you checked but didn't import |
 
 ## Visitor details
 
@@ -90,7 +93,7 @@ The caller hears a warning one minute before the limit and a goodbye when the ca
 
 The console has no control to delete a single conversation or one customer's data. Conversations are removed when their retention period ends. To shorten how long everything is kept, lower **Transcript retention** and **Trace retention**.
 
-If you need a specific conversation erased before then, for example to honor a customer's request, contact [support](/resources/support/) with its conversation ID; **Copy conversation ID** is in the conversation's **More actions** menu. To remove what Caplo holds about a verified customer's link to your accounts, see [Account links and revocation](/identity/account-links-and-revocation/).
+If you need a specific conversation erased before then, for example to honor a customer's request, contact [support](/resources/support/) with its conversation ID; **Copy conversation ID** is in the conversation's **More actions** menu. Erasing a WhatsApp conversation, whether or not a campaign started it, also removes that number from your audience lists, your imported rows and every campaign's people, and campaigns leave it out from then on; campaign counts stay. To remove what Caplo holds about a verified customer's link to your accounts, see [Account links and revocation](/identity/account-links-and-revocation/).
 
 ## Related
 
