@@ -177,7 +177,7 @@ During the call, the person can:
 
 When an answering machine answers, the campaign does what you chose under **If voicemail answers**:
 
-- **Leave the greeting**: Caplo waits for the beep, or for the recorded greeting to stop, and then plays your greeting once, without the agent listening for a reply, and hangs up. The person counts as **Voicemail** and isn't called again by this run.
+- **Leave the greeting**: Caplo waits for the beep, or for the recorded greeting to stop, and then plays your greeting once, without the agent listening for a reply, and hangs up. The person counts as **Voicemail** and isn't called again by this run. Leaving the greeting uses one of their tries but costs nothing: the agent never replies, so it isn't a voice conversation.
 - **Hang up and try again**: Caplo hangs up without leaving anything, and calls again later while the person has [tries](#tries) left.
 
 When a phone menu, a full mailbox or a "number not available" message answers, or a greeting is cut off before it finished, nothing is left and the person is called again while they have tries left.
@@ -288,7 +288,7 @@ For a WhatsApp message campaign:
 
 The estimate counts one conversation for each person and leaves out the AI your agent uses to answer replies, so **Spent** can be higher: a person whose thread goes past 20 agent replies or 24 hours counts as another [conversation](/billing/how-billing-works/#platform-fees).
 
-For a phone call campaign, the estimate calls everyone once and expects a share of them to answer and talk for a typical length, which it states. **Answered calls** prices each expected answered call at your plan's voice conversation fee. On Standard, Pro and Business, Caplo charges no fee per call minute or per try for campaign calls; when your terms set a price per call minute, the estimate adds **Call minutes**. It shows **Not priced** when no call fee applies to your workspace. The estimate leaves out the AI and speech your agent uses and what your carrier bills you for call minutes.
+For a phone call campaign, the estimate calls everyone once and expects a share of them to answer, which it states. **Answered calls** prices each expected answered call at your plan's voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute or per try for campaign calls, and a greeting left on voicemail is free. The estimate leaves out the AI and speech your agent uses, which is charged at list price for providers set to **Caplo Managed**, and what your carrier bills you.
 
 The estimate is counted again each time it is shown. When your workspace pays from a prepaid balance, a campaign can't be scheduled while the balance is less than what the estimate charges to it.
 
