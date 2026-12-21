@@ -8,6 +8,7 @@
         "includedUsd": "0",
         "limits": {
           "channelsPerType": 1,
+          "concurrentCampaignCalls": 0,
           "concurrentPhoneCalls": 1,
           "concurrentRobotCalls": null,
           "handoffDestinations": 0,
@@ -41,6 +42,7 @@
         "includedUsd": "5",
         "limits": {
           "channelsPerType": null,
+          "concurrentCampaignCalls": 1,
           "concurrentPhoneCalls": 1,
           "concurrentRobotCalls": null,
           "handoffDestinations": null,
@@ -60,11 +62,12 @@
           "voiceConversationUsd": "0.007"
         },
         "selfServe": true,
-        "version": 4,
+        "version": 5,
         "yearlyUsd": "350"
       },
       {
         "addOns": {
+          "campaignCallMonthlyUsd": "15",
           "concurrentCallMonthlyUsd": "15"
         },
         "features": [
@@ -79,6 +82,7 @@
         "includedUsd": "18",
         "limits": {
           "channelsPerType": null,
+          "concurrentCampaignCalls": 3,
           "concurrentPhoneCalls": 2,
           "concurrentRobotCalls": null,
           "handoffDestinations": null,
@@ -98,11 +102,12 @@
           "voiceConversationUsd": "0.006"
         },
         "selfServe": true,
-        "version": 4,
+        "version": 5,
         "yearlyUsd": "890"
       },
       {
         "addOns": {
+          "campaignCallMonthlyUsd": "15",
           "concurrentCallMonthlyUsd": "15"
         },
         "features": [
@@ -117,6 +122,7 @@
         "includedUsd": "55",
         "limits": {
           "channelsPerType": null,
+          "concurrentCampaignCalls": 5,
           "concurrentPhoneCalls": 3,
           "concurrentRobotCalls": null,
           "handoffDestinations": null,
@@ -136,7 +142,7 @@
           "voiceConversationUsd": "0.005"
         },
         "selfServe": true,
-        "version": 3,
+        "version": 4,
         "yearlyUsd": "2150"
       },
       {
@@ -155,6 +161,7 @@
         "includedPhoneNumbers": 0,
         "limits": {
           "channelsPerType": null,
+          "concurrentCampaignCalls": 0,
           "concurrentPhoneCalls": null,
           "concurrentRobotCalls": null,
           "handoffDestinations": null,
