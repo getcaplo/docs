@@ -13,8 +13,6 @@ A campaign reaches many people at once on one channel:
 - **WhatsApp message.** It sends one approved WhatsApp template from one of your WhatsApp numbers. Each message starts a conversation, and the agent that answers on that number takes every reply, as it does when a customer writes first.
 - **Phone call.** Your agent calls each person from one of your phone numbers and talks with them, starting with a greeting you write. See [Phone call campaigns](#phone-call-campaigns).
 
-WhatsApp calls and SMS show **Coming later** in the console.
-
 Reaching someone who has no open conversation with you is always a campaign, even when it is one person, so consent, opt-outs and limits are checked in one place.
 
 Campaigns are under **Engage**, then **Campaigns**, in the console: **Overview**, **All campaigns**, **Audiences**, **Templates**, **Calendar** and **Senders and rules**. If **Campaigns** shows only **Templates**, campaigns are not turned on for your workspace; ask [Caplo support](/resources/support/).
@@ -200,9 +198,9 @@ Your plan's **Campaign calls at once** is how many campaign calls can be ringing
 
 Calls to US numbers follow US law, whatever the campaign's hours:
 
-- **Hours.** Only between 8 am and 9 pm local, narrower in some states. Caplo works out the state from the number's area code; a number whose state isn't known is called only within the hours every state allows.
-- **State holidays.** Not on the legal holidays of states whose law bans calls on them.
-- **How often.** Some states limit how many calls a person may get in a period. Caplo counts every call your workspace places to the number, from any campaign or robot call, and a call that would go over the limit waits, without using a try, until it is allowed.
+- **Hours.** Only between 8 am and 9 pm local, narrower in some states, some of which also allow no calls on Sundays or weekends. Caplo works out the state from the number's area code. A number whose state isn't known is called only on weekdays from 10 am to 5 pm local, never on any of the state holidays below, and within every state's limits on how often. Numbers in US territories (Puerto Rico, Guam, the US Virgin Islands, American Samoa and the Northern Mariana Islands) are called within the federal hours.
+- **State holidays.** Never on a state legal holiday in Alabama, Louisiana, Pennsylvania, Rhode Island or Utah, whose laws ban calls on them.
+- **How often.** Florida, Maryland, Oklahoma and Oregon allow 3 calls to a person in 24 hours, and Maine 1 automated call in 8 hours. Caplo counts every call your workspace places to the number, answered or not, from any campaign or robot call, and a call that would go over the limit waits, without using a try, until it is allowed.
 - **Written consent.** Marketing calls by an AI voice to US numbers need each person's written consent, recorded when you [import the list](/campaigns/audiences-and-opt-outs/#consent-and-proof). People without it are left out.
 - **Do Not Call registry.** Marketing calls leave out the numbers on your copy of the [US National Do Not Call Registry](/campaigns/audiences-and-opt-outs/#us-national-do-not-call-registry).
 
