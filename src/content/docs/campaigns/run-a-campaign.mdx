@@ -247,7 +247,7 @@ A WhatsApp call campaign has two steps. First it sends the Call permission templ
 
 - A person who replies to the request message is answered by the agent in chat.
 - People on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs), which phone calls and WhatsApp calls share, get no request and no call.
-- Caplo calls a person only after they allow it. A person who declines is never asked again, and each person is asked at most once per campaign. A repeating campaign asks once per run.
+- Caplo calls a person only after they allow it. Each run asks a person at most once, and a person who declines isn't called. WhatsApp sets how soon a number may ask the same person again; people it can't ask yet are left out of the run.
 - A person is called at most 2 times, at least 4 hours apart, inside the campaign's hours and within the 7 days their permission lasts. A person has 7 days to answer the request.
 - After 2 unanswered calls in a row, Caplo stops campaign and automation WhatsApp calls to that person. See [Caplo's own call rules](/channels/whatsapp/#caplos-own-call-rules).
 - Each call is a conversation with the agent that answers on the number's WhatsApp channel, and it appears in **Conversations**. The call ends when the agent says goodbye, transfers the person or hands them to your team, or when the person hangs up.
