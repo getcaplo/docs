@@ -181,14 +181,14 @@ The setting applies to new conversations. A conversation already open keeps the 
 
 ## WhatsApp calls
 
-A WhatsApp channel's number can take WhatsApp calls, and its agent can call customers. Calls must be turned on for your workspace; if the channel says "WhatsApp calls are not turned on for this workspace.", contact Caplo. The channel's **WhatsApp calls** row shows the number's call settings: select **Turn on calls**, or **Configure** once they are on. Workspace Owners, Admins and Builders can change them.
+A WhatsApp channel's number can take WhatsApp calls, and its agent can call customers. If the channel's **WhatsApp calls** row shows **Not available** with "WhatsApp calls are not turned on for this workspace. Contact Caplo to turn them on.", ask [Caplo support](/resources/support/). The channel's **WhatsApp calls** row shows the number's call settings: select **Turn on calls**, or **Configure** once they are on. Workspace Owners, Admins and Builders can change them.
 
 ### Calls to customers
 
 A number can ask people for call permission and call them only when all of these hold:
 
 - Calling is on for the number, with **Let the agent call customers back** on.
-- Your business portfolio's messaging limit is 2,000 or more. Meta raises the limit after business verification and steady, good-quality messaging.
+- Your business portfolio's messaging limit is 2,000 or more, or unlimited. Meta raises the limit after business verification and steady, good-quality messaging.
 - The number is not from the US, Canada, Egypt, Vietnam or Nigeria. Meta doesn't allow business-initiated calls from those numbers. The people you call can be anywhere.
 - Meta has not paused the number's calling.
 
@@ -196,11 +196,23 @@ Meta can pause a number's business-initiated calling for up to 7 days after nega
 
 ### Call permission
 
-Caplo asks Meta to allow only calls the person approved, so the number calls a person only after they allow it.
+Caplo calls a person only after they allow it.
 
 - A person's permission lasts 7 days, unless they make it permanent. They can change it at any time in WhatsApp.
 - Meta allows at most 1 permission request a day and 2 a week to a person from one number. A connected call between them resets this.
 - After unanswered or declined calls, WhatsApp may ask the person whether to keep allowing calls. After 4, it withdraws the permission.
+
+A call permission request is a template message. Meta charges it by its category, and it counts toward the number's messaging limit. The console makes Call permission templates in the **Utility** category. Meta allows Marketing or Utility for them, and Caplo uses Utility.
+
+### Caplo's own call rules
+
+Caplo adds stricter rules to Meta's:
+
+- After 2 unanswered calls in a row to a person, Caplo stops campaign and automation WhatsApp calls to that person. A call back the person asked for is still placed.
+- A request a person declined is never asked again.
+- Each person is asked at most once per campaign. A repeating campaign asks once per run.
+- A WhatsApp call campaign calls a person at most 2 times, at least 4 hours apart, inside the campaign's hours and within the 7 days of the permission.
+- A person has 7 days to answer the request.
 
 ## Media and message limits
 
