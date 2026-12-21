@@ -13,12 +13,17 @@ export const defaultModel = "claude-haiku-5-5";
 export const defaultReplies = 5;
 // A call's length when the visitor gives none; an assumption, not a measurement.
 export const defaultMinutesPerCall = 3;
+// Days a month for daily volumes when the visitor names none.
+export const defaultDaysPerMonth = 30;
 // One conversation covers up to this many agent replies within 24 hours; a longer thread counts as another conversation.
 export const repliesPerConversation = 20;
 
+// The agent replies in a call of `minutes`, at the measured rate.
+export const repliesPerCall = (minutes: number) => Math.round(minutes * voiceMinute.replies * 1e6) / 1e6;
+
 // The voice conversations one call of `minutes` counts: its measured replies, up to 20 to a conversation, and at least one.
 export function voiceConversationsPerCall(minutes: number): number {
-  const replies = Math.round(minutes * voiceMinute.replies * 1e6) / 1e6;
+  const replies = repliesPerCall(minutes);
   return replies > 0 ? Math.max(1, Math.ceil(replies / repliesPerConversation)) : 0;
 }
 
