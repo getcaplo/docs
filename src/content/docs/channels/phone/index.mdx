@@ -10,7 +10,7 @@ import { Tabs, TabItem, Steps, Aside, CardGrid, LinkCard } from '@astrojs/starli
 
 A phone channel lets customers call an agent. The number is either a **Caplo number** you buy in the console, with nothing to connect, or one from your own Twilio or Telnyx account that you point at Caplo. When someone calls, the agent release the channel serves answers.
 
-A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**: they call customers from your workspace's numbers when your own system sends an event, such as a new order. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself.
+A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**, which call them when your own system sends an event, such as a new order, or run a [phone call campaign](/campaigns/run-a-campaign/#phone-call-campaigns), in which the channel's agent calls the people on your lists and talks with them. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself.
 
 ## How a call reaches your agent
 
@@ -166,7 +166,7 @@ Fixed lines left empty use the platform's wording, shown as placeholders in the 
 A phone call is billed in two places:
 
 - **Caplo** charges the platform fee for a voice conversation, one per call and one more for each further 20 agent replies, plus speech recognition, spoken characters and model tokens for providers set to **Caplo Managed**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
-- **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, transferred calls and [robot calls](/automations/robot-calls/). A warm transfer or a robot call places an outbound call from your account; during a warm transfer the caller's inbound call stays open while they talk to your team.
+- **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, transferred calls, [robot calls](/automations/robot-calls/) and campaign calls. A warm transfer, a robot call or a campaign call places an outbound call from your account; during a warm transfer the caller's inbound call stays open while they talk to your team.
 
 On a Caplo phone number there is no carrier bill: incoming calls have no network charge, and the number's own fee is in [Phone numbers](/billing/how-billing-works/#phone-numbers).
 
@@ -176,9 +176,9 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 
 | Limit | Value |
 | --- | --- |
-| Call direction | A phone channel answers incoming calls. Calls to customers are [robot calls](/automations/robot-calls/). |
+| Call direction | A phone channel answers incoming calls. Calls to customers are [robot calls](/automations/robot-calls/) and [phone call campaigns](/campaigns/run-a-campaign/#phone-call-campaigns). |
 | Numbers per channel | One. A number can serve only one channel at a time, and the provider and number cannot be changed after the channel is created. |
-| Simultaneous calls | Your plan's **Phone calls at once**, shown in [Compare plans](/billing/#compare-plans); Pro and Business can add more. A call over that limit is turned away as busy. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. |
+| Simultaneous calls | Your plan's **Phone calls at once**, shown in [Compare plans](/billing/#compare-plans); Pro and Business can add more. A call over that limit is turned away as busy. Campaign calls have their own **Campaign calls at once** and never count against it. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. |
 | Call length | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan's longest call. |
 | Write tools | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous. |
 | Caller identity | Callers are anonymous. The caller's number is not treated as a verified customer. |

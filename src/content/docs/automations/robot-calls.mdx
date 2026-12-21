@@ -90,7 +90,7 @@ You can do every step in the console, or ask the [console assistant](/get-starte
    - **Connect to a person** puts the caller through to a number you give, with its country code, such as a team member. It can say a few words first. The number you call from must be able to connect calls; the page tells you when it cannot.
    - **Play the message again** repeats the message.
 
-   **0 always stops the calls.** Pressing 0 stops every robot call from your workspace to that number, for good, and says a short goodbye. You cannot turn this off, so anyone can stop the calls.
+   **0 always stops the calls.** Pressing 0 puts the number on your workspace's [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs), so no robot call, campaign call or WhatsApp call rings it again, and says a short goodbye. You cannot turn this off, so anyone can stop the calls.
 
    When the person presses a key that does nothing, the call says so and plays the message once more. English and Urdu calls have their own words for this and for the goodbye after 0. For any other language, write both.
 
@@ -157,7 +157,7 @@ The system's page shows each event type with the robot calls that use it.
 
 - **A call never says abuse, slurs or threats.** When the message, a key's reply, or what the call says after a wrong key or after 0 has them, the robot call shows the problem and cannot be turned on until you take them out. When a detail an event fills into the message has them, such as a customer name, that event is not called, and **See every call** says why.
 - **Consent each time.** Only an Owner or Admin turns a robot call on, and only after confirming that the people in these events agreed to be called. Caplo records who confirmed it and when.
-- **0 stops the calls for good.** A number that pressed 0 is never called again by any robot call in your workspace.
+- **0 stops the calls for good.** A number that pressed 0 is never called again by any robot call, campaign call or WhatsApp call in your workspace. Numbers on the calls opt-out list for any other reason, such as asking an agent not to call or a Do Not Call file your team imported, aren't called by robot calls either.
 - **Workspace limits.** An Owner or Admin sets them with **Change workspace limits** in step 4: **Calls a day in all**, **Calls a day to one number** across every robot call, **Calls at the same time**, and the **Countries calls may go to**. Until you set them, a workspace makes at most 500 calls a day, 3 a day to one number and 5 at the same time, and calls only the countries set on its systems for numbers without a country code. Your plan sets the most each limit can be. An event that would go over a daily limit is not called.
 - **Your data.** Event bodies, phone numbers and messages are erased 30 days after the event arrived. When someone asks you to delete what you keep about them, an Owner or Admin selects **Erase a phone number** on **See every call**: the number is erased at once from its calls and events, and calls to it end. If they pressed 0, they are still never called. See [Data and privacy](/operate/data-and-privacy/).
 
@@ -189,7 +189,7 @@ A call that was not called says why, for example:
 | A field could not be said the way it was set | Send the value in the form chosen, such as an ISO 8601 date, or say it as text |
 | The message or the event had words a call never says | Nothing for that event: a call never says abuse, slurs or threats |
 | No calling hours were left to call in | Widen the calling hours |
-| This number asked to stop these calls | Nothing: they pressed 0 |
+| This number asked to stop these calls | Nothing: it is on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs) |
 | The daily limit was reached, or this number already had its calls for today | Wait, or raise the workspace limits |
 | The robot call was turned off | Turn it on again for new events |
 | The number we call from could not call | Check the number in **Calling times and limits** |
