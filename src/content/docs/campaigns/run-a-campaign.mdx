@@ -1,6 +1,6 @@
 ---
 title: Run a campaign
-description: Send an approved WhatsApp template, or have your agent call people from your phone number, once, at a set time or on repeat, inside the hours you allow, then follow who was reached and what they said.
+description: Send an approved WhatsApp template, or have your agent call people from your phone number or on WhatsApp, once, at a set time or on repeat, inside the hours you allow, then follow who was reached and what they said.
 sidebar:
   order: 1
   label: Campaigns
@@ -12,6 +12,7 @@ A campaign reaches many people at once on one channel:
 
 - **WhatsApp message.** It sends one approved WhatsApp template from one of your WhatsApp numbers. Each message starts a conversation, and the agent that answers on that number takes every reply, as it does when a customer writes first.
 - **Phone call.** Your agent calls each person from one of your phone numbers and talks with them, starting with a greeting you write. See [Phone call campaigns](#phone-call-campaigns).
+- **WhatsApp call.** Caplo asks each person on WhatsApp to allow calls from your number, then your agent calls those who allow it. See [WhatsApp call campaigns](#whatsapp-call-campaigns).
 
 Reaching someone who has no open conversation with you is always a campaign, even when it is one person, so consent, opt-outs and limits are checked in one place.
 
@@ -33,6 +34,14 @@ For a phone call campaign:
 - **A list of people who agreed to calls.** Marketing calls need each person's consent to calls, and marketing calls to US numbers need their written consent. See [Consent and proof](/campaigns/audiences-and-opt-outs/#consent-and-proof).
 - **For marketing calls to US numbers, a current copy of the Do Not Call registry.** See [US National Do Not Call Registry](/campaigns/audiences-and-opt-outs/#us-national-do-not-call-registry).
 
+For a WhatsApp call campaign:
+
+- **A WhatsApp number that can call people, with an agent.** The number must meet the [calling prerequisites](/channels/whatsapp/#calls-to-customers), and a WhatsApp channel serving a published agent must answer on it.
+- **An approved Call permission template** for that number's account, made in **Campaigns** > **Templates**. See [Call permission templates](/channels/whatsapp/#call-permission-templates).
+- **A handoff to your team.** WhatsApp requires that people can reach a person. The number's channel must hand conversations to your team (the **Conversations** inbox or a handoff destination), and every agent answering on it must be allowed to transfer to a human. See [Hand off to a person](/agents/handoff-and-end-actions/#allow-an-action).
+- **Campaign calls in your plan.** See [Calls at once](#calls-at-once).
+- **A list of people who agreed to calls.** See [Audiences and opt-outs](/campaigns/audiences-and-opt-outs/).
+
 For every campaign:
 
 - **A role that can manage campaigns.** Owners and Admins create, schedule, pause and stop campaigns, import lists and change the sending rules. Every other role can see campaigns and their results. See [Workspaces and roles](/concepts/workspaces-and-roles/).
@@ -43,7 +52,7 @@ Select **New campaign** on **Overview** or **All campaigns**. The campaign is sa
 
 <Steps>
 
-1. **Channel.** Enter a **Campaign name**, which only your team sees, and choose **WhatsApp message** or **Phone call**. **Phone call** can be chosen once one of your numbers can place calls. A draft keeps the channel it was made with.
+1. **Channel.** Enter a **Campaign name**, which only your team sees, and choose **WhatsApp message**, **WhatsApp call** or **Phone call**. **WhatsApp call** can be chosen once one of your WhatsApp numbers can call people, and **Phone call** once one of your phone numbers can place calls. A draft keeps the channel it was made with.
 
 2. **Message.** For a WhatsApp message:
    - **Send from**: the WhatsApp number. If its quality or setup limits it, the reason shows under the field.
@@ -62,6 +71,12 @@ Select **New campaign** on **Overview** or **All campaigns**. The campaign is sa
    - **Fill the blanks**: each blank in the greeting takes a column from your lists, with an **If empty, use** text, or **The same text for everyone**.
 
    The **Preview** shows what the agent says when they answer, with each column blank named.
+
+   For a WhatsApp call:
+   - **Call from**: the WhatsApp number. If it can't call people yet, the reason shows under the field.
+   - **Call permission template**: an approved Call permission template of that number's account. It is the request Caplo sends first.
+   - **Agent**: the agent that answers on the number's WhatsApp channel, which talks with each person who answers. It is recorded when you schedule the campaign.
+   - **Fill the blanks**: every blank in the template's body takes a column from your lists, or **The same text for everyone**, with an **If empty, use** text.
 
 3. **Audience.** Tick the lists under **Send to** and any under **Leave out**, then select **Count who it reaches**. See [Who is reached](#who-is-reached).
 
@@ -85,6 +100,13 @@ Scheduling fixes the campaign's setup: the number, template or greeting, agent, 
 - The number's channel hands people to your team, and every agent answering on it can transfer to a person.
 - The blanks match the template's and every one is filled: a column blank that is empty for some people has an **If empty** text, the chosen lists have every column a blank uses, and every fixed or **If empty** text is one WhatsApp accepts (for example, at most 512 characters, without `{{` or `}}`).
 - How many days WhatsApp's daily limit for your business makes it take, when that is more than one.
+
+For a WhatsApp call campaign:
+
+- The WhatsApp number is ready, meets the [calling prerequisites](/channels/whatsapp/#calls-to-customers), and a channel answers on it.
+- A Call permission template is chosen, WhatsApp approved it, and you chose its current wording. Its blanks are filled like a message template's.
+- The number's channel hands people to your team, and every agent answering on it can transfer to a person.
+- Your plan places campaign calls. The check says how many at once.
 
 For a phone call campaign:
 
@@ -132,6 +154,19 @@ For a phone call campaign:
 | **On a Do Not Call list** | Promotions leave out US numbers on your copy of the [US National Do Not Call Registry](/campaigns/audiences-and-opt-outs/#us-national-do-not-call-registry). |
 | **No written consent** | Promotions to US numbers reach only people whose written consent to AI voice calls your list import recorded. |
 | **No time zone the hours fit** | The number's time zones never fall inside the campaign's hours, or, for a US number, inside the hours the law allows. |
+
+For a WhatsApp call campaign:
+
+| Left out | Why |
+| --- | --- |
+| **Listed more than once** | Each number is asked and called once per run, even when it is in several lists. |
+| **No consent for Phone** | Promotions reach only people with recorded consent to calls. |
+| **In a list you left out** | It is in a list under **Leave out**. |
+| **Opted out** | They stopped all messages, or they are on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs). |
+| **Stopped promotions** | They stopped promotions. Service updates still reach them. |
+| **Reached too often** | More promotions than your [frequency rule](#senders-and-rules) allows. |
+| **Not on WhatsApp** | An earlier campaign found the number has no WhatsApp in the last 30 days. |
+| **No time zone the hours fit** | The number's time zones never fall inside the campaign's hours. |
 
 The count is from the lists as they are now. A campaign copies the people in its lists when each run starts, so people added later are included and people who opted out meanwhile are not. Opt-outs and the frequency rule are checked again before each message or call, and the Do Not Call registry before each marketing call to a US number.
 
@@ -206,6 +241,17 @@ Calls to US numbers follow US law, whatever the campaign's hours:
 
 The last calls of a day's hours are placed a few minutes before they end, so a call never rings outside them.
 
+## WhatsApp call campaigns
+
+A WhatsApp call campaign has two steps. First it sends the Call permission template, which asks the person to allow WhatsApp calls from your number. People who allow calls are then called by your agent. People who already allowed calls from the number skip the request and count as allowed.
+
+- A person who replies to the request message is answered by the agent in chat.
+- People on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs), which phone calls and WhatsApp calls share, get no request and no call.
+- Caplo calls a person only after they allow it. Each run asks a person at most once, and a person who declines isn't called. WhatsApp sets how soon a number may ask the same person again; people it can't ask yet are left out of the run.
+- A person is called at most 2 times, at least 4 hours apart, inside the campaign's hours and within the 7 days their permission lasts. A person has 7 days to answer the request.
+- After 2 unanswered calls in a row, Caplo stops campaign and automation WhatsApp calls to that person. See [Caplo's own call rules](/channels/whatsapp/#caplos-own-call-rules).
+- Each call is a conversation with the agent that answers on the number's WhatsApp channel, and it appears in **Conversations**. The call ends when the agent says goodbye, transfers the person or hands them to your team, or when the person hangs up.
+
 ## Pause, resume and stop
 
 The campaign's page shows the actions its status allows:
@@ -227,14 +273,14 @@ A campaign pauses itself, and its page says why, when:
 
 - WhatsApp pauses or rejects its template, or moves it to another category.
 - WhatsApp lowers its number's quality to low, or the number can't send.
-- Its phone number can't place calls.
+- Its phone number can't place calls, or its WhatsApp number can't call people.
 - Its number's channel now answers with another agent than the one recorded when it was scheduled. A new release of the same agent goes on sending.
 - Its number's channel can no longer hand people to your team.
 - A marketing call campaign needs your copy of the US Do Not Call registry, and it is missing or older than 31 days. Import a new copy, then resume.
 - The workspace's balance or plan is holding new sends. See [Balance and payments](/billing/balance-and-payments/).
 - Campaigns were turned off for the workspace.
 
-Fix the cause, then select **Resume**. Resume checks the number, its handoff and the template again (for a phone call campaign, the number and its channel), and the campaign stays paused while one of them fails. A WhatsApp campaign goes on with the template's current approved wording when its blanks still fit, and the template's current category sets the rules: if WhatsApp moved the template to **Marketing**, the people not reached yet are reached only as for a promotion (with WhatsApp consent, not on US numbers, and within the frequency rule).
+Fix the cause, then select **Resume**. Resume checks the number, its handoff and the template again (for a phone call campaign, the number and its channel; for a WhatsApp call campaign, the number, its handoff and the template), and the campaign stays paused while one of them fails. A WhatsApp campaign goes on with the template's current approved wording when its blanks still fit, and the template's current category sets the rules: if WhatsApp moved the template to **Marketing**, the people not reached yet are reached only as for a promotion (with WhatsApp consent, not on US numbers, and within the frequency rule).
 
 Some holds don't pause the campaign: it waits and goes on by itself, and **Senders and rules** shows until when.
 
@@ -245,11 +291,12 @@ Some holds don't pause the campaign: it waits and goes on by itself, and **Sende
 
 **Overview** shows the last 30 days: people in campaigns, people reached, conversations, opt-outs and what was spent. Below are **Needs attention** (paused campaigns, numbers that can't send at full pace, templates WhatsApp refused), **Sending now** and **Coming up**. **Calendar** shows each week's sends, including the planned repeats of scheduled campaigns.
 
-A WhatsApp message campaign's page shows **In the campaign**, **Sent**, **Read** (of messages delivered), **Replied** and **Spent**, with its progress. A phone call campaign's shows **In the campaign**, **Called**, **Answered** (of calls dialed, voicemail not counted), **Talked to the end** and **Spent**. For a repeating campaign, choose one run or **Every run**.
+A WhatsApp message campaign's page shows **In the campaign**, **Sent**, **Read** (of messages delivered), **Replied** and **Spent**, with its progress. A phone call campaign's shows **In the campaign**, **Called**, **Answered** (of calls dialed, voicemail not counted), **Talked to the end** and **Spent**. A WhatsApp call campaign's shows **In the campaign**, **Asked**, **Allowed**, **Answered**, **Talked to the end** and **Spent**. For a repeating campaign, choose one run or **Every run**.
 
 - **Results** shows **How far people got**, each step counting everyone who got at least that far:
   - WhatsApp message: in the campaign, sent, delivered, read and replied. Below are the other outcomes: not on WhatsApp, not delivered, held by WhatsApp's daily limit or a pause on the number (not sent within its day because the limit was reached or WhatsApp paused the number's sends), stopped promotions (a promotion to someone who had stopped promotions), opted out in the conversation, had opted out before (of all messages), reached too often, wrote to you first, skipped, and not reached before it stopped. **Messages per hour** follows the sends.
   - Phone call: in the campaign, dialed, answered by a person, and talked to the end, which is a call the agent ended with its goodbye, a transfer or a handoff; a person who hung up first was answered but didn't talk to the end. Each person counts once, whichever try reached the step. Below are the other outcomes of each person's last call: voicemail, no answer, busy, failed, asked not to be called, had opted out before, reached too often, skipped, and not reached before it stopped. **Calls per hour** follows the calls dialed.
+  - WhatsApp call: asked, allowed, dialed, answered by a person, ended (the call finished) and talked to the end, which is a call the agent ended with its goodbye, a transfer or a handoff; a person who hung up first was answered but didn't talk to the end. Below are the people who declined, the other outcomes of each person's last call, and those not reached before it stopped.
 - **What people said** counts, from the campaign's conversations, the people who agreed or booked through the agent, were handed to a person, and opted out. For WhatsApp it also counts the people who wrote back; for phone calls, the people who asked for a call back later, and those who asked not to be called again.
 - **Not on WhatsApp.** WhatsApp can't be asked ahead of time whether a number has WhatsApp; a failed send is the answer. WhatsApp doesn't charge for those messages, and your other WhatsApp campaigns skip the numbers for 30 days. Select **Save them as a list** to keep those people, with their columns and consent, as a new list.
 - **People** lists each person's latest status, why a message or call failed or was skipped, the tries (for calls, as tries used of the tries allowed), for calls how long they talked, and a link to the **Conversation**. Search by a whole number in international form, filter by status, or select **Download as CSV**. People are kept for 30 days after a run ends; the counts stay.
@@ -261,6 +308,7 @@ A WhatsApp message campaign's page shows **In the campaign**, **Sent**, **Read**
 | **Sending**, **Sent**, **Delivered**, **Read** | The message's latest status from WhatsApp. |
 | **Replied** | They wrote back, and your agent answers them. |
 | **Calling**, **Dialed** | A line is taken for their call, or their phone is ringing. |
+| **Asked**, **Allowed**, **Declined** | WhatsApp call campaign: the request was sent, and whether the person allowed calls or declined. |
 | **Answered**, **Talked** | A person answered. **Talked** means they talked to the end. |
 | **Voicemail**, **No answer**, **Busy** | How their last call ended. |
 | **Failed** | The call failed, or the message couldn't be delivered; the reason says why. |
@@ -287,6 +335,8 @@ For a WhatsApp message campaign:
 The estimate counts one conversation for each person and leaves out the AI your agent uses to answer replies, so **Spent** can be higher: a person whose thread goes past 20 agent replies or 24 hours counts as another [conversation](/billing/how-billing-works/#platform-fees).
 
 For a phone call campaign, the estimate calls everyone once and expects a share of them to answer, which it states. **Answered calls** prices each expected answered call at your plan's voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute or per try for campaign calls, and a greeting left on voicemail is free. The estimate leaves out the AI and speech your agent uses, which is charged at list price for providers set to **Caplo Managed**, and what your carrier bills you.
+
+For a WhatsApp call campaign, each answered call is one voice conversation, priced at your plan's voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute. Meta charges its per-minute calling rates by the person's country, in 6-second steps, and the estimate shows them with the cost of the request template.
 
 The estimate is counted again each time it is shown. When your workspace pays from a prepaid balance, a campaign can't be scheduled while the balance is less than what the estimate charges to it.
 
