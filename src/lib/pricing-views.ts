@@ -56,6 +56,12 @@ function calls(p: Plan): string {
 	return p.extraCallMonthlyUsd ? `${p.concurrentPhoneCalls}, plus ${usd(p.extraCallMonthlyUsd, 0)} a month for each extra` : `${p.concurrentPhoneCalls}`;
 }
 
+function campaignCalls(p: Plan): string {
+	if (contract(p)) return 'By contract';
+	if (!p.concurrentCampaignCalls) return 'None';
+	return p.extraCampaignCallMonthlyUsd ? `${p.concurrentCampaignCalls}, plus ${usd(p.extraCampaignCallMonthlyUsd, 0)} a month for each extra` : `${p.concurrentCampaignCalls}`;
+}
+
 function numbers(p: Plan): string {
 	if (contract(p)) return 'By contract';
 	if (p.numberMonthlyUsd === null) return 'Not included';
@@ -70,6 +76,7 @@ const rows: [string, (p: Plan) => string][] = [
 	['Platform fee per voice conversation', (p) => (p.voiceConversationUsd === null ? 'Contract rate' : usd(p.voiceConversationUsd))],
 	['AI models and speech', (p) => (contract(p) ? 'List price or negotiated' : 'List price, no markup')],
 	['Phone calls at once', calls],
+	['Campaign calls at once', campaignCalls],
 	['Caplo phone numbers', numbers],
 	['Caplo Desk seats', (p) => (p.inboxSeats !== null ? count(p.inboxSeats) : contract(p) ? 'By contract' : 'Not included')],
 	['Published agents', (p) => unlimited(p.publishedAgents)],
@@ -96,7 +103,7 @@ function featureLabel(feature: string): string {
 }
 
 // The example month: a Standard workspace paying monthly, with English calls on the default model.
-export const example = { plan: 'standard', conversations: 1000, replies: defaultReplies, voiceMinutes: 200, minutesPerCall: 4, callLanguage: 'en' };
+export const example = { plan: 'standard', conversations: 1000, replies: defaultReplies, calls: 50, minutesPerCall: 4, voiceMinutes: 200, callLanguage: 'en' };
 
 async function exampleMonth(source: Source, catalog: Catalog): Promise<Table> {
 	const plan = catalog.plans.find((p) => p.id === example.plan);

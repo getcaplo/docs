@@ -19,6 +19,8 @@ export type Plan = {
   includedPhoneNumbers: number;
   extraCallMonthlyUsd: number | null;
   concurrentPhoneCalls: number | null;
+  extraCampaignCallMonthlyUsd: number | null;
+  concurrentCampaignCalls: number | null;
   inboxSeats: number | null;
   knowledgeStorageBytes: number | null;
   maxCallSeconds: number | null;
@@ -60,6 +62,8 @@ export function parseCatalog(body: unknown): Catalog {
       includedPhoneNumbers: count(p.includedPhoneNumbers) ?? 0,
       extraCallMonthlyUsd: amount(p.addOns?.concurrentCallMonthlyUsd),
       concurrentPhoneCalls: count(p.limits?.concurrentPhoneCalls),
+      extraCampaignCallMonthlyUsd: amount(p.addOns?.campaignCallMonthlyUsd),
+      concurrentCampaignCalls: count(p.limits?.concurrentCampaignCalls),
       inboxSeats: count(p.limits?.inboxSeats),
       knowledgeStorageBytes: count(p.limits?.knowledgeStorageBytes),
       maxCallSeconds: count(p.limits?.maxCallSeconds),

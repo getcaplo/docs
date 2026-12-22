@@ -12,6 +12,7 @@ The **Plan limits** card on **Plan & billing** shows what your plan allows. Limi
 | Limit | What counts | At the limit |
 | --- | --- | --- |
 | **Phone calls at once** | Calls in progress at the same moment across all phone channels. Website chat and browser voice are not limited by plan. | The next caller is turned away as busy. |
+| **Campaign calls at once** | Calls your [phone call campaigns](/campaigns/run-a-campaign/#calls-at-once) place at the same moment, on top of your phone calls at once. | Campaigns wait for a call to end before calling the next person. A plan with none can't schedule a phone call campaign. |
 | **Caplo Desk seats** | Members who answer handed-off conversations in Caplo Desk. | The next member is not given a seat until one is free. |
 | **Published agents** | Agents with a release that no other agent uses as a sub-agent. Sub-agents don't count. | Publishing another agent's first release, or restoring an archived one, is refused. New releases of published agents are not. |
 | **Channels of each type** | Website, phone (Twilio, Telnyx and Caplo numbers together), WhatsApp, Messenger, Instagram, Outlook and Gmail channels, each type separately (Outlook and Gmail count as two types). Removed channels don't count. | Creating another channel of that type is refused. |
