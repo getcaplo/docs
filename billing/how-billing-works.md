@@ -6,12 +6,12 @@ On a Free trial, Standard, Pro or Business plan, everything Caplo charges comes 
 
 A bill has these parts:
 
-| Part              | What it is                                                                                                                 | Paid from                                                                                             |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business.           | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
-| **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                            | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
-| **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price.         | Your balance.                                                                                         |
-| **Assistant**     | The models the [console assistant](/get-started/console-assistant/#what-it-costs) used for you, at Anthropic’s list price. | Your balance.                                                                                         |
+| Part              | What it is                                                                                                                   | Paid from                                                                                             |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone or campaign calls at once on Pro or Business. | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
+| **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                              | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
+| **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price.           | Your balance.                                                                                         |
+| **Assistant**     | The models the [console assistant](/get-started/console-assistant/#what-it-costs) used for you, at Anthropic’s list price.   | Your balance.                                                                                         |
 
 Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers).
 
@@ -44,6 +44,8 @@ A cost is charged once the provider has reported it, usually within a minute of 
 * **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice conversations and any Caplo-managed speech and AI.
 * **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Incoming calls on it have no network charge, only the same platform fee as any other call. It can also place [robot calls](/automations/robot-calls/) once Caplo allows the number.
 * **Extra phone calls at once** on Pro and Business each add a monthly price to the plan fee, as in [Compare plans](/billing/#compare-plans). Adding them starts a new period that day, less the unused part of the current fee.
+* **Extra campaign calls at once** on Pro and Business work the same way, at the monthly price in [Compare plans](/billing/#compare-plans). See [Change or cancel your plan](/billing/change-or-cancel/#add-phone-calls-at-once).
+* **Campaign calls:** a call a [phone call campaign](/campaigns/run-a-campaign/#what-a-campaign-costs) places is charged like any other call: a voice conversation once the agent replies, plus the AI and speech it uses, including telling a person from an answering machine, at list price for providers set to **Caplo Managed**. Caplo charges no fee per call minute or per try. A greeting left on voicemail is free, as the agent never replies, though it uses one of the person’s tries. Your Twilio or Telnyx account bills you for the calls.
 
 ## WhatsApp charges
 

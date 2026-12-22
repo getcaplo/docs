@@ -2459,7 +2459,7 @@ Add the message in more languages with **Add language**. An update is sent in th
 
 Write a WhatsApp template in the same place and submit it to Meta for review. Customer update templates are **Utility** templates. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
 
-Templates made directly in Meta’s WhatsApp Manager reach Caplo unassigned. They are listed under **Unassigned** on the connector’s **Templates** card; select **Use for customer updates** to use one. A template’s use never changes, so one used for campaigns in **Campaigns** > **Templates** cannot send customer updates.
+Templates made directly in Meta’s WhatsApp Manager reach Caplo unassigned. They are listed under **Unassigned** on the connector’s **Templates** card; select **Use for customer updates** to use one. A template’s use never changes, so one used for campaigns in **Campaigns** > **Templates** cannot send customer updates. [Call permission templates](/channels/whatsapp/#call-permission-templates) are never offered here; only campaigns use them.
 
 A template’s blanks include its header and buttons as well as its body: first the header’s (its text variable, or the link of an image, video or document), then the body’s, then one for each link button ending in a variable and each copy-code button. Caplo names them **Header**, **Header image link** (**Header video link**, **Header document link**), **Link ending** and **Offer code** until you rename them, and they count toward the nine. A media header’s blank must be a **Link**. Quick replies, phone buttons and fixed links are sent as approved, and a customer’s tap on a quick reply reaches the agent of the WhatsApp channel on that number as their reply.
 
@@ -3278,7 +3278,7 @@ You can do every step in the console, or ask the [console assistant](/get-starte
    * **Connect to a person** puts the caller through to a number you give, with its country code, such as a team member. It can say a few words first. The number you call from must be able to connect calls; the page tells you when it cannot.
    * **Play the message again** repeats the message.
 
-   **0 always stops the calls.** Pressing 0 stops every robot call from your workspace to that number, for good, and says a short goodbye. You cannot turn this off, so anyone can stop the calls.
+   **0 always stops the calls.** Pressing 0 puts the number on your workspace’s [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs), so no robot call, campaign call or WhatsApp call rings it again, and says a short goodbye. You cannot turn this off, so anyone can stop the calls.
 
    When the person presses a key that does nothing, the call says so and plays the message once more. English and Urdu calls have their own words for this and for the goodbye after 0. For any other language, write both.
 
@@ -3349,7 +3349,9 @@ The system’s page shows each event type with the robot calls that use it.
 
 * **A call never says abuse, slurs or threats.** When the message, a key’s reply, or what the call says after a wrong key or after 0 has them, the robot call shows the problem and cannot be turned on until you take them out. When a detail an event fills into the message has them, such as a customer name, that event is not called, and **See every call** says why.
 * **Consent each time.** Only an Owner or Admin turns a robot call on, and only after confirming that the people in these events agreed to be called. Caplo records who confirmed it and when.
-* **0 stops the calls for good.** A number that pressed 0 is never called again by any robot call in your workspace.
+* **US calling rules.** Calls to US numbers follow the same [US calling rules](/campaigns/run-a-campaign/#us-calling-rules) as campaign calls: the legal hours of the person’s state, its holidays and its limits on how often a person is called, counted with your campaign calls. A call that would break them waits until it is allowed.
+* **No silent calls.** Caplo rings the person only once the call is ready to speak, so nobody answers into silence.
+* **0 stops the calls for good.** A number that pressed 0 is never called again by any robot call, campaign call or WhatsApp call in your workspace. Numbers on the calls opt-out list for any other reason, such as asking an agent not to call or a Do Not Call file your team imported, aren’t called by robot calls either.
 * **Workspace limits.** An Owner or Admin sets them with **Change workspace limits** in step 4: **Calls a day in all**, **Calls a day to one number** across every robot call, **Calls at the same time**, and the **Countries calls may go to**. Until you set them, a workspace makes at most 500 calls a day, 3 a day to one number and 5 at the same time, and calls only the countries set on its systems for numbers without a country code. Your plan sets the most each limit can be. An event that would go over a daily limit is not called.
 * **Your data.** Event bodies, phone numbers and messages are erased 30 days after the event arrived. When someone asks you to delete what you keep about them, an Owner or Admin selects **Erase a phone number** on **See every call**: the number is erased at once from its calls and events, and calls to it end. If they pressed 0, they are still never called. See [Data and privacy](/operate/data-and-privacy/).
 
@@ -3377,18 +3379,18 @@ Changes to a robot call that is on are saved as a draft, and it keeps calling wi
 
 A call that was not called says why, for example:
 
-| Reason                                                                      | What to do                                                                     |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| The event had no phone number, or the number is not valid                   | Check the field chosen in **Who to call** and what your system sends           |
-| Calls to that country are not allowed                                       | Add the country in the workspace limits, if you should call it                 |
-| The event was missing a field the message needs                             | Send the field, or remove its blank from the message                           |
-| A field could not be said the way it was set                                | Send the value in the form chosen, such as an ISO 8601 date, or say it as text |
-| The message or the event had words a call never says                        | Nothing for that event: a call never says abuse, slurs or threats              |
-| No calling hours were left to call in                                       | Widen the calling hours                                                        |
-| This number asked to stop these calls                                       | Nothing: they pressed 0                                                        |
-| The daily limit was reached, or this number already had its calls for today | Wait, or raise the workspace limits                                            |
-| The robot call was turned off                                               | Turn it on again for new events                                                |
-| The number we call from could not call                                      | Check the number in **Calling times and limits**                               |
+| Reason                                                                      | What to do                                                                                    |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| The event had no phone number, or the number is not valid                   | Check the field chosen in **Who to call** and what your system sends                          |
+| Calls to that country are not allowed                                       | Add the country in the workspace limits, if you should call it                                |
+| The event was missing a field the message needs                             | Send the field, or remove its blank from the message                                          |
+| A field could not be said the way it was set                                | Send the value in the form chosen, such as an ISO 8601 date, or say it as text                |
+| The message or the event had words a call never says                        | Nothing for that event: a call never says abuse, slurs or threats                             |
+| No calling hours were left to call in                                       | Widen the calling hours                                                                       |
+| This number asked to stop these calls                                       | Nothing: it is on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs) |
+| The daily limit was reached, or this number already had its calls for today | Wait, or raise the workspace limits                                                           |
+| The robot call was turned off                                               | Turn it on again for new events                                                               |
+| The number we call from could not call                                      | Check the number in **Calling times and limits**                                              |
 
 ## For your developer
 
@@ -3432,6 +3434,7 @@ Your plan, balance, payments and documents are on **Plan & billing**, under **Us
 | Platform fee per voice conversation | $0.007                | $0.007                                     | $0.006                                     | $0.005                                        | Contract rate                     |
 | AI models and speech                | List price, no markup | List price, no markup                      | List price, no markup                      | List price, no markup                         | List price or negotiated          |
 | Phone calls at once                 | 1, on your own number | 1                                          | 2, plus $15 a month for each extra         | 3, plus $15 a month for each extra            | By contract                       |
+| Campaign calls at once              | None                  | 1                                          | 3, plus $15 a month for each extra         | 5, plus $15 a month for each extra            | By contract                       |
 | Caplo phone numbers                 | Not included          | $9 a month each                            | 1 included, then $9 a month each           | 2 included, then $9 a month each              | By contract                       |
 | Caplo Desk seats                    | Not included          | 3                                          | 10                                         | 25                                            | By contract                       |
 | Published agents                    | 1                     | Unlimited                                  | Unlimited                                  | Unlimited                                     | Unlimited                         |
@@ -3624,7 +3627,7 @@ Safepay returns you to **Plan & billing**, which shows the outcome:
 
 # Change or cancel your plan
 
-> Upgrade, downgrade or cancel a plan, add phone calls at once, understand renewals and failed payments, and resume a paused workspace.
+> Upgrade, downgrade or cancel a plan, add phone or campaign calls at once, understand renewals and failed payments, and resume a paused workspace.
 
 Owners and Billing members change the plan on **Plan & billing**. Other members can compare plans but not change them. Enterprise contracts change only through your Caplo contact.
 
@@ -3636,11 +3639,11 @@ Owners and Billing members change the plan on **Plan & billing**. Other members 
 2. On **Choose a plan**, select the plan’s button, such as **Upgrade to Pro**.
 3. In the dialog, choose **Monthly** or **Yearly** (not offered when switching to a lower plan), check the summary, and confirm.
 
-| Change                                                                     | When it starts                    | What you pay                                                                                                                                                                                                                                                                                                                |
-| -------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Start** a plan, from the Free trial or a paused workspace                | Today, once the fee is paid.      | The full fee for a new period. Any trial credit left stays until it expires.                                                                                                                                                                                                                                                |
-| **Upgrade**: a higher plan, monthly to yearly, or more phone calls at once | Today. A new period starts now.   | The new fee less the unused part of the current fee, shown as **Unused … fee**. If the unused part is more than the new fee, the rest is added to your balance as usage credit, which pays usage but not plan fees. The current plan credit ends and the new plan’s credit is added now. Funds you added yourself are kept. |
-| **Switch** to a lower plan, or yearly to monthly                           | At the end of the current period. | Nothing now. You keep the current plan and its credit until then; the lower fee is paid at renewal.                                                                                                                                                                                                                         |
+| Change                                                                                 | When it starts                    | What you pay                                                                                                                                                                                                                                                                                                                |
+| -------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Start** a plan, from the Free trial or a paused workspace                            | Today, once the fee is paid.      | The full fee for a new period. Any trial credit left stays until it expires.                                                                                                                                                                                                                                                |
+| **Upgrade**: a higher plan, monthly to yearly, or more phone or campaign calls at once | Today. A new period starts now.   | The new fee less the unused part of the current fee, shown as **Unused … fee**. If the unused part is more than the new fee, the rest is added to your balance as usage credit, which pays usage but not plan fees. The current plan credit ends and the new plan’s credit is added now. Funds you added yourself are kept. |
+| **Switch** to a lower plan, or yearly to monthly                                       | At the end of the current period. | Nothing now. You keep the current plan and its credit until then; the lower fee is paid at renewal.                                                                                                                                                                                                                         |
 
 To switch the interval of your current plan, choose **Monthly** or **Yearly** above the plans and select **Switch to yearly** or **Switch to monthly** on your plan.
 
@@ -3663,6 +3666,8 @@ A pending downgrade shows “Your plan changes to … on …” with **Keep** an
 [Section titled “Add phone calls at once”](#add-phone-calls-at-once)
 
 On Pro or Business, select **Add phone calls at once** on the **Plan limits** card and set **Extra phone calls at once**. Each adds the monthly price in [Compare plans](/billing/#compare-plans) to the plan fee, and twelve times that on a yearly plan. More calls is an upgrade: a new period starts today, the dialog shows what is due after the unused part of your current fee, and it is paid like any plan fee. Fewer calls take effect at the end of the period.
+
+**Add campaign calls at once** works the same way for **Extra campaign calls at once**: each lets your [phone call campaigns](/campaigns/run-a-campaign/#calls-at-once) call one more person at a time, for the monthly price in [Compare plans](/billing/#compare-plans). A downgrade that lowers your campaign calls at once makes campaigns call fewer people at a time.
 
 ## Cancel
 
@@ -3727,12 +3732,12 @@ On a Free trial, Standard, Pro or Business plan, everything Caplo charges comes 
 
 A bill has these parts:
 
-| Part              | What it is                                                                                                                 | Paid from                                                                                             |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone calls at once on Pro or Business.           | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
-| **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                            | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
-| **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price.         | Your balance.                                                                                         |
-| **Assistant**     | The models the [console assistant](/get-started/console-assistant/#what-it-costs) used for you, at Anthropic’s list price. | Your balance.                                                                                         |
+| Part              | What it is                                                                                                                   | Paid from                                                                                             |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone or campaign calls at once on Pro or Business. | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
+| **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                              | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
+| **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price.           | Your balance.                                                                                         |
+| **Assistant**     | The models the [console assistant](/get-started/console-assistant/#what-it-costs) used for you, at Anthropic’s list price.   | Your balance.                                                                                         |
 
 Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers).
 
@@ -3773,6 +3778,8 @@ A cost is charged once the provider has reported it, usually within a minute of 
 * **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice conversations and any Caplo-managed speech and AI.
 * **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Incoming calls on it have no network charge, only the same platform fee as any other call. It can also place [robot calls](/automations/robot-calls/) once Caplo allows the number.
 * **Extra phone calls at once** on Pro and Business each add a monthly price to the plan fee, as in [Compare plans](/billing/#compare-plans). Adding them starts a new period that day, less the unused part of the current fee.
+* **Extra campaign calls at once** on Pro and Business work the same way, at the monthly price in [Compare plans](/billing/#compare-plans). See [Change or cancel your plan](/billing/change-or-cancel/#add-phone-calls-at-once).
+* **Campaign calls:** a call a [phone call campaign](/campaigns/run-a-campaign/#what-a-campaign-costs) places is charged like any other call: a voice conversation once the agent replies, plus the AI and speech it uses, including telling a person from an answering machine, at list price for providers set to **Caplo Managed**. Caplo charges no fee per call minute or per try. A greeting left on voicemail is free, as the agent never replies, though it uses one of the person’s tries. Your Twilio or Telnyx account bills you for the calls.
 
 ## WhatsApp charges
 
@@ -3839,6 +3846,7 @@ The **Plan limits** card on **Plan & billing** shows what your plan allows. Limi
 | Limit                         | What counts                                                                                                                                                                                                        | At the limit                                                                                                                                                                                      |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Phone calls at once**       | Calls in progress at the same moment across all phone channels. Website chat and browser voice are not limited by plan.                                                                                            | The next caller is turned away as busy.                                                                                                                                                           |
+| **Campaign calls at once**    | Calls your [phone call campaigns](/campaigns/run-a-campaign/#calls-at-once) place at the same moment, on top of your phone calls at once.                                                                          | Campaigns wait for a call to end before calling the next person. A plan with none can’t schedule a phone call campaign.                                                                           |
 | **Caplo Desk seats**          | Members who answer handed-off conversations in Caplo Desk.                                                                                                                                                         | The next member is not given a seat until one is free.                                                                                                                                            |
 | **Published agents**          | Agents with a release that no other agent uses as a sub-agent. Sub-agents don’t count.                                                                                                                             | Publishing another agent’s first release, or restoring an archived one, is refused. New releases of published agents are not.                                                                     |
 | **Channels of each type**     | Website, phone (Twilio, Telnyx and Caplo numbers together), WhatsApp, Messenger, Instagram, Outlook and Gmail channels, each type separately (Outlook and Gmail count as two types). Removed channels don’t count. | Creating another channel of that type is refused.                                                                                                                                                 |
@@ -3959,7 +3967,7 @@ An invoice is due the number of days after issue that your contract sets. Owners
 
 # Manage audiences and opt-outs
 
-> Import the people campaigns reach from a CSV or Excel file with their consent, use their columns as template blanks, and keep the workspace's WhatsApp opt-out list.
+> Import the people campaigns reach from a CSV or Excel file with their consent, use their columns as blanks, and keep the workspace's WhatsApp and calls opt-out lists and its copy of the US Do Not Call registry.
 
 **Audiences**, under **Engage**, then **Campaigns**, holds the lists of people your campaigns reach, what each person agreed to, and the workspace’s opt-outs. Owners and Admins import and delete lists and change opt-outs; every other role can see them.
 
@@ -3967,7 +3975,7 @@ An invoice is due the number of days after issue that your contract sets. Owners
 
 [Section titled “Lists”](#lists)
 
-**Lists** shows each list with where it came from, how many people it holds, the share who agreed to WhatsApp messages, how many unfinished campaigns use it, and when it last changed. Campaigns reach only people who agreed.
+**Lists** shows each list with where it came from, how many people it holds, the share who agreed to WhatsApp messages and to calls, how many unfinished campaigns use it, and when it last changed. Marketing campaigns reach only people who agreed.
 
 Open a list to see:
 
@@ -3975,7 +3983,7 @@ Open a list to see:
 * **Used by**: the campaigns that haven’t finished and send to the list or leave it out.
 * **Columns for messages**: the columns a campaign’s blanks can use, with how many people have each one empty.
 * **Latest import**: the file, when it was added, its rows not imported by reason with their download, how many had opted out of all messages and how many had stopped promotions. While an import is committing, the list says so and shows its people once it’s done.
-* **People**: each person’s number, name, when they agreed to WhatsApp, their time zone and when they were added. Search by a whole number in international form. Members whose role can read conversations can tick **Show full numbers**; everyone else sees numbers masked.
+* **People**: each person’s number, name, when they agreed to WhatsApp and to calls (marked **In writing, for AI voice marketing calls** when their written consent was recorded), their time zone and when they were added. Search by a whole number in international form. Members whose role can read conversations can tick **Show full numbers**; everyone else sees numbers masked.
 
 Each change to a list makes a new version of it. A campaign copies who is in its lists when a run starts and keeps that copy for the whole run, so importing into a list or deleting it never changes a run already sending. A repeating campaign copies the lists again at each run.
 
@@ -3995,25 +4003,29 @@ Each change to a list makes a new version of it. A campaign copies who is in its
    * **Numbers without a country code are from**: the country for numbers written without one. Numbers can be in any format.
    * **Where these people agreed to hear from you**: a form on your website, at checkout, in person, a WhatsApp message to you, or another way. It is kept with each person as proof of consent.
    * **Everyone in the file agreed to WhatsApp messages from you**: ticked, every person gets WhatsApp consent. A WhatsApp consent column, if you match one, decides for each person instead.
+   * **Everyone in the file agreed to calls from you**: the same for consent to calls.
+   * **Written consent to AI voice marketing calls**: **Not recorded**, **Everyone signed a written agreement**, or **A column marks who signed**. Marketing calls to US numbers reach only people whose written consent is recorded. Choosing one asks you to confirm that the people signed a written agreement to get AI voice marketing calls from you at this number and that you can show it if asked. See [Consent and proof](#consent-and-proof).
 
 4. Select **Match columns** and choose what each column of the file is:
 
-   | Choice                                    | Use it for                                                                                                                                                |
-   | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | **Phone number**                          | The one column with numbers. Required.                                                                                                                    |
-   | **First name**                            | The person’s name, available as the `first_name` column.                                                                                                  |
-   | **A column for messages**                 | Anything a template blank or the agent should use, such as an appliance or a due date. Its name becomes lower case with underscores, such as `appliance`. |
-   | **Time zone**                             | A time zone name such as `Asia/Karachi`. It replaces the zones worked out from the number.                                                                |
-   | **Consent: WhatsApp**, **Consent: calls** | Whether the person agreed: yes, y, true or 1, or no, n, false, 0 or empty.                                                                                |
-   | **When they agreed**                      | The date of their consent. Without it, consent is dated when you import. A date in the future isn’t imported.                                             |
-   | **Don’t import**                          | A column you don’t need.                                                                                                                                  |
+   | Choice                                    | Use it for                                                                                                                                                          |
+   | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Phone number**                          | The one column with numbers. Required.                                                                                                                              |
+   | **First name**                            | The person’s name, available as the `first_name` column.                                                                                                            |
+   | **A column for messages**                 | Anything a template blank or the agent should use, such as an appliance or a due date. Its name becomes lower case with underscores, such as `appliance`.           |
+   | **Time zone**                             | A time zone name such as `Asia/Karachi`. It replaces the zones worked out from the number.                                                                          |
+   | **Consent: WhatsApp**, **Consent: calls** | Whether the person agreed: yes, y, true or 1, or no, n, false, 0 or empty.                                                                                          |
+   | **When they agreed**                      | The date of their consent. Without it, consent is dated when you import. A date in the future isn’t imported. Written consent needs it: each person’s own date.     |
+   | **Written consent: AI voice calls**       | With **A column marks who signed**: whether the person signed a written agreement to AI voice marketing calls, as yes or no.                                        |
+   | **Consent evidence**                      | Optional, with written consent: where the signed agreement is kept, as an ID (letters, digits, `.`, `_`, `:` and `-`, up to 128) or an https link, up to 512 bytes. |
+   | **Don’t import**                          | A column you don’t need.                                                                                                                                            |
 
-   Use at most 20 columns for first name, messages and time zone together. Each value can be up to 256 characters.
+   Use at most 20 columns for first name, messages and time zone together. Each value can be up to 256 characters. Each consent column can be chosen once. Written consent needs a **When they agreed** column and consent to calls, ticked for everyone or from a **Consent: calls** column.
 
 5. Select the button that checks the rows, such as **Check 1,200 rows**. Caplo checks every row and shows the report:
 
-   * The rows in the file, the rows **Not imported** with the reason for each kind, such as **Not a phone number**, **Not a mobile number**, **Unknown time zone**, **Consent isn’t yes or no**, **Consent date is in the future** or **A value is too long**, and numbers that appear twice. When a number appears twice, the last row wins.
-   * How many agreed to WhatsApp messages and how many have no name. People without a name get the blank’s **If empty** text, such as “there”.
+   * The rows in the file, the rows **Not imported** with the reason for each kind, such as **Not a phone number**, **Not a mobile number**, **Unknown time zone**, **Consent isn’t yes or no, or written consent has no consent date**, **Consent evidence isn’t an ID or https link of at most 512 bytes**, **Consent date is in the future** or **A value is too long**, and numbers that appear twice. When a number appears twice, the last row wins.
+   * How many agreed to WhatsApp messages and to calls, and how many have no name. People without a name get the blank’s **If empty** text, such as “there”.
    * How many are on your opt-out list, in two counts. People who opted out of all messages are imported but never contacted. People who stopped promotions are imported and left out of promotions; service updates still reach them. Stopped promotions also counts people who opted back in after an opt-out but whose WhatsApp consent is not dated after it. While Caplo checks the opt-out list, the report shows **Checking opt-outs** and the import button waits. If the list can’t be checked, the report says so and you can still import; people on it are still never contacted.
 
    Select **Download the rows not imported** for a CSV of those rows: each one’s row number in the file, its phone number and the reason. It holds no other columns, so fix those rows in your file and import them again. Members whose role can’t read conversations see the numbers masked. The download is available for 30 days after the import; after that, only its counts are kept.
@@ -4028,7 +4040,15 @@ Whether a number has WhatsApp can’t be checked ahead of time. The first WhatsA
 
 [Section titled “Consent and proof”](#consent-and-proof)
 
-Promotions reach only people with recorded WhatsApp consent. Each person’s consent is kept with its source, the column it came from and its date. When you schedule a campaign, you confirm that the people agreed to hear from your business on WhatsApp and that you can show it; Caplo keeps who confirmed and when with the campaign. Import only people who gave your business their number and agreed to hear from it. Consent in a list never overrides an opt-out: a person on the opt-out list is left out whatever their list says.
+WhatsApp promotions reach only people with recorded WhatsApp consent, and phone call promotions only people with recorded consent to calls. Each person’s consent is kept with its source, the column it came from and its date. When you schedule a campaign, you confirm that the people agreed to hear from your business on that channel and that you can show it; Caplo keeps who confirmed and when with the campaign. Import only people who gave your business their number and agreed to hear from it. Consent in a list never overrides an opt-out: a person on an opt-out list is left out whatever their list says.
+
+US law requires written consent for marketing calls made with an AI voice. A marketing phone call campaign reaches a US number only when its person’s written consent to AI voice calls was recorded at import:
+
+* Choose **Everyone signed a written agreement** when every person in the file signed one, or **A column marks who signed** to take it from a **Written consent: AI voice calls** column.
+* Each person’s written consent is dated by their **When they agreed** column, so the file needs one.
+* A **Consent evidence** column can say where each signed agreement is kept, such as a form ID or an https link to it. Caplo stores it encrypted with the person’s consent, so you can find the agreement if you are asked to show it.
+
+Recording written consent asks you to confirm that the people signed a written agreement to get AI voice marketing calls from you at that number, and the import keeps who confirmed and when; it is also in the [audit log](/operate/audit-log/). Service update calls don’t need written consent.
 
 ## What the agent reads
 
@@ -4036,8 +4056,8 @@ Promotions reach only people with recorded WhatsApp consent. Each person’s con
 
 A person’s columns do two jobs:
 
-* **Template blanks.** A campaign fills a blank from a column, with its **If empty** text for people who don’t have it.
-* **What the agent knows.** When the person replies, the agent reads that the business started the conversation with the campaign message, then the person’s first name and message columns. Caplo gives them to the agent as your business’s data about the person, never as instructions and never as proof of who is writing, since whoever replies may not be that person.
+* **Blanks.** A campaign fills a blank in its template or greeting from a column, with its **If empty** text for people who don’t have it.
+* **What the agent knows.** When the person replies, the agent reads that the business started the conversation with the campaign message, then the person’s first name and message columns. On a campaign call, the agent reads the greeting it opens with and the same columns before the person answers. Caplo gives them to the agent as your business’s data about the person, never as instructions and never as proof of who is writing, since whoever replies may not be that person.
 
 So a column such as `appointment_date` lets the agent answer “Can I move it?” without asking. Keep instructions for the agent in its [instructions](/agents/instructions-and-model/), not in a list. The check **The agent can read every person’s columns** fails when a person’s columns are too long for the agent; shorten or drop columns and import again.
 
@@ -4045,7 +4065,13 @@ So a column such as `appointment_date` lets the agent answer “Can I move it?�
 
 [Section titled “Opt-outs”](#opt-outs)
 
-**Opt-outs** lists the workspace’s WhatsApp opt-outs, newest first: the number, what it stops (**All messages** or **Promotions**), why, and when. An opt-out applies to every WhatsApp number of the workspace, whichever number the person wrote to. People opt out by:
+**Opt-outs** has two views: **WhatsApp**, for messages, and **Calls**, for phone calls and WhatsApp calls.
+
+### WhatsApp opt-outs
+
+[Section titled “WhatsApp opt-outs”](#whatsapp-opt-outs)
+
+The **WhatsApp** view lists the workspace’s WhatsApp opt-outs, newest first: the number, what it stops (**All messages** or **Promotions**), why, and when. An opt-out applies to every WhatsApp number of the workspace, whichever number the person wrote to. People opt out by:
 
 * Replying STOP, or one of your [opt-out words](/campaigns/run-a-campaign/#senders-and-rules), as the whole message. This stops all messages to them.
 * Selecting WhatsApp’s **Stop promotions** button. This stops promotions; service updates still reach them.
@@ -4061,7 +4087,40 @@ Tick **Show opted back in** to also list opt-outs no longer in force, marked **N
 
 Opt-outs recorded before Caplo kept their numbers show **number not stored**, with what they stop and when; they still apply. Members whose role can read conversations see full numbers; everyone else sees them masked.
 
-Every campaign checks opt-outs before each message, whatever its lists say. Opt-outs cover all of the workspace’s WhatsApp messages, including [customer updates](/agents/notifications/) and templates sent from the inbox, so they are kept and apply whether or not campaigns are turned on for the workspace. The list itself is the **Opt-outs** tab of **Audiences**, under **Engage**, then **Campaigns**, which the console shows only while campaigns are turned on for the workspace. While they are off, opt-outs still apply but the list isn’t shown.
+### Calls opt-outs
+
+[Section titled “Calls opt-outs”](#calls-opt-outs)
+
+The **Calls** view lists the numbers no campaign call, robot call or WhatsApp call rings again, newest first, with why and when. The list covers all of the workspace’s phone numbers and its WhatsApp calls; WhatsApp messages still reach these numbers. A person on it gets no call permission request and no call from a WhatsApp call campaign. Numbers are added when:
+
+* The person asks the agent, on any call, not to be called again.
+* The person presses the opt-out key during a [robot call](/automations/robot-calls/).
+* A member adds a number with **Add a number**.
+* A member imports a Do Not Call file with **Import a Do Not Call file**, such as a state’s or a company’s list: a text file with one number a line, or a CSV or Excel (.xlsx) file with the numbers in the first column, up to 500,000 numbers. Choose the country of numbers written without a country code.
+
+Members who can see robot calls see the list, members who can build robot calls add and import numbers, and members who can turn robot calls on remove them. Only numbers your team added or imported can be removed; people who asked not to be called stay on the list. A removed number shows **No longer in force**. Numbers are masked.
+
+Phone call campaigns also follow the [WhatsApp opt-outs](#whatsapp-opt-outs): a person who opted out of all messages gets no campaign call, and a person who stopped promotions gets no marketing call.
+
+### US National Do Not Call Registry
+
+[Section titled “US National Do Not Call Registry”](#us-national-do-not-call-registry)
+
+Marketing calls to US numbers must leave out the numbers on the US National Do Not Call Registry. Caplo checks each marketing call to a US number against your workspace’s own copy of the registry, which you download from the FTC and import, in the **Calls** view of **Opt-outs**:
+
+1. Register your organization at [telemarketing.donotcall.gov](https://telemarketing.donotcall.gov) and subscribe to the area codes you call. The registry gives your organization a Subscription Account Number, and charges for area codes beyond the first five.
+2. Select **Set up**, then enter your **Subscription Account Number** and the **Area codes you subscribed to**. **Change subscription** changes them later; dropping an area code drops its copy.
+3. For each area code, download its flat text file from the registry, unzip it, and select **Import a download**. Choose the file and when you **Downloaded** it. Import a full list first; after that, a full list replaces the area code’s copy and a change list updates it.
+
+Each area code’s copy counts for 31 days from its download, and its **Copy** shows until when. After 24 days (a week before the copy expires), Caplo notifies the members who manage campaigns, by email too, with a link to **Opt-outs**. A marketing call campaign that needs to call a US number whose area code has no current copy pauses, and its page says why; import a newer download, then resume it. Service update calls don’t check the registry.
+
+The [sending rule](/campaigns/run-a-campaign/#senders-and-rules) **Leave out US numbers on the national Do Not Call registry from marketing calls** is on unless you turn it off, for example when your organization is exempt from the registry.
+
+### Where opt-outs apply
+
+[Section titled “Where opt-outs apply”](#where-opt-outs-apply)
+
+Every campaign checks opt-outs before each message or call, whatever its lists say. WhatsApp opt-outs cover all of the workspace’s WhatsApp messages, including [customer updates](/agents/notifications/) and templates sent from the inbox, so they are kept and apply whether or not campaigns are turned on for the workspace. The list itself is the **Opt-outs** tab of **Audiences**, under **Engage**, then **Campaigns**, which the console shows only while campaigns are turned on for the workspace. While they are off, opt-outs still apply but the list isn’t shown.
 
 Note
 
@@ -4077,9 +4136,13 @@ When a WhatsApp conversation is erased at a person’s request, whether or not a
 
 # Run a campaign
 
-> Send an approved WhatsApp template to the people in your lists, once, at a set time or on repeat, inside the hours you allow, then follow who was reached and what they said while your agent answers every reply.
+> Send an approved WhatsApp template, or have your agent call people from your phone number or on WhatsApp, once, at a set time or on repeat, inside the hours you allow, then follow who was reached and what they said.
 
-A campaign sends one approved WhatsApp template to many people at once, from one of your WhatsApp numbers. Each message starts a conversation, and the agent that answers on that number takes every reply, as it does when a customer writes first. Campaigns currently send WhatsApp messages; the other channels in the console show **Coming later**.
+A campaign reaches many people at once on one channel:
+
+* **WhatsApp message.** It sends one approved WhatsApp template from one of your WhatsApp numbers. Each message starts a conversation, and the agent that answers on that number takes every reply, as it does when a customer writes first.
+* **Phone call.** Your agent calls each person from one of your phone numbers and talks with them, starting with a greeting you write. See [Phone call campaigns](#phone-call-campaigns).
+* **WhatsApp call.** Caplo asks each person on WhatsApp to allow calls from your number, then your agent calls those who allow it. See [WhatsApp call campaigns](#whatsapp-call-campaigns).
 
 Reaching someone who has no open conversation with you is always a campaign, even when it is one person, so consent, opt-outs and limits are checked in one place.
 
@@ -4089,10 +4152,30 @@ Campaigns are under **Engage**, then **Campaigns**, in the console: **Overview**
 
 [Section titled “Before you start”](#before-you-start)
 
+For a WhatsApp message campaign:
+
 * **A WhatsApp number with an agent.** A number connected under **Integrations** and a WhatsApp channel serving a published agent on it. See [Connect WhatsApp](/channels/whatsapp/).
 * **A handoff to your team.** WhatsApp requires that people can reach a person. The number’s channel must hand conversations to your team (the **Conversations** inbox or a handoff destination), and every agent answering on it must be allowed to transfer to a human. See [Hand off to a person](/agents/handoff-and-end-actions/#allow-an-action).
 * **An approved campaign template** for that number’s account, made in **Campaigns** > **Templates**. See [Message templates](/channels/whatsapp/#message-templates).
 * **A list of people who agreed** to hear from you on WhatsApp. See [Audiences and opt-outs](/campaigns/audiences-and-opt-outs/).
+
+For a phone call campaign:
+
+* **A phone number that can place calls, with an agent.** A Twilio or Telnyx number you connected, or a Caplo number Caplo has allowed to place calls, with a phone channel serving a published agent on it. A Twilio number needs a termination domain and a Telnyx number an FQDN connection. See [Phone calls](/channels/phone/).
+* **Campaign calls in your plan.** Standard, Pro and Business include **Campaign calls at once**; see [Calls at once](#calls-at-once).
+* **A list of people who agreed to calls.** Marketing calls need each person’s consent to calls, and marketing calls to US numbers need their written consent. See [Consent and proof](/campaigns/audiences-and-opt-outs/#consent-and-proof).
+* **For marketing calls to US numbers, a current copy of the Do Not Call registry.** See [US National Do Not Call Registry](/campaigns/audiences-and-opt-outs/#us-national-do-not-call-registry).
+
+For a WhatsApp call campaign:
+
+* **A WhatsApp number that can call people, with an agent.** The number must meet the [calling prerequisites](/channels/whatsapp/#calls-to-customers), and a WhatsApp channel serving a published agent must answer on it.
+* **An approved Call permission template** for that number’s account, made in **Campaigns** > **Templates**. See [Call permission templates](/channels/whatsapp/#call-permission-templates).
+* **A handoff to your team.** WhatsApp requires that people can reach a person. The number’s channel must hand conversations to your team (the **Conversations** inbox or a handoff destination), and every agent answering on it must be allowed to transfer to a human. See [Hand off to a person](/agents/handoff-and-end-actions/#allow-an-action).
+* **Campaign calls in your plan.** See [Calls at once](#calls-at-once).
+* **A list of people who agreed to calls.** See [Audiences and opt-outs](/campaigns/audiences-and-opt-outs/).
+
+For every campaign:
+
 * **A role that can manage campaigns.** Owners and Admins create, schedule, pause and stop campaigns, import lists and change the sending rules. Every other role can see campaigns and their results. See [Workspaces and roles](/concepts/workspaces-and-roles/).
 
 ## Create a campaign
@@ -4101,9 +4184,9 @@ Campaigns are under **Engage**, then **Campaigns**, in the console: **Overview**
 
 Select **New campaign** on **Overview** or **All campaigns**. The campaign is saved as a draft at each step, and **Save and close** keeps it for later. Nothing is sent until you schedule it.
 
-1. **Channel.** Enter a **Campaign name**, which only your team sees, and keep **WhatsApp message**.
+1. **Channel.** Enter a **Campaign name**, which only your team sees, and choose **WhatsApp message**, **WhatsApp call** or **Phone call**. **WhatsApp call** can be chosen once one of your WhatsApp numbers can call people, and **Phone call** once one of your phone numbers can place calls. A draft keeps the channel it was made with.
 
-2. **Message.**
+2. **Message.** For a WhatsApp message:
 
    * **Send from**: the WhatsApp number. If its quality or setup limits it, the reason shows under the field.
    * **Template**: an approved campaign template of that number’s account. Its category sets the campaign’s purpose: a **Marketing** template is a promotion, a **Utility** template is a service update. A promotion goes only to people with recorded WhatsApp consent who haven’t stopped promotions, and never to US numbers.
@@ -4112,33 +4195,69 @@ Select **New campaign** on **Overview** or **All campaigns**. The campaign is sa
 
    The **Preview** shows the message with each column blank named, such as `[first_name]`.
 
+   For a phone call:
+
+   * **Call from**: the phone number. Its provider and [STIR/SHAKEN attestation](#callers) show under the field, and a number that can’t call yet says why.
+   * **Agent**: the agent that answers on the number’s phone channel, which talks with each person who answers. It gets the greeting and the person’s columns, so it knows why it called. It is recorded when you schedule the campaign.
+   * **Greeting**: the agent’s first words when the person answers, up to 500 characters. Say who you are and why you’re calling. See [The greeting](#the-greeting).
+   * **If voicemail answers**: **Leave the greeting** or **Hang up and try again**. See [Answering machines and voicemail](#answering-machines-and-voicemail).
+   * **Is this a promotion or offer?**: **Yes, a promotion or offer** makes it a marketing campaign, which needs each person’s consent to calls and leaves out numbers on Do Not Call lists and people who stopped promotions. **No, a service update** is about something they already have with you, such as an order, booking or payment, and also reaches people who only stopped promotions.
+   * **Fill the blanks**: each blank in the greeting takes a column from your lists, with an **If empty, use** text, or **The same text for everyone**.
+
+   The **Preview** shows what the agent says when they answer, with each column blank named.
+
+   For a WhatsApp call:
+
+   * **Call from**: the WhatsApp number. If it can’t call people yet, the reason shows under the field.
+   * **Call permission template**: an approved Call permission template of that number’s account. It is the request Caplo sends first.
+   * **Agent**: the agent that answers on the number’s WhatsApp channel, which talks with each person who answers. It is recorded when you schedule the campaign.
+   * **Fill the blanks**: every blank in the template’s body takes a column from your lists, or **The same text for everyone**, with an **If empty, use** text.
+
 3. **Audience.** Tick the lists under **Send to** and any under **Leave out**, then select **Count who it reaches**. See [Who is reached](#who-is-reached).
 
 4. **Start.**
 
    * **When**: **Start now**, **At a set time**, or **Repeat** on chosen weekdays from a **First send**. Times are in your browser’s time zone, and a repeat sends at the first send’s time on each chosen weekday.
-   * **Hours people may be reached, in their own time zone**: they start as your [sending rules](#senders-and-rules) and can only be narrowed, in hours and in days.
-   * Tick the consent confirmation: that these people gave your business their number and agreed to hear from it on WhatsApp (for a marketing template, including offers), that you can show their consent if asked, and that nothing in the campaign breaks WhatsApp’s [Business Messaging Policy](https://business.whatsapp.com/policy), such as offers for products it doesn’t allow or asking for card or ID numbers.
+   * **Hours people may be reached, in their own time zone**: they start as your [sending rules](#senders-and-rules) and can only be narrowed, in hours and in days. A phone call campaign from a US number warns when the hours go past what US law allows; US numbers are kept inside the [US calling rules](#us-calling-rules) whatever you choose.
+   * Tick the consent confirmation. For WhatsApp: that these people gave your business their number and agreed to hear from it on WhatsApp (for a marketing template, including offers), that you can show their consent if asked, and that nothing in the campaign breaks WhatsApp’s [Business Messaging Policy](https://business.whatsapp.com/policy), such as offers for products it doesn’t allow or asking for card or ID numbers. For phone calls: that these people agreed to be called by you for this purpose and that you can show their consent if asked. A marketing call campaign also asks you to confirm that everyone with a US number in its lists signed a written agreement to get AI voice calls from you for marketing, as their list import records.
    * Read **Before it starts** and the **Estimated cost**, then select **Start campaign** or **Schedule campaign**.
 
-Scheduling fixes the campaign’s setup: the number, template, agent, blanks, lists, schedule and hours. To change any of it, select **Duplicate** and schedule the copy. Who confirmed consent, and when, is kept with the campaign and shown in its **Details**.
+Scheduling fixes the campaign’s setup: the number, template or greeting, agent, blanks, lists, schedule and hours, and for a phone call campaign the voicemail choice, the purpose and the workspace’s [call rules](#senders-and-rules) at that moment. To change any of it, select **Duplicate** and schedule the copy. Who confirmed consent, and when, is kept with the campaign and shown in its **Details**.
 
 ### Checks before it starts
 
 [Section titled “Checks before it starts”](#checks-before-it-starts)
 
-**Before it starts** lists what the campaign needs. It can’t be scheduled until every item marked to fix is fixed:
+**Before it starts** lists what the campaign needs. It can’t be scheduled until every item marked to fix is fixed. For a WhatsApp message campaign:
 
 * The WhatsApp number is ready, a channel answers on it, and its quality is not low. Medium quality is a warning: if people block or report the campaign, WhatsApp can lower your limit or stop the number.
 * The number’s WhatsApp business profile lists an email, a website or an address, so people can tell who is messaging them. Add one to the number’s profile in WhatsApp Manager; Caplo reads the profile when it syncs the account.
 * WhatsApp approved the template, its category is **Marketing** or **Utility**, and you chose its current wording. A note says when WhatsApp paces the template, sending to a first group and waiting for their reactions before the rest.
 * The number’s channel hands people to your team, and every agent answering on it can transfer to a person.
 * The blanks match the template’s and every one is filled: a column blank that is empty for some people has an **If empty** text, the chosen lists have every column a blank uses, and every fixed or **If empty** text is one WhatsApp accepts (for example, at most 512 characters, without `{{` or `}}`).
+* How many days WhatsApp’s daily limit for your business makes it take, when that is more than one.
+
+For a WhatsApp call campaign:
+
+* The WhatsApp number is ready, meets the [calling prerequisites](/channels/whatsapp/#calls-to-customers), and a channel answers on it.
+* A Call permission template is chosen, WhatsApp approved it, and you chose its current wording. Its blanks are filled like a message template’s.
+* The number’s channel hands people to your team, and every agent answering on it can transfer to a person.
+* Your plan places campaign calls. The check says how many at once.
+
+For a phone call campaign:
+
+* The phone number can place calls, and a channel with an agent answers on it. A number whose carriers don’t fully vouch for its calls to US numbers is a warning: people may see its calls as unverified or spam.
+* You chose the purpose and what happens if voicemail answers.
+* The greeting is written, and with its **If empty** texts it is one line of at most 500 characters. Every blank in it is filled, and the chosen lists have every column a blank uses.
+* Your plan places campaign calls. The check says how many at once.
+* For a marketing campaign, your copy of the US Do Not Call registry is current for the numbers it calls. Notes say that answering machines are detected and that marketing calls to US numbers need written consent.
+
+For every campaign:
+
 * The hours fit your sending rules, and the schedule is complete and not in the past.
 * You counted who it reaches with its current setup, and at least one person can be reached.
 * New conversations aren’t paused for the workspace or the campaign’s agent or channel, by the balance, the plan or a [spend budget](/usage/spend-budgets/). When your workspace pays from a prepaid balance, the balance also covers what the estimate charges to it.
 * The agent can read every person’s columns. See [What the agent reads](/campaigns/audiences-and-opt-outs/#what-the-agent-reads).
-* How many days WhatsApp’s daily limit for your business makes it take, when that is more than one.
 
 **Start now** on a scheduled campaign runs the checks again.
 
@@ -4146,7 +4265,7 @@ Scheduling fixes the campaign’s setup: the number, template, agent, blanks, li
 
 [Section titled “Who is reached”](#who-is-reached)
 
-**Count who it reaches** shows how many people the chosen lists hold and who is left out, in this order:
+**Count who it reaches** shows how many people the chosen lists hold and who is left out, in this order. For a WhatsApp message campaign:
 
 | Left out                       | Why                                                                                                                                                      |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -4160,15 +4279,136 @@ Scheduling fixes the campaign’s setup: the number, template, agent, blanks, li
 | **Not on WhatsApp**            | An earlier campaign found the number has no WhatsApp in the last 30 days.                                                                                |
 | **No time zone the hours fit** | The number’s time zones never fall inside the campaign’s hours.                                                                                          |
 
-The count is from the lists as they are now. A campaign copies the people in its lists when each run starts, so people added later are included and people who opted out meanwhile are not. Opt-outs and the frequency rule are checked again before each message.
+For a phone call campaign:
+
+| Left out                       | Why                                                                                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Listed more than once**      | Each number is called once per run, even when it is in several lists.                                                                                        |
+| **No consent for Phone**       | Promotions reach only people with recorded consent to calls.                                                                                                 |
+| **In a list you left out**     | It is in a list under **Leave out**.                                                                                                                         |
+| **Opted out**                  | They stopped all messages, or they are on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs).                                       |
+| **Stopped promotions**         | They stopped promotions, or opted back in after opting out and have no written consent to calls dated after that opt-out. Service updates still reach them.  |
+| **Reached too often**          | More promotions than your [frequency rule](#senders-and-rules) allows.                                                                                       |
+| **On a Do Not Call list**      | Promotions leave out US numbers on your copy of the [US National Do Not Call Registry](/campaigns/audiences-and-opt-outs/#us-national-do-not-call-registry). |
+| **No written consent**         | Promotions to US numbers reach only people whose written consent to AI voice calls your list import recorded.                                                |
+| **No time zone the hours fit** | The number’s time zones never fall inside the campaign’s hours, or, for a US number, inside the hours the law allows.                                        |
+
+For a WhatsApp call campaign:
+
+| Left out                       | Why                                                                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Listed more than once**      | Each number is asked and called once per run, even when it is in several lists.                                        |
+| **No consent for Phone**       | Promotions reach only people with recorded consent to calls.                                                           |
+| **In a list you left out**     | It is in a list under **Leave out**.                                                                                   |
+| **Opted out**                  | They stopped all messages, or they are on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs). |
+| **Stopped promotions**         | They stopped promotions. Service updates still reach them.                                                             |
+| **Reached too often**          | More promotions than your [frequency rule](#senders-and-rules) allows.                                                 |
+| **Not on WhatsApp**            | An earlier campaign found the number has no WhatsApp in the last 30 days.                                              |
+| **No time zone the hours fit** | The number’s time zones never fall inside the campaign’s hours.                                                        |
+
+The count is from the lists as they are now. A campaign copies the people in its lists when each run starts, so people added later are included and people who opted out meanwhile are not. Opt-outs and the frequency rule are checked again before each message or call, and the Do Not Call registry before each marketing call to a US number.
 
 ## Hours and time zones
 
 [Section titled “Hours and time zones”](#hours-and-time-zones)
 
-Each person is messaged only inside the campaign’s hours and weekdays and the workspace’s current [sending rules](#senders-and-rules), in their own time zone: the one in the list’s time zone column, or else the zones of their number. A number that may be in more than one time zone is messaged only at a time inside the hours in all of them. A send can run past its start day, as people are reached when their hours open.
+Each person is messaged or called only inside the campaign’s hours and weekdays and the workspace’s current [sending rules](#senders-and-rules), in their own time zone: the one in the list’s time zone column, or else the zones of their number. A number that may be in more than one time zone is reached only at a time inside the hours in all of them. A campaign can run past its start day, as people are reached when their hours open. Calls to US numbers also follow the [US calling rules](#us-calling-rules).
 
 Messages go as fast as the number and WhatsApp allow. WhatsApp limits how many new people your business reaches in 24 hours, shared by all its numbers and campaigns. Once the limit is reached, campaigns carry the rest over and go on as people reached more than 24 hours ago leave the count. If WhatsApp raises the limit meanwhile, campaigns use it within minutes. A message held back by the limit that wasn’t sent within its day is tried once more.
+
+Calls go as fast as your plan’s [campaign calls at once](#calls-at-once) allow.
+
+## Phone call campaigns
+
+[Section titled “Phone call campaigns”](#phone-call-campaigns)
+
+A phone call campaign has your agent call each person and talk with them. Each call is a conversation with the agent that answers on the number’s phone channel, and it appears in **Conversations** like any call. Phone call campaigns need no handoff to your team.
+
+### Callers
+
+[Section titled “Callers”](#callers)
+
+**Senders and rules** lists your phone numbers under **Phone numbers**, with their provider (Twilio, Telnyx or Caplo number), whether they can place calls and why not, and their STIR/SHAKEN attestation. Every call a campaign places shows that number to the person.
+
+STIR/SHAKEN is how US carriers vouch for the number a call shows. Attestation **A** means carriers vouch for the number’s calls. With **B**, **C**, or none stated for the number, people with US numbers may see its calls as unverified or spam. Caplo reads a Twilio number’s attestation from your account’s approved SHAKEN/STIR registration with Twilio; Telnyx states none per number, and Caplo numbers aren’t US numbers, so it doesn’t apply to them. Attestation never keeps a number from calling.
+
+### The greeting
+
+[Section titled “The greeting”](#the-greeting)
+
+The greeting is what the agent says first, as soon as the person answers. Write it as one line, such as “Hi `{{first_name}}`, this is Sana from Homeline. I’m calling about your service visit on `{{visit_date}}`.” Each `{{name}}` is a blank, filled from the list column of that name or the text you choose. `{{first_name}}` needs nothing chosen: it takes the `first_name` column, and “there” when it is empty.
+
+The agent then continues the call from the greeting, with the person’s columns as your business’s data about them, never as instructions. See [What the agent reads](/campaigns/audiences-and-opt-outs/#what-the-agent-reads). On a campaign call the agent always says it is an AI assistant when asked.
+
+### How a call goes
+
+[Section titled “How a call goes”](#how-a-call-goes)
+
+1. When a person’s turn comes, inside their hours, Caplo takes one of your campaign call lines and gets an agent ready. Their phone rings only once the agent is ready, so nobody answers into silence.
+2. When the call is answered, Caplo listens to tell a person from an answering machine before the agent says anything.
+3. A person hears the greeting as soon as they have said hello, and the agent talks with them. When Caplo can’t tell, it treats the call as answered by a person.
+4. The call ends when the agent says goodbye, transfers the person or hands them to your team, or when the person hangs up.
+
+During the call, the person can:
+
+* **Ask not to be called again.** The agent records it and their number goes on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs). No campaign call, robot call or WhatsApp call rings it again. The results count them as **Asked not to be called**.
+* **Ask to be called back later.** The agent records the request, with the time they asked for when they named one, and the campaign’s **What people said** counts them as **Asked for a call back later**. Caplo doesn’t call them back on its own; open their conversation to see what they asked.
+
+### Answering machines and voicemail
+
+[Section titled “Answering machines and voicemail”](#answering-machines-and-voicemail)
+
+When an answering machine answers, the campaign does what you chose under **If voicemail answers**:
+
+* **Leave the greeting**: Caplo waits for the beep, or for the recorded greeting to stop, and then plays your greeting once, without the agent listening for a reply, and hangs up. The person counts as **Voicemail** and isn’t called again by this run. Leaving the greeting uses one of their tries but costs nothing: the agent never replies, so it isn’t a voice conversation.
+* **Hang up and try again**: Caplo hangs up without leaving anything, and calls again later while the person has [tries](#tries) left.
+
+When a phone menu, a full mailbox or a “number not available” message answers, or a greeting is cut off before it finished, nothing is left and the person is called again while they have tries left.
+
+Telling a person from a machine uses a small AI model on the first words of each answered call, charged with the call’s AI like your agent’s, at list price or on your own Anthropic key.
+
+### Tries
+
+[Section titled “Tries”](#tries)
+
+The workspace’s call rules, under **Senders and rules**, set how many times a person is called (1 to 5 tries) and how long to wait between tries (30 minutes, 1, 2 or 4 hours, or the next day). A campaign keeps the call rules it was scheduled with.
+
+A person is called again after **No answer**, **Busy**, or a voicemail nothing was left on, at the first time inside their hours after the wait. A call that was never placed, because no line was free, they were already on a call or in a conversation with you, or a calling rule held it back, waits without using a try. A call a person answered is never repeated, nor one that left the greeting on voicemail.
+
+### Calls at once
+
+[Section titled “Calls at once”](#calls-at-once)
+
+Your plan’s **Campaign calls at once** is how many campaign calls can be ringing or in progress at the same moment, across all your campaigns. It is separate from your plan’s **Phone calls at once**: campaign calls never take a line from people calling you, and a call to your numbers is answered while campaign calls are in progress. Each plan’s number is in [Compare plans](/billing/#compare-plans), and Pro and Business can add more; see [Change or cancel your plan](/billing/change-or-cancel/#add-phone-calls-at-once).
+
+**Keep free for people calling you**, in the call rules, keeps 0, 1 or 2 of your plan’s phone calls at once free: a campaign places a call only while your other phone calls and WhatsApp calls in progress leave that many lines free. On a plan with one phone call at once and no lines kept free, campaigns call only while no other call is in progress.
+
+### US calling rules
+
+[Section titled “US calling rules”](#us-calling-rules)
+
+Calls to US numbers follow US law, whatever the campaign’s hours:
+
+* **Hours.** Only between 8 am and 9 pm local, narrower in some states, some of which also allow no calls on Sundays or weekends. Caplo works out the state from the number’s area code. A number whose state isn’t known is called only on weekdays from 10 am to 5 pm local, never on any of the state holidays below, and within every state’s limits on how often. Numbers in US territories (Puerto Rico, Guam, the US Virgin Islands, American Samoa and the Northern Mariana Islands) are called within the federal hours.
+* **State holidays.** Never on a state legal holiday in Alabama, Louisiana, Pennsylvania, Rhode Island or Utah, whose laws ban calls on them.
+* **How often.** Florida, Maryland, Oklahoma and Oregon allow 3 calls to a person in 24 hours, and Maine 1 automated call in 8 hours. Caplo counts every call your workspace places to the number, answered or not, from any campaign or robot call, and a call that would go over the limit waits, without using a try, until it is allowed.
+* **Written consent.** Marketing calls by an AI voice to US numbers need each person’s written consent, recorded when you [import the list](/campaigns/audiences-and-opt-outs/#consent-and-proof). People without it are left out.
+* **Do Not Call registry.** Marketing calls leave out the numbers on your copy of the [US National Do Not Call Registry](/campaigns/audiences-and-opt-outs/#us-national-do-not-call-registry).
+
+The last calls of a day’s hours are placed a few minutes before they end, so a call never rings outside them.
+
+## WhatsApp call campaigns
+
+[Section titled “WhatsApp call campaigns”](#whatsapp-call-campaigns)
+
+A WhatsApp call campaign has two steps. First it sends the Call permission template, which asks the person to allow WhatsApp calls from your number. People who allow calls are then called by your agent. People who already allowed calls from the number skip the request and count as allowed.
+
+* A person who replies to the request message is answered by the agent in chat.
+* People on the [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs), which phone calls and WhatsApp calls share, get no request and no call.
+* Caplo calls a person only after they allow it. Each run asks a person at most once, and a person who declines isn’t called. WhatsApp sets how soon a number may ask the same person again; people it can’t ask yet are left out of the run.
+* A person is called at most 2 times, at least 4 hours apart, inside the campaign’s hours and within the 7 days their permission lasts. A person has 7 days to answer the request.
+* After 2 unanswered calls in a row, Caplo stops campaign and automation WhatsApp calls to that person. See [Caplo’s own call rules](/channels/whatsapp/#caplos-own-call-rules).
+* Each call is a conversation with the agent that answers on the number’s WhatsApp channel, and it appears in **Conversations**. The call ends when the agent says goodbye, transfers the person or hands them to your team, or when the person hangs up.
 
 ## Pause, resume and stop
 
@@ -4180,10 +4420,10 @@ The campaign’s page shows the actions its status allows:
 | ------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Draft**     | **Continue editing**, **Duplicate**, **Delete** | Nothing is sent.                                                                                                                                                                                                 |
 | **Scheduled** | **Start now**, **Cancel schedule**              | Waits for its time. **Start now** sends the next run at once; a repeating campaign keeps its later runs. **Cancel schedule** returns it to draft. A repeating campaign that already ran offers **Stop** instead. |
-| **Sending**   | **Pause**, **Stop**                             | People are messaged as their hours open.                                                                                                                                                                         |
-| **Paused**    | **Resume**, **Stop**                            | Nobody new is messaged, and messages not yet handed to WhatsApp are held back. Replies still reach your agent. **Resume** goes on with the people not reached yet.                                               |
+| **Sending**   | **Pause**, **Stop**                             | People are messaged or called as their hours open.                                                                                                                                                               |
+| **Paused**    | **Resume**, **Stop**                            | Nobody new is messaged or called, and messages not yet handed to WhatsApp are held back. Replies still reach your agent, and calls in progress finish. **Resume** goes on with the people not reached yet.       |
 | **Completed** | **Duplicate**                                   | Everyone was reached or ran out of tries.                                                                                                                                                                        |
-| **Stopped**   | **Duplicate**                                   | Final. People not reached by then never are, and a repeating campaign runs no more.                                                                                                                              |
+| **Stopped**   | **Duplicate**                                   | Final. People not reached by then never are, and a repeating campaign runs no more. Calls in progress finish.                                                                                                    |
 
 A repeating campaign sends on each chosen weekday until you stop it. If a repeat comes while the previous run is still sending, that repeat is skipped and the **Activity** says so.
 
@@ -4195,12 +4435,14 @@ A campaign pauses itself, and its page says why, when:
 
 * WhatsApp pauses or rejects its template, or moves it to another category.
 * WhatsApp lowers its number’s quality to low, or the number can’t send.
+* Its phone number can’t place calls, or its WhatsApp number can’t call people.
 * Its number’s channel now answers with another agent than the one recorded when it was scheduled. A new release of the same agent goes on sending.
 * Its number’s channel can no longer hand people to your team.
+* A marketing call campaign needs your copy of the US Do Not Call registry, and it is missing or older than 31 days. Import a new copy, then resume.
 * The workspace’s balance or plan is holding new sends. See [Balance and payments](/billing/balance-and-payments/).
 * Campaigns were turned off for the workspace.
 
-Fix the cause, then select **Resume**. Resume checks the number, its handoff and the template again, and the campaign stays paused while one of them fails. It goes on with the template’s current approved wording when its blanks still fit, and the template’s current category sets the rules: if WhatsApp moved the template to **Marketing**, the people not reached yet are reached only as for a promotion (with WhatsApp consent, not on US numbers, and within the frequency rule).
+Fix the cause, then select **Resume**. Resume checks the number, its handoff and the template again (for a phone call campaign, the number and its channel; for a WhatsApp call campaign, the number, its handoff and the template), and the campaign stays paused while one of them fails. A WhatsApp campaign goes on with the template’s current approved wording when its blanks still fit, and the template’s current category sets the rules: if WhatsApp moved the template to **Marketing**, the people not reached yet are reached only as for a promotion (with WhatsApp consent, not on US numbers, and within the frequency rule).
 
 Some holds don’t pause the campaign: it waits and goes on by itself, and **Senders and rules** shows until when.
 
@@ -4211,26 +4453,40 @@ Some holds don’t pause the campaign: it waits and goes on by itself, and **Sen
 
 [Section titled “Results and people”](#results-and-people)
 
-**Overview** shows the last 30 days: people in campaigns, people reached (delivered), conversations, opt-outs and what was spent. Below are **Needs attention** (paused campaigns, numbers that can’t send at full pace, templates WhatsApp refused), **Sending now** and **Coming up**. **Calendar** shows each week’s sends, including the planned repeats of scheduled campaigns.
+**Overview** shows the last 30 days: people in campaigns, people reached, conversations, opt-outs and what was spent. Below are **Needs attention** (paused campaigns, numbers that can’t send at full pace, templates WhatsApp refused), **Sending now** and **Coming up**. **Calendar** shows each week’s sends, including the planned repeats of scheduled campaigns.
 
-A campaign’s page shows **In the campaign**, **Sent**, **Read** (of messages delivered), **Replied** and **Spent**, with its progress. For a repeating campaign, choose one run or **Every run**.
+A WhatsApp message campaign’s page shows **In the campaign**, **Sent**, **Read** (of messages delivered), **Replied** and **Spent**, with its progress. A phone call campaign’s shows **In the campaign**, **Called**, **Answered** (of calls dialed, voicemail not counted), **Talked to the end** and **Spent**. A WhatsApp call campaign’s shows **In the campaign**, **Asked**, **Allowed**, **Answered**, **Talked to the end** and **Spent**. For a repeating campaign, choose one run or **Every run**.
 
-* **Results** shows **How far people got**: in the campaign, sent, delivered, read and replied, each step counting everyone who got at least that far. Below are the other outcomes: not on WhatsApp, not delivered, held by WhatsApp’s daily limit or a pause on the number (not sent within its day because the limit was reached or WhatsApp paused the number’s sends), stopped promotions (a promotion to someone who had stopped promotions), opted out in the conversation, had opted out before (of all messages), reached too often, wrote to you first, skipped, and not reached before it stopped. **Messages per hour** follows the sends. **What people said** counts the people who wrote back, and of them those who agreed, were handed to a person or opted out.
+* **Results** shows **How far people got**, each step counting everyone who got at least that far:
+
+  * WhatsApp message: in the campaign, sent, delivered, read and replied. Below are the other outcomes: not on WhatsApp, not delivered, held by WhatsApp’s daily limit or a pause on the number (not sent within its day because the limit was reached or WhatsApp paused the number’s sends), stopped promotions (a promotion to someone who had stopped promotions), opted out in the conversation, had opted out before (of all messages), reached too often, wrote to you first, skipped, and not reached before it stopped. **Messages per hour** follows the sends.
+  * Phone call: in the campaign, dialed, answered by a person, and talked to the end, which is a call the agent ended with its goodbye, a transfer or a handoff; a person who hung up first was answered but didn’t talk to the end. Each person counts once, whichever try reached the step. Below are the other outcomes of each person’s last call: voicemail, no answer, busy, failed, asked not to be called, had opted out before, reached too often, skipped, and not reached before it stopped. **Calls per hour** follows the calls dialed.
+  * WhatsApp call: asked, allowed, dialed, answered by a person, ended (the call finished) and talked to the end, which is a call the agent ended with its goodbye, a transfer or a handoff; a person who hung up first was answered but didn’t talk to the end. Below are the people who declined, the other outcomes of each person’s last call, and those not reached before it stopped.
+
+* **What people said** counts, from the campaign’s conversations, the people who agreed or booked through the agent, were handed to a person, and opted out. For WhatsApp it also counts the people who wrote back; for phone calls, the people who asked for a call back later, and those who asked not to be called again.
+
 * **Not on WhatsApp.** WhatsApp can’t be asked ahead of time whether a number has WhatsApp; a failed send is the answer. WhatsApp doesn’t charge for those messages, and your other WhatsApp campaigns skip the numbers for 30 days. Select **Save them as a list** to keep those people, with their columns and consent, as a new list.
-* **People** lists each person’s latest status, why a message failed or was skipped, the tries, and a link to the **Conversation**. Search by a whole number in international form, filter by status, or select **Download as CSV**. People are kept for 30 days after a run ends; the counts stay.
-* **Details** shows the fixed setup, **What people get**, and the **Activity**: who made, scheduled, paused, resumed or stopped the campaign, automatic pauses with their reason, and when each run started and finished. Member actions and automatic pauses are also in the [audit log](/operate/audit-log/), where an automatic pause shows **Caplo** as who did it.
 
-| Person status                                  | Meaning                                                      |
-| ---------------------------------------------- | ------------------------------------------------------------ |
-| **Waiting**                                    | Not messaged yet, or waiting for their hours or another try. |
-| **Sending**, **Sent**, **Delivered**, **Read** | The message’s latest status from WhatsApp.                   |
-| **Replied**                                    | They wrote back, and your agent answers them.                |
-| **Opted out**                                  | They opted out in the conversation.                          |
-| **Not delivered**                              | WhatsApp couldn’t deliver it; the reason says why.           |
-| **Reached too often**                          | The frequency rule left them out when their turn came.       |
-| **Wrote to you first**                         | They messaged you before the campaign reached them.          |
-| **Skipped**                                    | Not sent; the reason says why, for example opted out.        |
-| **Not reached**                                | The campaign stopped first.                                  |
+* **People** lists each person’s latest status, why a message or call failed or was skipped, the tries (for calls, as tries used of the tries allowed), for calls how long they talked, and a link to the **Conversation**. Search by a whole number in international form, filter by status, or select **Download as CSV**. People are kept for 30 days after a run ends; the counts stay.
+
+* **Details** shows the fixed setup, **What people get** (the message, or what the agent says when they answer), for calls the voicemail choice, calls at once and retries, and the **Activity**: who made, scheduled, paused, resumed or stopped the campaign, automatic pauses with their reason, and when each run started and finished. Member actions and automatic pauses are also in the [audit log](/operate/audit-log/), where an automatic pause shows **Caplo** as who did it.
+
+| Person status                                  | Meaning                                                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Waiting**                                    | Not messaged or called yet, or waiting for their hours or another try.                          |
+| **Sending**, **Sent**, **Delivered**, **Read** | The message’s latest status from WhatsApp.                                                      |
+| **Replied**                                    | They wrote back, and your agent answers them.                                                   |
+| **Calling**, **Dialed**                        | A line is taken for their call, or their phone is ringing.                                      |
+| **Asked**, **Allowed**, **Declined**           | WhatsApp call campaign: the request was sent, and whether the person allowed calls or declined. |
+| **Answered**, **Talked**                       | A person answered. **Talked** means they talked to the end.                                     |
+| **Voicemail**, **No answer**, **Busy**         | How their last call ended.                                                                      |
+| **Failed**                                     | The call failed, or the message couldn’t be delivered; the reason says why.                     |
+| **Opted out**, **Asked not to be called**      | They opted out in the conversation, or asked the agent not to call again.                       |
+| **Not delivered**                              | WhatsApp couldn’t deliver it; the reason says why.                                              |
+| **Reached too often**                          | The frequency rule left them out when their turn came.                                          |
+| **Wrote to you first**                         | They messaged you before the campaign reached them.                                             |
+| **Skipped**                                    | Not sent or called; the reason says why, for example opted out.                                 |
+| **Not reached**                                | The campaign stopped first.                                                                     |
 
 When WhatsApp holds back a promotion because the person already had many from businesses, the campaign tries once more after 24 hours, inside their hours, then skips them.
 
@@ -4240,30 +4496,41 @@ Members whose role can read conversations can tick **Show full numbers**; everyo
 
 [Section titled “What a campaign costs”](#what-a-campaign-costs)
 
-**Estimated cost**, on the **Start** step and on the page of a draft or scheduled campaign before its first run, or of a repeating campaign, prices the people the campaign can reach now, at today’s prices:
+**Estimated cost**, on the **Start** step and on the page of a draft or scheduled campaign before its first run, or of a repeating campaign, prices the people the campaign can reach now, at today’s prices.
+
+For a WhatsApp message campaign:
 
 * **Caplo**: your plan’s conversation fee times the conversations, one for each person. It shows **Not priced** when no conversation fee applies to your workspace.
 * **Meta**: for each recipient country, the people times Meta’s charge for the template’s category there. Meta bills this to your WhatsApp Business account. A country with no published rate is listed with **No rate** and left out of the total.
 
 The estimate counts one conversation for each person and leaves out the AI your agent uses to answer replies, so **Spent** can be higher: a person whose thread goes past 20 agent replies or 24 hours counts as another [conversation](/billing/how-billing-works/#platform-fees).
 
+For a phone call campaign, the estimate calls everyone once and expects a share of them to answer, which it states. **Answered calls** prices each expected answered call at your plan’s voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute or per try for campaign calls, and a greeting left on voicemail is free. The estimate leaves out the AI and speech your agent uses, which is charged at list price for providers set to **Caplo Managed**, and what your carrier bills you.
+
+For a WhatsApp call campaign, each answered call is one voice conversation, priced at your plan’s voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute. Meta charges its per-minute calling rates by the person’s country, in 6-second steps, and the estimate shows them with the cost of the request template.
+
 The estimate is counted again each time it is shown. When your workspace pays from a prepaid balance, a campaign can’t be scheduled while the balance is less than what the estimate charges to it.
 
-**Spent** is what the campaign’s conversations have cost so far: Caplo’s charges, plus what is billed to your own accounts, which is Meta’s fees on your WhatsApp Business account and AI on your own provider keys. It says “At least” while Meta hasn’t reported the price of some messages. Members who can view usage see it. See [How billing works](/billing/how-billing-works/#whatsapp-charges).
+**Spent** is what the campaign’s conversations have cost so far: Caplo’s charges, plus what is billed to your own accounts, which is Meta’s fees on your WhatsApp Business account, your phone provider’s charges and AI on your own provider keys. It says “At least” while Meta hasn’t reported the price of some messages. Members who can view usage see it. See [How billing works](/billing/how-billing-works/#whatsapp-charges).
 
 ## Senders and rules
 
 [Section titled “Senders and rules”](#senders-and-rules)
 
-**Senders** lists your WhatsApp numbers with how many messages a second WhatsApp lets each send, its latest quality report, and **Ready**, **Limited** or **Not ready**. Each business shows how many new people it reached in the last 24 hours against WhatsApp’s daily limit. Campaign sends wait until WhatsApp has reported that limit.
+**Senders** lists your phone numbers and your WhatsApp numbers.
+
+* **Phone numbers** shows each number’s provider, whether it can place calls or why not, and its [STIR/SHAKEN attestation](#callers), and how many campaign calls your plan places at once. Members whose role can see automations see them.
+* **WhatsApp numbers** shows how many messages a second WhatsApp lets each send, its latest quality report, and **Ready**, **Limited** or **Not ready**. Each business shows how many new people it reached in the last 24 hours against WhatsApp’s daily limit. Campaign sends wait until WhatsApp has reported that limit.
 
 **Sending rules** apply to every campaign in the workspace. Owners and Admins change them:
 
-* **Hours people may be reached, in their own time zone**, and the weekdays. An end before the start runs past midnight, and the same start and end allows the whole day. Narrowing them also narrows campaigns already scheduled or sending; widening them leaves each campaign’s own hours as they are.
-* **Don’t send the same person too many promotions**: at most 1 to 10 promotions in 1 to 30 days, counted across every campaign. Service updates don’t count, so a booking or payment reminder is never held back by last week’s offer.
+* **Hours people may be reached, in their own time zone**, and the weekdays. An end before the start runs past midnight, and the same start and end allows the whole day. Narrowing them also narrows campaigns already scheduled or sending; widening them leaves each campaign’s own hours as they are. US numbers are also kept inside the [US calling rules](#us-calling-rules).
+* **Don’t send the same person too many promotions**: at most 1 to 10 promotions in 1 to 30 days, counted across every campaign and channel. Service updates don’t count, so a booking or payment reminder is never held back by last week’s offer.
 * **Opt-out words**: a reply that is only one of these words, in any letter case, opts the person out of every campaign. STOP always does, and so does WhatsApp’s **Stop promotions** button for promotions. Add up to 20 words of your own.
+* **Phone calls**: **Tries per person** (1 to 5, 3 unless you change it), **Wait between tries** (2 hours unless you change it) and **Keep free for people calling you** (0, 1 or 2 lines). See [Tries](#tries) and [Calls at once](#calls-at-once).
+* **Leave out US numbers on the national Do Not Call registry from marketing calls**, on unless you turn it off. See [US National Do Not Call Registry](/campaigns/audiences-and-opt-outs/#us-national-do-not-call-registry).
 
-The page also lists the rules WhatsApp sets, which every campaign follows.
+The page also lists the rules WhatsApp sets, which every WhatsApp campaign follows.
 
 ## Related
 
@@ -4271,6 +4538,7 @@ The page also lists the rules WhatsApp sets, which every campaign follows.
 
 * [Audiences and opt-outs](/campaigns/audiences-and-opt-outs/)
 * [Connect WhatsApp](/channels/whatsapp/)
+* [Phone calls](/channels/phone/)
 * [Work in the Conversations inbox](/operate/conversations-inbox/)
 
 # Channels
@@ -4751,7 +5019,7 @@ Select **Check connection** on the account under **Integrations**. The **Deliver
 
 A phone channel lets customers call an agent. The number is either a **Caplo number** you buy in the console, with nothing to connect, or one from your own Twilio or Telnyx account that you point at Caplo. When someone calls, the agent release the channel serves answers.
 
-A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**: they call customers from your workspace’s numbers when your own system sends an event, such as a new order. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself.
+A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**, which call them when your own system sends an event, such as a new order, or run a [phone call campaign](/campaigns/run-a-campaign/#phone-call-campaigns), in which the channel’s agent calls the people on your lists and talks with them. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself.
 
 ## How a call reaches your agent
 
@@ -4919,7 +5187,7 @@ Fixed lines left empty use the platform’s wording, shown as placeholders in th
 A phone call is billed in two places:
 
 * **Caplo** charges the platform fee for a voice conversation, one per call and one more for each further 20 agent replies, plus speech recognition, spoken characters and model tokens for providers set to **Caplo Managed**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
-* **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, transferred calls and [robot calls](/automations/robot-calls/). A warm transfer or a robot call places an outbound call from your account; during a warm transfer the caller’s inbound call stays open while they talk to your team.
+* **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, transferred calls, [robot calls](/automations/robot-calls/) and campaign calls. A warm transfer, a robot call or a campaign call places an outbound call from your account; during a warm transfer the caller’s inbound call stays open while they talk to your team.
 
 On a Caplo phone number there is no carrier bill: incoming calls have no network charge, and the number’s own fee is in [Phone numbers](/billing/how-billing-works/#phone-numbers).
 
@@ -4929,16 +5197,16 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 
 [Section titled “Limits”](#limits)
 
-| Limit               | Value                                                                                                                                                                                                                                                                      |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Call direction      | A phone channel answers incoming calls. Calls to customers are [robot calls](/automations/robot-calls/).                                                                                                                                                                   |
-| Numbers per channel | One. A number can serve only one channel at a time, and the provider and number cannot be changed after the channel is created.                                                                                                                                            |
-| Simultaneous calls  | Your plan’s **Phone calls at once**, shown in [Compare plans](/billing/#compare-plans); Pro and Business can add more. A call over that limit is turned away as busy. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. |
-| Call length         | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan’s longest call.                                                                                                                                                                        |
-| Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                       |
-| Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                          |
-| Transfer target     | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call.                                                                                                                                                                          |
-| Deleting            | Twilio and Telnyx channels can be paused but not deleted. A Caplo number’s channel can be removed.                                                                                                                                                                         |
+| Limit               | Value                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Call direction      | A phone channel answers incoming calls. Calls to customers are [robot calls](/automations/robot-calls/) and [phone call campaigns](/campaigns/run-a-campaign/#phone-call-campaigns).                                                                                                                                                                            |
+| Numbers per channel | One. A number can serve only one channel at a time, and the provider and number cannot be changed after the channel is created.                                                                                                                                                                                                                                 |
+| Simultaneous calls  | Your plan’s **Phone calls at once**, shown in [Compare plans](/billing/#compare-plans); Pro and Business can add more. A call over that limit is turned away as busy. Campaign calls have their own **Campaign calls at once** and never count against it. Platform capacity is also limited, and a call that arrives when no capacity is free is disconnected. |
+| Call length         | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan’s longest call.                                                                                                                                                                                                                                                             |
+| Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                                                                                                            |
+| Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                                                                                                               |
+| Transfer target     | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call.                                                                                                                                                                                                                                                               |
+| Deleting            | Twilio and Telnyx channels can be paused but not deleted. A Caplo number’s channel can be removed.                                                                                                                                                                                                                                                              |
 
 Before a write tool runs, the caller hears the change and says yes or no. For a tool with a [`presentation`](/tools/present-results/#confirmation-and-receipt), Caplo reads its title and each field aloud, then asks the caller to say yes to continue or no to cancel. Without one, the caller hears only “Before I go ahead, please confirm this request. Say yes to continue or no to cancel.”, so the agent has to say what will change. See [Write tools](/tools/write-tools/).
 
@@ -6315,9 +6583,29 @@ Templates with a carousel, a location header, a Flow, or one-time password or Wh
 Create a template in Caplo where it is used, and submit it to Meta for review there. Each template has one use:
 
 * **Customer updates**: Utility templates, made and edited on the customer updates connector’s page. See [Write the messages](/agents/notifications/#write-the-messages).
-* **Campaigns**: **Utility** or **Marketing** templates, made and edited in **Campaigns** > **Templates**. Choose the **Category**: Utility for updates about an order, booking or account, Marketing for offers, news and anything else promotional. Meta doesn’t allow changing the category of an approved template.
+
+* **Campaigns**: made and edited in **Campaigns** > **Templates**. Choose the **Kind**:
+
+  * **Marketing**: offers, news and anything else promotional. People can stop promotions from WhatsApp itself; Caplo honours it.
+  * **Utility**: updates about something the person already has with you, such as an order, booking or account. WhatsApp moves it to Marketing if it promotes.
+  * **Call permission**: asks the person to allow WhatsApp calls from your business. See [Call permission templates](#call-permission-templates).
+
+  Meta doesn’t allow changing the category of an approved template, and only a new template can be made a call permission template.
 
 Select **New template**, then give the template a name and language and write its message, up to 1024 characters. Add a personalized detail for each value filled in when sending, with a sample value for Meta’s review. A marketing template must tell people how to opt out, for example “Reply STOP to opt out”. Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
+
+### Call permission templates
+
+[Section titled “Call permission templates”](#call-permission-templates)
+
+A call permission template asks the person to allow WhatsApp calls from your business. WhatsApp adds its **Allow calls** and **Not now** buttons to it. Meta’s rules for it:
+
+* A message body is required, with personalized details if you need them.
+* A header and a footer are optional. Both are fixed text.
+* It has no buttons of your own.
+* It is sent with values for its body only.
+
+Call permission templates are for WhatsApp call campaigns. A message campaign can’t use one, and customer updates never offer one. Before a number can send one, it must be able to call people; see [Calls to customers](#calls-to-customers).
 
 A template made in WhatsApp Manager reaches Caplo under **Unassigned**. Select **Use for customer updates** on the connector’s **Templates** card, or **Use for campaigns** in **Campaigns** > **Templates**. A template’s use never changes. The inbox can send any approved template, whatever its use.
 
@@ -6378,6 +6666,49 @@ A voice note speaks the agent’s reply in the customer’s language, with the a
 A reply goes as text instead when it is longer than 1,000 characters, contains a link, code or a table, hands the conversation to your team, is written in another script than the customer’s language, or is in a language without a voice, and when a voice note cannot be made or WhatsApp refuses it. Voice notes add speech usage, charged per character like the speech of a call; on [your own key](/providers/bring-your-own-key/) your provider bills it instead. The conversation is still billed as a text conversation.
 
 The setting applies to new conversations. A conversation already open keeps the setting it started with.
+
+## WhatsApp calls
+
+[Section titled “WhatsApp calls”](#whatsapp-calls)
+
+A WhatsApp channel’s number can take WhatsApp calls, and its agent can call customers. If the channel’s **WhatsApp calls** row shows **Not available** with “WhatsApp calls are not turned on for this workspace. Contact Caplo to turn them on.”, ask [Caplo support](/resources/support/). The channel’s **WhatsApp calls** row shows the number’s call settings: select **Turn on calls**, or **Configure** once they are on. Workspace Owners, Admins and Builders can change them.
+
+### Calls to customers
+
+[Section titled “Calls to customers”](#calls-to-customers)
+
+A number can ask people for call permission and call them only when all of these hold:
+
+* Calling is on for the number, with **Let the agent call customers back** on.
+* Your business portfolio’s messaging limit is 2,000 or more, or unlimited. Meta raises the limit after business verification and steady, good-quality messaging.
+* The number is not from the US, Canada, Egypt, Vietnam or Nigeria. Meta doesn’t allow business-initiated calls from those numbers. The people you call can be anywhere.
+* Meta has not paused the number’s calling.
+
+Meta can pause a number’s business-initiated calling for up to 7 days after negative feedback from the people it called. Caplo shows the pause and when it ends. Until then, the number sends no call permission requests and places no calls.
+
+### Call permission
+
+[Section titled “Call permission”](#call-permission)
+
+Caplo calls a person only after they allow it.
+
+* A person’s permission lasts 7 days, unless they make it permanent. They can change it at any time in WhatsApp.
+* Meta allows at most 1 permission request a day and 2 a week to a person from one number. A connected call between them resets this.
+* After unanswered or declined calls, WhatsApp may ask the person whether to keep allowing calls. After 4, it withdraws the permission.
+
+A call permission request is a template message. Meta charges it by its category, and it counts toward the number’s messaging limit. The console makes Call permission templates in the **Utility** category. Meta allows Marketing or Utility for them, and Caplo uses Utility.
+
+### Caplo’s own call rules
+
+[Section titled “Caplo’s own call rules”](#caplos-own-call-rules)
+
+Caplo adds stricter rules to Meta’s:
+
+* After 2 unanswered calls in a row to a person, Caplo stops campaign and automation WhatsApp calls to that person. A call back the person asked for is still placed.
+* A request a person declined is never asked again.
+* Each person is asked at most once per campaign. A repeating campaign asks once per run.
+* A WhatsApp call campaign calls a person at most 2 times, at least 4 hours apart, inside the campaign’s hours and within the 7 days of the permission.
+* A person has 7 days to answer the request.
 
 ## Media and message limits
 
@@ -8877,19 +9208,19 @@ Owners, Admins and Auditors can read it. Nobody can change or delete an entry, a
 
 Each entry shows the action, who did it, what it changed, when, and whether it was **Allowed** or **Denied**. The actor is a member’s name, an API client (by the start of its ID), **Workspace retention policy** for deletions made by retention, or **Caplo** for what Caplo did on its own, such as a campaign pausing itself. A participant reveal also shows the reason the member gave.
 
-| Area                     | Actions recorded                                                                                                                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Workspace                | Workspace created, details updated, paused and resumed, ownership transferred, Fast decisions provider changed.                                                                                                  |
-| Members                  | Invitations sent, resent and revoked, members joined, role changes, removals, invitation policy changes.                                                                                                         |
-| Sign-in and SSO          | Sign-in policy changes, identity connections created, changed, activated and removed, domains added, verified and removed, SCIM settings, token rotations and provisioned users, members who joined through SSO. |
-| API access               | API clients created, keys created and revoked.                                                                                                                                                                   |
-| Secrets and integrations | Workspace secrets created, rotated and deleted; package secrets set, removed, bound and unbound; remote MCP server connections created, changed, removed and authorized.                                         |
-| Channels                 | Website channel analytics consent changes, with the member’s confirmation when storage no longer waits for consent.                                                                                              |
-| Conversations            | Conversations taken over and returned, team replies sent, notes added, files opened, conversation erasures.                                                                                                      |
-| Campaigns                | Campaigns created, scheduled, started, paused by a member or automatically, resumed, stopped, unscheduled and deleted; lists created, imported and deleted; sending rules changed.                               |
-| Data and voice           | Data retention changes, maximum call duration changes.                                                                                                                                                           |
-| Billing                  | Spend budgets created, changed and deleted.                                                                                                                                                                      |
-| Customer identity        | Changes to customer identity connections, policies and settings, account links created, and revocations.                                                                                                         |
+| Area                     | Actions recorded                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workspace                | Workspace created, details updated, paused and resumed, ownership transferred, Fast decisions provider changed.                                                                                                                                                                                                                                                                          |
+| Members                  | Invitations sent, resent and revoked, members joined, role changes, removals, invitation policy changes.                                                                                                                                                                                                                                                                                 |
+| Sign-in and SSO          | Sign-in policy changes, identity connections created, changed, activated and removed, domains added, verified and removed, SCIM settings, token rotations and provisioned users, members who joined through SSO.                                                                                                                                                                         |
+| API access               | API clients created, keys created and revoked.                                                                                                                                                                                                                                                                                                                                           |
+| Secrets and integrations | Workspace secrets created, rotated and deleted; package secrets set, removed, bound and unbound; remote MCP server connections created, changed, removed and authorized.                                                                                                                                                                                                                 |
+| Channels                 | Website channel analytics consent changes, with the member’s confirmation when storage no longer waits for consent.                                                                                                                                                                                                                                                                      |
+| Conversations            | Conversations taken over and returned, team replies sent, notes added, files opened, conversation erasures.                                                                                                                                                                                                                                                                              |
+| Campaigns                | Campaigns created, scheduled, started, paused by a member or automatically, resumed, stopped, unscheduled and deleted; lists created, imported and deleted, and written consent to AI voice calls confirmed at import; sending rules changed; Do Not Call registry subscription changed and downloads imported; numbers added to, imported into and removed from the calls opt-out list. |
+| Data and voice           | Data retention changes, maximum call duration changes.                                                                                                                                                                                                                                                                                                                                   |
+| Billing                  | Spend budgets created, changed and deleted.                                                                                                                                                                                                                                                                                                                                              |
+| Customer identity        | Changes to customer identity connections, policies and settings, account links created, and revocations.                                                                                                                                                                                                                                                                                 |
 
 Retention changes and call duration changes are recorded before they take effect. If Caplo cannot write the entry, the action is refused and the console says that nothing was changed.
 
@@ -9036,18 +9367,20 @@ Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conve
 
 [Section titled “What Caplo stores”](#what-caplo-stores)
 
-| Data                          | What it holds                                                                                                                                                                                                                                                                                                                        | Kept for                                                                  |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| **Transcripts**               | The messages between the customer, the agent and your team, internal notes, and who the customer is (their name, email address, phone number or Instagram handle), which everyone who can read conversations sees.                                                                                                                   | **Transcript retention**                                                  |
-| **Traces**                    | What each turn did: steps, models, tools and sub-agents called, statuses, error codes, timings, token counts and cost estimates. The conversation list, its counts and the [analytics](/operate/monitor-and-analytics/) are built from them.                                                                                         | **Trace retention**                                                       |
-| **Widget page views**         | For the [website widget funnel](/operate/monitor-and-analytics/#website-widget-funnel): each page view that loaded the widget and whether its chat was opened, with the page without its query, the visitor’s country and device type, and the time to the minute. No visitor or conversation identifier is kept.                    | **Trace retention**                                                       |
-| **Test traces**               | The trace data of live tests and eval runs.                                                                                                                                                                                                                                                                                          | 7 days                                                                    |
-| **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/).                                                                                                                                                                                                                                       | Kept for billing, separately from these settings                          |
-| **Audit log**                 | Administrative and sensitive actions.                                                                                                                                                                                                                                                                                                | Append-only: entries cannot be changed or deleted                         |
-| **Visitor details**           | Where a conversation came from, recorded once when it starts. See [Visitor details](#visitor-details).                                                                                                                                                                                                                               | With the conversation                                                     |
-| **Campaign people**           | Each person a [campaign](/campaigns/run-a-campaign/) run reached: their number, columns, status and conversation. The campaign’s counts are kept apart from them.                                                                                                                                                                    | 30 days after the run ends                                                |
-| **Audience lists**            | The people in your [lists](/campaigns/audiences-and-opt-outs/), with their columns and consent.                                                                                                                                                                                                                                      | Until you delete the list                                                 |
-| **Imported rows**             | The rows of each file you [import](/campaigns/audiences-and-opt-outs/#import-contacts), as Caplo checked them: a row it imports keeps its number, columns and consent; a row it doesn’t import keeps only the number as written and the reason, for the download of rows not imported. The import’s counts are kept apart from them. | 30 days after the import; 7 days for a file you checked but didn’t import |
+| Data                          | What it holds                                                                                                                                                                                                                                                                                                                        | Kept for                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| **Transcripts**               | The messages between the customer, the agent and your team, internal notes, and who the customer is (their name, email address, phone number or Instagram handle), which everyone who can read conversations sees.                                                                                                                   | **Transcript retention**                                                    |
+| **Traces**                    | What each turn did: steps, models, tools and sub-agents called, statuses, error codes, timings, token counts and cost estimates. The conversation list, its counts and the [analytics](/operate/monitor-and-analytics/) are built from them.                                                                                         | **Trace retention**                                                         |
+| **Widget page views**         | For the [website widget funnel](/operate/monitor-and-analytics/#website-widget-funnel): each page view that loaded the widget and whether its chat was opened, with the page without its query, the visitor’s country and device type, and the time to the minute. No visitor or conversation identifier is kept.                    | **Trace retention**                                                         |
+| **Test traces**               | The trace data of live tests and eval runs.                                                                                                                                                                                                                                                                                          | 7 days                                                                      |
+| **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/).                                                                                                                                                                                                                                       | Kept for billing, separately from these settings                            |
+| **Audit log**                 | Administrative and sensitive actions.                                                                                                                                                                                                                                                                                                | Append-only: entries cannot be changed or deleted                           |
+| **Visitor details**           | Where a conversation came from, recorded once when it starts. See [Visitor details](#visitor-details).                                                                                                                                                                                                                               | With the conversation                                                       |
+| **Campaign people**           | Each person a [campaign](/campaigns/run-a-campaign/) run reached: their number, columns, status and conversation. The campaign’s counts are kept apart from them.                                                                                                                                                                    | 30 days after the run ends                                                  |
+| **Audience lists**            | The people in your [lists](/campaigns/audiences-and-opt-outs/), with their columns and consent, including where each written consent is kept.                                                                                                                                                                                        | Until you delete the list                                                   |
+| **Calls opt-outs**            | The numbers on your [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs), with why and when.                                                                                                                                                                                                                      | Until a member removes a number your team added; people’s own requests stay |
+| **Do Not Call registry copy** | The numbers of each area code you imported from the [US National Do Not Call Registry](/campaigns/audiences-and-opt-outs/#us-national-do-not-call-registry).                                                                                                                                                                         | Until a newer full list replaces it or you drop the area code               |
+| **Imported rows**             | The rows of each file you [import](/campaigns/audiences-and-opt-outs/#import-contacts), as Caplo checked them: a row it imports keeps its number, columns and consent; a row it doesn’t import keeps only the number as written and the reason, for the download of rows not imported. The import’s counts are kept apart from them. | 30 days after the import; 7 days for a file you checked but didn’t import   |
 
 ## Visitor details
 
