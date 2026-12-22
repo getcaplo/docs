@@ -1,7 +1,7 @@
 {
   "versions": {
-    "agent-registry": "1.2.10",
-    "agent-runtime": "1.5.15",
+    "agent-registry": "1.2.11",
+    "agent-runtime": "1.5.16",
     "agent-runtime-voice": "1.5.13",
     "assistant": "1.2.4",
     "campaigns": "1.0.1",
@@ -11,13 +11,13 @@
     "evaluation": "1.2.6",
     "execution-insights": "1.2.17",
     "identity-workspace": "1.6.12",
-    "integration-gateway": "1.6.105",
+    "integration-gateway": "1.6.107",
     "knowledge-ingestion": "1.3.0",
     "messaging-widget-gateway": "1.2.36",
-    "platform-console": "1.2.42",
+    "platform-console": "1.2.44",
     "production-agents": "1.1.0",
     "tool-catalog": "1.4.4",
-    "tool-runner": "1.0.61",
+    "tool-runner": "1.0.62",
     "tool-sdk": "0.1.10",
     "tool-studio": "1.0.21"
   }
