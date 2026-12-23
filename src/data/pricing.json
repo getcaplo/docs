@@ -1321,17 +1321,17 @@
     "items": [
       {
         "country": "PK",
-        "direction": "outbound",
-        "minuteUsd": "0.010375",
-        "effectiveFrom": "2026-12-23T00:00:00Z",
-        "incrementSeconds": 60
+        "direction": "inbound",
+        "effectiveFrom": "2026-12-23T05:24:36.328349Z",
+        "incrementSeconds": 60,
+        "minuteUsd": "0"
       },
       {
         "country": "PK",
-        "direction": "inbound",
-        "minuteUsd": "0",
-        "effectiveFrom": "2026-12-23T00:00:00Z",
-        "incrementSeconds": 60
+        "direction": "outbound",
+        "effectiveFrom": "2026-12-23T05:24:19.795456Z",
+        "incrementSeconds": 60,
+        "minuteUsd": "0.010375"
       }
     ]
   }
