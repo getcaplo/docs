@@ -784,7 +784,7 @@ caplo billing status
 caplo billing funds add 25 --open
 caplo billing plan change --plan pro --interval month
 ```
- **Commands** * [`caplo billing activity`](#caplo-billing-activity) * [`caplo billing auto-recharge`](#caplo-billing-auto-recharge) * [`caplo billing document`](#caplo-billing-document) * [`caplo billing documents`](#caplo-billing-documents) * [`caplo billing funds`](#caplo-billing-funds) * [`caplo billing invoice`](#caplo-billing-invoice) * [`caplo billing plan`](#caplo-billing-plan) * [`caplo billing plans`](#caplo-billing-plans) * [`caplo billing profile`](#caplo-billing-profile) * [`caplo billing status`](#caplo-billing-status) ## caplo billing activity [Section titled “caplo billing activity”](#caplo-billing-activity) List one month of the balance’s activity: credits, fees, and usage one line per day. 
+ **Commands** * [`caplo billing activity`](#caplo-billing-activity) * [`caplo billing auto-recharge`](#caplo-billing-auto-recharge) * [`caplo billing document`](#caplo-billing-document) * [`caplo billing documents`](#caplo-billing-documents) * [`caplo billing funds`](#caplo-billing-funds) * [`caplo billing invoice`](#caplo-billing-invoice) * [`caplo billing phone-rates`](#caplo-billing-phone-rates) * [`caplo billing plan`](#caplo-billing-plan) * [`caplo billing plans`](#caplo-billing-plans) * [`caplo billing profile`](#caplo-billing-profile) * [`caplo billing status`](#caplo-billing-status) ## caplo billing activity [Section titled “caplo billing activity”](#caplo-billing-activity) List one month of the balance’s activity: credits, fees, and usage one line per day. 
 ```plaintext
 caplo billing activity [flags]
 ```
@@ -853,6 +853,15 @@ caplo billing invoice <id> [flags]
  **Examples** 
 ```plaintext
 caplo billing invoice INV-2026-0001
+```
+ **Flags** | Flag | Value | Default | Description | | ---------------- | ------ | ------- | ----------------------------------- | | `--output`, `-o` | string | `table` | output format: table, json, or yaml | ## caplo billing phone-rates [Section titled “caplo billing phone-rates”](#caplo-billing-phone-rates) List what a started minute of a call on a Caplo number costs, by country and direction. 
+```plaintext
+caplo billing phone-rates [flags]
+```
+ Lists the current price of each started minute of a call on a Caplo number, per country and direction. It is what the carrier charges Caplo, charged to the workspace without markup. Needs no login. **Examples** 
+```plaintext
+caplo billing phone-rates
+caplo billing phone-rates -o json
 ```
  **Flags** | Flag | Value | Default | Description | | ---------------- | ------ | ------- | ----------------------------------- | | `--output`, `-o` | string | `table` | output format: table, json, or yaml | ## caplo billing plan [Section titled “caplo billing plan”](#caplo-billing-plan) Change, cancel or keep the workspace’s plan. 
 ```plaintext
@@ -925,7 +934,7 @@ List channels and deploy agent releases to them.
 ```plaintext
 caplo channel
 ```
- A channel is a website widget, WhatsApp number, Messenger or Instagram account, Outlook mailbox, or phone number, and serves one agent release. Channels are created in the console; deploy and rollback change the release they serve. New conversations get the new release, and open ones keep the release they started with. A channel is named by its ID, its name, or \<kind>/\<name>. Every other setting of a channel stays as it is, and its revision guards a deploy against a concurrent change in the console. **Examples** 
+ A channel is a website widget, WhatsApp number, Messenger, Instagram or TikTok account, Outlook mailbox, or phone number, and serves one agent release. Channels are created in the console; deploy and rollback change the release they serve. New conversations get the new release, and open ones keep the release they started with. A channel is named by its ID, its name, or \<kind>/\<name>. Every other setting of a channel stays as it is, and its revision guards a deploy against a concurrent change in the console. **Examples** 
 ```plaintext
 caplo channel list
 caplo channel deploy Website --agent "Shop Concierge"

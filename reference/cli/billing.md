@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo billing --help` prints the same text.
 
 See and change the workspace’s plan, balance, billing details and documents.
 
@@ -30,6 +30,7 @@ caplo billing plan change --plan pro --interval month
 * [`caplo billing documents`](#caplo-billing-documents)
 * [`caplo billing funds`](#caplo-billing-funds)
 * [`caplo billing invoice`](#caplo-billing-invoice)
+* [`caplo billing phone-rates`](#caplo-billing-phone-rates)
 * [`caplo billing plan`](#caplo-billing-plan)
 * [`caplo billing plans`](#caplo-billing-plans)
 * [`caplo billing profile`](#caplo-billing-profile)
@@ -214,6 +215,29 @@ caplo billing invoice <id> [flags]
 
 ```plaintext
 caplo billing invoice INV-2026-0001
+```
+
+**Flags**
+
+| Flag             | Value  | Default | Description                         |
+| ---------------- | ------ | ------- | ----------------------------------- |
+| `--output`, `-o` | string | `table` | output format: table, json, or yaml |
+
+## caplo billing phone-rates
+
+List what a started minute of a call on a Caplo number costs, by country and direction.
+
+```plaintext
+caplo billing phone-rates [flags]
+```
+
+Lists the current price of each started minute of a call on a Caplo number, per country and direction. It is what the carrier charges Caplo, charged to the workspace without markup. Needs no login.
+
+**Examples**
+
+```plaintext
+caplo billing phone-rates
+caplo billing phone-rates -o json
 ```
 
 **Flags**

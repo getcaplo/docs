@@ -3798,7 +3798,7 @@ A call on a Caplo phone number is charged for the minutes the carrier charges Ca
 * **Your own Twilio or Telnyx number and WhatsApp calls** use no phone minutes: your carrier or Meta bills them directly, as in [WhatsApp charges](#whatsapp-charges).
 * **Live tests** of calls do not use phone minutes.
 
-The same rates are public at `https://api.caplo.si/v1/identity/phone-rates`. On **Plan & billing**, the **Calls** card splits a range’s calls into inbound and outbound, with the speech and AI, voice conversation fees and phone minutes of each, per minute and per call. An agent’s voice settings show what an inbound and an outbound call cost.
+The same rates are public at `https://api.caplo.si/v1/identity/phone-rates` and in the CLI with `caplo billing phone-rates`. On **Plan & billing**, the **Calls** card splits a range’s calls into inbound and outbound, with the speech and AI, voice conversation fees and phone minutes of each, per minute and per call. An agent’s voice settings show what an inbound and an outbound call cost.
 
 ## WhatsApp charges
 
@@ -12567,7 +12567,7 @@ Each tab reads all its charts and tables from one snapshot, shown at the bottom 
 
 Generated reference
 
-Generated from the schema in `caplo` v0.14.0. Guide: [Agent YAML](/agents/agent-yaml/).
+Generated from the schema in `caplo` v0.15.0. Guide: [Agent YAML](/agents/agent-yaml/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -12926,7 +12926,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from the schema in `caplo` v0.14.0. Guides: [Tools](/tools/).
+Generated from the schema in `caplo` v0.15.0. Guides: [Tools](/tools/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -13390,7 +13390,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo --help` prints the same text.
 
 Install the CLI with the [installation guide](/cli/install/). Task guides are under [CLI](/cli/workflow/).
 
@@ -13693,7 +13693,7 @@ caplo version -o json
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo agent --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo agent --help` prints the same text.
 
 Build, test, evaluate, and publish one agent.
 
@@ -14188,7 +14188,7 @@ caplo agent validate -f agents/orders.yaml
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo auth --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo auth --help` prints the same text.
 
 Log in, log out, and show the session.
 
@@ -14292,7 +14292,7 @@ caplo auth status -o json
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo billing --help` prints the same text.
 
 See and change the workspace’s plan, balance, billing details and documents.
 
@@ -14318,6 +14318,7 @@ caplo billing plan change --plan pro --interval month
 * [`caplo billing documents`](#caplo-billing-documents)
 * [`caplo billing funds`](#caplo-billing-funds)
 * [`caplo billing invoice`](#caplo-billing-invoice)
+* [`caplo billing phone-rates`](#caplo-billing-phone-rates)
 * [`caplo billing plan`](#caplo-billing-plan)
 * [`caplo billing plans`](#caplo-billing-plans)
 * [`caplo billing profile`](#caplo-billing-profile)
@@ -14530,6 +14531,31 @@ caplo billing invoice INV-2026-0001
 | ---------------- | ------ | ------- | ----------------------------------- |
 | `--output`, `-o` | string | `table` | output format: table, json, or yaml |
 
+## caplo billing phone-rates
+
+[Section titled “caplo billing phone-rates”](#caplo-billing-phone-rates)
+
+List what a started minute of a call on a Caplo number costs, by country and direction.
+
+```plaintext
+caplo billing phone-rates [flags]
+```
+
+Lists the current price of each started minute of a call on a Caplo number, per country and direction. It is what the carrier charges Caplo, charged to the workspace without markup. Needs no login.
+
+**Examples**
+
+```plaintext
+caplo billing phone-rates
+caplo billing phone-rates -o json
+```
+
+**Flags**
+
+| Flag             | Value  | Default | Description                         |
+| ---------------- | ------ | ------- | ----------------------------------- |
+| `--output`, `-o` | string | `table` | output format: table, json, or yaml |
+
 ## caplo billing plan
 
 [Section titled “caplo billing plan”](#caplo-billing-plan)
@@ -14717,7 +14743,7 @@ caplo billing status -o json
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo channel --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo channel --help` prints the same text.
 
 List channels and deploy agent releases to them.
 
@@ -14725,7 +14751,7 @@ List channels and deploy agent releases to them.
 caplo channel
 ```
 
-A channel is a website widget, WhatsApp number, Messenger or Instagram account, Outlook mailbox, or phone number, and serves one agent release. Channels are created in the console; deploy and rollback change the release they serve. New conversations get the new release, and open ones keep the release they started with. A channel is named by its ID, its name, or \<kind>/\<name>. Every other setting of a channel stays as it is, and its revision guards a deploy against a concurrent change in the console.
+A channel is a website widget, WhatsApp number, Messenger, Instagram or TikTok account, Outlook mailbox, or phone number, and serves one agent release. Channels are created in the console; deploy and rollback change the release they serve. New conversations get the new release, and open ones keep the release they started with. A channel is named by its ID, its name, or \<kind>/\<name>. Every other setting of a channel stays as it is, and its revision guards a deploy against a concurrent change in the console.
 
 **Examples**
 
@@ -14844,7 +14870,7 @@ caplo channel rollback Website --yes
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo config --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo config --help` prints the same text.
 
 Show and change CLI settings.
 
@@ -14934,7 +14960,7 @@ caplo config set console-url https://app.staging.example.com
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo connector --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo connector --help` prints the same text.
 
 Let agents use your connected accounts, such as a Google, Outlook, or Calendly calendar.
 
@@ -15094,7 +15120,7 @@ caplo connector tools sales-calendar --enable check_availability,find_slots
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo identity --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo identity --help` prints the same text.
 
 Generate keys and sign or check host sign-in assertions locally.
 
@@ -15227,7 +15253,7 @@ caplo identity sign-assertion ... | caplo identity verify-assertion --jwks https
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo knowledge --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo knowledge --help` prints the same text.
 
 Manage knowledge bases and their files, and search them.
 
@@ -15617,7 +15643,7 @@ caplo knowledge update "Returns policy" --name Returns --description "Return, re
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo mcp --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo mcp --help` prints the same text.
 
 Connect remote MCP servers and publish their reviewed tools.
 
@@ -15949,7 +15975,7 @@ printf %s "$NEW_TOKEN" | caplo mcp update erp --secret-stdin
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo <command> --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo <command> --help` prints the same text.
 
 These commands work on the project around the current directory, or the one `-C` names. See [Projects](/cli/projects/).
 
@@ -16261,7 +16287,7 @@ caplo validate -C ~/src/shop
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo secret --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo secret --help` prints the same text.
 
 Manage workspace secrets that package secrets bind to.
 
@@ -16384,7 +16410,7 @@ caplo secret usage orders-api-key
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo tool --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo tool --help` prints the same text.
 
 Build, test, publish, and run tool packages.
 
@@ -17110,7 +17136,7 @@ caplo tool version revoke orders@3 --reason "leaks order notes"
 
 Generated reference
 
-Generated from `caplo` v0.14.0, the latest release. `caplo workspace --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo workspace --help` prints the same text.
 
 List, show, create, and select workspaces.
 
@@ -17355,7 +17381,7 @@ caplo workspace use "Shop staging"
 
 Generated reference
 
-Generated from the schema in `caplo` v0.14.0. Guide: [Test tools](/tools/testing/).
+Generated from the schema in `caplo` v0.15.0. Guide: [Test tools](/tools/testing/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
