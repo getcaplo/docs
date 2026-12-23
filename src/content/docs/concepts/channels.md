@@ -15,6 +15,7 @@ A **channel** is how customers reach an agent. It connects one or more **entry p
 | **WhatsApp Business** | A WhatsApp Business phone number connected through Meta. | Text messages. |
 | **Facebook Messenger** | A Facebook Page connected through Meta. | Text messages. |
 | **Instagram** | An Instagram professional account connected through Meta. | Text messages. |
+| **TikTok** | A TikTok business account connected through TikTok. | Text messages and photos. |
 | **Telegram** | A bot of your business, or a Telegram account that shares private chats with Caplo. | Text messages. |
 | **Telephone** | A Caplo number bought in the console, or a phone number from your Twilio or Telnyx account. | Voice calls. |
 | **Outlook email**, **Gmail** | A Microsoft 365 or Google mailbox. | Email threads. |
