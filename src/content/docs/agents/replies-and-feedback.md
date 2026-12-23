@@ -26,7 +26,7 @@ suggestedReplies:
 
 Where they appear:
 
-- The website widget, the console's live test, and messaging channels that can show them. `caplo agent chat` does not print them. WhatsApp, Messenger and Instagram show at most 3, as reply buttons, whatever `maxCount` says.
+- The website widget, the console's live test, and messaging channels that can show them. `caplo agent chat` does not print them. WhatsApp, Messenger and Instagram show at most 3, as reply buttons, whatever `maxCount` says. Telegram shows at most 3 as lines of text.
 - Never on voice calls.
 - Only under replies the agent writes itself. A sub-agent that [takes over the conversation](/agents/sub-agents-and-routing/#modes) uses its own setting; a sub-agent the agent asks for an answer never offers any.
 
@@ -60,7 +60,7 @@ Only reactions to the agent's replies in the customer's own conversation count; 
 
 ### Where operators see ratings
 
-Open **Monitor > Conversations** and select a conversation. A rated reply shows **Rated helpful by the visitor** or **Rated not helpful by the visitor**, with the visitor's reason when they gave one. Ratings from reactions show the same way. The rating shown is the visitor's current one, so a changed vote replaces the earlier rating, and a cleared rating shows nothing.
+Open **Conversations** and select a conversation. A rated reply shows **Rated helpful by the visitor** or **Rated not helpful by the visitor**, with the visitor's reason when they gave one. Ratings from reactions show the same way. The rating shown is the visitor's current one, so a changed vote replaces the earlier rating, and a cleared rating shows nothing.
 
 **Analytics** counts current ratings from every channel under **Customer satisfaction** and **Helpful replies**. A cleared rating is not counted.
 

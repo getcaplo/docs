@@ -15,10 +15,11 @@ A **channel** is how customers reach an agent. It connects one or more **entry p
 | **WhatsApp Business** | A WhatsApp Business phone number connected through Meta. | Text messages. |
 | **Facebook Messenger** | A Facebook Page connected through Meta. | Text messages. |
 | **Instagram** | An Instagram professional account connected through Meta. | Text messages. |
+| **Telegram** | A bot of your business, or a Telegram account that shares private chats with Caplo. | Text messages. |
 | **Telephone** | A Caplo number bought in the console, or a phone number from your Twilio or Telnyx account. | Voice calls. |
 | **Outlook email**, **Gmail** | A Microsoft 365 or Google mailbox. | Email threads. |
 
-For a website, you only need a published widget design; see [Add an agent to your website](/get-started/add-to-your-website/). Messaging, email and carrier phone channels first need the account connected under **Integrations** > **Communication channels**; a Caplo number is bought while you create the channel. See the [channels overview](/channels/).
+For a website, you only need a published widget design; see [Add an agent to your website](/get-started/add-to-your-website/). Messaging, email and carrier phone channels first need the account connected under **Channels** > **Channel accounts**; a Caplo number is bought while you create the channel. See the [channels overview](/channels/).
 
 ## A channel serves one release
 
@@ -31,8 +32,8 @@ Because the channel names a release rather than "the latest", publishing a new a
 | To | In the console | With the CLI |
 | --- | --- | --- |
 | Move to the newest release | Open the channel and select **Update to** the new version | `caplo channel deploy "<CHANNEL>"` |
-| Choose a specific release | **Change release** | `caplo channel deploy "<CHANNEL>" --agent "<AGENT>@<VERSION>"` |
-| Go back to the previous release | **Change release** | `caplo channel rollback "<CHANNEL>"` |
+| Choose a specific release | **Change version** | `caplo channel deploy "<CHANNEL>" --agent "<AGENT>@<VERSION>"` |
+| Go back to the previous release | **Change version** | `caplo channel rollback "<CHANNEL>"` |
 
 Whichever way you deploy:
 
