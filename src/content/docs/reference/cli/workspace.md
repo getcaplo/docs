@@ -1,6 +1,6 @@
 ---
 title: "caplo workspace"
-description: "List, show, create, and select workspaces."
+description: "List, show, create, select, and close workspaces."
 editUrl: false
 sidebar:
   order: 13
@@ -8,10 +8,10 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.15.0, the latest release. `caplo workspace --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo workspace --help` prints the same text.
 :::
 
-List, show, create, and select workspaces.
+List, show, create, select, and close workspaces.
 
 ```sh
 caplo workspace
@@ -29,6 +29,8 @@ caplo workspace use "Shop staging"
 **Commands**
 
 - [`caplo workspace api-client`](#caplo-workspace-api-client)
+- [`caplo workspace cancel-close`](#caplo-workspace-cancel-close)
+- [`caplo workspace close`](#caplo-workspace-close)
 - [`caplo workspace create`](#caplo-workspace-create)
 - [`caplo workspace get`](#caplo-workspace-get)
 - [`caplo workspace list`](#caplo-workspace-list)
@@ -156,6 +158,44 @@ caplo workspace api-client rotate ci
 | Flag | Value | Default | Description |
 | --- | --- | --- | --- |
 | `--output`, `-o` | string | `table` | output format: table, json, or yaml |
+
+## caplo workspace cancel-close
+
+Cancel a workspace closure before erasure starts.
+
+```sh
+caplo workspace cancel-close
+```
+
+**Examples**
+
+```sh
+caplo workspace cancel-close
+```
+
+## caplo workspace close
+
+Close the workspace; its data is erased after a grace period.
+
+```sh
+caplo workspace close [flags]
+```
+
+Closes the workspace you own. Members and API keys are refused at once, channels are disconnected, billing stops and the remaining balance is forfeited. After the grace period every service erases what it stores for the workspace; billing records, invoices and the audit log are kept. Until then an Owner can cancel with caplo workspace cancel-close. You confirm by typing the workspace name; --yes confirms without asking.
+
+**Examples**
+
+```sh
+caplo workspace close
+caplo workspace close --workspace "Shop staging" --yes
+```
+
+**Flags**
+
+| Flag | Value | Default | Description |
+| --- | --- | --- | --- |
+| `--output`, `-o` | string | `table` | output format: table, json, or yaml |
+| `--yes`, `-y` |  |  | close without asking for the workspace name |
 
 ## caplo workspace create
 
