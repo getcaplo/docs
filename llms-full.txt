@@ -3196,7 +3196,7 @@ The **Tools & actions** tab also holds the agent’s conversation actions: trans
 
 A robot call is a phone call Caplo makes for you when your own system sends an event: a new order, a booked appointment, an invoice that is due. Caplo calls the person in the event from one of your workspace’s phone numbers, says a fixed message filled in with the event’s details, and acts on the key they press: it records their answer and sends it back to your system, connects them to a person on your team, or plays the message again.
 
-No AI runs on the call. The longer stretches of your message that every call says, 12 or more letters between two details, are voiced once and reused until you change them. Each call voices its own details, such as the customer’s name and the amount, together with the few words around them; a word written onto a detail, like the ’s in `{{customer.name}}'s`, is voiced with it. That is why a robot call costs little: the call minutes and a few seconds of voice. The **Cost** card on the robot call’s page says what each call is charged for.
+No AI runs on the call. The longer stretches of your message that every call says, 12 or more letters between two details, are voiced once and reused until you change them. Each call voices its own details, such as the customer’s name and the amount, together with the few words around them; a word written onto a detail, like the ’s in `{{customer.name}}'s`, is voiced with it. That is why a robot call costs little: the call minutes (from a Caplo number, [phone minutes](/billing/how-billing-works/#phone-minutes)) and a few seconds of voice. The **Cost** card on the robot call’s page says what each call is charged for.
 
 Robot calls are under **Build**, then **Automations** in the console. If you don’t see **Automations**, robot calls are not turned on for your workspace; ask [Caplo support](/resources/support/).
 
@@ -3736,10 +3736,11 @@ A bill has these parts:
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Plan fee**      | The monthly or yearly price of Standard, Pro or Business, plus any extra phone or campaign calls at once on Pro or Business. | Your saved card; without one, or if it is declined, funds you added. Never from trial or plan credit. |
 | **Platform fees** | Caplo’s fee for each production conversation, at the plan’s text or voice rate.                                              | Your balance, in [spending order](/billing/balance-and-payments/#spending-order).                     |
+| **Phone minutes** | The carrier’s charge for each started minute of a call on a Caplo phone number, taxes included, with no markup.              | Your balance.                                                                                         |
 | **AI and speech** | The models, speech to text and text to speech your agents used on Caplo’s accounts, at each provider’s list price.           | Your balance.                                                                                         |
 | **Assistant**     | The models the [console assistant](/get-started/console-assistant/#what-it-costs) used for you, at Anthropic’s list price.   | Your balance.                                                                                         |
 
-Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers).
+Caplo phone numbers add a monthly fee per number, also charged to your balance; see [Phone numbers](#phone-numbers). Calls on them also use [phone minutes](#phone-minutes).
 
 ## Platform fees
 
@@ -3776,10 +3777,28 @@ A cost is charged once the provider has reported it, usually within a minute of 
 [Section titled “Phone numbers”](#phone-numbers)
 
 * **Your own Twilio or Telnyx number:** Twilio or Telnyx bills you for the number and its calls. Caplo charges the voice conversations and any Caplo-managed speech and AI.
-* **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Incoming calls on it have no network charge, only the same platform fee as any other call. It can also place [robot calls](/automations/robot-calls/) once Caplo allows the number.
+* **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can’t buy one. Calls on it use [phone minutes](#phone-minutes), and carry the same platform fee as any other call. It can also place [robot calls](/automations/robot-calls/) once Caplo allows the number.
 * **Extra phone calls at once** on Pro and Business each add a monthly price to the plan fee, as in [Compare plans](/billing/#compare-plans). Adding them starts a new period that day, less the unused part of the current fee.
 * **Extra campaign calls at once** on Pro and Business work the same way, at the monthly price in [Compare plans](/billing/#compare-plans). See [Change or cancel your plan](/billing/change-or-cancel/#add-phone-calls-at-once).
-* **Campaign calls:** a call a [phone call campaign](/campaigns/run-a-campaign/#what-a-campaign-costs) places is charged like any other call: a voice conversation once the agent replies, plus the AI and speech it uses, including telling a person from an answering machine, at list price for providers set to **Caplo Managed**. Caplo charges no fee per call minute or per try. A greeting left on voicemail is free, as the agent never replies, though it uses one of the person’s tries. Your Twilio or Telnyx account bills you for the calls.
+* **Campaign calls:** a call a [phone call campaign](/campaigns/run-a-campaign/#what-a-campaign-costs) places is charged like any other call: a voice conversation once the agent replies, plus the AI and speech it uses, including telling a person from an answering machine, at list price for providers set to **Caplo Managed**. Caplo charges no platform fee per call minute or per try. A call from a Caplo number uses [phone minutes](#phone-minutes), and so does a greeting left on voicemail; the greeting has no voice conversation fee, as the agent never replies, though it uses one of the person’s tries. For a call from your own Twilio or Telnyx number, your Twilio or Telnyx account bills you for the call.
+
+## Phone minutes
+
+[Section titled “Phone minutes”](#phone-minutes)
+
+A call on a Caplo phone number is charged for the minutes the carrier charges Caplo, with the carrier’s taxes included and no markup. Each call is rounded up to whole started minutes. Inbound and outbound calls have their own rate, one for each country of the number, whatever number is called. In Pakistan, inbound calls are free and outbound calls cost about $0.010375 a minute.
+
+| Country of the number | Outbound calls, per minute | Inbound calls, per minute |
+| --------------------- | -------------------------- | ------------------------- |
+| Pakistan              | $0.010375                  | Free                      |
+
+* **Outbound** covers calls your agent, a [robot call](/automations/robot-calls/) or a [campaign](/campaigns/run-a-campaign/) places, and a transfer to your team.
+* **Inbound** covers the caller’s side of a call to your number. A transfer during an inbound call counts on the inbound call.
+* **A Caplo number can only ring numbers in its own country.** A call or transfer to another country is refused.
+* **Your own Twilio or Telnyx number and WhatsApp calls** use no phone minutes: your carrier or Meta bills them directly, as in [WhatsApp charges](#whatsapp-charges).
+* **Live tests** of calls do not use phone minutes.
+
+The same rates are public at `https://api.caplo.si/v1/identity/phone-rates`. On **Plan & billing**, the **Calls** card splits a range’s calls into inbound and outbound, with the speech and AI, voice conversation fees and phone minutes of each, per minute and per call. An agent’s voice settings show what an inbound and an outbound call cost.
 
 ## WhatsApp charges
 
@@ -3804,17 +3823,18 @@ What was charged each day is in **Balance activity** on **Plan & billing**, and 
 
 [Section titled “An example month”](#an-example-month)
 
-A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 50 English calls of four minutes each, all on Caplo-managed models. AI and speech are at today’s list prices, with the usage typical of agents on Caplo:
+A workspace on Standard, paying monthly, with 1,000 chat conversations of five agent replies each and 50 English calls of four minutes each, 10 of them outbound from a Caplo number in Pakistan, all on Caplo-managed models. AI and speech are at today’s list prices, with the usage typical of agents on Caplo:
 
-| Line                                                   | Amount     |
-| ------------------------------------------------------ | ---------- |
-| Standard plan fee                                      | $35.00     |
-| Platform fee, text conversations: 1,000 at $0.006      | $6.00      |
-| Platform fee, voice conversations: 50 at $0.007        | $0.35      |
-| AI replies, claude-haiku-5-5: 5,000 at $0.000793       | $3.96      |
-| AI and speech, English voice minutes: 200 at $0.036956 | $7.39      |
-| Usage credit used (of $5 included)                     | −$5.00     |
-| **Total for the month**                                | **$47.71** |
+| Line                                                               | Amount     |
+| ------------------------------------------------------------------ | ---------- |
+| Standard plan fee                                                  | $35.00     |
+| Platform fee, text conversations: 1,000 at $0.006                  | $6.00      |
+| Platform fee, voice conversations: 50 at $0.007                    | $0.35      |
+| AI replies, claude-haiku-5-5: 5,000 at $0.000793                   | $3.96      |
+| AI and speech, English voice minutes: 200 at $0.036956             | $7.39      |
+| Phone minutes, outbound calls from a Caplo number: 40 at $0.010375 | $0.42      |
+| Usage credit used (of $5 included)                                 | −$5.00     |
+| **Total for the month**                                            | **$48.13** |
 
 The AI and speech lines depend on the models, voices and instructions your agents use; larger models cost more per reply. The plan fee is paid from funds you added; the usage is charged to your balance, which spends the plan credit first.
 
@@ -4505,9 +4525,9 @@ For a WhatsApp message campaign:
 
 The estimate counts one conversation for each person and leaves out the AI your agent uses to answer replies, so **Spent** can be higher: a person whose thread goes past 20 agent replies or 24 hours counts as another [conversation](/billing/how-billing-works/#platform-fees).
 
-For a phone call campaign, the estimate calls everyone once and expects a share of them to answer, which it states. **Answered calls** prices each expected answered call at your plan’s voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute or per try for campaign calls, and a greeting left on voicemail is free. The estimate leaves out the AI and speech your agent uses, which is charged at list price for providers set to **Caplo Managed**, and what your carrier bills you.
+For a phone call campaign, the estimate calls everyone once and expects a share of them to answer, which it states. **Answered calls** prices each expected answered call at your plan’s voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no platform fee per call minute or per try for campaign calls, and a greeting left on voicemail has no voice conversation fee. From a Caplo number, each call also uses [phone minutes](/billing/how-billing-works/#phone-minutes) at the carrier’s cost, a voicemail greeting included. The estimate leaves out phone minutes, and the AI and speech your agent uses, which is charged at list price for providers set to **Caplo Managed**. From your own Twilio or Telnyx number, your carrier bills you for the calls.
 
-For a WhatsApp call campaign, each answered call is one voice conversation, priced at your plan’s voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute. Meta charges its per-minute calling rates by the person’s country, in 6-second steps, and the estimate shows them with the cost of the request template.
+For a WhatsApp call campaign, each answered call is one voice conversation, priced at your plan’s voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute and uses no phone minutes. Meta charges its per-minute calling rates by the person’s country, in 6-second steps, and the estimate shows them with the cost of the request template.
 
 The estimate is counted again each time it is shown. When your workspace pays from a prepaid balance, a campaign can’t be scheduled while the balance is less than what the estimate charges to it.
 
@@ -5047,7 +5067,7 @@ Each call is one conversation. It appears under **Monitor** then **Conversations
 
 [Section titled “Choose a number”](#choose-a-number)
 
-A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Incoming calls on it have no network charge. Each number in the list says whether it **Can transfer calls** to a person or takes **Incoming calls only**. Pakistani Caplo numbers are Lahore (+92 42) numbers by default; ask [Caplo support](/resources/support/) for a Karachi or Islamabad number.
+A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Calls on it use [phone minutes](/billing/how-billing-works/#phone-minutes), at the carrier’s cost; incoming calls in Pakistan are free. It can only call and transfer to numbers in its own country. Each number in the list says whether it **Can transfer calls** to a person or takes **Incoming calls only**. Pakistani Caplo numbers are Lahore (+92 42) numbers by default; ask [Caplo support](/resources/support/) for a Karachi or Islamabad number.
 
 To keep numbers you already have, bring them from Twilio or Telnyx. Both carriers work the same way once connected. Pick the one where your numbers already are.
 
@@ -5132,7 +5152,7 @@ Voice changes reach callers after you publish a release and update the channel t
 A phone channel can send callers to your team when the agent hands off. It needs both:
 
 * The agent allows the **Transfer to a human** action in a published release, and its instructions say when to use it. See [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
-* The channel’s **Transfer calls to** field holds a phone number in international format (for example `+15550100142`) or a `sip:` or `sips:` URI, up to 256 characters. A Caplo number transfers to phone numbers only, and only a number that **Can transfer calls**.
+* The channel’s **Transfer calls to** field holds a phone number in international format (for example `+15550100142`) or a `sip:` or `sips:` URI, up to 256 characters. A Caplo number transfers to phone numbers only, in the number’s own country, and only a number that **Can transfer calls**.
 
 Without a **Transfer calls to** target, the call stays with the agent. Phone calls cannot be taken over from the console.
 
@@ -5189,7 +5209,7 @@ A phone call is billed in two places:
 * **Caplo** charges the platform fee for a voice conversation, one per call and one more for each further 20 agent replies, plus speech recognition, spoken characters and model tokens for providers set to **Caplo Managed**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
 * **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, transferred calls, [robot calls](/automations/robot-calls/) and campaign calls. A warm transfer, a robot call or a campaign call places an outbound call from your account; during a warm transfer the caller’s inbound call stays open while they talk to your team.
 
-On a Caplo phone number there is no carrier bill: incoming calls have no network charge, and the number’s own fee is in [Phone numbers](/billing/how-billing-works/#phone-numbers).
+On a Caplo phone number there is no carrier bill: Caplo charges [phone minutes](/billing/how-billing-works/#phone-minutes) at the carrier’s cost for each started minute, inbound and outbound, including a transfer. The number’s own fee is in [Phone numbers](/billing/how-billing-works/#phone-numbers).
 
 Shorter silence timings, a lower maximum call duration and short spoken replies all reduce the cost of a call.
 
@@ -10021,14 +10041,15 @@ Deepgram limits how long the terms are in total, so the console shows how much r
 
 A voice conversation can add these charges. See [How your bill works](/billing/how-billing-works/) for how each is billed.
 
-| What                             | Measured in                                                               | Billed by                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| The conversation                 | One voice conversation per call, and one more for each further 20 replies | Caplo platform fee, whatever keys you use.                                                            |
-| Speech recognition               | Audio minutes                                                             | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Key terms                        | Audio minutes while terms are set                                         | Included in Caplo Managed Deepgram. Caplo on Caplo Managed ElevenLabs; your provider on **Your key**. |
-| Speaking replies                 | Characters spoken                                                         | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Language model or realtime model | Text and audio tokens                                                     | Caplo on **Caplo Managed**; your provider on **Your key**.                                            |
-| Phone carrier                    | Call time on your own Twilio or Telnyx account                            | Your carrier.                                                                                         |
+| What                             | Measured in                                                               | Billed by                                                                                                                                                                            |
+| -------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The conversation                 | One voice conversation per call, and one more for each further 20 replies | Caplo platform fee, whatever keys you use.                                                                                                                                           |
+| Phone minutes                    | Started minutes of a call on a Caplo number                               | Caplo, at the carrier’s cost. See [Phone minutes](/billing/how-billing-works/#phone-minutes). Your own Twilio or Telnyx number and WhatsApp calls are billed by the carrier or Meta. |
+| Speech recognition               | Audio minutes                                                             | Caplo on **Caplo Managed**; your provider on **Your key**.                                                                                                                           |
+| Key terms                        | Audio minutes while terms are set                                         | Included in Caplo Managed Deepgram. Caplo on Caplo Managed ElevenLabs; your provider on **Your key**.                                                                                |
+| Speaking replies                 | Characters spoken                                                         | Caplo on **Caplo Managed**; your provider on **Your key**.                                                                                                                           |
+| Language model or realtime model | Text and audio tokens                                                     | Caplo on **Caplo Managed**; your provider on **Your key**.                                                                                                                           |
+| Phone carrier                    | Call time on your own Twilio or Telnyx account                            | Your carrier.                                                                                                                                                                        |
 
 What makes a call cost more:
 
