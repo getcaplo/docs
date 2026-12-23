@@ -1,5 +1,5 @@
 {
-  "version": "0.15.0",
+  "version": "0.16.0",
   "commands": [
     {
       "path": "caplo",
@@ -3971,13 +3971,15 @@
     {
       "path": "caplo workspace",
       "use": "caplo workspace",
-      "short": "List, show, create, and select workspaces",
+      "short": "List, show, create, select, and close workspaces",
       "long": "Commands act on the workspace that --workspace or CAPLO_WORKSPACE names, by ID or exact name, else on the one\nselected with caplo workspace use. With an API key the workspace must be named by ID, since a key cannot list\nworkspaces.",
       "example": "caplo workspace list\n  caplo workspace use \"Shop staging\"",
       "group": "Account",
       "runnable": false,
       "subcommands": [
         "caplo workspace api-client",
+        "caplo workspace cancel-close",
+        "caplo workspace close",
         "caplo workspace create",
         "caplo workspace get",
         "caplo workspace list",
@@ -4116,6 +4118,52 @@
           "type": "string",
           "default": "table",
           "usage": "output format: table, json, or yaml"
+        }
+      ],
+      "inheritedFlags": [
+        {
+          "name": "workspace",
+          "shorthand": "w",
+          "type": "string",
+          "usage": "workspace ID or name (default: $CAPLO_WORKSPACE, else the one selected with caplo workspace use)"
+        }
+      ]
+    },
+    {
+      "path": "caplo workspace cancel-close",
+      "use": "caplo workspace cancel-close",
+      "short": "Cancel a workspace closure before erasure starts",
+      "example": "caplo workspace cancel-close",
+      "runnable": true,
+      "inheritedFlags": [
+        {
+          "name": "workspace",
+          "shorthand": "w",
+          "type": "string",
+          "usage": "workspace ID or name (default: $CAPLO_WORKSPACE, else the one selected with caplo workspace use)"
+        }
+      ]
+    },
+    {
+      "path": "caplo workspace close",
+      "use": "caplo workspace close [flags]",
+      "short": "Close the workspace; its data is erased after a grace period",
+      "long": "Closes the workspace you own. Members and API keys are refused at once, channels are disconnected, billing stops\nand the remaining balance is forfeited. After the grace period every service erases what it stores for the workspace;\nbilling records, invoices and the audit log are kept. Until then an Owner can cancel with caplo workspace cancel-close.\nYou confirm by typing the workspace name; --yes confirms without asking.",
+      "example": "caplo workspace close\n  caplo workspace close --workspace \"Shop staging\" --yes",
+      "runnable": true,
+      "flags": [
+        {
+          "name": "output",
+          "shorthand": "o",
+          "type": "string",
+          "default": "table",
+          "usage": "output format: table, json, or yaml"
+        },
+        {
+          "name": "yes",
+          "shorthand": "y",
+          "type": "bool",
+          "usage": "close without asking for the workspace name"
         }
       ],
       "inheritedFlags": [

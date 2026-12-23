@@ -183,6 +183,141 @@
     "languages": {
       "ar": {
         "name": "Arabic",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -214,6 +349,126 @@
       },
       "bn": {
         "name": "Bengali",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-afsana-bn",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "afsana",
+              "voiceName": "Afsana"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -245,6 +500,156 @@
       },
       "da": {
         "name": "Danish",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-pernille-da",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "pernille",
+              "voiceName": "Pernille"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -276,6 +681,184 @@
       },
       "de": {
         "name": "German",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "aura-2",
+              "modelName": "Aura-2",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "aura-2-elara-de",
+                "product": "deepgram-speak"
+              },
+              "voice": "elara",
+              "voiceName": "Elara"
+            },
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-benjamin-de",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "benjamin",
+              "voiceName": "Benjamin"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -307,6 +890,513 @@
       },
       "en": {
         "name": "English",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-en",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "nova-2",
+              "modelName": "Nova-2",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "nova-2-phonecall",
+              "modelName": "Nova-2 Phone Call",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-phonecall",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-meeting",
+              "modelName": "Nova-2 Meeting",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-meeting",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-finance",
+              "modelName": "Nova-2 Finance",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-finance",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-conversationalai",
+              "modelName": "Nova-2 Conversational AI",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-conversationalai",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-voicemail",
+              "modelName": "Nova-2 Voicemail",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-voicemail",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-video",
+              "modelName": "Nova-2 Video",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-video",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-medical",
+              "modelName": "Nova-2 Medical",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-medical",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-drivethru",
+              "modelName": "Nova-2 Drive-thru",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-drivethru",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-automotive",
+              "modelName": "Nova-2 Automotive",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-automotive",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "nova-2-atc",
+              "modelName": "Nova-2 Air Traffic Control",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-2-atc",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "enhanced",
+              "modelName": "Enhanced",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "enhanced",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "enhanced-meeting",
+              "modelName": "Enhanced Meeting",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "enhanced-meeting",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "enhanced-phonecall",
+              "modelName": "Enhanced Phone Call",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "enhanced-phonecall",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "enhanced-finance",
+              "modelName": "Enhanced Finance",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "enhanced-finance",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "base",
+              "modelName": "Base",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "base",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "base-meeting",
+              "modelName": "Base Meeting",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "base-meeting",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "base-phonecall",
+              "modelName": "Base Phone Call",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "base-phonecall",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "base-voicemail",
+              "modelName": "Base Voicemail",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "base-voicemail",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "base-finance",
+              "modelName": "Base Finance",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "base-finance",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "base-conversationalai",
+              "modelName": "Base Conversational AI",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "base-conversationalai",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "base-video",
+              "modelName": "Base Video",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "base-video",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "aura-2",
+              "modelName": "Aura-2",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "aura-2-luna-en",
+                "product": "deepgram-speak"
+              },
+              "voice": "luna",
+              "voiceName": "Luna"
+            },
+            {
+              "model": "aura-1",
+              "modelName": "Aura-1",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "aura-asteria-en",
+                "product": "deepgram-speak"
+              },
+              "voice": "asteria",
+              "voiceName": "Asteria"
+            },
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-hannah-en",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "hannah",
+              "voiceName": "Hannah"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2",
+              "modelName": "Eleven Flash v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -338,6 +1428,184 @@
       },
       "es": {
         "name": "Spanish",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "aura-2",
+              "modelName": "Aura-2",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "aura-2-sirio-es",
+                "product": "deepgram-speak"
+              },
+              "voice": "sirio",
+              "voiceName": "Sirio"
+            },
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-aina-es",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "aina",
+              "voiceName": "Aina"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -369,6 +1637,156 @@
       },
       "fi": {
         "name": "Finnish",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-kirsi-fi",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "kirsi",
+              "voiceName": "Kirsi"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -400,6 +1818,184 @@
       },
       "fr": {
         "name": "French",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "aura-2",
+              "modelName": "Aura-2",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "aura-2-agathe-fr",
+                "product": "deepgram-speak"
+              },
+              "voice": "agathe",
+              "voiceName": "Agathe"
+            },
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-arnaud-fr",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "arnaud",
+              "voiceName": "Arnaud"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -431,6 +2027,169 @@
       },
       "hi": {
         "name": "Hindi",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_multilingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-anjali-hi",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "anjali",
+              "voiceName": "Anjali"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -462,6 +2221,156 @@
       },
       "id": {
         "name": "Indonesian",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-dewi-id",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "dewi",
+              "voiceName": "Dewi"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -493,6 +2402,184 @@
       },
       "it": {
         "name": "Italian",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "aura-2",
+              "modelName": "Aura-2",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "aura-2-melia-it",
+                "product": "deepgram-speak"
+              },
+              "voice": "melia",
+              "voiceName": "Melia"
+            },
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-angela-it",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "angela",
+              "voiceName": "Angela"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -524,6 +2611,184 @@
       },
       "ja": {
         "name": "Japanese",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "aura-2",
+              "modelName": "Aura-2",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "aura-2-uzume-ja",
+                "product": "deepgram-speak"
+              },
+              "voice": "uzume",
+              "voiceName": "Uzume"
+            },
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-ayumi-ja",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "ayumi",
+              "voiceName": "Ayumi"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -555,6 +2820,156 @@
       },
       "ko": {
         "name": "Korean",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-eunji-ko",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "eunji",
+              "voiceName": "Eunji"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -586,6 +3001,126 @@
       },
       "mr": {
         "name": "Marathi",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-pooja-mr",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "pooja",
+              "voiceName": "Pooja"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -617,6 +3152,184 @@
       },
       "nl": {
         "name": "Dutch",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "aura-2",
+              "modelName": "Aura-2",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "aura-2-beatrix-nl",
+                "product": "deepgram-speak"
+              },
+              "voice": "beatrix",
+              "voiceName": "Beatrix"
+            },
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-anouk-nl",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "anouk",
+              "voiceName": "Anouk"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -648,6 +3361,141 @@
       },
       "no": {
         "name": "Norwegian Bokmål",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-erlend-no",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "erlend",
+              "voiceName": "Erlend"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -679,6 +3527,156 @@
       },
       "pl": {
         "name": "Polish",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-bartosz-pl",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "bartosz",
+              "voiceName": "Bartosz"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -710,6 +3708,169 @@
       },
       "pt": {
         "name": "Portuguese (Brazil)",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-bianca-pt",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "bianca",
+              "voiceName": "Bianca"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -741,6 +3902,169 @@
       },
       "ru": {
         "name": "Russian",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-natalia-ru",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "natalia",
+              "voiceName": "Natalia"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -772,6 +4096,156 @@
       },
       "tr": {
         "name": "Turkish",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-dilek-tr",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "dilek",
+              "voiceName": "Dilek"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -803,6 +4277,156 @@
       },
       "uk": {
         "name": "Ukrainian",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-denys-uk",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "denys",
+              "voiceName": "Denys"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -834,6 +4458,139 @@
       },
       "ur": {
         "name": "Urdu + English",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_multilingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "flux-general-multi",
+              "modelName": "Flux Multilingual",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "flux-general-multi",
+                "product": "deepgram-v2-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-ambreen-ur",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "ambreen",
+              "voiceName": "Ambreen"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -865,6 +4622,141 @@
       },
       "vi": {
         "name": "Vietnamese",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-hoa-vi",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "hoa",
+              "voiceName": "Hoa"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
@@ -896,6 +4788,156 @@
       },
       "zh": {
         "name": "Chinese (Mandarin)",
+        "options": {
+          "stt": [
+            {
+              "model": "nova-3",
+              "modelName": "Nova-3",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "audio_processed_monolingual"
+                ],
+                "model": "nova-3",
+                "product": "deepgram-v1-listen"
+              }
+            },
+            {
+              "model": "scribe_v2_realtime",
+              "modelName": "Scribe v2 Realtime",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v2_realtime",
+                "product": "elevenlabs-realtime"
+              }
+            },
+            {
+              "model": "scribe_v3_live",
+              "modelName": "Scribe v3 Live",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "audio_submitted_base"
+                ],
+                "model": "scribe_v3_live",
+                "product": "elevenlabs-realtime"
+              }
+            }
+          ],
+          "tts": [
+            {
+              "model": "flux",
+              "modelName": "Flux",
+              "provider": "deepgram",
+              "providerName": "Deepgram",
+              "rate": {
+                "meters": [
+                  "billable_characters_base"
+                ],
+                "model": "flux-bo-zh",
+                "product": "deepgram-speak-v2"
+              },
+              "voice": "bo",
+              "voiceName": "Bo"
+            },
+            {
+              "model": "eleven_v4_turbo",
+              "modelName": "Eleven v4 Turbo",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4_turbo",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "EXAVITQu4vr4xnSDxMaL",
+              "voiceName": "Sarah"
+            },
+            {
+              "model": "eleven_flash_v2_5",
+              "modelName": "Eleven Flash v2.5",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_flash_v2_5",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_multilingual_v2",
+              "modelName": "Eleven Multilingual v2",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_multilingual_v2",
+                "product": "elevenlabs-multi-stream"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3_conversational",
+              "modelName": "Eleven v3 Conversational",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3_conversational",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v3",
+              "modelName": "Eleven v3 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v3",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            },
+            {
+              "model": "eleven_v4",
+              "modelName": "Eleven v4 (about 1 s to first audio)",
+              "provider": "elevenlabs",
+              "providerName": "ElevenLabs",
+              "rate": {
+                "meters": [
+                  "text_submitted_base"
+                ],
+                "model": "eleven_v4",
+                "product": "elevenlabs-dialogue"
+              },
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
+            }
+          ]
+        },
         "stt": {
           "model": "nova-3",
           "modelName": "Nova-3",
