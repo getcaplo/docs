@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo tool --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo tool --help` prints the same text.
 
 Build, test, publish, and run tool packages.
 

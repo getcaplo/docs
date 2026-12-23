@@ -1526,7 +1526,7 @@ When your provider provisions an email that already belongs to a member, that me
 
 # Workspace settings
 
-> Rename a workspace and set its time zone, find its ID and login link, set agent publication requirements, and pause or resume the workspace.
+> Rename a workspace and set its time zone, find its ID and login link, set agent publication requirements, pause or resume the workspace, and close it.
 
 Workspace-wide settings live under **Settings**. Every member can read **General**; Owners and Admins change it. **Workspace controls** is for the Owner only.
 
@@ -1597,6 +1597,23 @@ Pausing locks you out too
 Once you reload or leave the page, the console can no longer open a paused workspace, even for its Owner, so **Resume workspace** is out of reach. Resume from the same page, or contact [support](/resources/support/) to resume it for you.
 
 Pausing and resuming are recorded in the [audit log](/operate/audit-log/).
+
+## Close a workspace
+
+[Section titled “Close a workspace”](#close-a-workspace)
+
+Closing a workspace erases its data. Only an Owner can close it, from **Settings** > **Workspace controls**, panel **Close the workspace**.
+
+1. Select **Close workspace**.
+2. Type the workspace’s name and confirm **Close workspace**.
+
+The workspace stops at once: members other than Owners cannot enter it, API keys stop working, no new conversations start, running ones end within 15 minutes, and billing stops. Seven days later Caplo disconnects its channels and erases everything the workspace holds: agents, conversations and recordings, knowledge bases, tools and their secrets, channels and connected accounts, campaigns and contact lists, members, API keys and identity settings, and its usage analytics. Billing accounts (without payment details), invoices, receipts and the audit log are kept, as the law requires.
+
+Until erasure starts, an Owner can sign in and select **Cancel closure**; the workspace becomes active again with nothing erased. Once erasure starts it cannot be undone.
+
+A workspace that billing has paused for 60 days is erased the same way. See [Change or cancel your plan](/billing/change-or-cancel/).
+
+With the CLI, an Owner runs `caplo workspace close` and `caplo workspace cancel-close`. See the [CLI reference](/reference/cli/workspace/).
 
 ## Related
 
@@ -3711,7 +3728,7 @@ Website visitors see “This assistant isn’t available right now. Please try a
 
 Paused workspaces are erased
 
-A workspace paused for 60 days is erased. Owners and Billing members are warned 30, 7 and 1 days before, and **Plan & billing** shows the date. Choose a plan before then to keep the workspace.
+A workspace paused for 60 days is erased. Owners and Billing members are warned 30, 7 and 1 days before, and **Plan & billing** shows the date; at 60 days Owners get a final warning and erasure starts 7 days later. Choose a plan before then to keep the workspace.
 
 ## Price changes
 
@@ -12570,7 +12587,7 @@ Each tab reads all its charts and tables from one snapshot, shown at the bottom 
 
 Generated reference
 
-Generated from the schema in `caplo` v0.15.0. Guide: [Agent YAML](/agents/agent-yaml/).
+Generated from the schema in `caplo` v0.16.0. Guide: [Agent YAML](/agents/agent-yaml/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -12929,7 +12946,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from the schema in `caplo` v0.15.0. Guides: [Tools](/tools/).
+Generated from the schema in `caplo` v0.16.0. Guides: [Tools](/tools/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 
@@ -13393,7 +13410,7 @@ Other fields are refused.
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo --help` prints the same text.
 
 Install the CLI with the [installation guide](/cli/install/). Task guides are under [CLI](/cli/workflow/).
 
@@ -13444,7 +13461,7 @@ caplo [flags]
 | [`caplo auth`](/reference/cli/auth/)           | Log in, log out, and show the session                                       |
 | [`caplo billing`](/reference/cli/billing/)     | See and change the workspace’s plan, balance, billing details and documents |
 | [`caplo config`](/reference/cli/config/)       | Show and change CLI settings                                                |
-| [`caplo workspace`](/reference/cli/workspace/) | List, show, create, and select workspaces                                   |
+| [`caplo workspace`](/reference/cli/workspace/) | List, show, create, select, and close workspaces                            |
 
 ### Other
 
@@ -13696,7 +13713,7 @@ caplo version -o json
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo agent --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo agent --help` prints the same text.
 
 Build, test, evaluate, and publish one agent.
 
@@ -14191,7 +14208,7 @@ caplo agent validate -f agents/orders.yaml
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo auth --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo auth --help` prints the same text.
 
 Log in, log out, and show the session.
 
@@ -14295,7 +14312,7 @@ caplo auth status -o json
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo billing --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo billing --help` prints the same text.
 
 See and change the workspace’s plan, balance, billing details and documents.
 
@@ -14746,7 +14763,7 @@ caplo billing status -o json
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo channel --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo channel --help` prints the same text.
 
 List channels and deploy agent releases to them.
 
@@ -14873,7 +14890,7 @@ caplo channel rollback Website --yes
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo config --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo config --help` prints the same text.
 
 Show and change CLI settings.
 
@@ -14963,7 +14980,7 @@ caplo config set console-url https://app.staging.example.com
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo connector --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo connector --help` prints the same text.
 
 Let agents use your connected accounts, such as a Google, Outlook, or Calendly calendar.
 
@@ -15123,7 +15140,7 @@ caplo connector tools sales-calendar --enable check_availability,find_slots
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo identity --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo identity --help` prints the same text.
 
 Generate keys and sign or check host sign-in assertions locally.
 
@@ -15256,7 +15273,7 @@ caplo identity sign-assertion ... | caplo identity verify-assertion --jwks https
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo knowledge --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo knowledge --help` prints the same text.
 
 Manage knowledge bases and their files, and search them.
 
@@ -15646,7 +15663,7 @@ caplo knowledge update "Returns policy" --name Returns --description "Return, re
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo mcp --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo mcp --help` prints the same text.
 
 Connect remote MCP servers and publish their reviewed tools.
 
@@ -15978,7 +15995,7 @@ printf %s "$NEW_TOKEN" | caplo mcp update erp --secret-stdin
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo <command> --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo <command> --help` prints the same text.
 
 These commands work on the project around the current directory, or the one `-C` names. See [Projects](/cli/projects/).
 
@@ -16290,7 +16307,7 @@ caplo validate -C ~/src/shop
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo secret --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo secret --help` prints the same text.
 
 Manage workspace secrets that package secrets bind to.
 
@@ -16413,7 +16430,7 @@ caplo secret usage orders-api-key
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo tool --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo tool --help` prints the same text.
 
 Build, test, publish, and run tool packages.
 
@@ -17135,13 +17152,13 @@ caplo tool version revoke orders@3 --reason "leaks order notes"
 
 # caplo workspace
 
-> List, show, create, and select workspaces.
+> List, show, create, select, and close workspaces.
 
 Generated reference
 
-Generated from `caplo` v0.15.0, the latest release. `caplo workspace --help` prints the same text.
+Generated from `caplo` v0.16.0, the latest release. `caplo workspace --help` prints the same text.
 
-List, show, create, and select workspaces.
+List, show, create, select, and close workspaces.
 
 ```plaintext
 caplo workspace
@@ -17159,6 +17176,8 @@ caplo workspace use "Shop staging"
 **Commands**
 
 * [`caplo workspace api-client`](#caplo-workspace-api-client)
+* [`caplo workspace cancel-close`](#caplo-workspace-cancel-close)
+* [`caplo workspace close`](#caplo-workspace-close)
 * [`caplo workspace create`](#caplo-workspace-create)
 * [`caplo workspace get`](#caplo-workspace-get)
 * [`caplo workspace list`](#caplo-workspace-list)
@@ -17297,6 +17316,48 @@ caplo workspace api-client rotate ci
 | ---------------- | ------ | ------- | ----------------------------------- |
 | `--output`, `-o` | string | `table` | output format: table, json, or yaml |
 
+## caplo workspace cancel-close
+
+[Section titled “caplo workspace cancel-close”](#caplo-workspace-cancel-close)
+
+Cancel a workspace closure before erasure starts.
+
+```plaintext
+caplo workspace cancel-close
+```
+
+**Examples**
+
+```plaintext
+caplo workspace cancel-close
+```
+
+## caplo workspace close
+
+[Section titled “caplo workspace close”](#caplo-workspace-close)
+
+Close the workspace; its data is erased after a grace period.
+
+```plaintext
+caplo workspace close [flags]
+```
+
+Closes the workspace you own. Members and API keys are refused at once, channels are disconnected, billing stops and the remaining balance is forfeited. After the grace period every service erases what it stores for the workspace; billing records, invoices and the audit log are kept. Until then an Owner can cancel with caplo workspace cancel-close. You confirm by typing the workspace name; –yes confirms without asking.
+
+**Examples**
+
+```plaintext
+caplo workspace close
+caplo workspace close --workspace "Shop staging" --yes
+```
+
+**Flags**
+
+| Flag             | Value  | Default | Description                                 |
+| ---------------- | ------ | ------- | ------------------------------------------- |
+| `--output`, `-o` | string | `table` | output format: table, json, or yaml         |
+| `--yes`, `-y`    |        |         | close without asking for the workspace name |
+
 ## caplo workspace create
 
 [Section titled “caplo workspace create”](#caplo-workspace-create)
@@ -17384,7 +17445,7 @@ caplo workspace use "Shop staging"
 
 Generated reference
 
-Generated from the schema in `caplo` v0.15.0. Guide: [Test tools](/tools/testing/).
+Generated from the schema in `caplo` v0.16.0. Guide: [Test tools](/tools/testing/).
 
 For validation and completion in your editor, add this first line to the file (YAML language server, used by VS Code and others):
 

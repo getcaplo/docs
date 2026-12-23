@@ -69,7 +69,7 @@ Website visitors see “This assistant isn’t available right now. Please try a
 
 Paused workspaces are erased
 
-A workspace paused for 60 days is erased. Owners and Billing members are warned 30, 7 and 1 days before, and **Plan & billing** shows the date. Choose a plan before then to keep the workspace.
+A workspace paused for 60 days is erased. Owners and Billing members are warned 30, 7 and 1 days before, and **Plan & billing** shows the date; at 60 days Owners get a final warning and erasure starts 7 days later. Choose a plan before then to keep the workspace.
 
 ## Price changes
 

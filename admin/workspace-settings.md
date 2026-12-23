@@ -1,6 +1,6 @@
 # Workspace settings
 
-> Rename a workspace and set its time zone, find its ID and login link, set agent publication requirements, and pause or resume the workspace.
+> Rename a workspace and set its time zone, find its ID and login link, set agent publication requirements, pause or resume the workspace, and close it.
 
 Workspace-wide settings live under **Settings**. Every member can read **General**; Owners and Admins change it. **Workspace controls** is for the Owner only.
 
@@ -65,6 +65,21 @@ Pausing locks you out too
 Once you reload or leave the page, the console can no longer open a paused workspace, even for its Owner, so **Resume workspace** is out of reach. Resume from the same page, or contact [support](/resources/support/) to resume it for you.
 
 Pausing and resuming are recorded in the [audit log](/operate/audit-log/).
+
+## Close a workspace
+
+Closing a workspace erases its data. Only an Owner can close it, from **Settings** > **Workspace controls**, panel **Close the workspace**.
+
+1. Select **Close workspace**.
+2. Type the workspace’s name and confirm **Close workspace**.
+
+The workspace stops at once: members other than Owners cannot enter it, API keys stop working, no new conversations start, running ones end within 15 minutes, and billing stops. Seven days later Caplo disconnects its channels and erases everything the workspace holds: agents, conversations and recordings, knowledge bases, tools and their secrets, channels and connected accounts, campaigns and contact lists, members, API keys and identity settings, and its usage analytics. Billing accounts (without payment details), invoices, receipts and the audit log are kept, as the law requires.
+
+Until erasure starts, an Owner can sign in and select **Cancel closure**; the workspace becomes active again with nothing erased. Once erasure starts it cannot be undone.
+
+A workspace that billing has paused for 60 days is erased the same way. See [Change or cancel your plan](/billing/change-or-cancel/).
+
+With the CLI, an Owner runs `caplo workspace close` and `caplo workspace cancel-close`. See the [CLI reference](/reference/cli/workspace/).
 
 ## Related
 
