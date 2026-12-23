@@ -6,16 +6,31 @@ import { estimate, usd } from './pricing/estimate.ts';
 import { parseListPrices, parseSpeechLanguages, priceReader, type Prices } from './pricing/prices.ts';
 
 export type Table = { head: string[]; rows: string[][]; foot?: string[]; center?: boolean };
-export type Source = { catalog(): Promise<Catalog>; prices: Prices };
-export const views = ['plans', 'features', 'platform-fees', 'example-month'] as const;
+export const PHONE_RATES_URL = 'https://api.caplo.si/v1/identity/phone-rates';
+export type PhoneRate = { country: string; direction: 'outbound' | 'inbound'; minuteUsd: number; effectiveFrom: string; incrementSeconds: number };
+export type Source = { catalog(): Promise<Catalog>; prices: Prices; phoneRates(): Promise<PhoneRate[]> };
+export const views = ['plans', 'features', 'platform-fees', 'phone-rates', 'example-month'] as const;
 export type View = (typeof views)[number];
 
+export function parsePhoneRates(body: unknown): PhoneRate[] {
+	const items = (body as { items?: unknown })?.items;
+	if (!Array.isArray(items)) throw new Error('phone rates have no items');
+	return items.map((r: any): PhoneRate => {
+		const minuteUsd = Number(r.minuteUsd);
+		if (typeof r.minuteUsd !== 'string' || !Number.isFinite(minuteUsd)) throw new Error(`phone rate ${JSON.stringify(r.minuteUsd)} is not a decimal string`);
+		if (r.direction !== 'outbound' && r.direction !== 'inbound') throw new Error(`phone rate direction ${JSON.stringify(r.direction)} is unknown`);
+		return { country: String(r.country), direction: r.direction, minuteUsd, effectiveFrom: String(r.effectiveFrom), incrementSeconds: Number(r.incrementSeconds) };
+	});
+}
+
 /** Prices as the snapshot `npm run sync:pricing` wrote them. */
-export function snapshot(data: { plans: unknown; speechLanguages: unknown; listPrices: unknown }): Source {
+export function snapshot(data: { plans: unknown; speechLanguages: unknown; listPrices: unknown; phoneRates: unknown }): Source {
 	const catalog = parseCatalog(data.plans);
 	const rates = parseListPrices(data.listPrices);
 	const languages = parseSpeechLanguages(data.speechLanguages);
+	const phoneRates = parsePhoneRates(data.phoneRates);
 	return {
+		phoneRates: async () => phoneRates,
 		catalog: async () => catalog,
 		prices: {
 			rates: async (models) => rates.filter((r) => models.includes(r.model)),
@@ -28,7 +43,13 @@ export function snapshot(data: { plans: unknown; speechLanguages: unknown; listP
 export function live(): Source {
 	const read = catalogReader();
 	let catalog: Promise<Catalog> | undefined;
-	return { catalog: () => (catalog ??= read()), prices: priceReader() };
+	let phoneRates: Promise<PhoneRate[]> | undefined;
+	const readPhoneRates = async () => {
+		const response = await fetch(PHONE_RATES_URL, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(8_000) });
+		if (!response.ok) throw new Error(`${PHONE_RATES_URL} answered ${response.status}`);
+		return parsePhoneRates(await response.json());
+	};
+	return { catalog: () => (catalog ??= read()), prices: priceReader(), phoneRates: () => (phoneRates ??= readPhoneRates()) };
 }
 
 const contract = (p: Plan) => p.monthlyUsd === null;
@@ -103,18 +124,21 @@ function featureLabel(feature: string): string {
 }
 
 // The example month: a Standard workspace paying monthly, with English calls on the default model.
-export const example = { plan: 'standard', conversations: 1000, replies: defaultReplies, calls: 50, minutesPerCall: 4, voiceMinutes: 200, callLanguage: 'en' };
+export const example = { plan: 'standard', conversations: 1000, replies: defaultReplies, calls: 50, minutesPerCall: 4, voiceMinutes: 200, callLanguage: 'en', outboundCalls: 10, outboundCountry: 'PK' };
 
 async function exampleMonth(source: Source, catalog: Catalog): Promise<Table> {
 	const plan = catalog.plans.find((p) => p.id === example.plan);
 	if (!plan) throw new Error(`the plan catalog has no ${example.plan} plan`);
 	const costs = await unitCosts(source.prices, defaultModel, example.callLanguage);
 	const bill = estimate(plan, { ...example, phoneNumbers: 0, callsAtOnce: 0, ownKeys: false, model: defaultModel, yearly: false }, costs);
-	return {
-		head: ['Line', 'Amount'],
-		rows: bill.lines.map((l) => [l.rate && l.quantity !== '1 month' ? `${l.item}: ${l.quantity} at ${l.rate}` : l.item, usd(l.amount)]),
-		foot: ['Total for the month', usd(bill.total)],
-	};
+	const phone = (await source.phoneRates()).find((r) => r.country === example.outboundCountry && r.direction === 'outbound');
+	if (!phone) throw new Error(`there is no outbound phone rate for ${example.outboundCountry}`);
+	const minutes = example.outboundCalls * example.minutesPerCall;
+	const phoneAmount = Math.round(minutes * phone.minuteUsd * 100) / 100;
+	const lines = bill.lines.map((l) => [l.rate && l.quantity !== '1 month' ? `${l.item}: ${l.quantity} at ${l.rate}` : l.item, usd(l.amount)]);
+	const credit = bill.lines.findIndex((l) => l.amount < 0);
+	lines.splice(credit < 0 ? lines.length : credit, 0, [`Phone minutes, outbound calls from a Caplo number: ${minutes} at ${usd(phone.minuteUsd, 6)}`, usd(phoneAmount)]);
+	return { head: ['Line', 'Amount'], rows: lines, foot: ['Total for the month', usd(Math.round((bill.total + phoneAmount) * 100) / 100)] };
 }
 
 export async function table(view: View, source: Source): Promise<Table> {
@@ -140,6 +164,16 @@ export async function table(view: View, source: Source): Promise<Table> {
 					['Per voice conversation', ...metered.map((p) => usd(p.voiceConversationUsd!))],
 				],
 			};
+		}
+		case 'phone-rates': {
+			const names = new Intl.DisplayNames('en', { type: 'region' });
+			const rates = await source.phoneRates();
+			const countries = [...new Set(rates.map((r) => r.country))].sort();
+			const price = (country: string, direction: PhoneRate['direction']) => {
+				const rate = rates.find((r) => r.country === country && r.direction === direction);
+				return rate ? (rate.minuteUsd === 0 ? 'Free' : usd(rate.minuteUsd, 6)) : '';
+			};
+			return { head: ['Country of the number', 'Outbound calls, per minute', 'Inbound calls, per minute'], rows: countries.map((c) => [names.of(c) ?? c, price(c, 'outbound'), price(c, 'inbound')]) };
 		}
 		case 'example-month':
 			return exampleMonth(source, catalog);

@@ -190,6 +190,7 @@ A voice conversation can add these charges. See [How your bill works](/billing/h
 | What | Measured in | Billed by |
 | --- | --- | --- |
 | The conversation | One voice conversation per call, and one more for each further 20 replies | Caplo platform fee, whatever keys you use. |
+| Phone minutes | Started minutes of a call on a Caplo number | Caplo, at the carrier's cost. See [Phone minutes](/billing/how-billing-works/#phone-minutes). Your own Twilio or Telnyx number and WhatsApp calls are billed by the carrier or Meta. |
 | Speech recognition | Audio minutes | Caplo on **Caplo Managed**; your provider on **Your key**. |
 | Key terms | Audio minutes while terms are set | Included in Caplo Managed Deepgram. Caplo on Caplo Managed ElevenLabs; your provider on **Your key**. |
 | Speaking replies | Characters spoken | Caplo on **Caplo Managed**; your provider on **Your key**. |

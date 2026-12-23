@@ -1316,5 +1316,23 @@
         "unitSize": "1000.000000000000000000"
       }
     ]
+  },
+  "phoneRates": {
+    "items": [
+      {
+        "country": "PK",
+        "direction": "outbound",
+        "minuteUsd": "0.010375",
+        "effectiveFrom": "2026-12-23T00:00:00Z",
+        "incrementSeconds": 60
+      },
+      {
+        "country": "PK",
+        "direction": "inbound",
+        "minuteUsd": "0",
+        "effectiveFrom": "2026-12-23T00:00:00Z",
+        "incrementSeconds": 60
+      }
+    ]
   }
 }
