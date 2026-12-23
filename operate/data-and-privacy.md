@@ -49,7 +49,13 @@ The website widget keeps up to three entries in the visitor’s browser. Two are
 
 ## Where your data is hosted
 
-Caplo runs on Microsoft Azure in the United States (East US). Caplo does not use your agents’ conversations or your business data to train AI models, and Caplo staff do not read those conversations. To answer, the AI and speech providers your agents use process the conversation content they are given; see [Providers](/providers/). A data processing agreement is available on request from [Caplo support](/resources/support/).
+Caplo runs on Microsoft Azure in the United States (East US). Caplo does not use your agents’ conversations or your business data to train AI models. Your own team can read your conversations. Caplo’s team opens them only to help you or to fix a problem. To answer, the AI and speech providers your agents use process the conversation content they are given; see [Providers](/providers/). A data processing agreement is available on request from [Caplo support](/resources/support/).
+
+## Diagnostic traces
+
+By default, the prompts, replies and tool data of your customer conversations also go to diagnostic traces, so Caplo can find faults. They are kept by a supplier, Langfuse, and only Caplo’s operators can read them. They are deleted with the conversation.
+
+To leave this content out, turn off **Capture trace content** in **Settings** > **Data & privacy**. The change applies to replies that start after it. Timing, models, usage and errors are still recorded, and live tests and evals always keep their content.
 
 ## Retention
 
@@ -60,7 +66,7 @@ Caplo runs on Microsoft Azure in the United States (East US). Caplo does not use
 | **Transcript retention** | 7 days, 30 days, 90 days, 1 year | 30 days | Channel conversations, counted from their last message or from when they closed. |
 | **Trace retention**      | 7 days, 30 days, 90 days         | 90 days | Production execution timelines and analytics.                                    |
 
-On a plan, **Transcript retention** can’t be longer than the conversation history the plan keeps, shown in [Compare plans](/billing/#compare-plans); Enterprise chooses any length. Longer choices are marked as needing a higher plan. When a downgrade lowers the limit below your setting, the setting is kept for 7 more days, then lowered to the limit and older transcripts are deleted. See [Plan limits](/billing/plan-limits/).
+On a plan, **Transcript retention** can’t be longer than the conversation history the plan keeps, shown in [Compare plans](/billing/#compare-plans); Enterprise chooses any length. Longer choices are marked as needing a higher plan. The Free trial keeps less than the default, so its limit applies instead. When a downgrade lowers the limit below your setting, the setting is kept for 7 more days, then lowered to the limit and older transcripts are deleted. See [Plan limits](/billing/plan-limits/).
 
 1. Open **Settings** > **Data & privacy**.
 2. Under **Retention & content**, choose **Transcript retention** and **Trace retention**.
@@ -74,7 +80,7 @@ How it takes effect:
 
 Shortening retention deletes data
 
-When you shorten either period, everything older than the new period is permanently deleted at the next cleanup. Export what you need first, for example with **Download transcript** in the inbox or a CSV from the [Usage](/usage/usage-and-statements/#export) page.
+When you shorten either period, everything older than the new period is permanently deleted at the next cleanup. Deleted data can stay in backup copies for up to 35 days. Export what you need first, for example with **Download transcript** in the inbox or a CSV from the [Usage](/usage/usage-and-statements/#export) page.
 
 ## Maximum call duration
 
