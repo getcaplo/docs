@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.14.0, the latest release. `caplo channel --help` prints the same text.
+Generated from `caplo` v0.15.0, the latest release. `caplo channel --help` prints the same text.
 :::
 
 List channels and deploy agent releases to them.
@@ -17,7 +17,7 @@ List channels and deploy agent releases to them.
 caplo channel
 ```
 
-A channel is a website widget, WhatsApp number, Messenger or Instagram account, Outlook mailbox, or phone number, and serves one agent release. Channels are created in the console; deploy and rollback change the release they serve. New conversations get the new release, and open ones keep the release they started with. A channel is named by its ID, its name, or &lt;kind&gt;/&lt;name&gt;. Every other setting of a channel stays as it is, and its revision guards a deploy against a concurrent change in the console.
+A channel is a website widget, WhatsApp number, Messenger, Instagram or TikTok account, Outlook mailbox, or phone number, and serves one agent release. Channels are created in the console; deploy and rollback change the release they serve. New conversations get the new release, and open ones keep the release they started with. A channel is named by its ID, its name, or &lt;kind&gt;/&lt;name&gt;. Every other setting of a channel stays as it is, and its revision guards a deploy against a concurrent change in the console.
 
 **Examples**
 
