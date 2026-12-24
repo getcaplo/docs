@@ -19,10 +19,12 @@ New conversations use the release the channel serves when they start. Conversati
 | WhatsApp | **WhatsApp Business** | Messages to a connected WhatsApp Business number. |
 | Messenger | **Facebook Messenger** | Messages to a connected Facebook Page. |
 | Instagram | **Instagram** | Messages to a connected Instagram professional account. |
+| TikTok | **TikTok** | Direct messages to a connected TikTok business account. |
+| Telegram | **Telegram** | Private text messages to your business's own bot, or in the private chats you share with Caplo. |
 | Phone | **Telephone** | Inbound calls to a Caplo number you buy in the console, or a Twilio or Telnyx number you connect. |
 | Email | **Outlook email**, **Gmail** | Email sent to a connected Microsoft 365 or Google mailbox. |
 
-For WhatsApp, Messenger, Instagram, email and phone numbers from your own carrier, you first connect the provider account in the console under **Integrations** then **Communication channels**. Caplo verifies the account before you can choose it in a channel. A Caplo number needs no connection: you buy it while creating the channel. Setup guides: [WhatsApp](/channels/whatsapp/), [Messenger and Instagram](/channels/messenger-and-instagram/), [phone](/channels/phone/) and [email](/channels/email/). To have your team answer in Chatwoot, see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).
+For WhatsApp, Messenger, Instagram, TikTok, Telegram, email and phone numbers from your own carrier, you first connect the provider account in the console under **Channels** then **Channel accounts**. Caplo verifies the account before you can choose it in a channel. A Caplo number needs no connection: you buy it while creating the channel. Setup guides: [WhatsApp](/channels/whatsapp/), [Messenger and Instagram](/channels/messenger-and-instagram/), [TikTok](/channels/tiktok/), [Telegram](/channels/telegram/), [phone](/channels/phone/) and [email](/channels/email/). To have your team answer in Chatwoot, see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/).
 
 ## Before you start
 
@@ -39,7 +41,7 @@ For WhatsApp, Messenger, Instagram, email and phone numbers from your own carrie
 
 2. Select **Create channel** and choose the channel type.
 
-3. Enter a **Channel name**, choose the **Agent** and the **Agent release** it should serve, then select **Set up connection**.
+3. Enter a **Channel name**, choose the **Agent** and the **Agent version** it should serve, then select **Set up connection**.
 
 4. Complete the entry point details for the type. For a website widget, add the allowed website origins and a widget design. For a provider channel, choose the connected account and number, Page, profile or mailbox. For a Caplo number, choose or buy the number.
 
@@ -62,13 +64,13 @@ When the agent has a newer release than the one a channel serves, the channel sh
 
 1. Open the channel in **Channels**.
 
-2. Under **Agent release**, select **Update to** followed by the newest release. The dialog shows the release you serve now, the release after the update and its release note.
+2. Under **Agent version**, select **Update to** followed by the newest release. The dialog shows the release you serve now, the release after the update and its release note.
 
 3. Confirm the update. New conversations start on the new release.
 
 </Steps>
 
-To pick a specific release, or to point the channel at a different agent, select **Change release** (or **Edit channel**), choose the **Agent** and **Agent release**, then select **Save changes**.
+To pick a specific release, or to point the channel at a different agent, select **Change version** (or **Edit channel**), choose the **Agent** and **Agent version**, then select **Save changes**.
 
 </TabItem>
 <TabItem label="CLI">
@@ -102,7 +104,7 @@ When two channels share a name, name the channel as `kind/name` (for example `we
 <Tabs syncKey="surface">
 <TabItem label="Console">
 
-Open the channel, select **Change release**, choose the earlier **Agent release** and select **Save changes**. New conversations use that release from then on.
+Open the channel, select **Change version**, choose the earlier **Agent version** and select **Save changes**. New conversations use that release from then on.
 
 </TabItem>
 <TabItem label="CLI">
@@ -119,14 +121,14 @@ The release is served exactly as it was published. To move forward again, run `c
 </Tabs>
 
 <Aside>
-A channel's **Deployment history** lists every saved revision. Restoring a revision from there restores its connection settings only; the agent release stays as it is. Use **Change release** or `caplo channel rollback` to change the release.
+A channel's **Version history** lists every saved revision. Restoring a revision from there restores its connection settings only; the agent release stays as it is. Use **Change version** or `caplo channel rollback` to change the release.
 </Aside>
 
 ## Pause a channel
 
 **Pause channel** stops new conversations on every entry point of the channel. Conversations in progress continue. Select **Resume channel** to accept new conversations again.
 
-A website widget channel can be deleted with **Delete**, and a Caplo number's channel can be removed (see [Remove a Caplo number](/channels/phone/#remove-a-caplo-number)). WhatsApp, Messenger, Instagram, email, Twilio and Telnyx channels can be paused but not deleted from the console.
+A website widget channel can be deleted with **Delete**, and a Caplo number's channel can be removed (see [Remove a Caplo number](/channels/phone/#remove-a-caplo-number)). WhatsApp, Messenger, Instagram, TikTok, Telegram, email, Twilio and Telnyx channels can be paused but not deleted from the console.
 
 ## Related
 

@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-**Conversations** (under **Monitor** in the console) lists the calls and chats your customers have on every channel. Test chats from the agent builder and the CLI never appear here. For what a conversation is and how handoff works, see [Conversations and handoff](/concepts/conversations-and-handoff/).
+**Conversations** in the console lists the calls and chats your customers have on every channel. Test chats from the agent builder and the CLI never appear here. For what a conversation is and how handoff works, see [Conversations and handoff](/concepts/conversations-and-handoff/).
 
 Owners, Admins, Builders, Supervisors, Auditors and Viewers can read conversations. Only Owners, Admins and Supervisors can take over, reply and add notes. See [Workspaces and roles](/concepts/workspaces-and-roles/).
 
@@ -37,7 +37,7 @@ Each row shows who is handling the conversation: **AI agent**, **Your team** (ta
 
 ## Read a conversation
 
-Select a row to open it beside the list. The header shows the channel and who the conversation is with: the customer's name and, under **From**, their email address, phone number or Instagram handle when the channel has one. Below it are the agent and release, start time, length, first response time and estimated cost.
+Select a row to open it beside the list. The header shows the channel and who the conversation is with: the customer's name and, under **From**, their email address, phone number, or Instagram or TikTok handle when the channel has one. Below it are the agent and release, start time, length, first response time and estimated cost.
 
 - **Transcript** shows the messages from the customer, the agent and your team, with times in UTC. A voice call shows its transcript, which updates while the call is in progress, and why each call ended, such as **Caller hung up** or **Time limit reached**.
 - On messaging channels, your team's and the agent's messages show their delivery state, such as **Sent**, **Delivered**, **Read** or **Delivery failed**.
@@ -68,7 +68,8 @@ While your team has the conversation:
 
 - The agent does not reply. Customer messages are recorded in the transcript and start no agent turn.
 - Any Owner, Admin or Supervisor can reply or return it, not only the person who took over. If someone else changed the conversation in the meantime, the console refuses the command and reloads it; check the transcript and try again.
-- On WhatsApp, Messenger and Instagram, replies are queued and delivered in order. These channels allow replies only within 24 hours of the customer's last message, and on WhatsApp Meta charges replies beyond its monthly free allowance for each number; the panel shows when the WhatsApp reply window closes.
+- On WhatsApp, Messenger, Instagram and Telegram, replies are queued and delivered in order. These channels allow replies only within 24 hours of the customer's last message, and on WhatsApp Meta charges replies beyond its monthly free allowance for each number; the panel shows when the WhatsApp reply window closes.
+- On TikTok, you can send up to 10 messages within 48 hours of the customer's last message; the panel shows how many are left. See [The 48-hour reply window](/channels/tiktok/#the-48-hour-reply-window).
 
 After **Return to agent**, the agent answers the customer's next message.
 

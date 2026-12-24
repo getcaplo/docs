@@ -40,12 +40,12 @@ Eval cases are not part of a release. You can change them without republishing, 
 
 A [channel](/concepts/channels/) serves one specific release. Publishing a new release does not move any channel to it; you choose when:
 
-- In the console, open the channel and select **Update to** the new version, or **Change release** to pick any release.
+- In the console, open the channel and select **Update to** the new version, or **Change version** to pick any release.
 - With the CLI, run `caplo channel deploy` for the channel, or give the project an environment with `channels` so that `caplo publish` deploys them.
 
 New conversations on the channel start on the new release. **Conversations already in progress keep the release they started with** until they end, so a customer is never switched mid-conversation.
 
-To go back, point the channel at an earlier release with **Change release** or `caplo channel rollback`. The earlier release is served exactly as it was published.
+To go back, point the channel at an earlier release with **Change version** or `caplo channel rollback`. The earlier release is served exactly as it was published.
 
 ## Revoking a release
 

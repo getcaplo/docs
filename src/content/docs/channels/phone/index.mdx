@@ -21,7 +21,7 @@ A Caplo number is already routed to Caplo. For your own number:
 3. Caplo checks that the number is connected to an active phone channel in your workspace, then starts a conversation on the release that channel serves.
 4. The agent speaks its greeting, listens, and answers by voice until the call ends or is transferred.
 
-Each call is one conversation. It appears under **Monitor** then **Conversations** with the channel's name, so you can read the transcript. See [Conversations inbox](/operate/conversations-inbox/).
+Each call is one conversation. It appears under **Conversations** with the channel's name, so you can read the transcript. See [Conversations inbox](/operate/conversations-inbox/).
 
 ## Before you start
 
@@ -50,9 +50,9 @@ Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a 
 
 <Steps>
 
-1. **For your own number, connect your carrier account** in **Integrations** then **Communication channels**, and route your number to Caplo as the carrier guide describes. When **Connection details** lists the number as **Eligible for binding**, it is ready. Skip this step for a Caplo number.
+1. **For your own number, connect your carrier account** in **Channels** then **Channel accounts**, and route your number to Caplo as the carrier guide describes. When **Connection details** lists the number as **Ready to connect**, it is ready. Skip this step for a Caplo number.
 
-2. **Create the channel.** In **Channels** (under **Deploy**), select **Create channel** and choose **Telephone**. Enter a **Channel name**, choose the **Agent** and **Agent release**, then select **Set up connection**.
+2. **Create the channel.** In **Channels** (under **Deploy**), select **Create channel** and choose **Telephone**. Enter a **Channel name**, choose the **Agent** and **Agent version**, then select **Set up connection**.
 
 3. On **Phone connection**, choose the **Voice provider** and the **Phone number**, then select **Continue**:
    - **Caplo number**: search by digits, then choose one of **This workspace's numbers**, or one under **Available to buy** and select **Buy number**. The number is yours from then on, charged each day until you release it. Only numbers no other channel uses can be chosen.
@@ -62,7 +62,7 @@ Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a 
 
 5. Caplo creates the number's route, usually within a minute. For a carrier number, it shows **Provisioning** and then **Ready** under **Number routes** in the SIP connection panel.
 
-6. **Call the number.** You should hear the agent's greeting. Check the call in **Monitor** then **Conversations**. Discovering a number does not prove that audio works both ways, so always make a real test call before you give the number to customers.
+6. **Call the number.** You should hear the agent's greeting. Check the call in **Conversations**. Discovering a number does not prove that audio works both ways, so always make a real test call before you give the number to customers.
 
 </Steps>
 
@@ -73,7 +73,7 @@ The provider and the number are fixed once the channel exists. To have a differe
 <Tabs syncKey="surface">
 <TabItem label="Console">
 
-Open the channel in **Channels** and select **Update to** the newest release, or **Change release** to pick any release or another agent. New calls use the new release; calls in progress keep theirs. See [Channels](/channels/).
+Open the channel in **Channels** and select **Update to** the newest release, or **Change version** to pick any release or another agent. New calls use the new release; calls in progress keep theirs. See [Channels](/channels/).
 
 </TabItem>
 <TabItem label="CLI">
@@ -152,11 +152,11 @@ After a warm transfer connects, the conversation between the caller and your tea
 | Situation | What the caller hears |
 | --- | --- |
 | The number has no phone channel, or its route is not **Ready** | Caplo does not answer; the caller gets your carrier's failed-call treatment. |
-| The channel is paused, the carrier integration is disabled, the release was revoked, or Caplo is at its call capacity | The call is disconnected without a message. |
+| The channel is paused, the carrier account is turned off, the release was revoked, or Caplo is at its call capacity | The call is disconnected without a message. |
 | A Twilio number has not been checked for 24 hours | The call is disconnected without a message. Select **Refresh account and numbers**. |
 | A reply cannot be produced right now | The **Unavailable line**, then the agent keeps listening. |
 | A reply fails | The **Error line**, then the agent keeps listening. |
-| A speech provider refuses your own key | The call ends. Check the key under **Integrations** then **Service providers**. |
+| A speech provider refuses your own key | The call ends. Check the key under **Settings** then **Model & voice keys**. |
 | The caller stays silent | The **Silence check line**, then the **Silence goodbye line**, and the call ends. |
 
 Fixed lines left empty use the platform's wording, shown as placeholders in the agent's voice settings.
@@ -197,7 +197,7 @@ To send the number's calls somewhere else entirely, route it away from Caplo in 
 
 <Steps>
 
-1. Open the channel, select **Configure** on its phone entry point, then **Remove entry point**, and confirm. Calls to the number stop reaching the agent and the channel is removed. Its conversations stay in **Monitor** then **Conversations**.
+1. Open the channel, select **Configure** on its phone entry point, then **Remove entry point**, and confirm. Calls to the number stop reaching the agent and the channel is removed. Its conversations stay in **Conversations**.
 2. To stop paying for the number, open **Usage & billing**, then **Plan & billing**, and select **Release number** next to it under **Phone numbers**. Charges stop from the next day. Another workspace may buy the number later, so you may not get it back.
 
 </Steps>
@@ -208,8 +208,8 @@ Until you release it, the number stays in the workspace, and you can choose it a
 
 **The call does not connect, or the caller hears a carrier error.**
 
-- In **Integrations**, open the account's **Connection details**. The number should be **Eligible for binding**, and under **Number routes** it should be **Ready**. A blocker next to the number says what to fix.
-- Check that the account is enabled and the channel is not paused.
+- In **Channel accounts**, open the account's **Connection details**. The number should be **Ready to connect**, and under **Number routes** it should be **Ready**. A blocker next to the number says what to fix.
+- Check that the account is turned on and the channel is not paused.
 - Check the SIP settings in your carrier account against **Connection details**. Copy the values again rather than typing them.
 - For Twilio, select **Refresh account and numbers**: a Twilio number not checked for 24 hours stops taking calls.
 
