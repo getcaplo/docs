@@ -4541,8 +4541,8 @@
                 "model": "eleven_v4_turbo",
                 "product": "elevenlabs-dialogue"
               },
-              "voice": "EXAVITQu4vr4xnSDxMaL",
-              "voiceName": "Sarah"
+              "voice": "CwhRBWXzGAHq8TQ4Fs17",
+              "voiceName": "Roger"
             },
             {
               "model": "eleven_v3_conversational",
@@ -4605,19 +4605,19 @@
           }
         },
         "tts": {
-          "model": "eleven_v4_turbo",
-          "modelName": "Eleven v4 Turbo",
-          "provider": "elevenlabs",
-          "providerName": "ElevenLabs",
+          "model": "flux",
+          "modelName": "Flux",
+          "provider": "deepgram",
+          "providerName": "Deepgram",
           "rate": {
             "meters": [
-              "text_submitted_base"
+              "billable_characters_base"
             ],
-            "model": "eleven_v4_turbo",
-            "product": "elevenlabs-dialogue"
+            "model": "flux-ambreen-ur",
+            "product": "deepgram-speak-v2"
           },
-          "voice": "EXAVITQu4vr4xnSDxMaL",
-          "voiceName": "Sarah"
+          "voice": "ambreen",
+          "voiceName": "Ambreen"
         }
       },
       "vi": {
@@ -5201,6 +5201,50 @@
         "serviceTier": "",
         "unit": "character",
         "unitPrice": "0.030000000000000000",
+        "unitSize": "1000.000000000000000000"
+      },
+      {
+        "banded": false,
+        "biller": "deepgram",
+        "meter": "input_characters",
+        "model": "flux-ambreen-ur",
+        "product": "deepgram_speak",
+        "serviceTier": "",
+        "unit": "character",
+        "unitPrice": "0.045000000000000000",
+        "unitSize": "1000.000000000000000000"
+      },
+      {
+        "banded": false,
+        "biller": "deepgram",
+        "meter": "text_submitted",
+        "model": "flux-ambreen-ur",
+        "product": "deepgram_speak",
+        "serviceTier": "",
+        "unit": "character",
+        "unitPrice": "0.045000000000000000",
+        "unitSize": "1000.000000000000000000"
+      },
+      {
+        "banded": false,
+        "biller": "deepgram",
+        "meter": "billable_characters_base",
+        "model": "flux-ambreen-ur",
+        "product": "deepgram-speak-v2",
+        "serviceTier": "",
+        "unit": "character",
+        "unitPrice": "0.045000000000000000",
+        "unitSize": "1000.000000000000000000"
+      },
+      {
+        "banded": false,
+        "biller": "deepgram",
+        "meter": "text_submitted_base",
+        "model": "flux-ambreen-ur",
+        "product": "deepgram-speak-v2",
+        "serviceTier": "",
+        "unit": "character",
+        "unitPrice": "0.045000000000000000",
         "unitSize": "1000.000000000000000000"
       },
       {
