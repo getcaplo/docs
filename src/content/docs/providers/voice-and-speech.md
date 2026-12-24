@@ -33,7 +33,7 @@ A call has one call language. Speech recognition listens for it, the voice speak
 | Call language | Code | Default speech recognition | Default voice |
 | --- | --- | --- | --- |
 | English | `en` | Deepgram Nova-3 | Luna on Deepgram Aura-2 |
-| Urdu + English | `ur` | Deepgram Nova-3 | Sarah on ElevenLabs Eleven v4 Turbo |
+| Urdu + English | `ur` | Deepgram Nova-3 | Ambreen on Deepgram Flux |
 | Arabic | `ar` | Deepgram Nova-3 | Sarah on ElevenLabs Eleven v4 Turbo |
 | Bengali | `bn` | Deepgram Nova-3 | Sarah on ElevenLabs Eleven v4 Turbo |
 | Chinese (Mandarin) | `zh` | Deepgram Nova-3 | Sarah on ElevenLabs Eleven v4 Turbo |
