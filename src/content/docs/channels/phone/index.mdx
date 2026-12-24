@@ -95,6 +95,33 @@ See [`caplo channel deploy`](/reference/cli/channel/#caplo-channel-deploy).
 
 To change who the line can pass callers to later, open the channel and select **Configure** on its phone entry point.
 
+## Keep your existing number
+
+You don't have to give customers a new number. Keep the one you have, on a mobile, a landline, an office phone system or an internet company's SIP trunk, and forward its calls to your Caplo, Twilio or Telnyx number. Your number stays with your phone company.
+
+<Steps>
+
+1. Create the phone channel, then open **Configure** and, under **Do customers already call another number?**, enter your existing number.
+
+2. Turn on forwarding on the existing number, to the channel's number with its country code:
+
+   | Your existing number | Only calls you don't take (recommended) | Every call | Turn it off |
+   | --- | --- | --- | --- |
+   | Mobile phone | Dial `**004*+15550100142#` | Dial `**21*+15550100142#` | `##004#` or `##21#` |
+   | Landline, office phone system or SIP trunk | Ask your phone company, or whoever runs the phone system, to forward unanswered and busy calls to the channel's number | Ask them to forward every call | Ask them |
+
+   The first choice rings your phone as usual, and the agent answers when you don't pick up, are busy or are switched off. Some networks use other codes, or a call forwarding page in the phone's settings.
+
+3. Ask your phone company to pass on the **original caller's number**. Otherwise every call shows your own number, and the agent has to ask callers for theirs.
+
+4. Call your existing number from another phone. The agent should answer.
+
+</Steps>
+
+- Your phone company charges the forwarded part of each call. Use a channel number in the same country as your existing number, or each call is charged as international.
+- **If every call is forwarded, don't use that same number as a person to pass callers to**: the call would come back to the agent. Use another phone, or forward only the calls you don't take. **Test** under **People to call** tells you when this happens.
+- A SIP trunk from another company can't be connected to Caplo directly. Only Twilio and Telnyx accounts and Caplo numbers can.
+
 ## Voice settings for phone calls
 
 How the agent listens and speaks is set on the agent, under **Advanced settings** then **Voice**, so it is the same on the phone and in the website widget. [Voice and speech](/providers/voice-and-speech/) explains every setting. On the phone, these matter most:
@@ -143,7 +170,7 @@ Save each person or team once, then use them on any phone line, website or [robo
 
 </Steps>
 
-You can choose one of your connected Twilio, Telnyx or Caplo numbers instead of typing one. A number that an agent answers cannot be used, because the caller would come back to the AI. A Caplo number can only ring numbers in its own country, and only a number that **Can transfer calls**.
+Any phone works: a mobile, a landline, or the number of an office phone system, with an extension if it needs one. It does not have to be connected to Caplo. You can also choose one of your connected Twilio, Telnyx or Caplo numbers instead of typing one. A number that an agent answers cannot be used, because the caller would come back to the AI. A Caplo number can only ring numbers in its own country, and only a number that **Can transfer calls**.
 
 Changing a person's number works from the next call, with nothing to publish.
 
@@ -254,6 +281,8 @@ Until you release it, the number stays in the workspace, and you can choose it a
 - The agent's published release allows **Transfer to a human**, and the channel has people to pass callers to.
 - The person is inside their working hours, and **Test** reaches their phone.
 - The line shows **Ready to transfer**. If not, it says what to change at your carrier.
+
+**Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller's number, and enter your number under **Do customers already call another number?** so the agent treats those callers as unknown and asks for their number.
 
 **The number is not in the list when creating the channel.** It must be voice-capable, routed to Caplo (an Elastic SIP trunk for Twilio, an FQDN SIP connection for Telnyx), and not already used by another channel. Fix the routing, then select **Refresh account and numbers**.
 
