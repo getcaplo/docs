@@ -33,10 +33,10 @@ Tell the agent in its [instructions](/agents/instructions-and-model/) when to ha
 
 ## What happens on a transfer
 
-When the agent transfers a chat, the conversation is marked **Handed off** and the agent stops replying. What follows depends on the destination:
+When the agent transfers a chat, the conversation is marked **Handed to a person** and the agent stops replying. What follows depends on the destination:
 
 * **Chatwoot destination.** Caplo opens a conversation in your Chatwoot inbox and relays messages both ways, so your team replies from Chatwoot and the visitor stays in the same chat.
-* **Caplo console.** Operators with inbox access see the conversation in **Monitor > Conversations**, where they can **Take over** and reply, and **Return to agent** when they are done.
+* **Caplo console.** Operators with inbox access see the conversation in **Conversations**, where they can **Take over** and reply, and **Return to agent** when they are done.
 
 On a phone call, the caller is transferred to the number or SIP address set on the entry point, either straight away (cold) or after the person who answers is briefed and accepts (warm).
 
@@ -50,7 +50,7 @@ To test the transfer itself, use a real channel:
 
 1. Publish a release that allows **Transfer to a human**, and serve it on a channel with a handoff destination, such as a website entry point whose **Transfer destination** is set, or a WhatsApp channel whose **Human handoff** inbox is chosen. A separate channel, such as a website entry point on a test page, keeps this away from customers.
 2. Start a conversation on that channel as a customer would and ask for a person.
-3. Check that the conversation shows **Handed off** in **Monitor > Conversations**, or arrives in the Chatwoot or Caplo Desk inbox you chose.
+3. Check that the conversation shows **Handed to a person** in **Conversations**, or arrives in the Chatwoot or Caplo Desk inbox you chose.
 
 For a phone channel, call the number and ask for a person; the call should be transferred to **Transfer calls to**.
 

@@ -6,7 +6,7 @@ A **conversation** is one customer’s chat or call on a channel. It starts when
 
 ## The console inbox
 
-**Conversations** (under **Monitor**) lists calls and chats from every channel. You can filter by channel, status and date, or show only conversations that were **Handed off**. Opening one shows the transcript, the customer’s reply ratings if the agent collects them, and the tools behind each reply.
+**Conversations** lists calls and chats from every channel. You can filter by channel, status and date, or show only conversations that were **Handed to a person**. Opening one shows the transcript, the customer’s reply ratings if the agent collects them, and the tools behind each reply.
 
 Who sees what depends on the [role](/concepts/workspaces-and-roles/):
 

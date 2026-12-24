@@ -2,7 +2,7 @@
 
 > Import the people campaigns reach from a CSV or Excel file with their consent, use their columns as blanks, and keep the workspace's WhatsApp and calls opt-out lists and its copy of the US Do Not Call registry.
 
-**Audiences**, under **Engage**, then **Campaigns**, holds the lists of people your campaigns reach, what each person agreed to, and the workspace’s opt-outs. Owners and Admins import and delete lists and change opt-outs; every other role can see them.
+**Audiences**, under **Build**, then **Campaigns**, holds the lists of people your campaigns reach, what each person agreed to, and the workspace’s opt-outs. Owners and Admins import and delete lists and change opt-outs; every other role can see them.
 
 ## Lists
 
@@ -135,7 +135,7 @@ The [sending rule](/campaigns/run-a-campaign/#senders-and-rules) **Leave out US 
 
 ### Where opt-outs apply
 
-Every campaign checks opt-outs before each message or call, whatever its lists say. WhatsApp opt-outs cover all of the workspace’s WhatsApp messages, including [customer updates](/agents/notifications/) and templates sent from the inbox, so they are kept and apply whether or not campaigns are turned on for the workspace. The list itself is the **Opt-outs** tab of **Audiences**, under **Engage**, then **Campaigns**, which the console shows only while campaigns are turned on for the workspace. While they are off, opt-outs still apply but the list isn’t shown.
+Every campaign checks opt-outs before each message or call, whatever its lists say. WhatsApp opt-outs cover all of the workspace’s WhatsApp messages, including [customer updates](/agents/notifications/) and templates sent from the inbox, so they are kept and apply whether or not campaigns are turned on for the workspace. The list itself is the **Opt-outs** tab of **Audiences**, under **Build**, then **Campaigns**, which the console shows only while campaigns are turned on for the workspace. While they are off, opt-outs still apply but the list isn’t shown.
 
 Note
 

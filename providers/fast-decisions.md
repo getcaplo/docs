@@ -15,7 +15,7 @@ When an agent uses fast routing, each routing decision sends:
 
 Agent instructions, tool results, memory and credentials are never sent.
 
-Decisions are processed in the United States, the only region offered today. They run on Caplo’s OpenAI account whatever your **OpenAI** key source is under **Integrations** then **Service providers**, and they appear on your bill as Caplo-managed usage.
+Decisions are processed in the United States, the only region offered today. They run on Caplo’s OpenAI account whatever your **OpenAI** key source is under **Settings** then **Model & voice keys**, and they appear on your bill as Caplo-managed usage.
 
 ## Turn on fast decisions
 

@@ -459,13 +459,14 @@ return {
 
 Embedded resources are written with the MCP SDK, so files need an MCP package. Caplo takes the files out of the result before the model sees it, checks that each file’s content matches its type, scans it, and shows it with the reply where the channel can. A file of an undeclared type, over `maxBytes`, or a fourth file fails the call.
 
-| Channel                | What the customer gets                                                                                                                                                                                    |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Website                | Video and audio play in the chat; images and documents download                                                                                                                                           |
-| WhatsApp               | Images (JPEG, PNG and static WebP up to 5 MB; anything else as a document), MP4 video, MP3, M4A and Ogg Opus audio (without a caption), and PDF, Word, Excel, CSV and text documents with their file name |
-| Messenger              | Every type, as a native image, video, audio or file attachment                                                                                                                                            |
-| Instagram              | JPEG and PNG images up to 8 MB, MP4 video, M4A audio and PDF files; no other type                                                                                                                         |
-| Email, phone and voice | No tool files                                                                                                                                                                                             |
+| Channel                          | What the customer gets                                                                                                                                                                                    |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Website                          | Video and audio play in the chat; images and documents download                                                                                                                                           |
+| WhatsApp                         | Images (JPEG, PNG and static WebP up to 5 MB; anything else as a document), MP4 video, MP3, M4A and Ogg Opus audio (without a caption), and PDF, Word, Excel, CSV and text documents with their file name |
+| Messenger                        | Every type, as a native image, video, audio or file attachment                                                                                                                                            |
+| Instagram                        | JPEG and PNG images up to 8 MB, MP4 video, M4A audio and PDF files; no other type                                                                                                                         |
+| TikTok                           | JPEG and PNG images up to 3 MB, where TikTok allows images; no other type                                                                                                                                 |
+| Telegram, email, phone and voice | No tool files                                                                                                                                                                                             |
 
 Where the channel cannot take a file, the agent is told it was not delivered (`not_delivered_channel_cannot_receive_files`), so also return the essentials as text.
 

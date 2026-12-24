@@ -17,9 +17,9 @@ Caplo only reads through the API key. It stores the key encrypted and never show
 
 ## Connect the account
 
-1. In the console, open **Integrations** then **Communication channels**, select the **Telnyx** tab, then **Add integration**.
+1. In the console, open **Channels** then **Channel accounts**, then select **Add account** on the **Telnyx** card.
 
-2. Enter an **Integration name**, the **Telnyx API v2 key** and the **Ed25519 public key**, then select **Verify and connect**. Caplo checks the key with Telnyx and lists the account’s voice numbers.
+2. Enter an **Account name**, the **Telnyx API v2 key** and the **Ed25519 public key**, then select **Add account**. Caplo checks the key with Telnyx and lists the account’s voice numbers.
 
 3. Select **Connection details** on the new account. The **SIP connection** panel shows what your Telnyx connection needs:
 
@@ -44,7 +44,7 @@ Connecting changes nothing in Telnyx. Your numbers keep their current routing un
 
 4. Assign the phone number to this connection.
 
-5. Back in Caplo, select **Refresh account and numbers** in **Connection details**. The number should now show **Eligible for binding**.
+5. Back in Caplo, select **Refresh account and numbers** in **Connection details**. The number should now show **Ready to connect**.
 
 6. Create a phone channel for the number. See [Set up a phone channel](/channels/phone/#set-up-a-phone-channel).
 
@@ -69,7 +69,7 @@ The transferred call is billed to your Telnyx account.
 1. Check that the number shows **Ready** under **Number routes** in **Connection details**.
 2. Call the number from a phone. You should hear the agent’s greeting.
 3. Talk to the agent, try interrupting it, and hang up.
-4. Open **Monitor** then **Conversations** and find the call on the channel to read the transcript.
+4. Open **Conversations** and find the call on the channel to read the transcript.
 
 Number discovery does not prove that audio works both ways, so make a real call after every change to the connection.
 
@@ -79,7 +79,7 @@ Caplo checks a Telnyx account’s numbers and connections automatically about on
 
 If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Telnyx, its numbers stop taking calls until a check succeeds. Rotate the credentials to fix it.
 
-To replace the API key or public key, select **Rotate credentials** on the account, enter the new values and select **Verify and rotate**. The SIP username and password stay the same, so you do not need to change the connection in Telnyx.
+To replace the API key or public key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The SIP username and password stay the same, so you do not need to change the connection in Telnyx.
 
 ## What not to change in Telnyx
 
@@ -100,7 +100,7 @@ If you change any of them, select **Refresh account and numbers** in Caplo and m
 
 Phone channels cannot be deleted, and a number stays tied to the channel it was first connected to. To have another agent answer the number, change the channel’s agent instead.
 
-To stop all numbers of a Telnyx account at once, select **Disable** on the account in **Integrations**. Its numbers stop taking calls until you select **Enable**.
+To stop all numbers of a Telnyx account at once, open the menu beside the account under **Connected accounts** and select **Turn off**. Its numbers stop taking calls until you select **Turn on**.
 
 ## Troubleshooting
 
@@ -116,7 +116,7 @@ Blockers next to a number in **Connection details**:
 
 **No voice-capable numbers found.** Assign an owned number to an FQDN SIP connection in Telnyx, then refresh.
 
-**Verify and connect fails.** Check that the API key is active and that the public key is the 44-character Base64 value from your Telnyx account, not a private key.
+**Adding the account fails.** Check that the API key is active and that the public key is the 44-character Base64 value from your Telnyx account, not a private key.
 
 **The call connects but there is no audio.** Check that SRTP and the PCMU (G.711 μ-law) codec are enabled on the connection.
 

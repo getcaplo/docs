@@ -33,6 +33,8 @@
 	"/channels/phone/",
 	"/channels/phone/telnyx/",
 	"/channels/phone/twilio/",
+	"/channels/telegram/",
+	"/channels/tiktok/",
 	"/channels/website-widget/design/",
 	"/channels/website-widget/install/",
 	"/channels/website-widget/javascript-api/",

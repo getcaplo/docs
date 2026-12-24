@@ -20,9 +20,9 @@ Caplo stores the secrets encrypted and never shows them again. You also need a r
 
 ## Connect the account
 
-1. In the console, open **Integrations** then **Communication channels**, select the **Twilio** tab, then **Add integration**.
+1. In the console, open **Channels** then **Channel accounts**, then select **Add account** on the **Twilio** card.
 
-2. Enter an **Integration name**, the **Twilio Account SID**, **API Key SID**, **API Key Secret** and **Account Auth Token**, then select **Verify and connect**. Caplo checks the credentials with Twilio and lists the account’s voice numbers.
+2. Enter an **Account name**, the **Twilio Account SID**, **API Key SID**, **API Key Secret** and **Account Auth Token**, then select **Add account**. Caplo checks the credentials with Twilio and lists the account’s voice numbers.
 
 3. Select **Connection details** on the new account. The **SIP connection** panel shows the values you need in Twilio:
 
@@ -45,7 +45,7 @@ Connecting changes nothing in Twilio. Your numbers keep their current routing un
 
    Assigning a number to a trunk replaces how Twilio handled its calls before, such as a webhook URL or TwiML app. Calls to that number reach Caplo only from then on.
 
-4. Back in Caplo, select **Refresh account and numbers** in **Connection details**. The number should now show **Eligible for binding**.
+4. Back in Caplo, select **Refresh account and numbers** in **Connection details**. The number should now show **Ready to connect**.
 
 5. Create a phone channel for the number. See [Set up a phone channel](/channels/phone/#set-up-a-phone-channel).
 
@@ -76,7 +76,7 @@ When the trunk blocks the transfer type you chose, the channel’s **Configure**
 1. Check that the number shows **Ready** under **Number routes** in **Connection details**.
 2. Call the number from a phone. You should hear the agent’s greeting.
 3. Talk to the agent, try interrupting it, and hang up.
-4. Open **Monitor** then **Conversations** and find the call on the channel to read the transcript.
+4. Open **Conversations** and find the call on the channel to read the transcript.
 
 Number discovery does not prove that audio works both ways, so make a real call after every change to the trunk.
 
@@ -90,7 +90,7 @@ A Twilio number whose last check is more than 24 hours old stops taking calls: c
 
 Select **Refresh account and numbers** whenever you change something in Twilio, such as trunk settings or the numbers on a trunk.
 
-To replace the API key or Auth Token, select **Rotate credentials** on the account, enter the new values and select **Verify and rotate**. The name and Account SID stay the same.
+To replace the API key or Auth Token, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same.
 
 ## What not to change in Twilio
 
@@ -111,7 +111,7 @@ If you change any of them, select **Refresh account and numbers** in Caplo and m
 
 Phone channels cannot be deleted, and a number stays tied to the channel it was first connected to. To have another agent answer the number, change the channel’s agent instead.
 
-To stop all numbers of a Twilio account at once, select **Disable** on the account in **Integrations**. Its numbers stop taking calls until you select **Enable**.
+To stop all numbers of a Twilio account at once, open the menu beside the account under **Connected accounts** and select **Turn off**. Its numbers stop taking calls until you select **Turn on**.
 
 ## Troubleshooting
 
@@ -126,6 +126,6 @@ Blockers next to a number in **Connection details**:
 
 **No voice-capable numbers found.** Assign an owned voice number to an Elastic SIP trunk in Twilio, then refresh.
 
-**Verify and connect fails.** Check that the API key belongs to the account in **Twilio Account SID**, that the key is active, and that the account is in the US1 region.
+**Adding the account fails.** Check that the API key belongs to the account in **Twilio Account SID**, that the key is active, and that the account is in the US1 region.
 
 **Calls are not answered.** Check the Origination URI matches **Connection details** exactly, the route is **Ready**, the channel is not paused, and the account was refreshed in the last 24 hours. See [Troubleshooting](/channels/phone/#troubleshooting) for more.

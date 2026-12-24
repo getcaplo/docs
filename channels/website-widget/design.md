@@ -1,24 +1,24 @@
 # Design the website widget
 
-> Create a reusable widget design, set its brand, welcome screen, launcher and language, then publish a revision and apply it to your website channels.
+> Create a reusable widget design, set its brand, welcome screen, launcher and language, then publish a version and apply it to your website channels.
 
-A widget design controls how the website widget looks: colours, logo, fonts, welcome screen, launcher and layout. Designs are reusable. One design can serve several website channels, and each channel shows the design revision you apply to it.
+A widget design controls how the website widget looks: colours, logo, fonts, welcome screen, launcher and layout. Designs are reusable. One design can serve several website channels, and each channel shows the design version you apply to it.
 
-A design has a draft you edit and a history of published revisions. Websites never show a draft. They change only when you apply a published revision to a channel, so you can work on a design while the live widget stays the same.
+A design has a draft you edit and a history of published versions. Websites never show a draft. They change only when you apply a published version to a channel, so you can work on a design while the live widget stays the same.
 
 Who answers, which modes are offered and how visitors verify are not part of the design. Those are [entry point settings](/channels/website-widget/settings/).
 
 ## Create a design
 
-1. In the console, open **Widget designs** under **Deploy** and select **Create design**.
+1. In the console, open **Channels** then **Widget designs** and select **Create widget design**.
 
 2. Enter a **Design name**. It is internal and only shown in the console; visitors see the widget title instead.
 
 3. Choose a template to start from: **Standard**, **Concierge**, **Evergreen**, **Orbit**, **Help center** (an inline layout) or **Midnight** (dark). A template only seeds the first draft.
 
-4. Select **Create design**. The design editor opens on the draft.
+4. Select **Create widget design**. The design editor opens on the draft.
 
-You can also create a design while creating a website channel, with **Create a design here**.
+You can also create a design while creating a website channel, with **Create widget design**.
 
 ![The Widget designs page](/_astro/designs.BqQtj2Vw_ZW4xEk.webp)
 
@@ -52,7 +52,7 @@ The editor groups settings into sections. The preview beside them updates as you
 * **Assistant avatar**: PNG or WebP, at most 256 KiB. Shown beside assistant replies.
 * **Body font** and **Heading font**: **DM Sans**, **Manrope**, **Device system font** or **Uploaded font**. An uploaded font is a WOFF2 file of at most 512 KiB. Visitors see the device font if it cannot load.
 
-Each upload is kept as its own version, and published revisions keep the version they used. Open **Reuse an uploaded asset** to pick a logo, avatar or font you uploaded before. Withdrawing an asset version keeps it on revisions that already use it, but stops new drafts, publications and applies from using it.
+Every upload is kept, and a published version keeps the one it used. Open **Reuse an uploaded asset** to pick a logo, avatar or font you uploaded before. Withdrawing an upload keeps it on versions that already use it, but stops new drafts, publications and applies from using it.
 
 ### Welcome screen
 
@@ -75,9 +75,9 @@ The agent’s own greeting is set on the agent, not in the design.
 
 Caution
 
-Popup and inline need different embed code. If you change **Display mode** and apply the revision to a live channel, update the markup on your site at the same time. See [Install the website widget](/channels/website-widget/install/).
+Popup and inline need different embed code. If you change **Display mode** and apply the version to a live channel, update the markup on your site at the same time. See [Install the website widget](/channels/website-widget/install/).
 
-Header, message, send button, launcher and background styles need brand settings: a design from before them shows **Enable brand settings** under **Logo and fonts** first. Publishing a design that uses them needs the current widget release; websites keep the revision applied to them until you apply a new one.
+Header, message, send button, launcher and background styles need brand settings: a design from before them shows **Enable brand settings** under **Logo and fonts** first. Publishing a design that uses them needs the current widget release; websites keep the version applied to them until you apply a new one.
 
 ### Language
 
@@ -86,35 +86,35 @@ Header, message, send button, launcher and background styles need brand settings
 
 The language the agent answers in is set on the agent, not here.
 
-## Publish a revision
+## Publish a version
 
 1. Save your draft. Only the saved draft is published.
 
-2. Open **Publish and install** and select **Publish revision** followed by the next revision number.
+2. Open **Publish and install** and select **Publish version** followed by the next number.
 
-3. Review the comparison with the previous published revision, then select **Publish revision**.
+3. Review the comparison with the previous published version, then confirm.
 
-A published revision is immutable. Publishing does not change any website.
+A published version never changes. Publishing does not change any website.
 
-## Apply a revision to a website
+## Apply a version to a website
 
 You can apply from the design or from the channel. Either way, the change takes effect right away; you do not need to save anything else.
 
-![The Appearance card of a website entry point with the live design revision](/_astro/entry-appearance.CIEPBGVD_1rvsOP.webp)
+![The Appearance card of a website entry point with the live design version](/_astro/entry-appearance.CIEPBGVD_1rvsOP.webp)
 
 From the design:
 
-1. Open **Publish and install**. **Live on websites** lists the channels that use this design and the revision each shows.
+1. Open **Publish and install**. **Live on websites** lists the channels that use this design and the version each shows.
 
-2. Choose the **Revision to apply** and select **Review and apply**.
+2. Choose the **Version to apply** and select **Review and apply**.
 
 3. Review the before and after, then confirm.
 
-From the channel: open the website entry point (**Configure & install**), and on the **General** tab under **Appearance**, choose the **Widget design** and **Revision**, then select **Apply revision**.
+From the channel: open the website entry point (**Configure & install**), and on the **General** tab under **Appearance**, choose the **Widget design** and **Version**, then select **Apply version**.
 
 Widgets that are already open keep their look until the visitor reloads the page. The widget ID and the embed code stay the same, except when the display mode changes between popup and inline.
 
-To roll a website back, apply an earlier revision. Select **Load older revisions** if the one you want is not listed.
+To roll a website back, apply an earlier version. Select **Show older versions** if the one you want is not listed.
 
 ## Archive a design
 

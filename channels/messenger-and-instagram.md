@@ -2,41 +2,39 @@
 
 > Connect a Facebook Page or an Instagram professional account through Meta, serve an agent release on it, and understand the messaging window and what customers see.
 
-A Messenger channel answers messages sent to one of your Facebook Pages. An Instagram channel answers direct messages sent to one of your Instagram professional accounts. Both work the same way: you authorize the account with Meta once under **Integrations**, then create a channel that serves a published agent release on it.
+A Messenger channel answers messages sent to one of your Facebook Pages. An Instagram channel answers direct messages sent to one of your Instagram professional accounts. Both work the same way: you authorize the account with Meta once under **Channel accounts**, then create a channel that serves a published agent release on it.
 
 ## Before you start
 
 * **Messenger**: a Facebook Page, and a Facebook account that can manage it.
-* **Instagram**: an Instagram professional account (business or creator) that belongs to a Meta business portfolio, and a Facebook or Instagram login that can manage it.
+* **Instagram**: an Instagram professional account (business or creator) linked to a Facebook Page, and a Facebook account that can manage that Page.
 * A workspace role that can manage integrations (Owner, Admin or Developer) to connect the account, and one that can configure channels (Owner, Admin or Builder) to create the channel.
 * A published agent release. See [Publish an agent](/agents/publishing/).
 * A browser that allows popups from the console, because Meta’s authorization opens in a popup.
 
 ## Connect the account
 
-1. In the console, open **Integrations** then **Communication channels**.
+1. In the console, open **Channels** then **Channel accounts**.
 
-2. Select **Add integration**, then **Facebook Messenger** or **Instagram**.
+2. On the **Facebook Messenger** or **Instagram** card, select **Add account**. A setup row appears with the status **Waiting for sign-in**.
 
-3. Enter an **Integration name** and select **Prepare Meta connection**. A setup row appears with the status **Awaiting authorization**.
+3. Select **Continue with Meta** and sign in with Facebook in the popup:
 
-4. Select **Continue with Meta** and authorize in the popup:
-
-   * **Messenger**: sign in with Facebook and grant access to the Page.
-   * **Instagram**: sign in with Instagram or Facebook (Meta Unified Login), then choose the business portfolio and the professional account.
+   * **Messenger**: grant access to the Page.
+   * **Instagram**: choose the Facebook Page linked to your Instagram professional account.
 
    When Meta returns, the popup says “Authorization returned to your original Caplo window.” You can close it.
 
-5. Back in the console, the row shows **Choose account**. Pick the **Facebook Page** or **Instagram professional account** and select **Connect selected account**.
+4. Back in the console, the row shows **Choose an account**. Pick the **Facebook Page** or **Instagram professional account** and select **Connect selected account**.
 
-6. Caplo checks the access Meta granted, subscribes the Page or account to Caplo’s webhooks, and reads the subscription back to confirm it. The connection then shows **Connected**.
+5. Caplo checks the access Meta granted, subscribes the Page to Caplo’s webhooks, and reads the subscription back to confirm it. The account then shows **Live**.
 
 Meta asks you to grant these permissions. Caplo checks each of them and refuses the connection when one is missing:
 
-| Channel   | Permissions                                                   |
-| --------- | ------------------------------------------------------------- |
-| Messenger | `pages_show_list`, `pages_manage_metadata`, `pages_messaging` |
-| Instagram | `instagram_basic`, `instagram_manage_messages`                |
+| Channel   | Permissions                                                                                |
+| --------- | ------------------------------------------------------------------------------------------ |
+| Messenger | `pages_show_list`, `pages_manage_metadata`, `pages_messaging`                              |
+| Instagram | `pages_show_list`, `pages_manage_metadata`, `instagram_basic`, `instagram_manage_messages` |
 
 If the account list is empty (“No eligible accounts were granted”), select **Cancel setup**, start again, and select the Page or account in Meta’s popup.
 
@@ -46,19 +44,19 @@ A Page or Instagram account can be connected to one Caplo workspace at a time.
 
 1. Open **Channels** under **Deploy**, select **Create channel** and choose **Facebook Messenger** or **Instagram**.
 
-2. Enter a **Channel name**, choose the **Agent** and **Agent release**, then select **Set up connection**.
+2. Enter a **Channel name**, choose the **Agent** and **Agent version**, then select **Set up connection**.
 
 3. Choose the connection, then the **Facebook Page** or **Instagram professional account**. Only verified accounts that no other channel uses can be selected. Select **Continue**.
 
 4. Choose **Who answers**: **AI agent** (the agent answers every customer) or **Your team** (the agent stays silent, also in open conversations, and messages wait in **Conversations** for your team, or go to the Caplo Desk or Chatwoot inbox the channel hands off to).
 
-5. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800. The default is 86400, one day.
+5. Choose when a customer who comes back starts a new conversation under **Start a new conversation after**: from 1 hour to 7 days. The default is 1 day.
 
 6. Select **Create channel**, then send a message to the Page or account from another Facebook or Instagram account to test it.
 
 A channel keeps its Page or account; create another channel for a different one. Update the release it serves as described in [Channels](/channels/#deploy-a-new-release). You can pause these channels but not delete them.
 
-Customers on Messenger and Instagram are not signed in, so tools that need a [verified customer](/tools/customer-aware-tools/) do not run there, and customer memory is off. A conversation lasts at most seven days, whatever the inactivity timeout.
+Customers on Messenger and Instagram are not signed in, so tools that need a [verified customer](/tools/customer-aware-tools/) do not run there, and customer memory is off. A conversation lasts at most seven days, whatever you choose there.
 
 ## The 24-hour messaging window
 
@@ -91,7 +89,7 @@ A reply your team sends from Meta Business Suite or the Instagram app appears in
 
 ## Check the connection
 
-Select **Check connection** on the account under **Integrations**. The **Deliveries** tab lists outgoing messages with their status and Meta’s reason for a failure. **Check delivery evidence** looks for Meta’s receipt; **Retry delivery** is offered only when the earlier attempt is proven not to have been accepted. Caplo never resends a message whose outcome is unknown.
+Select **Check connection** on the account under **Channel accounts**. The **Deliveries** tab lists outgoing messages with their status and Meta’s reason for a failure. **Check delivery evidence** looks for Meta’s receipt; **Retry delivery** is offered only when the earlier attempt is proven not to have been accepted. Caplo never resends a message whose outcome is unknown.
 
 **Disconnect** stops new messages and replies for every channel that uses the account and releases the Page or account, so it can be connected again later or to another workspace. Existing conversations are kept. **Reconnect** restores it.
 
@@ -102,8 +100,8 @@ Select **Check connection** on the account under **Integrations**. The **Deliver
 | “Allow popups for this console, then continue with Meta again.”           | Allow popups for `app.caplo.si`, then select **Continue with Meta**.                                                                                       |
 | “This authorization window is no longer connected to Caplo.”              | The console tab that started setup was closed or reloaded. Close the popup and select **Continue with Meta** in the original tab.                          |
 | “Meta did not grant the account access required for messaging.”           | A permission in the table above was not granted. Start again and accept all requested permissions.                                                         |
-| Connection shows **Reconnect required** or **Authorization expired**      | Meta access was revoked or expired, or a permission was removed. Select **Reconnect**.                                                                     |
-| Connection shows **Needs attention**                                      | Caplo could not complete a check, often because Meta was briefly unavailable. It keeps sending and checks again. If it stays, select **Check connection**. |
+| The account shows **Sign in again**                                       | Meta access was revoked or expired, or a permission was removed. Select **Reconnect**.                                                                     |
+| The account shows **Check the connection**                                | Caplo could not complete a check, often because Meta was briefly unavailable. It keeps sending and checks again. If it stays, select **Check connection**. |
 | Instagram messages never arrive                                           | In the Instagram app, allow connected tools to access messages (in the account’s message settings), and check that the account is a professional account.  |
 | Delivery failed with a reason ending in `2018278`, `2018065` or `2534022` | The 24-hour window had closed. Wait for the customer to write again.                                                                                       |
 | Delivery failed with a reason ending in `2018108` or `1545041`            | The person no longer receives messages from the Page or is unavailable.                                                                                    |

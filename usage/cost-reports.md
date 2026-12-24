@@ -4,12 +4,12 @@
 
 The console shows cost in more than one place, and the figures answer different questions. Use this page to pick the right one and to understand why two figures can differ.
 
-| Figure                                        | Where                                                 | Answers                                                                  | Is it what you pay Caplo?                                                           |
-| --------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| **Estimated cost**                            | **Overview**, and **Conversations** under **Monitor** | Roughly what did the model calls in these conversations cost?            | No.                                                                                 |
-| **Balance activity**, statements and receipts | **Usage & billing** then **Plan & billing**           | What was charged to our balance and what did we pay?                     | Yes, on a plan with a prepaid balance.                                              |
-| **AI usage** and **Platform**                 | **Usage & billing** then **Usage**, **Charges** tab   | What does a price plan charge, by charge type, agent, channel and model? | Yes, for a workspace billed by a price plan, as an estimate until the month closes. |
-| Quantities                                    | **Usage & billing** then **Usage**, **Usage** tab     | How many tokens, audio minutes, characters and voice minutes did we use? | No prices are shown.                                                                |
+| Figure                                        | Where                                                  | Answers                                                                  | Is it what you pay Caplo?                                                           |
+| --------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| **Estimated cost**                            | **Overview**, and **Conversations**                    | Roughly what did the model calls in these conversations cost?            | No.                                                                                 |
+| **Balance activity**, statements and receipts | **Usage & billing** then **Plan & billing**            | What was charged to our balance and what did we pay?                     | Yes, on a plan with a prepaid balance.                                              |
+| **AI usage** and **Platform**                 | **Usage & billing** then **Activity**, **Charges** tab | What does a price plan charge, by charge type, agent, channel and model? | Yes, for a workspace billed by a price plan, as an estimate until the month closes. |
+| Quantities                                    | **Usage & billing** then **Activity**, **Usage** tab   | How many tokens, audio minutes, characters and voice minutes did we use? | No prices are shown.                                                                |
 
 ## Monitor cost estimates
 

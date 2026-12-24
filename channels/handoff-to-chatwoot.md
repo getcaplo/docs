@@ -35,7 +35,7 @@ In Caplo, you need a role that can manage integrations: Owner, Admin or Develope
    | **API access token**   | The administrator access token. Caplo stores it encrypted and never shows it again.                            |
    | **Caplo callback URL** | Leave the default, `https://api.caplo.si`. Caplo builds the webhook addresses Chatwoot calls from it.          |
 
-4. Select **Save and verify**.
+4. Select **Add destination**.
 
 Verification uses the token to confirm the inbox is an API inbox, creates or updates a Chatwoot account webhook named “Caplo handoff”, points the inbox’s webhook at Caplo, and stores the signing secrets Chatwoot reports. Caplo accepts only callbacks signed with those secrets. When it succeeds, the destination shows **Ready**. The **Edit** dialog then shows the **Account webhook** and **API inbox webhook** addresses.
 
@@ -70,7 +70,7 @@ The first public reply from a Chatwoot agent accepts the handoff. It must come w
 
 Reopen a resolved conversation before replying again. A reply Caplo cannot send is never lost silently: Caplo adds a private note under it explaining why, for example “Reopen this conversation in Chatwoot before replying. This message was not sent to the customer.” or “This reply is longer than 4,000 characters, so it was not sent to the customer.”
 
-On WhatsApp, Messenger and Instagram the 24-hour customer service window still applies. A reply after it has closed is refused with a private note. On WhatsApp, send an approved template from the Caplo console instead; see [Connect WhatsApp](/channels/whatsapp/#message-templates).
+On WhatsApp, Messenger and Instagram the 24-hour customer service window still applies, and on TikTok its [48-hour window](/channels/tiktok/#the-48-hour-reply-window). A reply after it has closed is refused with a private note. On WhatsApp, send an approved template from the Caplo console instead; see [Connect WhatsApp](/channels/whatsapp/#message-templates).
 
 ## What customers see
 
@@ -82,7 +82,7 @@ During an agent handoff, on every channel:
 
 On WhatsApp, Messenger and Instagram, your team’s replies arrive from the same number, Page or account as the agent’s. On email, they are sent from the channel’s mailbox as replies in the customer’s thread.
 
-In the Caplo console, a conversation that Chatwoot holds shows **External inbox** in [Conversations](/operate/conversations-inbox/), with **Waiting to be accepted** or **Transfer accepted**. Your team cannot take it over or send a WhatsApp template from the console until it is handed back.
+In the Caplo console, a conversation that Chatwoot holds shows **External inbox** in [Conversations](/operate/conversations-inbox/), with **Waiting for a person** or **Handed to a person**. Your team cannot take it over or send a WhatsApp template from the console until it is handed back.
 
 ## Troubleshooting
 

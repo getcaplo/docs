@@ -17,12 +17,12 @@ Managing connectors, templates and email domains needs the Owner, Admin or Devel
 
 A connector sends email from one address:
 
-* **A connected mailbox.** Any Gmail or Outlook mailbox connected under **Integrations**, then **Communication channels**, can send customer updates with no further setup. The email goes out from the mailbox itself, so it appears in its sent mail. See [Email channels](/channels/email/#connect-a-mailbox).
+* **A connected mailbox.** Any Gmail or Outlook mailbox connected under **Channels**, then **Channel accounts**, can send customer updates with no further setup. The email goes out from the mailbox itself, so it appears in its sent mail. See [Email channels](/channels/email/#connect-a-mailbox).
 * **A domain address.** An address on a domain you own, which Caplo sends for you. Set it up as below.
 
 To add a domain address:
 
-1. Open **Integrations**, then **Email domains**, and select **Add domain**. Enter the part after @ in the address customers will see, such as `example.com`. A domain can belong to one workspace only.
+1. Open **Channels**, then **Email domains**, and select **Add domain**. Enter the part after @ in the address customers will see, such as `example.com`. A domain can belong to one workspace only.
 2. Add each record from the **DNS records** table at your DNS provider, exactly as shown. The required records are three signing keys (DKIM, `CNAME`), and an `MX` and an SPF `TXT` record on the `mail.` subdomain for bounce handling. The DMARC record is recommended.
 3. Wait for the domain to show **Verified**. Caplo checks every few minutes, and **Check now** checks at once. DNS changes can take up to 72 hours to appear; you can leave the page meanwhile.
 4. Under **Senders on this domain**, select **Add sender** and set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address.
@@ -35,7 +35,7 @@ Every address has one **signature** that closes its customer updates; for a mail
 
 ## Set up WhatsApp
 
-WhatsApp updates are sent from a number you connected under **Integrations**. See [Connect WhatsApp](/channels/whatsapp/).
+WhatsApp updates are sent from a number you connected under **Channel accounts**. See [Connect WhatsApp](/channels/whatsapp/).
 
 * Outside a conversation, WhatsApp only delivers templates Meta has approved. Customer updates use the number’s approved **Utility** templates made for customer updates (see [WhatsApp templates](#whatsapp-templates)), with at most nine blanks. A template can have a text or media header and link, copy-code, phone or quick-reply buttons; see [Header and button values](/channels/whatsapp/#header-and-button-values).
 * A customer who replies to a WhatsApp update continues the conversation with the agent of the WhatsApp channel on that number.

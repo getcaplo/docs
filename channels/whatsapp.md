@@ -2,7 +2,7 @@
 
 > Connect a WhatsApp Business number through Meta, serve an agent release on it, and make and send approved templates for when the 24-hour customer service window has closed.
 
-A WhatsApp channel answers messages sent to one of your WhatsApp Business numbers. Caplo uses Meta’s WhatsApp Cloud API: you connect your WhatsApp Business account once under **Integrations**, then create a channel that serves a published agent release on one of its numbers.
+A WhatsApp channel answers messages sent to one of your WhatsApp Business numbers. Caplo uses Meta’s WhatsApp Cloud API: you connect your WhatsApp Business account once under **Channel accounts**, then create a channel that serves a published agent release on one of its numbers.
 
 ## Before you start
 
@@ -18,22 +18,22 @@ Numbers used in the WhatsApp Business app on a phone cannot be connected. Caplo 
 
 ## Connect your WhatsApp Business account
 
-1. In the console, open **Integrations** then **Communication channels**.
+1. In the console, open **Channels** then **Channel accounts**.
 
-2. Select **Add integration**, then **WhatsApp Business**.
+2. On the **WhatsApp Business** card, select **Add account**.
 
-3. Enter an **Integration name**, for example “Customer service account”.
+3. Enter an **Account name**, for example “Customer service account”.
 
 4. Under **How is this number set up?**, choose:
 
    * **Already on the WhatsApp Cloud API** for a number that already sends messages through the Cloud API.
    * **A new number for WhatsApp** for a number you are adding to WhatsApp now.
 
-5. Select **Prepare Meta connection**. A setup row appears on the **WhatsApp** tab with the status **Awaiting authorization**.
+5. Select **Add account**. A setup row appears with the status **Waiting for sign-in**.
 
 6. Select **Continue with Meta**. In Meta’s popup, sign in, choose or create the business portfolio and WhatsApp Business account, choose or add the phone number, and grant access. For a new number, Meta sends the verification code and asks for a display name.
 
-7. When the popup closes, the row shows **Saving authorization**, then **Checking account**. Caplo verifies the access Meta granted, the account and the number, and subscribes your account to Caplo’s webhooks. When it finishes, the console shows “Your WhatsApp account is connected.”
+7. When the popup closes, the row shows **Saving the sign-in**, then **Checking the account**. Caplo verifies the access Meta granted, the account and the number, and subscribes your account to Caplo’s webhooks. When it finishes, the console shows “Your WhatsApp account is connected.”
 
 Meta must grant Caplo the `whatsapp_business_management` and `whatsapp_business_messaging` permissions. If you clear either one in the popup, setup ends with “Meta did not grant access to this WhatsApp account.”
 
@@ -43,7 +43,7 @@ For a new number, Caplo registers the number for messaging after setup. If the n
 
 1. Open **Channels** under **Deploy**, select **Create channel** and choose **WhatsApp Business**.
 
-2. Enter a **Channel name**, choose the **Agent** and **Agent release**, then select **Set up connection**.
+2. Enter a **Channel name**, choose the **Agent** and **Agent version**, then select **Set up connection**.
 
 3. Choose the **WhatsApp Business account** you connected and a **Phone number**. Only numbers that are ready and not used by another channel can be selected; others show **unavailable**. Select **Continue**.
 
@@ -60,13 +60,13 @@ For a new number, Caplo registers the number for messaging after setup. If the n
 
    With voice notes, select **Also send the text** to send the reply as text after its voice note too; WhatsApp shows a transcript only as the customer’s own setting allows. See [Voice note replies](#voice-note-replies).
 
-6. Set the **Conversation inactivity timeout (seconds)**, from 300 to 604800. The default, 86400, starts a new conversation when the customer writes again after a day of silence.
+6. Choose when a customer who comes back starts a new conversation under **Start a new conversation after**: from 1 hour to 7 days. The default is 1 day.
 
 7. Select **Create channel**, then send a message to the number from your own WhatsApp to test it.
 
 A channel keeps its number. To use another number, create another channel. To serve a newer release, update the channel as described in [Channels](/channels/#deploy-a-new-release). You can pause a WhatsApp channel but not delete it.
 
-Customers on WhatsApp are not signed in, so tools that need a [verified customer](/tools/customer-aware-tools/) do not run there, and customer memory is off. A WhatsApp conversation lasts at most seven days, whatever the inactivity timeout.
+Customers on WhatsApp are not signed in, so tools that need a [verified customer](/tools/customer-aware-tools/) do not run there, and customer memory is off. A WhatsApp conversation lasts at most seven days, whatever you choose there.
 
 ## The 24-hour customer service window
 
@@ -82,7 +82,7 @@ The agent sends templates only as [customer updates](/agents/notifications/). A 
 
 ### Create or sync templates
 
-Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection and templates**. **Templates**, under **Engage**, then **Campaigns**, lists the account’s campaign templates with their status, and the connector’s **Templates** card lists its customer update templates. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
+Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection** again in the window that opens. **Templates**, under **Build**, then **Campaigns**, lists the account’s campaign templates with their status, and the connector’s **Templates** card lists its customer update templates. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
 
 * A header: fixed text, text with one variable, or an image, video or document.
 * A fixed footer.
@@ -210,13 +210,14 @@ Caplo adds stricter rules to Meta’s:
 
 ## Check the connection
 
-Select **Check connection** on the account under **Integrations** to open its status:
+Select **Check connection** on the account under **Channel accounts** to open its status:
 
 | Tab            | What it shows                                                                                                                                                                                                                                                                    |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Deliveries** | Each outgoing message with its status (queued, sent, delivered, read, failed or unknown) and Meta’s reason for a failure. **Check delivery evidence** looks for Meta’s receipt. **Retry delivery** is offered only when the earlier attempt is proven not to have been accepted. |
 | **Numbers**    | Each number, its registration state, and Meta’s account health: whether Meta allows the account to send, limits it, or blocks it.                                                                                                                                                |
-| **Templates**  | Synced templates, their status and why one cannot be sent.                                                                                                                                                                                                                       |
+
+**Message templates** opens the account’s templates, with their status and why one cannot be sent.
 
 Caplo never resends a message whose outcome is unknown, because the customer may already have it. Until its outcome is known, later replies to that customer wait. Use **Check delivery evidence** to settle it.
 
@@ -230,8 +231,8 @@ Caplo never resends a message whose outcome is unknown, because the customer may
 | “Meta did not return a Cloud API number for this account.”                          | You chose **Already on the WhatsApp Cloud API** but the number is not on it. Start again and choose **A new number for WhatsApp**, or pick another number.                             |
 | A number shows **Needs the number’s two-step PIN**                                  | Enter the PIN on the **Numbers** tab and select **Register number**. If you do not know it, reset it in WhatsApp Manager first.                                                        |
 | A number is **unavailable** when creating a channel                                 | It is not registered yet, it is already used by another channel, it is on the WhatsApp Business app, or the account needs to be reconnected. Check **Numbers** and the account status. |
-| Account shows **Reconnect required** or **Authorization expired**                   | Meta access was revoked or expired. Select **Reconnect** and finish the Meta popup.                                                                                                    |
-| “Add a payment method in Meta Business Settings to continue.”                       | Meta blocks the account until it has a payment method. Add one in Meta Business Settings, then select **Check connection and templates**.                                              |
+| Account shows **Sign in again**                                                     | Meta access was revoked or expired. Select **Reconnect** and finish the Meta popup.                                                                                                    |
+| “Add a payment method in Meta Business Settings to continue.”                       | Meta blocks the account until it has a payment method. Add one in Meta Business Settings, then select **Check connection**.                                                            |
 | `template_components_missing` or “This template needs its header or button values.” | The template has a media or text header with a variable, a link button ending in a variable or a copy-code button. Fill in every field shown for it.                                   |
 | `template_parameters_invalid` or “Check the template values”                        | A value does not fit the approved template. Check the limits in [Header and button values](#header-and-button-values).                                                                 |
 | Delivery failed with `provider rejected 131047`                                     | The customer service window had closed. Send an approved template instead.                                                                                                             |
@@ -245,5 +246,6 @@ Caplo never resends a message whose outcome is unknown, because the customer may
 
 * [Channels](/channels/)
 * [Messenger and Instagram](/channels/messenger-and-instagram/)
+* [Telegram](/channels/telegram/)
 * [Hand off to Chatwoot](/channels/handoff-to-chatwoot/)
 * [Conversations inbox](/operate/conversations-inbox/)

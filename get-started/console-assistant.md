@@ -2,7 +2,7 @@
 
 > Ask the assistant in the console to build, test and change your workspace, choose its model and thinking effort, approve the changes customers would see, and know what it costs.
 
-The assistant is a chat in the console that builds for you. Open **Assistant** under **Home**, describe what you want, and it creates agents, writes tool packages, adds knowledge, runs tests and evals, and sets up channels in the workspace you have open.
+The assistant is a chat in the console that builds for you. Open **Assistant**, describe what you want, and it creates agents, writes tool packages, adds knowledge, runs tests and evals, and sets up channels in the workspace you have open.
 
 It acts as you, with exactly what your [role](/concepts/workspaces-and-roles/) allows. It uses the same tools as an [MCP client](/get-started/mcp-clients/), and it reads these docs to follow the right steps for each task.
 

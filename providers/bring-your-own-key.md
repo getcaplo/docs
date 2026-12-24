@@ -12,7 +12,7 @@ Owners, Admins and Developers can add, replace and remove keys and change key so
 
 ## Add a key and use it
 
-1. In the console, open **Integrations** then **Service providers**.
+1. In the console, open **Settings** then **Model & voice keys**.
 
 2. On the provider’s row, under **Language models** or **Speech providers**, choose **Your key** and select **Apply · add key**.
 
@@ -39,7 +39,7 @@ The check only proves the key authenticates. A key restricted so that it cannot 
 
 1. Create the new key in the provider’s dashboard.
 
-2. In **Service providers**, select **Replace key** on the provider’s row.
+2. In **Model & voice keys**, select **Replace key** on the provider’s row.
 
 3. Paste the new key and select **Check and save key**. The dialog shows the last characters of the key it replaces.
 

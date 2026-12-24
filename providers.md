@@ -43,7 +43,7 @@ So agents on Anthropic models and voice calls with the default speech settings w
 
 ## Change a provider’s key source
 
-1. In the console, open **Integrations** then **Service providers**. The page has two cards: **Language models** and **Speech providers**.
+1. In the console, open **Settings** then **Model & voice keys**. The page has two cards: **Language models** and **Speech providers**.
 2. On the provider’s row, choose **Off**, **Caplo Managed** or **Your key**.
 3. Select **Apply**. If you chose **Your key** and no key is saved yet, the button reads **Apply · add key** and asks for the key first. See [Bring your own key](/providers/bring-your-own-key/).
 
