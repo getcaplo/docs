@@ -25,7 +25,7 @@ An action needs permission in two places: on the agent, and on the channel entry
 
    ![Conversation actions on the agent Tools & actions tab, with Transfer to a human checked](/_astro/agent-actions.DlhXtSFD_ZN3HOs.webp)
 
-3. **On the channel.** For a website widget, open the entry point’s **Conversation** tab and allow the action under **Conversation actions**; for a transfer, choose a Chatwoot handoff destination as the **Transfer destination**. An action the published agent does not allow shows **Unavailable: enable this action in the agent and publish a version.** For a phone channel, set **Transfer calls to** (a phone number or SIP address) and **Transfer type** in the channel’s **Conversation** step; see [Phone](/channels/phone/). For WhatsApp, Messenger and Instagram, choose the inbox under **Human handoff** in the channel’s settings, as for a website: the **Conversations** inbox, a Chatwoot or Caplo Desk inbox, or nowhere; see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Email channels always hand off to the **Conversations** inbox.
+3. **On the channel.** For a website widget, open the entry point’s **Conversation** tab and allow the action under **Conversation actions**; for a transfer, choose a Chatwoot handoff destination as the **Transfer destination**. An action the published agent does not allow shows **Unavailable: enable this action in the agent and publish a version.** For a phone channel, choose the people under **Who can this line pass callers to?** in the channel’s **Human handoff** step; see [Phone](/channels/phone/#pass-callers-to-a-person). A website with voice can also ring people, under **Ring people on voice calls**. For WhatsApp, Messenger and Instagram, choose the inbox under **Human handoff** in the channel’s settings, as for a website: the **Conversations** inbox, a Chatwoot or Caplo Desk inbox, or nowhere; see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Email channels always hand off to the **Conversations** inbox.
 
    ![Conversation actions on a website entry point, with a Chatwoot transfer destination](/_astro/entry-actions.CgwxwGl-_Z1O5FDX.webp)
 
@@ -38,7 +38,7 @@ When the agent transfers a chat, the conversation is marked **Handed to a person
 * **Chatwoot destination.** Caplo opens a conversation in your Chatwoot inbox and relays messages both ways, so your team replies from Chatwoot and the visitor stays in the same chat.
 * **Caplo console.** Operators with inbox access see the conversation in **Conversations**, where they can **Take over** and reply, and **Return to agent** when they are done.
 
-On a phone call, the caller is transferred to the number or SIP address set on the entry point, either straight away (cold) or after the person who answers is briefed and accepts (warm).
+On a phone call, the agent passes the caller to one of the [people you saved](/channels/phone/#people-to-call), such as your front desk or a doctor. It chooses by the name and the **Send callers here when** text you wrote, asks the caller when it is not clear, and never sees or says a phone number. If nobody can take the call, it can record that the caller wants a call back.
 
 For the full flow, including ownership and what the visitor sees, see [Conversations and handoff](/concepts/conversations-and-handoff/).
 
@@ -52,6 +52,6 @@ To test the transfer itself, use a real channel:
 2. Start a conversation on that channel as a customer would and ask for a person.
 3. Check that the conversation shows **Handed to a person** in **Conversations**, or arrives in the Chatwoot or Caplo Desk inbox you chose.
 
-For a phone channel, call the number and ask for a person; the call should be transferred to **Transfer calls to**.
+For a phone channel, call the number and ask for one of the people on it; their phone should ring. To check a person’s number on its own, select **Test** beside them under **Human handoff**.
 
 **End call** works in voice tests: select **Start voice** in the [live test](/agents/testing/), finish what you need and say goodbye.

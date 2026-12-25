@@ -771,7 +771,9 @@ An agent can also decide to hand a conversation to your team, for example when t
 | Channel                                               | Destination                                                                                      | What happens                                                                                                                                                                           |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Website widget, WhatsApp, Messenger, Instagram, email | The **Conversations** inbox, or a Chatwoot or Caplo Desk inbox connected under **Human handoff** | In Conversations, your team takes the conversation over. In Chatwoot or Caplo Desk, the conversation opens with a summary and messages are relayed both ways until your team finishes. |
-| Telephone                                             | A phone number or SIP address set in **Transfer calls to**                                       | The call is transferred, either straight away (cold) or after briefing the person who answers (warm).                                                                                  |
+| Telephone                                             | The [people](/channels/phone/#people-to-call) chosen on the channel                              | The agent picks the right person and Caplo rings their phone, either after a briefing (warm) or connecting at once (cold).                                                             |
+| Website voice call                                    | The inbox above, or people chosen under **Ring people on voice calls**                           | The visitor is connected to the person’s phone, or the call ends and the conversation continues in the chat.                                                                           |
+| WhatsApp call                                         | The inbox above                                                                                  | WhatsApp does not allow a call to be passed to a phone number, so your team replies in the chat.                                                                                       |
 
 What the customer sees during a text handoff:
 
@@ -2049,7 +2051,7 @@ An action needs permission in two places: on the agent, and on the channel entry
 
    ![Conversation actions on the agent Tools & actions tab, with Transfer to a human checked](/_astro/agent-actions.DlhXtSFD_ZN3HOs.webp)
 
-3. **On the channel.** For a website widget, open the entry point’s **Conversation** tab and allow the action under **Conversation actions**; for a transfer, choose a Chatwoot handoff destination as the **Transfer destination**. An action the published agent does not allow shows **Unavailable: enable this action in the agent and publish a version.** For a phone channel, set **Transfer calls to** (a phone number or SIP address) and **Transfer type** in the channel’s **Conversation** step; see [Phone](/channels/phone/). For WhatsApp, Messenger and Instagram, choose the inbox under **Human handoff** in the channel’s settings, as for a website: the **Conversations** inbox, a Chatwoot or Caplo Desk inbox, or nowhere; see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Email channels always hand off to the **Conversations** inbox.
+3. **On the channel.** For a website widget, open the entry point’s **Conversation** tab and allow the action under **Conversation actions**; for a transfer, choose a Chatwoot handoff destination as the **Transfer destination**. An action the published agent does not allow shows **Unavailable: enable this action in the agent and publish a version.** For a phone channel, choose the people under **Who can this line pass callers to?** in the channel’s **Human handoff** step; see [Phone](/channels/phone/#pass-callers-to-a-person). A website with voice can also ring people, under **Ring people on voice calls**. For WhatsApp, Messenger and Instagram, choose the inbox under **Human handoff** in the channel’s settings, as for a website: the **Conversations** inbox, a Chatwoot or Caplo Desk inbox, or nowhere; see [Hand off to Chatwoot](/channels/handoff-to-chatwoot/). Email channels always hand off to the **Conversations** inbox.
 
    ![Conversation actions on a website entry point, with a Chatwoot transfer destination](/_astro/entry-actions.CgwxwGl-_Z1O5FDX.webp)
 
@@ -2064,7 +2066,7 @@ When the agent transfers a chat, the conversation is marked **Handed to a person
 * **Chatwoot destination.** Caplo opens a conversation in your Chatwoot inbox and relays messages both ways, so your team replies from Chatwoot and the visitor stays in the same chat.
 * **Caplo console.** Operators with inbox access see the conversation in **Conversations**, where they can **Take over** and reply, and **Return to agent** when they are done.
 
-On a phone call, the caller is transferred to the number or SIP address set on the entry point, either straight away (cold) or after the person who answers is briefed and accepts (warm).
+On a phone call, the agent passes the caller to one of the [people you saved](/channels/phone/#people-to-call), such as your front desk or a doctor. It chooses by the name and the **Send callers here when** text you wrote, asks the caller when it is not clear, and never sees or says a phone number. If nobody can take the call, it can record that the caller wants a call back.
 
 For the full flow, including ownership and what the visitor sees, see [Conversations and handoff](/concepts/conversations-and-handoff/).
 
@@ -2080,7 +2082,7 @@ To test the transfer itself, use a real channel:
 2. Start a conversation on that channel as a customer would and ask for a person.
 3. Check that the conversation shows **Handed to a person** in **Conversations**, or arrives in the Chatwoot or Caplo Desk inbox you chose.
 
-For a phone channel, call the number and ask for a person; the call should be transferred to **Transfer calls to**.
+For a phone channel, call the number and ask for one of the people on it; their phone should ring. To check a person’s number on its own, select **Test** beside them under **Human handoff**.
 
 **End call** works in voice tests: select **Start voice** in the [live test](/agents/testing/), finish what you need and say goodbye.
 
@@ -3297,7 +3299,7 @@ You can do every step in the console, or ask the [console assistant](/get-starte
    Under **Change what the keys do**, give keys 1 to 9 one of these:
 
    * **Answer** records an answer, such as `Confirmed`, and sends it to your system. It can then say a short reply, such as “Thank you, your order is confirmed.”
-   * **Connect to a person** puts the caller through to a number you give, with its country code, such as a team member. It can say a few words first. The number you call from must be able to connect calls; the page tells you when it cannot.
+   * **Connect to a person** puts the caller through to one of your saved [people](/channels/phone/#people-to-call), trying their backup numbers in order. It can say a few words first. The number you call from must be able to connect calls; the page tells you when it cannot.
    * **Play the message again** repeats the message.
 
    **0 always stops the calls.** Pressing 0 puts the number on your workspace’s [calls opt-out list](/campaigns/audiences-and-opt-outs/#calls-opt-outs), so no robot call, campaign call or WhatsApp call rings it again, and says a short goodbye. You cannot turn this off, so anyone can stop the calls.
@@ -3341,7 +3343,7 @@ Pressing 1 <does>, pressing 2 <does>. Pressing 0 stops these calls.
 <what happens if they don't pick up>
 ```
 
-For each key, say what Caplo does: an **Answer** key sends its answer to your system and says its reply, a **Connect to a person** key puts the caller through to its number, and a **Play the message again** key repeats the message. What happens to the order or invoice after that is up to your system.
+For each key, say what Caplo does: an **Answer** key sends its answer to your system and says its reply, a **Connect to a person** key puts the caller through to the person you chose, and a **Play the message again** key repeats the message. What happens to the order or invoice after that is up to your system.
 
 Say what happens if they don’t pick up in the console’s own words:
 
@@ -4831,7 +4833,7 @@ In Caplo, you need a role that can manage integrations: Owner, Admin or Develope
 
 [Section titled “Add the destination”](#add-the-destination)
 
-1. In the console, open **Human handoff** under **Deploy**, and select **Add destination**.
+1. In the console, open **Human handoff** under **Deploy**, and select **Add inbox**.
 
 2. Enter a **Destination name** and keep **Destination type** set to **Chatwoot**.
 
@@ -4846,7 +4848,7 @@ In Caplo, you need a role that can manage integrations: Owner, Admin or Develope
    | **API access token**   | The administrator access token. Caplo stores it encrypted and never shows it again.                            |
    | **Caplo callback URL** | Leave the default, `https://api.caplo.si`. Caplo builds the webhook addresses Chatwoot calls from it.          |
 
-4. Select **Add destination**.
+4. Select **Add inbox**.
 
 Verification uses the token to confirm the inbox is an API inbox, creates or updates a Chatwoot account webhook named “Caplo handoff”, points the inbox’s webhook at Caplo, and stores the signing secrets Chatwoot reports. Caplo accepts only callbacks signed with those secrets. When it succeeds, the destination shows **Ready**. The **Edit** dialog then shows the **Account webhook** and **API inbox webhook** addresses.
 
@@ -5116,7 +5118,7 @@ Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a 
    * **Caplo number**: search by digits, then choose one of **This workspace’s numbers**, or one under **Available to buy** and select **Buy number**. The number is yours from then on, charged each day until you release it. Only numbers no other channel uses can be chosen.
    * **Twilio** or **Telnyx**: choose the connected account and the number. Only verified numbers that no other channel uses can be chosen.
 
-4. On **Conversation**, optionally set **Transfer calls to** and **Transfer type** (see [Transfer calls to a person](#transfer-calls-to-a-person)), then select **Create channel**.
+4. On **Conversation**, optionally choose who the line can pass callers to (see [Pass callers to a person](#pass-callers-to-a-person)), then select **Create channel**.
 
 5. Caplo creates the number’s route, usually within a minute. For a carrier number, it shows **Provisioning** and then **Ready** under **Number routes** in the SIP connection panel.
 
@@ -5146,7 +5148,32 @@ The provider and the number are fixed once the channel exists. To have a differe
 
   See [`caplo channel deploy`](/reference/cli/channel/#caplo-channel-deploy).
 
-To change transfer settings later, open the channel and select **Configure** on its phone entry point.
+To change who the line can pass callers to later, open the channel and select **Configure** on its phone entry point.
+
+## Keep your existing number
+
+[Section titled “Keep your existing number”](#keep-your-existing-number)
+
+You don’t have to give customers a new number. Keep the one you have, on a mobile, a landline, an office phone system or an internet company’s SIP trunk, and forward its calls to your Caplo, Twilio or Telnyx number. Your number stays with your phone company.
+
+1. Create the phone channel, then open **Configure** and, under **Do customers already call another number?**, enter your existing number.
+
+2. Turn on forwarding on the existing number, to the channel’s number with its country code:
+
+   | Your existing number                       | Only calls you don’t take (recommended)                                                                                | Every call                     | Turn it off         |
+   | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------- |
+   | Mobile phone                               | Dial `**004*+15550100142#`                                                                                             | Dial `**21*+15550100142#`      | `##004#` or `##21#` |
+   | Landline, office phone system or SIP trunk | Ask your phone company, or whoever runs the phone system, to forward unanswered and busy calls to the channel’s number | Ask them to forward every call | Ask them            |
+
+   The first choice rings your phone as usual, and the agent answers when you don’t pick up, are busy or are switched off. Some networks use other codes, or a call forwarding page in the phone’s settings.
+
+3. Ask your phone company to pass on the **original caller’s number**. Otherwise every call shows your own number, and the agent has to ask callers for theirs.
+
+4. Call your existing number from another phone. The agent should answer.
+
+* Your phone company charges the forwarded part of each call. Use a channel number in the same country as your existing number, or each call is charged as international.
+* **If every call is forwarded, don’t use that same number as a person to pass callers to**: the call would come back to the agent. Use another phone, or forward only the calls you don’t take. **Test** under **People to call** tells you when this happens.
+* A SIP trunk from another company can’t be connected to Caplo directly. Only Twilio and Telnyx accounts and Caplo numbers can.
 
 ## Voice settings for phone calls
 
@@ -5167,32 +5194,71 @@ To let the agent hang up when the caller is done, allow the **End call** action 
 
 Voice changes reach callers after you publish a release and update the channel to it.
 
-## Transfer calls to a person
+## Pass callers to a person
 
-[Section titled “Transfer calls to a person”](#transfer-calls-to-a-person)
+[Section titled “Pass callers to a person”](#pass-callers-to-a-person)
 
-A phone channel can send callers to your team when the agent hands off. It needs both:
+The agent can pass a caller to the right person or team on their own phone. It needs both:
 
-* The agent allows the **Transfer to a human** action in a published release, and its instructions say when to use it. See [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
-* The channel’s **Transfer calls to** field holds a phone number in international format (for example `+15550100142`) or a `sip:` or `sips:` URI, up to 256 characters. A Caplo number transfers to phone numbers only, in the number’s own country, and only a number that **Can transfer calls**.
+* The agent allows the **Transfer to a human** action in a published release. See [Hand off to a person or end a call](/agents/handoff-and-end-actions/).
+* The channel has at least one person or team to pass callers to.
 
-Without a **Transfer calls to** target, the call stays with the agent. Phone calls cannot be taken over from the console.
+Without anyone on the channel, the call stays with the agent. Phone calls cannot be taken over from the console.
 
-Choose the **Transfer type**:
+### People to call
 
-|                              | Cold                                                  | Warm                                                                                                         |
-| ---------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Target                       | Phone number or SIP URI                               | Phone number only                                                                                            |
-| What the caller hears        | The transfer line, then ringing at your team’s number | The transfer line, then hold music                                                                           |
-| What your team hears         | A normal incoming call                                | A briefing with the agent’s reason for the transfer and the caller’s number, then “Press 1 to take the call” |
-| When the caller is connected | As soon as your team answers                          | When the person presses 1                                                                                    |
-| How it works                 | Your carrier transfers the call (SIP REFER)           | Caplo calls the person through your carrier, then joins them to the caller                                   |
+[Section titled “People to call”](#people-to-call)
 
-The destination rings for up to 30 seconds. For a warm transfer, the briefing plays at most twice, with 10 seconds after each to press 1, and the whole transfer must connect within 150 seconds. Edit the briefing with the **Warm transfer briefing** line in the agent’s voice settings; `{reason}` and `{caller}` are filled in for you.
+Save each person or team once, then use them on any phone line, website or [robot call](/automations/robot-calls/).
 
-If nobody answers, the person declines, or the carrier refuses the transfer, the caller hears the **Transfer failed line** and the agent carries on. A call can attempt at most two warm transfers.
+1. Open **Human handoff** and select **Add person or team** under **People to call**.
 
-Your carrier must allow transfers on the number. See the carrier guide for the settings: [Twilio](/channels/phone/twilio/#transfers) or [Telnyx](/channels/phone/telnyx/#transfers).
+2. Enter a **Name** (for example “Front desk”), a **Phone number**, and **Send callers here when** (for example “They want to book, change or cancel a visit”). The agent uses the name and this text to choose, so make them different for each person.
+
+3. Add what you need:
+
+   * **Backup number**: up to 2 more numbers, rung in order when the one before does not answer.
+   * **Extension**: digits dialed after a switchboard answers.
+   * **Working hours**: a time zone, weekly hours and holidays. Outside them the person is never rung, and the agent can say when they are back. Without hours, they are always available.
+   * **Transfer type**: **Tell them who is calling first** (a warm transfer) unless you choose **Connect the caller straight away** (a cold one).
+
+4. Save, then select **Test** beside the person. Caplo rings the number; pressing 1 marks it as working.
+
+5. On the phone channel, tick the people this line can pass callers to and put them in order. The first one is used when a caller only asks for “a person”. A line can have up to 10 people.
+
+Any phone works: a mobile, a landline, or the number of an office phone system, with an extension if it needs one. It does not have to be connected to Caplo. You can also choose one of your connected Twilio, Telnyx or Caplo numbers instead of typing one. A number that an agent answers cannot be used, because the caller would come back to the AI. A Caplo number can only ring numbers in its own country, and only a number that **Can transfer calls**.
+
+Changing a person’s number works from the next call, with nothing to publish.
+
+### Transfer types
+
+[Section titled “Transfer types”](#transfer-types)
+
+The console calls a warm transfer **Tell them who is calling first** and a cold transfer **Connect the caller straight away**.
+
+|                              | Cold                                         | Warm                                                                                                         |
+| ---------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Number                       | Phone number or SIP address, without backups | Phone number, with backups and an extension                                                                  |
+| What the caller hears        | The transfer line, then hold music           | The transfer line, then hold music                                                                           |
+| What your team hears         | A normal incoming call                       | A briefing with the agent’s reason for the transfer and the caller’s number, then “Press 1 to take the call” |
+| When the caller is connected | As soon as your team answers                 | When the person presses 1                                                                                    |
+| How it works                 | Your carrier transfers the call (SIP REFER)  | Caplo calls the person through your carrier, then joins them to the caller                                   |
+
+Warm is the default: the person knows why the call is coming, and voicemail can never take the caller, because nobody presses 1. Each number rings for up to 30 seconds. The briefing plays at most twice, with 10 seconds after each to press 1, and longer behind an extension. Edit the briefing with the **Warm transfer briefing** line in the agent’s voice settings; `{reason}` and `{caller}` are filled in for you.
+
+If a number does not answer, is busy or declines, the person’s next number rings while the caller stays on hold music. When no number is left, the caller hears the **Transfer failed line** and the agent carries on: it can offer someone else or a call back.
+
+### Call back requests
+
+[Section titled “Call back requests”](#call-back-requests)
+
+When nobody can take the call, the agent can record that the caller wants a call back, who should call and a time the caller asked for. Your team is notified, and the conversation shows **Needs a call back** in **Conversations** until someone selects **Mark as called**. Caplo does not make this call for you.
+
+### Check the line
+
+[Section titled “Check the line”](#check-the-line)
+
+Your carrier must allow transfers on the number. Under the list of people, the channel says **Ready to transfer** or what to change. See the carrier guide for the settings: [Twilio](/channels/phone/twilio/#transfers) or [Telnyx](/channels/phone/telnyx/#transfers).
 
 ## Maximum call duration
 
@@ -5247,7 +5313,7 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 | Call length         | 5 to 240 minutes, set per workspace; 60 by default, and never longer than your plan’s longest call.                                                                                                                                                                                                                                                             |
 | Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                                                                                                            |
 | Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                                                                                                               |
-| Transfer target     | One per channel. Warm transfers need a phone number; at most two warm transfer attempts per call.                                                                                                                                                                                                                                                               |
+| People to call      | 50 in a workspace, 10 on a channel, 3 numbers each. A call rings at most 6 times and the same number at most twice.                                                                                                                                                                                                                                             |
 | Deleting            | Twilio and Telnyx channels can be paused but not deleted. A Caplo number’s channel can be removed.                                                                                                                                                                                                                                                              |
 
 Before a write tool runs, the caller hears the change and says yes or no. For a tool with a [`presentation`](/tools/present-results/#confirmation-and-receipt), Caplo reads its title and each field aloud, then asks the caller to say yes to continue or no to cancel. Without one, the caller hears only “Before I go ahead, please confirm this request. Say yes to continue or no to cancel.”, so the agent has to say what will change. See [Write tools](/tools/write-tools/).
@@ -5284,11 +5350,13 @@ Until you release it, the number stays in the workspace, and you can choose it a
 
 **The caller hears nothing, or the agent does not hear the caller.** This is usually a media setting at the carrier. For Telnyx, enable SRTP and the PCMU (G.711 μ-law) codec on the connection. For Twilio, check the trunk has not been changed since you connected it, then select **Refresh account and numbers**. If the greeting plays but the agent never answers, check that the caller speaks the agent’s **Call language**.
 
-**Transfers fail.** The caller hears the transfer failed line when the target does not answer within 30 seconds, the person does not press 1, or the carrier refuses the transfer. Check:
+**Transfers fail.** The caller hears the transfer failed line when none of the person’s numbers answers within 30 seconds, nobody presses 1, or the carrier refuses the transfer. The conversation shows who was rung and what happened. Check:
 
-* The agent’s published release allows **Transfer to a human**, and the channel has **Transfer calls to** set.
-* The target number is in international format and can take calls from your carrier.
-* Your carrier allows transfers on this number. For Twilio, the channel’s **Configure** dialog warns you when the trunk blocks the transfer you chose.
+* The agent’s published release allows **Transfer to a human**, and the channel has people to pass callers to.
+* The person is inside their working hours, and **Test** reaches their phone.
+* The line shows **Ready to transfer**. If not, it says what to change at your carrier.
+
+**Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller’s number, and enter your number under **Do customers already call another number?** so the agent treats those callers as unknown and asks for their number.
 
 **The number is not in the list when creating the channel.** It must be voice-capable, routed to Caplo (an Elastic SIP trunk for Twilio, an FQDN SIP connection for Telnyx), and not already used by another channel. Fix the routing, then select **Refresh account and numbers**.
 
@@ -5372,9 +5440,9 @@ You can use one FQDN connection for every number you send to Caplo from the same
 
 [Section titled “Transfers”](#transfers)
 
-**Cold transfers** ask Telnyx to transfer the call (SIP REFER) to the target number or SIP URI.
+**Cold transfers** ask Telnyx to transfer the call (SIP REFER) to the person’s number or SIP address. Turn on **Confirm blind transfer** on the FQDN connection. Without it, Telnyx reports the transfer as done before the person answers, so a busy line ends the call and the agent cannot carry on.
 
-**Warm transfers** make a new call from your Telnyx account to the person, authenticated with the same username and password. Make sure the connection is allowed to place outbound calls to the target, which in Telnyx means an outbound voice profile assigned to the connection that permits the destination.
+**Warm transfers** make a new call from your Telnyx account to the person, authenticated with the same username and password. Make sure the connection is allowed to place outbound calls to the target, which in Telnyx means an outbound voice profile assigned to the connection that permits the destination. The channel’s **Configure** dialog tells you when either setting is missing.
 
 The transferred call is billed to your Telnyx account.
 
@@ -5511,12 +5579,12 @@ Secure Trunking (encrypted calls) can be on or off. Caplo accepts calls either w
 
 [Section titled “Transfers”](#transfers)
 
-If the channel transfers callers to your team, the trunk must allow it. Change these on the trunk in Twilio, then select **Refresh account and numbers** in Caplo, because Caplo reads the trunk’s settings only when the account is checked.
+If the channel passes callers to your team, the trunk must allow it. Change these on the trunk in Twilio, then select **Refresh account and numbers** in Caplo, because Caplo reads the trunk’s settings only when the account is checked.
 
 **Cold transfers** use SIP REFER:
 
 * In the trunk’s general settings, turn on **Call Transfer (SIP REFER)**.
-* To transfer to a phone number, also allow transfers to the PSTN. With SIP-only transfers, use a `sip:` URI as the target.
+* To transfer to a phone number, also allow transfers to the PSTN. With SIP-only transfers, save the person with a `sip:` address.
 
 **Warm transfers** make a new call from your Twilio account to the person:
 
@@ -5525,7 +5593,7 @@ If the channel transfers callers to your team, the trunk must allow it. Change t
 
 If you change Secure Trunking later, refresh the account so warm transfers use the matching encryption.
 
-When the trunk blocks the transfer type you chose, the channel’s **Configure** dialog shows a warning such as “Call transfer is turned off on this number’s Twilio trunk”. The transferred call is billed to your Twilio account.
+When the trunk blocks a transfer, the channel’s **Configure** dialog says what to change, such as setting a termination SIP URI. For a cold transfer, the person sees the caller’s number or your Twilio number depending on the trunk’s **Transfer Caller ID** setting; for a warm transfer they see your Twilio number. The transferred call is billed to your Twilio account.
 
 ## Test a call
 
@@ -6616,6 +6684,8 @@ You change these on the agent, under **Advanced settings** then **Voice** in its
 [Section titled “Conversation actions”](#conversation-actions)
 
 **Conversation actions** lists the actions this entry point allows, such as **Transfer to a human**. An action is available only when the agent release also allows it. For a transfer, choose the inbox under **Send conversations to**, in **Human handoff**. See [Handoff and end actions](/agents/handoff-and-end-actions/).
+
+When website voice is on, **Ring people on voice calls** lets the agent connect a visitor on a voice call to a person’s real phone. Choose the [people](/channels/phone/#people-to-call) and, under **Call from**, the phone line whose number rings them; that line’s carrier account or Caplo number is charged for the call. The person hears a briefing and presses 1, and the visitor keeps talking in the browser. If nobody answers and the entry point also has an inbox, the agent can continue the handoff in the chat. Visitors are anonymous, so one visitor can ring your team at most 3 times a day, and a website at most 30 times an hour.
 
 ## Customer verification
 
@@ -11728,7 +11798,7 @@ If your tools already exist behind an MCP endpoint, yours or a vendor’s, conne
 
 [Section titled “How it works”](#how-it-works)
 
-* **Workspace credential.** Caplo stores one credential per server and uses it for every conversation in the workspace. Agents can reach anything that credential can, so give it the narrowest access that works.
+* **Workspace credential.** Caplo stores one credential per server and uses it for every conversation in the workspace. Agents can reach anything that credential can, so give it the narrowest access that works. Never give an agent that talks to customers a staff login: whoever writes to it could ask for anything your staff can do.
 * **Review before use.** Caplo lists the server’s tools, but none reaches an agent until you enable it, classify it as `read` or `write`, and publish. Write tools ask the customer to confirm by default, as with [tool packages](/tools/write-tools/).
 * **Pinned contracts.** Publishing creates a numbered version that pins each enabled tool’s description and schemas. Agents pin that version when you publish them.
 * **Change detection.** Caplo checks each server about every 15 minutes. If a published tool’s schema changes or the tool disappears, the server shows **Tools changed** and Caplo stops calling the changed tools until you review the new list and publish again.
@@ -11856,9 +11926,11 @@ Then select the tools on an agent and publish the agent. See [Give an agent tool
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Connected**           | Working.                                                                                                                                                                     |
 | **Needs authorization** | OAuth was never completed, a token was rejected or could not be refreshed, or the server needs more scopes. Select **Connect** or **Reconnect**, or run `caplo mcp connect`. |
-| **Degraded**            | A server that worked before is timing out or failing. Caplo keeps checking.                                                                                                  |
+| **Degraded**            | A server that worked within the last hour is timing out or failing, its sign-in server included. Caplo keeps checking, and nobody has to sign in again.                      |
 | **Tools changed**       | A published tool changed or disappeared on the server. The changed tools are blocked until you review the list and publish again.                                            |
-| **Error**               | The endpoint is not an MCP server, is unreachable, or refused the destination. Fix it with **Edit** or `caplo mcp update`, then check again.                                 |
+| **Error**               | The endpoint is not an MCP server, refused the destination, or has failed for an hour. Fix it with **Edit** or `caplo mcp update`, then check again.                         |
+
+Your workspace gets a notification when a connected server needs you to sign in again, stops responding reliably, or is not working.
 
 Caution
 

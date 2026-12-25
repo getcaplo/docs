@@ -20,7 +20,7 @@ In Caplo, you need a role that can manage integrations: Owner, Admin or Develope
 
 ## Add the destination
 
-1. In the console, open **Human handoff** under **Deploy**, and select **Add destination**.
+1. In the console, open **Human handoff** under **Deploy**, and select **Add inbox**.
 
 2. Enter a **Destination name** and keep **Destination type** set to **Chatwoot**.
 
@@ -35,7 +35,7 @@ In Caplo, you need a role that can manage integrations: Owner, Admin or Develope
    | **API access token**   | The administrator access token. Caplo stores it encrypted and never shows it again.                            |
    | **Caplo callback URL** | Leave the default, `https://api.caplo.si`. Caplo builds the webhook addresses Chatwoot calls from it.          |
 
-4. Select **Add destination**.
+4. Select **Add inbox**.
 
 Verification uses the token to confirm the inbox is an API inbox, creates or updates a Chatwoot account webhook named “Caplo handoff”, points the inbox’s webhook at Caplo, and stores the signing secrets Chatwoot reports. Caplo accepts only callbacks signed with those secrets. When it succeeds, the destination shows **Ready**. The **Edit** dialog then shows the **Account webhook** and **API inbox webhook** addresses.
 

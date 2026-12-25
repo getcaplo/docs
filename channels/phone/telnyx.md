@@ -58,9 +58,9 @@ You can use one FQDN connection for every number you send to Caplo from the same
 
 ## Transfers
 
-**Cold transfers** ask Telnyx to transfer the call (SIP REFER) to the target number or SIP URI.
+**Cold transfers** ask Telnyx to transfer the call (SIP REFER) to the person’s number or SIP address. Turn on **Confirm blind transfer** on the FQDN connection. Without it, Telnyx reports the transfer as done before the person answers, so a busy line ends the call and the agent cannot carry on.
 
-**Warm transfers** make a new call from your Telnyx account to the person, authenticated with the same username and password. Make sure the connection is allowed to place outbound calls to the target, which in Telnyx means an outbound voice profile assigned to the connection that permits the destination.
+**Warm transfers** make a new call from your Telnyx account to the person, authenticated with the same username and password. Make sure the connection is allowed to place outbound calls to the target, which in Telnyx means an outbound voice profile assigned to the connection that permits the destination. The channel’s **Configure** dialog tells you when either setting is missing.
 
 The transferred call is billed to your Telnyx account.
 

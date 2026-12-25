@@ -52,6 +52,8 @@ You change these on the agent, under **Advanced settings** then **Voice** in its
 
 **Conversation actions** lists the actions this entry point allows, such as **Transfer to a human**. An action is available only when the agent release also allows it. For a transfer, choose the inbox under **Send conversations to**, in **Human handoff**. See [Handoff and end actions](/agents/handoff-and-end-actions/).
 
+When website voice is on, **Ring people on voice calls** lets the agent connect a visitor on a voice call to a person’s real phone. Choose the [people](/channels/phone/#people-to-call) and, under **Call from**, the phone line whose number rings them; that line’s carrier account or Caplo number is charged for the call. The person hears a briefing and presses 1, and the visitor keeps talking in the browser. If nobody answers and the entry point also has an inbox, the agent can continue the handoff in the chat. Visitors are anonymous, so one visitor can ring your team at most 3 times a day, and a website at most 30 times an hour.
+
 ## Customer verification
 
 Customer verification lets visitors prove who they are, so the agent’s tools can act on their own account. You set up the verification methods themselves as connections under **Settings** then **Customer identity**: **Host sign-in** (your website’s backend signs a short assertion for a visitor it already knows), **Provider sign-in** (your OpenID Connect provider in a popup) or **Verification code** (a one-time code sent to the visitor’s email or phone on file). On the entry point you choose which of them this website offers.

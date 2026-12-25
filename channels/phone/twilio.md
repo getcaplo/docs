@@ -55,12 +55,12 @@ Secure Trunking (encrypted calls) can be on or off. Caplo accepts calls either w
 
 ## Transfers
 
-If the channel transfers callers to your team, the trunk must allow it. Change these on the trunk in Twilio, then select **Refresh account and numbers** in Caplo, because Caplo reads the trunk’s settings only when the account is checked.
+If the channel passes callers to your team, the trunk must allow it. Change these on the trunk in Twilio, then select **Refresh account and numbers** in Caplo, because Caplo reads the trunk’s settings only when the account is checked.
 
 **Cold transfers** use SIP REFER:
 
 * In the trunk’s general settings, turn on **Call Transfer (SIP REFER)**.
-* To transfer to a phone number, also allow transfers to the PSTN. With SIP-only transfers, use a `sip:` URI as the target.
+* To transfer to a phone number, also allow transfers to the PSTN. With SIP-only transfers, save the person with a `sip:` address.
 
 **Warm transfers** make a new call from your Twilio account to the person:
 
@@ -69,7 +69,7 @@ If the channel transfers callers to your team, the trunk must allow it. Change t
 
 If you change Secure Trunking later, refresh the account so warm transfers use the matching encryption.
 
-When the trunk blocks the transfer type you chose, the channel’s **Configure** dialog shows a warning such as “Call transfer is turned off on this number’s Twilio trunk”. The transferred call is billed to your Twilio account.
+When the trunk blocks a transfer, the channel’s **Configure** dialog says what to change, such as setting a termination SIP URI. For a cold transfer, the person sees the caller’s number or your Twilio number depending on the trunk’s **Transfer Caller ID** setting; for a warm transfer they see your Twilio number. The transferred call is billed to your Twilio account.
 
 ## Test a call
 
