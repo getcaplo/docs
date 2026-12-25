@@ -1,5 +1,5 @@
 {
-  "version": "0.16.0",
+  "version": "0.17.0",
   "commands": [
     {
       "path": "caplo",
@@ -1200,6 +1200,7 @@
       "path": "caplo channel get",
       "use": "caplo channel get <channel> [flags]",
       "short": "Show a channel and the release it serves",
+      "long": "Shows a channel, the release it serves and, when it has them, the IDs of the people its calls can be passed to and\nthe business numbers forwarded to its phone line.",
       "example": "caplo channel get Website\n  caplo channel get \"twilio/Support line\"",
       "runnable": true,
       "flags": [

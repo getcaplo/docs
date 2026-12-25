@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.16.0, the latest release. `caplo workspace --help` prints the same text.
+Generated from `caplo` v0.17.0, the latest release. `caplo workspace --help` prints the same text.
 :::
 
 List, show, create, select, and close workspaces.
