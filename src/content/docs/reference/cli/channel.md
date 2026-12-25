@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Generated reference]
-Generated from `caplo` v0.16.0, the latest release. `caplo channel --help` prints the same text.
+Generated from `caplo` v0.17.0, the latest release. `caplo channel --help` prints the same text.
 :::
 
 List channels and deploy agent releases to them.
@@ -64,6 +64,8 @@ Show a channel and the release it serves.
 ```sh
 caplo channel get <channel> [flags]
 ```
+
+Shows a channel, the release it serves and, when it has them, the IDs of the people its calls can be passed to and the business numbers forwarded to its phone line.
 
 **Examples**
 
