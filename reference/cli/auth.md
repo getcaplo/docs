@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.16.0, the latest release. `caplo auth --help` prints the same text.
+Generated from `caplo` v0.17.0, the latest release. `caplo auth --help` prints the same text.
 
 Log in, log out, and show the session.
 

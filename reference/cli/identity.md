@@ -4,7 +4,7 @@
 
 Generated reference
 
-Generated from `caplo` v0.16.0, the latest release. `caplo identity --help` prints the same text.
+Generated from `caplo` v0.17.0, the latest release. `caplo identity --help` prints the same text.
 
 Generate keys and sign or check host sign-in assertions locally.
 

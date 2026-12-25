@@ -3059,7 +3059,7 @@ caplo channel deploy Website "twilio/Support line" --agent "Shop Concierge@2.1.0
 ```plaintext
 caplo channel get <channel> [flags]
 ```
- **Examples** 
+ Shows a channel, the release it serves and, when it has them, the IDs of the people its calls can be passed to and the business numbers forwarded to its phone line. **Examples** 
 ```plaintext
 caplo channel get Website
 caplo channel get "twilio/Support line"
