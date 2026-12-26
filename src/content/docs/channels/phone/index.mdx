@@ -41,6 +41,7 @@ To keep numbers you already have, bring them from Twilio or Telnyx. Both carrier
 | What you connect | Account SID and an API key | An API v2 key |
 | Trial accounts | Cannot be used: Twilio offers SIP trunks only after you upgrade | Can call, and be called by, one verified number only |
 | Where calls are routed | An Elastic SIP trunk with Caplo's origination URI | An FQDN SIP connection to Caplo's SIP host, with credentials Caplo gives you |
+| Who sets that up | Caplo, when you select **Set up for me**, or you | Caplo, when you select **Set up for me**, or you |
 | Account limits | US1 region accounts only | None specific to Caplo |
 | Number checks | Automatically about once an hour, and when you refresh | Automatically about once an hour, and when you refresh |
 | Extra setup to ring people | A termination SIP URI and a credential list on the trunk, and the countries you ring allowed | An outbound voice profile that allows the countries you ring |
@@ -318,7 +319,7 @@ Until you release it, the number stays in the workspace, and you can choose it a
 
 **Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller's number, and enter your number as **My own number** under **Who answers calls** so the agent treats those callers as unknown and asks for their number.
 
-**The number is not in the list when creating the channel.** It must be voice-capable, routed to Caplo (an Elastic SIP trunk for Twilio, an FQDN SIP connection for Telnyx), and not already used by another channel. Fix the routing, then select **Refresh account and numbers**.
+**The number is not in the list when creating the channel.** It must take voice calls and not already be used by another channel. A number marked **not set up yet** can be chosen: select **Set up for me** below it. If Caplo may only read the account, set the number up at the carrier, then select **Refresh account and numbers**.
 
 ## Related
 
