@@ -32,17 +32,18 @@ Each call is one conversation. It appears under **Conversations** with the chann
 
 ## Choose a number
 
-A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Calls on it use [phone minutes](/billing/how-billing-works/#phone-minutes), at the carrier's cost; incoming calls in Pakistan are free. It can only call and transfer to numbers in its own country. Each number in the list says whether it **Can transfer calls** to a person or takes **Incoming calls only**. Pakistani Caplo numbers are Lahore (+92 42) numbers by default; ask [Caplo support](/resources/support/) for a Karachi or Islamabad number.
+A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Calls on it use [phone minutes](/billing/how-billing-works/#phone-minutes), at the carrier's cost; incoming calls in Pakistan are free. It can only call and transfer to numbers in its own country. Each number in the list says whether it **Can ring people**, which transfers and **My team first** need. Pakistani Caplo numbers are Lahore (+92 42) numbers by default; ask [Caplo support](/resources/support/) for a Karachi or Islamabad number.
 
 To keep numbers you already have, bring them from Twilio or Telnyx. Both carriers work the same way once connected. Pick the one where your numbers already are.
 
 | | Twilio | Telnyx |
 | --- | --- | --- |
-| What you connect | Account SID, an API key and the account's Auth Token | An API v2 key and the account's public key |
+| What you connect | Account SID and an API key | An API v2 key |
+| Trial accounts | Cannot be used: Twilio offers SIP trunks only after you upgrade | Can call, and be called by, one verified number only |
 | Where calls are routed | An Elastic SIP trunk with Caplo's origination URI | An FQDN SIP connection to Caplo's SIP host, with credentials Caplo gives you |
 | Account limits | US1 region accounts only | None specific to Caplo |
-| Number checks | When you connect, rotate credentials or select **Refresh account and numbers** | Automatically about once an hour, and when you refresh |
-| Extra setup for warm transfers | A termination SIP URI and a credential list on the trunk | The connection must be allowed to place outbound calls |
+| Number checks | Automatically about once an hour, and when you refresh | Automatically about once an hour, and when you refresh |
+| Extra setup to ring people | A termination SIP URI and a credential list on the trunk, and the countries you ring allowed | An outbound voice profile that allows the countries you ring |
 
 Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a Telnyx number](/channels/phone/telnyx/).
 
@@ -56,9 +57,9 @@ Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a 
 
 3. On **Phone connection**, choose the **Voice provider** and the **Phone number**, then select **Continue**:
    - **Caplo number**: search by digits, then choose one of **This workspace's numbers**, or one under **Available to buy** and select **Buy number**. The number is yours from then on, charged each day until you release it. Only numbers no other channel uses can be chosen.
-   - **Twilio** or **Telnyx**: choose the connected account and the number. Only verified numbers that no other channel uses can be chosen.
+   - **Twilio** or **Telnyx**: choose the connected account and the number. Only numbers that are set up at the carrier and that no other channel uses can be chosen.
 
-4. On **Conversation**, optionally choose who the line can pass callers to (see [Pass callers to a person](#pass-callers-to-a-person)), then select **Create channel**.
+4. On **Conversation**, check the settings, then select **Create channel**. The agent answers every call from then on; to have your own phone or your team ring first, see [Choose who answers first](#choose-who-answers-first).
 
 5. Caplo creates the number's route, usually within a minute. For a carrier number, it shows **Provisioning** and then **Ready** under **Number routes** in the SIP connection panel.
 
@@ -93,7 +94,24 @@ See [`caplo channel deploy`](/reference/cli/channel/#caplo-channel-deploy).
 </TabItem>
 </Tabs>
 
-To change who the line can pass callers to later, open the channel and select **Configure** on its phone entry point.
+To change who the line can pass callers to, open the channel and select **Configure** beside **Who answers calls**.
+
+## Choose who answers first
+
+By default the agent answers every call. To change that, open the channel and select **Configure** beside **Who answers calls**. The choice is this line's own; other lines keep theirs. It applies from the next call, with nothing to publish.
+
+| Choice | What a caller gets |
+| --- | --- |
+| **AI agent, every time** | The agent answers at once. |
+| **My phone first** | Your phone rings as it does today. The agent answers when you do not pick up, are busy or are switched off. For a number of your own that you forward. |
+| **My team first** | Caplo rings your [people to call](#people-to-call) one after another, for 10 to 30 seconds each. The caller hears ringing. The agent answers when nobody takes the call. |
+| **AI agent first, then a person** | The agent answers and [passes the caller on](#pass-callers-to-a-person) when they ask for a person. |
+| **It depends on the time** | Your team rings first in the working hours you set. At all other times, holidays included, the agent answers. |
+
+When your team rings first, whoever picks up hears who is calling and presses 1 to take the call, so voicemail never takes a caller. Caplo rings at most the first four numbers, skips anyone outside their own working hours, and never rings a phone that forwards every call to this line.
+
+- **What it costs.** With **My phone first**, a call you take yourself never reaches Caplo and costs nothing here. With **My team first**, Caplo places a call to your phone, so you pay for two calls while you talk: the customer's and the one to you. The platform fee for a conversation applies only when the agent speaks. See [Costs](#costs).
+- **How it sounds.** A call your team takes through Caplo travels through Caplo's servers, so each side can hear the other a fraction of a second later than on a direct call. With **My phone first**, a call you take yourself is not affected.
 
 ## Keep your existing number
 
@@ -101,26 +119,40 @@ You don't have to give customers a new number. Keep the one you have, on a mobil
 
 <Steps>
 
-1. Create the phone channel, then open **Configure** and, under **Do customers already call another number?**, enter your existing number.
+1. Create the phone channel, then select **Configure** beside **Who answers calls**. Under **Which number do customers call?** choose **My own number**, enter it with its country code, choose who should answer first, and save.
 
-2. Turn on forwarding on the existing number, to the channel's number with its country code:
+2. Caplo shows the code to dial on that phone, or a message to send to your phone company. Until you do this, calls still end at your own phone, and the channel shows **Needs action**. Caplo shows the code only while the line takes calls, never for a paused channel or one still being set up.
 
-   | Your existing number | Only calls you don't take (recommended) | Every call | Turn it off |
+   | You chose | What the phone has to do | Code on a mobile phone | Turn it off |
    | --- | --- | --- | --- |
-   | Mobile phone | Dial `**004*+15550100142#` | Dial `**21*+15550100142#` | `##004#` or `##21#` |
-   | Landline, office phone system or SIP trunk | Ask your phone company, or whoever runs the phone system, to forward unanswered and busy calls to the channel's number | Ask them to forward every call | Ask them |
+   | **My phone first** | Forward only the calls you don't take | `**004*+15550100142**20#`, where 20 is the seconds it rings | `##004#` |
+   | Any other choice | Forward every call | `**21*+15550100142#` | `##21#` |
 
-   The first choice rings your phone as usual, and the agent answers when you don't pick up, are busy or are switched off. Some networks use other codes, or a call forwarding page in the phone's settings.
+   Caplo suggests the phone's network from its number and shows that network's codes; choose another if the number moved. If the phone shows an error, open **The phone shows an error?** for one code per kind of missed call. For an office phone system, a SIP trunk or a landline without codes, Caplo gives you a message for whoever runs it.
 
 3. Ask your phone company to pass on the **original caller's number**. Otherwise every call shows your own number, and the agent has to ask callers for theirs.
 
-4. Call your existing number from another phone. The agent should answer.
+4. Select **Check my test call**, then call your existing number from another phone. Caplo shows each call that arrives and asks whether it was yours.
 
 </Steps>
 
-- Your phone company charges the forwarded part of each call. Use a channel number in the same country as your existing number, or each call is charged as international.
-- **If every call is forwarded, don't use that same number as a person to pass callers to**: the call would come back to the agent. Use another phone, or forward only the calls you don't take. **Test** under **People to call** tells you when this happens.
+If you change who answers first later, the phone may need another code. The channel shows **Needs action** with the codes until you have dialed them. When you switch between the two kinds of forwarding, dial both codes in the order shown: the first stops the old one, which would otherwise come back later.
+
+- Your phone company may charge the forwarded part of each call. Use a channel number in the same country as your existing number, or each call is charged as international.
+- **If every call is forwarded, that same phone cannot be a person to call on this line**: the call would come straight back. Use another phone, or choose **My phone first**. **Test** under **People to call** tells you when this happens.
 - A SIP trunk from another company can't be connected to Caplo directly. Only Twilio and Telnyx accounts and Caplo numbers can.
+
+### Numbers in Pakistan
+
+| Network | Usual first digits | Forward every call | Forward missed calls | Turn it off | Helpline |
+| --- | --- | --- | --- | --- | --- |
+| Jazz | 030, 032 | `**21*+924235550100#` | `**004*+924235550100**20#`, or `**61*`, `**67*` and `**62*` one by one | `##21#`, `##004#` | 111 |
+| Zong | 031, 0370, 0371 | the same | the same | the same | 310 |
+| Ufone, Onic | 033 | the same | the same | the same | 333 |
+| Telenor | 034 | the same | the same | the same | 345 |
+| PTCL landline | city code, such as 042 or 051 | `*21*04235550100#` | `*06*04235550100#` when you do not answer, `*09*04235550100#` when you are busy | `#21#`, `#06#`, `#09#` | 1218 |
+
+The mobile codes are the ones the GSM standard gives every mobile network. A number can move to another network and keep its first digits, so check which one it is on now. For a PTCL landline, first call 1218 and ask for Call Transfer and Forwarding; PTCL decides how long the phone rings. Forwarding your missed calls replaces a missed call alert or voicemail on that phone.
 
 ## Voice settings for phone calls
 
@@ -166,11 +198,11 @@ Save each person or team once, then use them on any phone line, website or [robo
 
 4. Save, then select **Test** beside the person. Caplo rings the number; pressing 1 marks it as working.
 
-5. On the phone channel, tick the people this line can pass callers to and put them in order. The first one is used when a caller only asks for "a person". A line can have up to 10 people.
+5. On the phone channel, select **Configure** beside **Who answers calls**, tick the people this line can ring or pass callers to, and put them in order. The first one is used when a caller only asks for "a person". A line can have up to 10 people.
 
 </Steps>
 
-Any phone works: a mobile, a landline, or the number of an office phone system, with an extension if it needs one. It does not have to be connected to Caplo. You can also choose one of your connected Twilio, Telnyx or Caplo numbers instead of typing one. A number that an agent answers cannot be used, because the caller would come back to the AI. A Caplo number can only ring numbers in its own country, and only a number that **Can transfer calls**.
+Any phone works: a mobile, a landline, or the number of an office phone system, with an extension if it needs one. It does not have to be connected to Caplo. You can also choose one of your connected Twilio, Telnyx or Caplo numbers instead of typing one. A number that an agent answers cannot be used, because the caller would come back to the AI. A Caplo number can only ring numbers in its own country, and only a number that **Can ring people**.
 
 Changing a person's number works from the next call, with nothing to publish.
 
@@ -214,7 +246,7 @@ After a warm transfer connects, the conversation between the caller and your tea
 | --- | --- |
 | The number has no phone channel, or its route is not **Ready** | Caplo does not answer; the caller gets your carrier's failed-call treatment. |
 | The channel is paused, the carrier account is turned off, the release was revoked, or Caplo is at its call capacity | The call is disconnected without a message. |
-| A Twilio number has not been checked for 24 hours | The call is disconnected without a message. Select **Refresh account and numbers**. |
+| Caplo could not check the carrier account for 24 hours, for example because its API key was deleted | The call is disconnected without a message. Change the credentials, then select **Refresh account and numbers**. |
 | A reply cannot be produced right now | The **Unavailable line**, then the agent keeps listening. |
 | A reply fails | The **Error line**, then the agent keeps listening. |
 | A speech provider refuses your own key | The call ends. Check the key under **Settings** then **Model & voice keys**. |
@@ -272,11 +304,11 @@ Until you release it, the number stays in the workspace, and you can choose it a
 - In **Channel accounts**, open the account's **Connection details**. The number should be **Ready to connect**, and under **Number routes** it should be **Ready**. A blocker next to the number says what to fix.
 - Check that the account is turned on and the channel is not paused.
 - Check the SIP settings in your carrier account against **Connection details**. Copy the values again rather than typing them.
-- For Twilio, select **Refresh account and numbers**: a Twilio number not checked for 24 hours stops taking calls.
+- If the account shows that it could not be checked, change its credentials, then select **Refresh account and numbers**.
 
 **The call connects and then hangs up straight away.** The channel may be paused, the release revoked, or another call may be using your workspace's call capacity. Try again once other calls have ended. If your speech providers use your own keys, check that the keys still work.
 
-**The caller hears nothing, or the agent does not hear the caller.** This is usually a media setting at the carrier. For Telnyx, enable SRTP and the PCMU (G.711 μ-law) codec on the connection. For Twilio, check the trunk has not been changed since you connected it, then select **Refresh account and numbers**. If the greeting plays but the agent never answers, check that the caller speaks the agent's **Call language**.
+**The caller hears nothing, or the agent does not hear the caller.** This is usually a media setting at the carrier. For Telnyx, check that the connection still offers the PCMU (G.711 μ-law) codec. For Twilio, check the trunk has not been changed since you connected it, then select **Refresh account and numbers**. If the greeting plays but the agent never answers, check that the caller speaks the agent's **Call language**.
 
 **Transfers fail.** The caller hears the transfer failed line when none of the person's numbers answers within 30 seconds, nobody presses 1, or the carrier refuses the transfer. The conversation shows who was rung and what happened. Check:
 
@@ -284,7 +316,7 @@ Until you release it, the number stays in the workspace, and you can choose it a
 - The person is inside their working hours, and **Test** reaches their phone.
 - The line shows **Ready to transfer**. If not, it says what to change at your carrier.
 
-**Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller's number, and enter your number under **Do customers already call another number?** so the agent treats those callers as unknown and asks for their number.
+**Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller's number, and enter your number as **My own number** under **Who answers calls** so the agent treats those callers as unknown and asks for their number.
 
 **The number is not in the list when creating the channel.** It must be voice-capable, routed to Caplo (an Elastic SIP trunk for Twilio, an FQDN SIP connection for Telnyx), and not already used by another channel. Fix the routing, then select **Refresh account and numbers**.
 

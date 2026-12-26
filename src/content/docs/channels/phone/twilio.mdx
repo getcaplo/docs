@@ -15,9 +15,8 @@ Caplo answers calls to your Twilio numbers through Twilio Elastic SIP Trunking. 
 | --- | --- | --- |
 | **Twilio Account SID** | The account dashboard. Starts with `AC`. | Selects the account or subaccount whose numbers you connect. |
 | **API Key SID** and **API Key Secret** | **API keys & tokens**. Create a key in the same account as the Account SID. The SID starts with `SK`. | Reads the account's phone numbers, the trunks they are assigned to, and call records after calls end. |
-| **Account Auth Token** | **API keys & tokens**, under the account's auth tokens. | Required by the connect form. Caplo stores it encrypted. |
 
-The account must be in Twilio's **US1** region. The API Key Secret and the Account Auth Token are different values; the form needs both.
+The account must be in Twilio's **US1** region and upgraded: Twilio offers Elastic SIP Trunking only after you upgrade a trial account. Buy the number in Twilio first, or use one you have there.
 
 Caplo only reads through the API key: incoming phone numbers, calls, and Elastic SIP trunks. A Standard key works. If you use a Restricted key, give it read access to those three resources.
 
@@ -29,14 +28,14 @@ Caplo stores the secrets encrypted and never shows them again. You also need a r
 
 1. In the console, open **Channels** then **Channel accounts**, then select **Add account** on the **Twilio** card.
 
-2. Enter an **Account name**, the **Twilio Account SID**, **API Key SID**, **API Key Secret** and **Account Auth Token**, then select **Add account**. Caplo checks the credentials with Twilio and lists the account's voice numbers.
+2. Enter an **Account name**, the **Twilio Account SID**, **API Key SID** and **API Key Secret**, then select **Add account**. Caplo checks the credentials with Twilio and lists the account's voice numbers.
 
 3. Select **Connection details** on the new account. The **SIP connection** panel shows the values you need in Twilio:
 
    | Field | Use |
    | --- | --- |
    | **Origination URI** | Where the trunk sends calls. Always copy it from here. |
-   | **Termination username** and **Termination password** | Only for warm transfers. Select **Reveal** to see the password. |
+   | **Termination username** and **Termination password** | To ring people from this number. Select **Reveal** to see the password. |
 
 </Steps>
 
@@ -68,21 +67,22 @@ Secure Trunking (encrypted calls) can be on or off. Caplo accepts calls either w
 
 ## Transfers
 
-If the channel passes callers to your team, the trunk must allow it. Change these on the trunk in Twilio, then select **Refresh account and numbers** in Caplo, because Caplo reads the trunk's settings only when the account is checked.
+If the channel passes callers to your team, the trunk must allow it. Change these on the trunk in Twilio, then select **Refresh account and numbers** in Caplo, so that Caplo reads the new settings straight away.
 
 **Cold transfers** use SIP REFER:
 
 - In the trunk's general settings, turn on **Call Transfer (SIP REFER)**.
 - To transfer to a phone number, also allow transfers to the PSTN. With SIP-only transfers, save the person with a `sip:` address.
 
-**Warm transfers** make a new call from your Twilio account to the person:
+**Warm transfers**, and lines where [your team answers first](/channels/phone/#choose-who-answers-first), make a new call from your Twilio account to the person:
 
 - Set a **Termination SIP URI** on the trunk.
 - Create a credential list with the **Termination username** and **Termination password** from Caplo's **Connection details**, and add it to the trunk's termination authentication.
+- In Twilio's **Voice geographic permissions**, allow every country you want to ring. Twilio refuses calls to the others.
 
 If you change Secure Trunking later, refresh the account so warm transfers use the matching encryption.
 
-When the trunk blocks a transfer, the channel's **Configure** dialog says what to change, such as setting a termination SIP URI. For a cold transfer, the person sees the caller's number or your Twilio number depending on the trunk's **Transfer Caller ID** setting; for a warm transfer they see your Twilio number. The transferred call is billed to your Twilio account.
+When the trunk blocks a transfer, **Who answers calls** on the channel says what to change, such as setting a termination SIP URI. For a cold transfer, the person sees the caller's number or your Twilio number depending on the trunk's **Transfer Caller ID** setting; for a warm transfer they see your Twilio number. The transferred call is billed to your Twilio account.
 
 ## Test a call
 
@@ -99,15 +99,11 @@ Number discovery does not prove that audio works both ways, so make a real call 
 
 ## Keep the account current
 
-Caplo checks a Twilio account's numbers and trunks when you connect it, rotate its credentials, or select **Refresh account and numbers**. It does not check them on its own.
+Caplo checks a Twilio account's numbers and trunks automatically about once an hour, and whenever you select **Refresh account and numbers**. After you change something in Twilio, such as trunk settings or the numbers on a trunk, refresh to apply it straight away.
 
-<Aside type="caution" title="Refresh at least every 24 hours">
-A Twilio number whose last check is more than 24 hours old stops taking calls: callers are disconnected without a message. Select **Refresh account and numbers** to bring it back.
-</Aside>
+If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Twilio, its numbers stop taking calls until a check succeeds. Change the credentials to fix it.
 
-Select **Refresh account and numbers** whenever you change something in Twilio, such as trunk settings or the numbers on a trunk.
-
-To replace the API key or Auth Token, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same.
+To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same.
 
 ## What not to change in Twilio
 
@@ -126,7 +122,7 @@ If you change any of them, select **Refresh account and numbers** in Caplo and m
 
 1. In Caplo, open the number's channel and select **Pause channel**. New calls are disconnected; calls in progress finish.
 2. In Twilio, remove the number from the Elastic SIP trunk and set up its voice handling as you want it.
-3. In Caplo, select **Refresh account and numbers**. The number shows **Needs setup** and its route **Disconnected**.
+3. In Caplo, select **Refresh account and numbers**, or wait for the next automatic check. The number shows **Needs setup** and its route **Disconnected**.
 
 </Steps>
 
@@ -142,11 +138,11 @@ Blockers next to a number in **Connection details**:
 | --- | --- |
 | The number is no longer available in this account. | The number was released or moved. Check the account in Twilio, then refresh. |
 | Enable this account connection. | The account is disabled in Caplo. Select **Enable**. |
-| Refresh the account and numbers. | The last check is more than 24 hours old. Select **Refresh account and numbers**. |
+| Refresh the account and numbers. | Caplo could not check the account for more than 24 hours. Check its API key, then select **Refresh account and numbers**. |
 | Assign the number to an Elastic SIP trunk configured with the origination URI. | Add the number to the trunk, then refresh. |
 
 **No voice-capable numbers found.** Assign an owned voice number to an Elastic SIP trunk in Twilio, then refresh.
 
 **Adding the account fails.** Check that the API key belongs to the account in **Twilio Account SID**, that the key is active, and that the account is in the US1 region.
 
-**Calls are not answered.** Check the Origination URI matches **Connection details** exactly, the route is **Ready**, the channel is not paused, and the account was refreshed in the last 24 hours. See [Troubleshooting](/channels/phone/#troubleshooting) for more.
+**Calls are not answered.** Check the Origination URI matches **Connection details** exactly, the route is **Ready**, and the channel is not paused. See [Troubleshooting](/channels/phone/#troubleshooting) for more.
