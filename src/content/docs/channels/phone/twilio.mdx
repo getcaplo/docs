@@ -150,15 +150,21 @@ If you change any of them, select **Refresh account and numbers** in Caplo and m
 
 <Steps>
 
-1. In Caplo, open the number's channel and select **Pause channel**. New calls are disconnected; calls in progress finish.
+1. In Caplo, open the number's channel, select **Delete**, and confirm. New calls are disconnected; calls in progress finish. The channel's conversations stay in **Conversations**.
 2. In Twilio, remove the number from the Elastic SIP trunk and set up its voice handling as you want it.
 3. In Caplo, select **Refresh account and numbers**, or wait for the next automatic check. The number shows **Needs setup** and its route **Disconnected**.
 
 </Steps>
 
-Phone channels cannot be deleted, and a number stays tied to the channel it was first connected to. To have another agent answer the number, change the channel's agent instead.
+To move the number to another channel, delete its channel and create the new one: only step 1 is needed. To have another agent answer it, change the channel's agent instead.
 
-To stop all numbers of a Twilio account at once, open the menu beside the account under **Connected accounts** and select **Turn off**. Its numbers stop taking calls until you select **Turn on**.
+## Disconnect or delete the account
+
+Open the menu beside the account under **Connected accounts**:
+
+- **Turn off** stops all its numbers until you select **Turn on**. Caplo keeps the API key.
+- **Disconnect** stops all its numbers and deletes the API key from Caplo. Your numbers and channels are kept. Select **Reconnect** to use them again. The API key itself stays valid until you delete it in the Twilio console.
+- **Delete account** takes a disconnected account off the list for good. Delete the channels that use it first. Past calls and costs stay, and you can add the same Twilio account again later.
 
 ## Troubleshooting
 

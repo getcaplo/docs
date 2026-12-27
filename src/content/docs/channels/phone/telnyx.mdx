@@ -139,7 +139,7 @@ Caplo checks a Telnyx account's numbers and connections automatically about once
 
 If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Telnyx, its numbers stop taking calls until a check succeeds. Change the credentials to fix it.
 
-To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The SIP username and password stay the same, so you do not need to change the connection in Telnyx. To replace that password, see [Make a new SIP password](#make-a-new-sip-password).
+To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. An account you signed in to shows **Reconnect** there instead; sign in to the same Telnyx account again. Adding an account that is already connected renews it too, instead of adding it twice. The SIP username and password stay the same, so you do not need to change the connection in Telnyx. To replace that password, see [Make a new SIP password](#make-a-new-sip-password).
 
 ## What not to change in Telnyx
 
@@ -157,15 +157,21 @@ If you change any of them, select **Refresh account and numbers** in Caplo and m
 
 <Steps>
 
-1. In Caplo, open the number's channel and select **Pause channel**. New calls are disconnected; calls in progress finish.
+1. In Caplo, open the number's channel, select **Delete**, and confirm. New calls are disconnected; calls in progress finish. The channel's conversations stay in **Conversations**.
 2. In Telnyx, clear the number's translated number, which holds Caplo's secret code, and assign the number to another connection or application.
 3. In Caplo, select **Refresh account and numbers**, or wait for the next automatic check. The number shows **Needs setup** and its route **Disconnected**.
 
 </Steps>
 
-Phone channels cannot be deleted, and a number stays tied to the channel it was first connected to. To have another agent answer the number, change the channel's agent instead.
+To move the number to another channel, delete its channel and create the new one: only step 1 is needed. To have another agent answer it, change the channel's agent instead.
 
-To stop all numbers of a Telnyx account at once, open the menu beside the account under **Connected accounts** and select **Turn off**. Its numbers stop taking calls until you select **Turn on**.
+## Disconnect or delete the account
+
+Open the menu beside the account under **Connected accounts**:
+
+- **Turn off** stops all its numbers until you select **Turn on**. Caplo keeps the sign-in or API key.
+- **Disconnect** stops all its numbers and deletes the sign-in or API key from Caplo. Your numbers and channels are kept. Select **Reconnect** to use them again. To end Caplo's access at Telnyx too, delete Caplo's grant under **OAuth Grants**, or the API key under **API Keys**, in your Telnyx account settings.
+- **Delete account** takes a disconnected account off the list for good. Delete the channels that use it first. Past calls and costs stay, and you can add the same Telnyx account again later.
 
 ## Troubleshooting
 

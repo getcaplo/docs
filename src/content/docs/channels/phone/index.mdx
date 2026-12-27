@@ -353,7 +353,7 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 | Write tools | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous. |
 | Caller identity | Callers are anonymous. The caller's number is not treated as a verified customer. |
 | People to call | 50 in a workspace, 10 on a channel, 3 numbers each. A call rings at most 6 times and the same number at most twice. |
-| Deleting | Twilio and Telnyx channels can be paused but not deleted. A Caplo number's channel can be removed. |
+| Deleting | A phone channel can be deleted. Its number is then free for another channel. |
 
 Before a write tool runs, the caller hears the change and says yes or no. For a tool with a [`presentation`](/tools/present-results/#confirmation-and-receipt), Caplo reads its title and each field aloud, then asks the caller to say yes to continue or no to cancel. Without one, the caller hears only "Before I go ahead, please confirm this request. Say yes to continue or no to cancel.", so the agent has to say what will change. See [Write tools](/tools/write-tools/).
 
