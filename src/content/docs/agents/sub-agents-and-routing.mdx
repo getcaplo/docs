@@ -15,18 +15,16 @@ An agent can call other agents in the workspace. Each sub-agent is an ordinary a
   <TabItem label="Console">
     <Steps>
 
-    1. Open the parent agent and select the **Sub-agents** tab.
-    2. Select **Add existing agent** and choose a **Workspace agent**, or select **Create agent** to create a new draft agent and link it in one step.
-    3. Choose the **Release to use**. The child needs a published release before the parent can publish.
+    1. Open the parent agent and select the **Abilities** step.
+    2. Under **Sub-agents**, select **Add**, then **Add existing agent** and choose a **Workspace agent**. To make a new one, select **Create agent** instead: enter its **Agent name** and **Purpose**, and it is created as a draft and linked in one step.
+    3. For an existing agent, choose the **Version to use**. The child needs a published version before the parent can publish.
     4. Fill in **Use when** and, optionally, **Do not use when**.
-    5. Choose how the sub-agent **Works as** (see [Modes](#modes)), then select **Add agent**.
+    5. Choose how the sub-agent **Works as** (see [Modes](#modes)), then select **Add existing agent** or **Create agent**.
     6. Select **Save draft**.
 
     </Steps>
 
-    ![The Sub-agents tab of a parent agent with fast routing and four linked agents](~/assets/screenshots/console/sub-agents.webp)
-
-    A link shows **Needs release** while its child has no release. When the child publishes a newer release, the link shows it and offers a **Use** button with that version **in draft**; the parent keeps its fixed release until you adopt the new one and publish the parent. **View agent graph** shows the whole tree.
+    A link shows **publish it first** while its child has no published version. When the child publishes a newer version, the link says so and offers a button such as **Use v2.2.0 in draft**; the parent keeps its fixed version until you take the new one and publish the parent. **Edit link** changes a link, and **Remove link** is in its menu. To see the whole tree, open **More actions** > **View agent graph** at the top of the page.
   </TabItem>
   <TabItem label="CLI">
     Add `subAgents` to the parent's agent file. In a project, link another project agent by its file key with `local`; link any workspace agent by ID with `agentId`:
@@ -53,7 +51,7 @@ An agent can call other agents in the workspace. Each sub-agent is an ordinary a
 | Console label | YAML field | Required | Description |
 | --- | --- | --- | --- |
 | **Workspace agent** | `agentId` or `local` | One of them | The child agent. `local` is a file key in the same project. |
-| **Release to use** | `release` | No | `latest` (default) or a fixed version such as `2.1.0`. See [Release pinning](#release-pinning). |
+| **Version to use** | `release` | No | `latest` (default) or a fixed version such as `2.1.0`. See [Release pinning](#release-pinning). |
 | **Use when** | `useWhen` | Yes | When the parent should call this agent. Up to 2,000 characters. |
 | **Do not use when** | `doNotUseWhen` | For fast routing | Requests that belong to the parent or another agent. |
 | **Works as** | `mode` | No | `task_tool` (default) or `active_conversation`. |
@@ -73,10 +71,10 @@ A sub-agent always runs with its own release's tools, knowledge and settings, no
 
 Every published parent release pins an exact release of each child, so a child's change never alters a published parent on its own.
 
-- A fixed version (`release: 2.1.0`, or the console's **Release to use**) keeps that child release until you change the link and publish the parent again.
+- A fixed version (`release: 2.1.0`, or the console's **Version to use**) keeps that child release until you change the link and publish the parent again.
 - `release: latest` resolves to the child's newest release that is not revoked when you push or publish the parent. With `caplo publish`, a child that publishes a new release also republishes the project agents that link it at `latest`.
 
-When you link an existing agent in the console, the link pins the release you choose. Exported YAML writes `latest` only for a link without a fixed release, and `caplo pull` writes the release the draft pins.
+When you link an existing agent in the console, the link pins the version you choose. Exported YAML writes `latest` only for a link without a fixed release, and `caplo pull` writes the release the draft pins.
 
 <Aside type="caution">
 Revoking a child release stops every parent release that pins it from running that child. Publish the parents with a usable child release first. See [Publish an agent](/agents/publishing/#revoke-a-release).
@@ -88,7 +86,7 @@ Sub-agents can have sub-agents of their own. `policy.maxDepth` (**Linked agent d
 
 ## Routing
 
-Routing decides how a parent picks a sub-agent for each customer message.
+Routing decides how a parent picks a sub-agent for each customer message. In the console, **Routing** appears under **Sub-agents** once the agent has one.
 
 | Mode | Console label | Behavior |
 | --- | --- | --- |
@@ -106,8 +104,8 @@ routing:
 Fast routing needs:
 
 - At least one sub-agent, and `doNotUseWhen` on every link. A draft that lacks one cannot be saved.
-- **Fast decisions** turned on for the workspace. An Owner or Admin enables it in **Settings > AI providers** and accepts the provider's data processing terms, because the visitor's recent messages and your sub-agent descriptions are sent to the decision provider. See [Fast decisions](/providers/fast-decisions/). If Fast decisions are turned off later, agents set to fast routing fall back to the model on their next turn.
-- Routing eval cases to publish. While the workspace requires evals, each direct sub-agent needs passing cases that set `routedBy` and name it in `subAgent`: two per sub-agent by default, set by **Passing routing cases per sub-agent** in **Settings > General**. See [Routing cases](/agents/evals/#routing-cases).
+- **Fast decisions** turned on for the workspace. An Owner or Admin turns it on in **Settings** > **Fast decisions** and accepts the provider's data processing terms, because the visitor's recent messages and your sub-agent descriptions are sent to the decision provider. See [Fast decisions](/providers/fast-decisions/). If Fast decisions are turned off later, agents set to fast routing fall back to the model on their next turn.
+- Routing eval cases to publish. While the workspace requires evals, each direct sub-agent needs passing cases that set `routedBy` and name it in `subAgent`: two per sub-agent by default, set by **Passing test conversations each sub-agent needs before fast routing** in **Settings** > **General**. See [Routing cases](/agents/evals/#routing-cases).
 
 ## Next steps
 

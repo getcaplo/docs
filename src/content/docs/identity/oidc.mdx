@@ -43,9 +43,9 @@ Caplo calls your provider's discovery, token and JWKS endpoints from the interne
    | **Assurance mapping** | Each `acr` value your provider returns and its level, and the level **When acr is absent**. See [Assurance levels](/identity/#assurance-levels). |
    | **Accepted profile claims** | Which of `name`, `email`, `email_verified` and `locale` Caplo keeps from the ID token. Others are ignored. |
 
-   Select **Create connection**.
+   Select **Add connection**.
 
-3. **Add it to the policy.** In **Verification policy**, turn on **Verify customers in support conversations**, add the connection, make sure **Allowed scopes** includes `identity:bind`, and select **Save policy**. **Provider renewal period** sets how often Caplo renews a provider sign-in on its own, from 30 to 300 seconds.
+3. **Add it to the policy.** In **Verification policy**, turn on **Verify customers in support conversations**, add the connection, make sure **Allowed scopes** includes `identity:bind`, and select **Save changes**. **Provider renewal period** sets how often Caplo renews a provider sign-in on its own, from 30 to 300 seconds.
 
 4. **Turn it on for the channel.** On the website channel's **Conversation** tab, allow verification under **Customer verification**, select **Choose sign-in methods and consent for this channel**, add the connection as a sign-in method with an optional button label, and select **Save entry point**. See [Website widget settings](/channels/website-widget/settings/#customer-verification).
 

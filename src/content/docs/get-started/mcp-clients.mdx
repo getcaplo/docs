@@ -1,23 +1,53 @@
 ---
-title: Build with an MCP client
-description: Connect Claude Code or another MCP client to Caplo, sign in as yourself, and build, test and publish agents from the client.
+title: Connect an AI assistant with MCP
+description: Connect Claude, ChatGPT, Gemini, Microsoft 365 Copilot, Claude Code or another MCP client to Caplo, log in as yourself, and build, test and publish agents from it.
 sidebar:
   order: 5
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-Caplo serves its building tools over the [Model Context Protocol](https://modelcontextprotocol.io) at `https://mcp.caplo.si/mcp`. An MCP client such as Claude Code can then create agents, write tool packages, chat with a draft, run evals, publish releases and deploy them to channels, acting as you in one workspace.
+Caplo serves its building tools over the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). An AI assistant such as Claude, ChatGPT or Claude Code can then create agents, write tool packages, chat with a draft, run evals, publish agents and update channels, acting as you in one workspace.
 
-The client signs in as you and can do exactly what your [role](/concepts/workspaces-and-roles/) allows in the console, no more.
+The assistant logs in as you and can do exactly what your [role](/concepts/workspaces-and-roles/) allows in the console, no more. You need no API key.
 
-## Before you start
+| You use | Server URL | How the workspace is chosen |
+| --- | --- | --- |
+| Claude, ChatGPT or Gemini | `https://mcp.caplo.si/connect/mcp` | You choose it when you log in. |
+| Microsoft 365 Copilot | `https://mcp.caplo.si/connect/m365` | You choose it when you log in. Copilot can only read. |
+| Claude Code, or another client that can send a header | `https://mcp.caplo.si/mcp` | By the workspace ID in a header. |
+
+## Connect Claude, ChatGPT, Gemini or Microsoft 365 Copilot
+
+The console has the current steps for each one: open **Settings** > **MCP connections**, choose the assistant, and select **Copy URL**.
+
+<Steps>
+
+1. Add Caplo in the assistant, with the server URL you copied and OAuth as the way to sign in:
+   - **Claude:** open [Connectors](https://claude.ai/customize/connectors), select **+ Add**, then **Add custom connector**. Paste the server URL, choose **Continue** and check that the sign-in method is OAuth.
+   - **ChatGPT:** open [Plugins](https://chatgpt.com/plugins), select the plus button and choose **Add custom MCP server**. Name it Caplo, paste the server URL and choose OAuth with dynamic client registration. Create the plugin and install it. Your administrator may need to allow custom plugins first.
+   - **Gemini:** open [Connected Apps](https://gemini.google.com/apps). Under **Custom apps**, paste the server URL or select **Add a custom app**, choose **Next**, then OAuth. Google currently requires a US personal account, age 18 or older, with History turned on.
+   - **Microsoft 365 Copilot:** an administrator opens the [Microsoft 365 admin center](https://admin.microsoft.com/), then Copilot, Connectors and Gallery, and adds a custom MCP connector with the read-only server URL and your Teams OAuth registration. Afterwards, each person opens **Settings** in Copilot Chat, then **Sources**, and selects **Caplo** to log in.
+
+2. Log in to Caplo, choose your workspace and select **Connect workspace**.
+
+3. Ask "Which agents are in my Caplo workspace?" and compare the answer with your **Agents** page.
+
+</Steps>
+
+Microsoft 365 Copilot can only search and read agent summaries. The others can make the changes your role allows, so review each action before you approve it.
+
+Switching workspaces in the console does not change a connection. To use another workspace, disconnect Caplo in the assistant's settings and log in again.
+
+If Gemini or another assistant cannot register with Caplo, [contact support](/resources/support/).
+
+## Connect Claude Code
+
+You need:
 
 - A Caplo account and membership of the workspace you want to work in.
 - The workspace's ID: **Workspace ID** under **Settings** > **General** ([Workspace settings](/admin/workspace-settings/#general)), or `caplo workspace list` ([Choose a workspace](/cli/workspaces/)).
 - An MCP client that speaks Streamable HTTP, signs in with OAuth (dynamic client registration and a browser sign-in) and can send a custom header. Claude Code does all three.
-
-## Connect Claude Code
 
 <Steps>
 
@@ -39,12 +69,12 @@ The client signs in as you and can do exactly what your [role](/concepts/workspa
 Ask for what you want in plain words, for example: "Create an agent that books appointments for a dental clinic, test it with three questions and publish it if the answers are right."
 
 <Aside title="One workspace per connection">
-A connection works in the workspace its header names. To work in another workspace, add a second server with its own name and that workspace's ID, for example `caplo-staging`.
+A Claude Code connection works in the workspace its header names. To work in another workspace, add a second server with its own name and that workspace's ID, for example `caplo-staging`.
 </Aside>
 
 ## What the tools cover
 
-Tool names start with the area they belong to, such as `registry__create_agent`.
+This is what an assistant can do, except Microsoft 365 Copilot, which can only read. Tool names start with the area they belong to, such as `registry__create_agent`.
 
 | Area | What you can do |
 | --- | --- |
@@ -65,7 +95,7 @@ Every tool tells the client whether it only reads, changes something, or is dest
 
 Some work needs you in the console:
 
-- Signing in to providers: Meta, Outlook and Gmail mailboxes, calendars, Twilio and Telnyx, and OAuth for remote MCP servers.
+- Signing in to providers: Meta, Outlook and Gmail mailboxes, calendars, Twilio and Telnyx, and OAuth for apps from the [app directory](/tools/app-directory/) and remote MCP servers.
 - Secret values: tool secrets, provider keys and event source secrets are never shown to or set by the client. The client sees secret names and can bind them.
 - Buying Caplo numbers, plans and billing, members, API keys, SSO and other workspace settings.
 - Uploading files other than text: knowledge PDF and Word documents, widget images.
@@ -74,7 +104,7 @@ Some work needs you in the console:
 
 ## Good to know
 
-- **API keys do not work here.** The MCP endpoint accepts only your own sign-in. Use [API keys](/admin/api-keys/) with the `caplo` CLI for automation.
+- **API keys do not work here.** Caplo's MCP servers accept only your own sign-in. Use [API keys](/admin/api-keys/) with the `caplo` CLI for automation.
 - **SSO workspaces.** If your workspace requires single sign-on, sign in through it; a password sign-in is refused there, as in the console.
 - **Revisions.** Tools that change something take the revision you last read. If someone else changed it since, the tool refuses with the current revision, and the client reads again before retrying.
-- **Removing access.** Run `claude mcp remove caplo` to stop using it. The client's sign-in ends when your Caplo session does.
+- **Removing access.** Disconnect Caplo in the assistant's settings. In Claude Code, run `claude mcp remove caplo`. The client's sign-in ends when your Caplo session does.

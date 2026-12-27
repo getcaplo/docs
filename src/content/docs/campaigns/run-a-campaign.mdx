@@ -16,7 +16,7 @@ A campaign reaches many people at once on one channel:
 
 Reaching someone who has no open conversation with you is always a campaign, even when it is one person, so consent, opt-outs and limits are checked in one place.
 
-Campaigns are under **Build**, then **Campaigns**, in the console: **Summary**, **All campaigns**, **Audiences**, **Templates**, **Calendar** and **Senders and rules**. If **Campaigns** shows only **Templates**, campaigns are not turned on for your workspace; ask [Caplo support](/resources/support/).
+Campaigns are under **Build**, then **Campaigns**, in the console: **Summary**, **All campaigns**, **Audiences**, **Templates**, **Calendar** and **Senders and rules**. If there is no **Campaigns** and **Templates** is directly under **Build**, campaigns are not turned on for your workspace; ask [Caplo support](/resources/support/).
 
 ## Before you start
 
@@ -44,11 +44,11 @@ For a WhatsApp call campaign:
 
 For every campaign:
 
-- **A role that can manage campaigns.** Owners and Admins create, schedule, pause and stop campaigns, import lists and change the sending rules. Every other role can see campaigns and their results. See [Workspaces and roles](/concepts/workspaces-and-roles/).
+- **A role that can manage campaigns.** Owners and Admins create, schedule, pause and stop campaigns, import lists and change the sending rules. Every other role except Agent can see campaigns and their results. See [Workspaces and roles](/concepts/workspaces-and-roles/).
 
 ## Create a campaign
 
-Select **New campaign** on **Overview** or **All campaigns**. The campaign is saved as a draft at each step, and **Save and close** keeps it for later. Nothing is sent until you schedule it.
+Select **Create campaign** on **Summary** or **All campaigns**. The campaign is saved as a draft at each step, and **Save and close** keeps it for later. Nothing is sent until you schedule it.
 
 <Steps>
 
@@ -74,9 +74,10 @@ Select **New campaign** on **Overview** or **All campaigns**. The campaign is sa
 
    For a WhatsApp call:
    - **Call from**: the WhatsApp number. If it can't call people yet, the reason shows under the field.
-   - **Call permission template**: an approved Call permission template of that number's account. It is the request Caplo sends first.
-   - **Agent**: the agent that answers on the number's WhatsApp channel, which talks with each person who answers. It is recorded when you schedule the campaign.
-   - **Fill the blanks**: every blank in the template's body takes a column from your lists, or **The same text for everyone**, with an **If empty, use** text.
+   - **Permission request**: an approved Call permission template of that number's account. It is the message Caplo sends first.
+   - **Agent**: the agent that answers on the number's WhatsApp channel, which talks with each person who answers and with anyone who replies to the request. It is recorded when you schedule the campaign.
+   - **Greeting**: the agent's first words when the person answers the call, up to 500 characters. Say who you are and why you're calling. See [The greeting](#the-greeting).
+   - **Fill the blanks**: every blank in the template's body takes a column from your lists, or **The same text for everyone**, with an **If empty, use** text. **Fill the greeting's blanks** does the same for the greeting.
 
 3. **Audience.** Tick the lists under **Send to** and any under **Leave out**, then select **Count who it reaches**. See [Who is reached](#who-is-reached).
 
@@ -105,6 +106,7 @@ For a WhatsApp call campaign:
 
 - The WhatsApp number is ready, meets the [calling prerequisites](/channels/whatsapp/#calls-to-customers), and a channel answers on it.
 - A Call permission template is chosen, WhatsApp approved it, and you chose its current wording. Its blanks are filled like a message template's.
+- The greeting is written, and with its **If empty** texts it is one line of at most 500 characters. Every blank in it is filled.
 - The number's channel hands people to your team, and every agent answering on it can transfer to a person.
 - Your plan places campaign calls. The check says how many at once.
 
@@ -289,7 +291,7 @@ Some holds don't pause the campaign: it waits and goes on by itself, and **Sende
 
 ## Results and people
 
-**Overview** shows the last 30 days: people in campaigns, people reached, conversations, opt-outs and what was spent. Below are **Needs attention** (paused campaigns, numbers that can't send at full pace, templates WhatsApp refused), **Sending now** and **Coming up**. **Calendar** shows each week's sends, including the planned repeats of scheduled campaigns.
+**Summary** shows the last 30 days: people in campaigns, people reached, conversations, opt-outs and what was spent. Below are **Needs attention** (paused campaigns, numbers that can't send at full pace, templates WhatsApp refused), **Sending now** and **Coming up**. **Calendar** shows each week's sends, including the planned repeats of scheduled campaigns.
 
 A WhatsApp message campaign's page shows **In the campaign**, **Sent**, **Read** (of messages delivered), **Replied** and **Spent**, with its progress. A phone call campaign's shows **In the campaign**, **Called**, **Answered** (of calls dialed, voicemail not counted), **Talked to the end** and **Spent**. A WhatsApp call campaign's shows **In the campaign**, **Asked**, **Allowed**, **Answered**, **Talked to the end** and **Spent**. For a repeating campaign, choose one run or **Every run**.
 
@@ -334,7 +336,7 @@ For a WhatsApp message campaign:
 
 The estimate counts one conversation for each person and leaves out the AI your agent uses to answer replies, so **Spent** can be higher: a person whose thread goes past 20 agent replies or 24 hours counts as another [conversation](/billing/how-billing-works/#platform-fees).
 
-For a phone call campaign, the estimate calls everyone once and expects a share of them to answer, which it states. **Answered calls** prices each expected answered call at your plan's voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no platform fee per call minute or per try for campaign calls, and a greeting left on voicemail has no voice conversation fee. From a Caplo number, each call also uses [phone minutes](/billing/how-billing-works/#phone-minutes) at the carrier's cost, a voicemail greeting included. The estimate leaves out phone minutes, and the AI and speech your agent uses, which is charged at list price for providers set to **Caplo Managed**. From your own Twilio or Telnyx number, your carrier bills you for the calls.
+For a phone call campaign, the estimate calls everyone once and expects a share of them to answer, which it states. **Answered calls** prices each expected answered call at your plan's voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no platform fee per call minute or per try for campaign calls, and a greeting left on voicemail has no voice conversation fee. From a Caplo number, each call also uses [phone minutes](/billing/how-billing-works/#phone-minutes) at the carrier's cost, a voicemail greeting included. The estimate leaves out phone minutes, and the AI and speech your agent uses, which is charged at list price for providers set to **Caplo's key**. From your own Twilio or Telnyx number, your carrier bills you for the calls.
 
 For a WhatsApp call campaign, each answered call is one voice conversation, priced at your plan's voice conversation fee, and shows **Not priced** when no voice conversation fee applies to your workspace. Caplo charges no fee per call minute and uses no phone minutes. Meta charges its per-minute calling rates by the person's country, in 6-second steps, and the estimate shows them with the cost of the request template.
 
