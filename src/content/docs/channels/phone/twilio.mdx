@@ -7,18 +7,18 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-Caplo answers calls to your Twilio numbers through Twilio Elastic SIP Trunking. You create the trunk in your Twilio account and point it at Caplo; Caplo never creates trunks, buys numbers or changes your Twilio configuration. For how phone channels work as a whole, see [Phone calls](/channels/phone/).
+Caplo answers calls to your Twilio numbers through Twilio Elastic SIP Trunking. Caplo creates the trunk and puts the number you choose on it when you select **Set up for me**, or you do it yourself in the Twilio console. Caplo never buys numbers, and changes nothing else in your account. For how phone channels work as a whole, see [Phone calls](/channels/phone/).
 
 ## What you need
 
 | Value | Where to find it in Twilio | What Caplo does with it |
 | --- | --- | --- |
 | **Twilio Account SID** | The account dashboard. Starts with `AC`. | Selects the account or subaccount whose numbers you connect. |
-| **API Key SID** and **API Key Secret** | **API keys & tokens**. Create a key in the same account as the Account SID. The SID starts with `SK`. | Reads the account's phone numbers, the trunks they are assigned to, and call records after calls end. |
+| **API Key SID** and **API Key Secret** | **API keys & tokens**. Create a key in the same account as the Account SID. The SID starts with `SK`. | Reads the account's phone numbers, the trunks they are assigned to, and call records after calls end, and sets up the numbers you choose. |
 
 The account must be in Twilio's **US1** region and upgraded: Twilio offers Elastic SIP Trunking only after you upgrade a trial account. Buy the number in Twilio first, or use one you have there.
 
-Caplo only reads through the API key: incoming phone numbers, calls, and Elastic SIP trunks. A Standard key works. If you use a Restricted key, give it read access to those three resources.
+Use a Standard key. A Restricted key with read access to incoming phone numbers, calls and Elastic SIP trunks also works, but then you set each number up yourself. Caplo changes something in Twilio only when you select **Set up for me**.
 
 Caplo stores the secrets encrypted and never shows them again. You also need a role that can manage integrations (Owner, Admin or Developer), and phone numbers enabled for your workspace. See [Before you start](/channels/phone/#before-you-start).
 
@@ -30,7 +30,7 @@ Caplo stores the secrets encrypted and never shows them again. You also need a r
 
 2. Enter an **Account name**, the **Twilio Account SID**, **API Key SID** and **API Key Secret**, then select **Add account**. Caplo checks the credentials with Twilio and lists the account's voice numbers.
 
-3. Select **Connection details** on the new account. The **SIP connection** panel shows the values you need in Twilio:
+3. **Connection details** opens with the account's numbers. **Set it up yourself in Twilio** shows the values a trunk of your own needs:
 
    | Field | Use |
    | --- | --- |
@@ -39,9 +39,21 @@ Caplo stores the secrets encrypted and never shows them again. You also need a r
 
 </Steps>
 
-Connecting changes nothing in Twilio. Your numbers keep their current routing until you assign them to a trunk.
+Connecting changes nothing in Twilio. Your numbers keep their current routing until you set them up.
 
-## Route a number to Caplo
+## Let Caplo set the number up
+
+Select **Set up for me** beside the number, in **Connection details** or while you create the phone channel. If an app answers the number now, Caplo asks you before it moves the number. In your Twilio account, Caplo then:
+
+- creates an Elastic SIP trunk named **Caplo** with Secure Trunking, Caplo's origination URI, a termination URI, and Call Transfer turned on
+- creates a credential list for the calls Caplo places from the number
+- adds the number to the trunk
+
+The next number you set up uses the same trunk. If a step fails, select the button again: Caplo carries on where it stopped. To ring people, also allow their countries in Twilio's voice geographic permissions; only you can change those.
+
+If the number shows **Ready to connect**, [set up a phone channel](/channels/phone/#set-up-a-phone-channel) for it. A number that is already on a trunk of yours stays there: point that trunk at Caplo yourself.
+
+## Set the number up yourself
 
 <Steps>
 
@@ -139,9 +151,12 @@ Blockers next to a number in **Connection details**:
 | The number is no longer available in this account. | The number was released or moved. Check the account in Twilio, then refresh. |
 | Enable this account connection. | The account is disabled in Caplo. Select **Enable**. |
 | Refresh the account and numbers. | Caplo could not check the account for more than 24 hours. Check its API key, then select **Refresh account and numbers**. |
+| Not set up for Caplo yet | Select **Set up for me**, or add the number to a trunk yourself. |
 | Assign the number to an Elastic SIP trunk configured with the origination URI. | Add the number to the trunk, then refresh. |
 
-**No voice-capable numbers found.** Assign an owned voice number to an Elastic SIP trunk in Twilio, then refresh.
+**No numbers that take calls found.** Buy a voice number in Twilio, then refresh.
+
+**This Twilio API key may not change the account.** Create a Standard API key in Twilio, then select **Change credentials** in the menu beside the account and enter it.
 
 **Adding the account fails.** Check that the API key belongs to the account in **Twilio Account SID**, that the key is active, and that the account is in the US1 region.
 
