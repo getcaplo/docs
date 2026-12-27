@@ -5091,17 +5091,18 @@ Each call is one conversation. It appears under **Conversations** with the chann
 
 [Section titled “Choose a number”](#choose-a-number)
 
-A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Calls on it use [phone minutes](/billing/how-billing-works/#phone-minutes), at the carrier’s cost; incoming calls in Pakistan are free. It can only call and transfer to numbers in its own country. Each number in the list says whether it **Can transfer calls** to a person or takes **Incoming calls only**. Pakistani Caplo numbers are Lahore (+92 42) numbers by default; ask [Caplo support](/resources/support/) for a Karachi or Islamabad number.
+A **Caplo number** is the quickest start: you choose it while creating the channel, and Caplo provides and routes it, so there is no carrier account to set up. It has a monthly price, and Pro and Business include some numbers; see [Phone numbers](/billing/how-billing-works/#phone-numbers). Calls on it use [phone minutes](/billing/how-billing-works/#phone-minutes), at the carrier’s cost; incoming calls in Pakistan are free. It can only call and transfer to numbers in its own country. Each number in the list says whether it **Can ring people**, which transfers and **My team first** need. Pakistani Caplo numbers are Lahore (+92 42) numbers by default; ask [Caplo support](/resources/support/) for a Karachi or Islamabad number.
 
 To keep numbers you already have, bring them from Twilio or Telnyx. Both carriers work the same way once connected. Pick the one where your numbers already are.
 
-|                                | Twilio                                                                         | Telnyx                                                                       |
-| ------------------------------ | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| What you connect               | Account SID, an API key and the account’s Auth Token                           | An API v2 key and the account’s public key                                   |
-| Where calls are routed         | An Elastic SIP trunk with Caplo’s origination URI                              | An FQDN SIP connection to Caplo’s SIP host, with credentials Caplo gives you |
-| Account limits                 | US1 region accounts only                                                       | None specific to Caplo                                                       |
-| Number checks                  | When you connect, rotate credentials or select **Refresh account and numbers** | Automatically about once an hour, and when you refresh                       |
-| Extra setup for warm transfers | A termination SIP URI and a credential list on the trunk                       | The connection must be allowed to place outbound calls                       |
+|                            | Twilio                                                                                       | Telnyx                                                                       |
+| -------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| What you connect           | Account SID and an API key                                                                   | An API v2 key                                                                |
+| Trial accounts             | Cannot be used: Twilio offers SIP trunks only after you upgrade                              | Can call, and be called by, one verified number only                         |
+| Where calls are routed     | An Elastic SIP trunk with Caplo’s origination URI                                            | An FQDN SIP connection to Caplo’s SIP host, with credentials Caplo gives you |
+| Account limits             | US1 region accounts only                                                                     | None specific to Caplo                                                       |
+| Number checks              | Automatically about once an hour, and when you refresh                                       | Automatically about once an hour, and when you refresh                       |
+| Extra setup to ring people | A termination SIP URI and a credential list on the trunk, and the countries you ring allowed | An outbound voice profile that allows the countries you ring                 |
 
 Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a Telnyx number](/channels/phone/telnyx/).
 
@@ -5116,9 +5117,9 @@ Setup guides: [Connect a Twilio number](/channels/phone/twilio/) and [Connect a 
 3. On **Phone connection**, choose the **Voice provider** and the **Phone number**, then select **Continue**:
 
    * **Caplo number**: search by digits, then choose one of **This workspace’s numbers**, or one under **Available to buy** and select **Buy number**. The number is yours from then on, charged each day until you release it. Only numbers no other channel uses can be chosen.
-   * **Twilio** or **Telnyx**: choose the connected account and the number. Only verified numbers that no other channel uses can be chosen.
+   * **Twilio** or **Telnyx**: choose the connected account and the number. Only numbers that are set up at the carrier and that no other channel uses can be chosen.
 
-4. On **Conversation**, optionally choose who the line can pass callers to (see [Pass callers to a person](#pass-callers-to-a-person)), then select **Create channel**.
+4. On **Conversation**, check the settings, then select **Create channel**. The agent answers every call from then on; to have your own phone or your team ring first, see [Choose who answers first](#choose-who-answers-first).
 
 5. Caplo creates the number’s route, usually within a minute. For a carrier number, it shows **Provisioning** and then **Ready** under **Number routes** in the SIP connection panel.
 
@@ -5148,7 +5149,26 @@ The provider and the number are fixed once the channel exists. To have a differe
 
   See [`caplo channel deploy`](/reference/cli/channel/#caplo-channel-deploy).
 
-To change who the line can pass callers to later, open the channel and select **Configure** on its phone entry point.
+To change who the line can pass callers to, open the channel and select **Configure** beside **Who answers calls**.
+
+## Choose who answers first
+
+[Section titled “Choose who answers first”](#choose-who-answers-first)
+
+By default the agent answers every call. To change that, open the channel and select **Configure** beside **Who answers calls**. The choice is this line’s own; other lines keep theirs. It applies from the next call, with nothing to publish.
+
+| Choice                            | What a caller gets                                                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **AI agent, every time**          | The agent answers at once.                                                                                                                                               |
+| **My phone first**                | Your phone rings as it does today. The agent answers when you do not pick up, are busy or are switched off. For a number of your own that you forward.                   |
+| **My team first**                 | Caplo rings your [people to call](#people-to-call) one after another, for 10 to 30 seconds each. The caller hears ringing. The agent answers when nobody takes the call. |
+| **AI agent first, then a person** | The agent answers and [passes the caller on](#pass-callers-to-a-person) when they ask for a person.                                                                      |
+| **It depends on the time**        | Your team rings first in the working hours you set. At all other times, holidays included, the agent answers.                                                            |
+
+When your team rings first, whoever picks up hears who is calling and presses 1 to take the call, so voicemail never takes a caller. Caplo rings at most the first four numbers, skips anyone outside their own working hours, and never rings a phone that forwards every call to this line.
+
+* **What it costs.** With **My phone first**, a call you take yourself never reaches Caplo and costs nothing here. With **My team first**, Caplo places a call to your phone, so you pay for two calls while you talk: the customer’s and the one to you. The platform fee for a conversation applies only when the agent speaks. See [Costs](#costs).
+* **How it sounds.** A call your team takes through Caplo travels through Caplo’s servers, so each side can hear the other a fraction of a second later than on a direct call. With **My phone first**, a call you take yourself is not affected.
 
 ## Keep your existing number
 
@@ -5156,24 +5176,40 @@ To change who the line can pass callers to later, open the channel and select **
 
 You don’t have to give customers a new number. Keep the one you have, on a mobile, a landline, an office phone system or an internet company’s SIP trunk, and forward its calls to your Caplo, Twilio or Telnyx number. Your number stays with your phone company.
 
-1. Create the phone channel, then open **Configure** and, under **Do customers already call another number?**, enter your existing number.
+1. Create the phone channel, then select **Configure** beside **Who answers calls**. Under **Which number do customers call?** choose **My own number**, enter it with its country code, choose who should answer first, and save.
 
-2. Turn on forwarding on the existing number, to the channel’s number with its country code:
+2. Caplo shows the code to dial on that phone, or a message to send to your phone company. Until you do this, calls still end at your own phone, and the channel shows **Needs action**. Caplo shows the code only while the line takes calls, never for a paused channel or one still being set up.
 
-   | Your existing number                       | Only calls you don’t take (recommended)                                                                                | Every call                     | Turn it off         |
-   | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------- |
-   | Mobile phone                               | Dial `**004*+15550100142#`                                                                                             | Dial `**21*+15550100142#`      | `##004#` or `##21#` |
-   | Landline, office phone system or SIP trunk | Ask your phone company, or whoever runs the phone system, to forward unanswered and busy calls to the channel’s number | Ask them to forward every call | Ask them            |
+   | You chose          | What the phone has to do              | Code on a mobile phone                                      | Turn it off |
+   | ------------------ | ------------------------------------- | ----------------------------------------------------------- | ----------- |
+   | **My phone first** | Forward only the calls you don’t take | `**004*+15550100142**20#`, where 20 is the seconds it rings | `##004#`    |
+   | Any other choice   | Forward every call                    | `**21*+15550100142#`                                        | `##21#`     |
 
-   The first choice rings your phone as usual, and the agent answers when you don’t pick up, are busy or are switched off. Some networks use other codes, or a call forwarding page in the phone’s settings.
+   Caplo suggests the phone’s network from its number and shows that network’s codes; choose another if the number moved. If the phone shows an error, open **The phone shows an error?** for one code per kind of missed call. For an office phone system, a SIP trunk or a landline without codes, Caplo gives you a message for whoever runs it.
 
 3. Ask your phone company to pass on the **original caller’s number**. Otherwise every call shows your own number, and the agent has to ask callers for theirs.
 
-4. Call your existing number from another phone. The agent should answer.
+4. Select **Check my test call**, then call your existing number from another phone. Caplo shows each call that arrives and asks whether it was yours.
 
-* Your phone company charges the forwarded part of each call. Use a channel number in the same country as your existing number, or each call is charged as international.
-* **If every call is forwarded, don’t use that same number as a person to pass callers to**: the call would come back to the agent. Use another phone, or forward only the calls you don’t take. **Test** under **People to call** tells you when this happens.
+If you change who answers first later, the phone may need another code. The channel shows **Needs action** with the codes until you have dialed them. When you switch between the two kinds of forwarding, dial both codes in the order shown: the first stops the old one, which would otherwise come back later.
+
+* Your phone company may charge the forwarded part of each call. Use a channel number in the same country as your existing number, or each call is charged as international.
+* **If every call is forwarded, that same phone cannot be a person to call on this line**: the call would come straight back. Use another phone, or choose **My phone first**. **Test** under **People to call** tells you when this happens.
 * A SIP trunk from another company can’t be connected to Caplo directly. Only Twilio and Telnyx accounts and Caplo numbers can.
+
+### Numbers in Pakistan
+
+[Section titled “Numbers in Pakistan”](#numbers-in-pakistan)
+
+| Network       | Usual first digits            | Forward every call    | Forward missed calls                                                            | Turn it off            | Helpline |
+| ------------- | ----------------------------- | --------------------- | ------------------------------------------------------------------------------- | ---------------------- | -------- |
+| Jazz          | 030, 032                      | `**21*+924235550100#` | `**004*+924235550100**20#`, or `**61*`, `**67*` and `**62*` one by one          | `##21#`, `##004#`      | 111      |
+| Zong          | 031, 0370, 0371               | the same              | the same                                                                        | the same               | 310      |
+| Ufone, Onic   | 033                           | the same              | the same                                                                        | the same               | 333      |
+| Telenor       | 034                           | the same              | the same                                                                        | the same               | 345      |
+| PTCL landline | city code, such as 042 or 051 | `*21*04235550100#`    | `*06*04235550100#` when you do not answer, `*09*04235550100#` when you are busy | `#21#`, `#06#`, `#09#` | 1218     |
+
+The mobile codes are the ones the GSM standard gives every mobile network. A number can move to another network and keep its first digits, so check which one it is on now. For a PTCL landline, first call 1218 and ask for Call Transfer and Forwarding; PTCL decides how long the phone rings. Forwarding your missed calls replaces a missed call alert or voicemail on that phone.
 
 ## Voice settings for phone calls
 
@@ -5224,9 +5260,9 @@ Save each person or team once, then use them on any phone line, website or [robo
 
 4. Save, then select **Test** beside the person. Caplo rings the number; pressing 1 marks it as working.
 
-5. On the phone channel, tick the people this line can pass callers to and put them in order. The first one is used when a caller only asks for “a person”. A line can have up to 10 people.
+5. On the phone channel, select **Configure** beside **Who answers calls**, tick the people this line can ring or pass callers to, and put them in order. The first one is used when a caller only asks for “a person”. A line can have up to 10 people.
 
-Any phone works: a mobile, a landline, or the number of an office phone system, with an extension if it needs one. It does not have to be connected to Caplo. You can also choose one of your connected Twilio, Telnyx or Caplo numbers instead of typing one. A number that an agent answers cannot be used, because the caller would come back to the AI. A Caplo number can only ring numbers in its own country, and only a number that **Can transfer calls**.
+Any phone works: a mobile, a landline, or the number of an office phone system, with an extension if it needs one. It does not have to be connected to Caplo. You can also choose one of your connected Twilio, Telnyx or Caplo numbers instead of typing one. A number that an agent answers cannot be used, because the caller would come back to the AI. A Caplo number can only ring numbers in its own country, and only a number that **Can ring people**.
 
 Changing a person’s number works from the next call, with nothing to publish.
 
@@ -5276,15 +5312,15 @@ After a warm transfer connects, the conversation between the caller and your tea
 
 [Section titled “What callers hear when something goes wrong”](#what-callers-hear-when-something-goes-wrong)
 
-| Situation                                                                                                           | What the caller hears                                                               |
-| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| The number has no phone channel, or its route is not **Ready**                                                      | Caplo does not answer; the caller gets your carrier’s failed-call treatment.        |
-| The channel is paused, the carrier account is turned off, the release was revoked, or Caplo is at its call capacity | The call is disconnected without a message.                                         |
-| A Twilio number has not been checked for 24 hours                                                                   | The call is disconnected without a message. Select **Refresh account and numbers**. |
-| A reply cannot be produced right now                                                                                | The **Unavailable line**, then the agent keeps listening.                           |
-| A reply fails                                                                                                       | The **Error line**, then the agent keeps listening.                                 |
-| A speech provider refuses your own key                                                                              | The call ends. Check the key under **Settings** then **Model & voice keys**.        |
-| The caller stays silent                                                                                             | The **Silence check line**, then the **Silence goodbye line**, and the call ends.   |
+| Situation                                                                                                           | What the caller hears                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| The number has no phone channel, or its route is not **Ready**                                                      | Caplo does not answer; the caller gets your carrier’s failed-call treatment.                                     |
+| The channel is paused, the carrier account is turned off, the release was revoked, or Caplo is at its call capacity | The call is disconnected without a message.                                                                      |
+| Caplo could not check the carrier account for 24 hours, for example because its API key was deleted                 | The call is disconnected without a message. Change the credentials, then select **Refresh account and numbers**. |
+| A reply cannot be produced right now                                                                                | The **Unavailable line**, then the agent keeps listening.                                                        |
+| A reply fails                                                                                                       | The **Error line**, then the agent keeps listening.                                                              |
+| A speech provider refuses your own key                                                                              | The call ends. Check the key under **Settings** then **Model & voice keys**.                                     |
+| The caller stays silent                                                                                             | The **Silence check line**, then the **Silence goodbye line**, and the call ends.                                |
 
 Fixed lines left empty use the platform’s wording, shown as placeholders in the agent’s voice settings.
 
@@ -5344,11 +5380,11 @@ Until you release it, the number stays in the workspace, and you can choose it a
 * In **Channel accounts**, open the account’s **Connection details**. The number should be **Ready to connect**, and under **Number routes** it should be **Ready**. A blocker next to the number says what to fix.
 * Check that the account is turned on and the channel is not paused.
 * Check the SIP settings in your carrier account against **Connection details**. Copy the values again rather than typing them.
-* For Twilio, select **Refresh account and numbers**: a Twilio number not checked for 24 hours stops taking calls.
+* If the account shows that it could not be checked, change its credentials, then select **Refresh account and numbers**.
 
 **The call connects and then hangs up straight away.** The channel may be paused, the release revoked, or another call may be using your workspace’s call capacity. Try again once other calls have ended. If your speech providers use your own keys, check that the keys still work.
 
-**The caller hears nothing, or the agent does not hear the caller.** This is usually a media setting at the carrier. For Telnyx, enable SRTP and the PCMU (G.711 μ-law) codec on the connection. For Twilio, check the trunk has not been changed since you connected it, then select **Refresh account and numbers**. If the greeting plays but the agent never answers, check that the caller speaks the agent’s **Call language**.
+**The caller hears nothing, or the agent does not hear the caller.** This is usually a media setting at the carrier. For Telnyx, check that the connection still offers the PCMU (G.711 μ-law) codec. For Twilio, check the trunk has not been changed since you connected it, then select **Refresh account and numbers**. If the greeting plays but the agent never answers, check that the caller speaks the agent’s **Call language**.
 
 **Transfers fail.** The caller hears the transfer failed line when none of the person’s numbers answers within 30 seconds, nobody presses 1, or the carrier refuses the transfer. The conversation shows who was rung and what happened. Check:
 
@@ -5356,7 +5392,7 @@ Until you release it, the number stays in the workspace, and you can choose it a
 * The person is inside their working hours, and **Test** reaches their phone.
 * The line shows **Ready to transfer**. If not, it says what to change at your carrier.
 
-**Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller’s number, and enter your number under **Do customers already call another number?** so the agent treats those callers as unknown and asks for their number.
+**Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller’s number, and enter your number as **My own number** under **Who answers calls** so the agent treats those callers as unknown and asks for their number.
 
 **The number is not in the list when creating the channel.** It must be voice-capable, routed to Caplo (an Elastic SIP trunk for Twilio, an FQDN SIP connection for Telnyx), and not already used by another channel. Fix the routing, then select **Refresh account and numbers**.
 
@@ -5382,12 +5418,11 @@ Caplo answers calls to your Telnyx numbers through a Telnyx FQDN SIP connection.
 
 [Section titled “What you need”](#what-you-need)
 
-| Value                  | Where to find it in Telnyx                                                                                                       | What Caplo does with it                                   |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| **Telnyx API v2 key**  | The portal’s account settings, under **API Keys**. Create a key for Caplo.                                                       | Reads the account’s phone numbers and SIP connections.    |
-| **Ed25519 public key** | The portal’s account settings, next to the API keys, as the account’s public key. A Base64 value of 44 characters ending in `=`. | Required by the connect form and stored with the account. |
+| Value                 | Where to find it in Telnyx                                                 | What Caplo does with it                                |
+| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **Telnyx API v2 key** | The portal’s account settings, under **API Keys**. Create a key for Caplo. | Reads the account’s phone numbers and SIP connections. |
 
-Copy the **public** key. Never paste a private signing key.
+Buy the number in Telnyx first, or use one you have there. A Telnyx trial account can only call, and be called by, its one verified number, so upgrade it before customers call.
 
 Caplo only reads through the API key. It stores the key encrypted and never shows it again. You also need a role that can manage integrations (Owner, Admin or Developer), and phone numbers enabled for your workspace. See [Before you start](/channels/phone/#before-you-start).
 
@@ -5397,18 +5432,16 @@ Caplo only reads through the API key. It stores the key encrypted and never show
 
 1. In the console, open **Channels** then **Channel accounts**, then select **Add account** on the **Telnyx** card.
 
-2. Enter an **Account name**, the **Telnyx API v2 key** and the **Ed25519 public key**, then select **Add account**. Caplo checks the key with Telnyx and lists the account’s voice numbers.
+2. Enter an **Account name** and the **Telnyx API v2 key**, then select **Add account**. Caplo checks the key with Telnyx and lists the account’s voice numbers.
 
 3. Select **Connection details** on the new account. The **SIP connection** panel shows what your Telnyx connection needs:
 
-   | Field                         | Use                                                                                       |
-   | ----------------------------- | ----------------------------------------------------------------------------------------- |
-   | **SIP host**                  | The address Telnyx sends calls to.                                                        |
-   | **Port and transport**        | The port and protocol for that address, for example TLS.                                  |
-   | **SIP URI**                   | The same address as a single SIP URI, for settings that ask for one.                      |
-   | **Username** and **Password** | Credentials Caplo created for this Telnyx account. Select **Reveal** to see the password. |
-
-   **Verification key** shows a fingerprint of the public key you entered, so you can tell which key is stored.
+   | Field                         | Use                                                                                                                 |
+   | ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+   | **SIP host**                  | The address Telnyx sends calls to.                                                                                  |
+   | **Port and transport**        | The port and protocol for that address, for example TLS.                                                            |
+   | **SIP URI**                   | The same address as a single SIP URI, for settings that ask for one.                                                |
+   | **Username** and **Password** | To ring people from this number. Caplo created them for this Telnyx account. Select **Reveal** to see the password. |
 
 Connecting changes nothing in Telnyx. Your numbers keep their current routing until you assign them to the connection.
 
@@ -5416,11 +5449,11 @@ Connecting changes nothing in Telnyx. Your numbers keep their current routing un
 
 [Section titled “Route a number to Caplo”](#route-a-number-to-caplo)
 
-1. In the Telnyx portal, create a SIP connection of type **FQDN** that points to Caplo’s **SIP host**, on the port and transport shown in **Connection details**. Copy the values rather than typing them.
+1. In the Telnyx portal, open **Voice**, then **SIP Trunking**, and create a SIP connection of type **FQDN**. Add Caplo’s **SIP host** with the port shown in **Connection details**, and choose it for inbound calls. Copy the values rather than typing them.
 
-2. Use credential authentication with the **Username** and **Password** from **Connection details**.
+2. On the **Inbound** settings, set the **Destination number format** and the **Origination number format** to **+E.164**. Telnyx starts with other formats, which leave out the plus or the country code, and then the agent does not see who is calling.
 
-3. Enable SRTP media encryption and the PCMU (G.711 μ-law) codec on the connection.
+3. Also on **Inbound**, set the **SIP transport protocol** to the one shown in **Connection details**, such as TLS. Telnyx starts with UDP. **Encrypted media** can be SRTP or off.
 
 4. Assign the phone number to this connection.
 
@@ -5442,7 +5475,13 @@ You can use one FQDN connection for every number you send to Caplo from the same
 
 **Cold transfers** ask Telnyx to transfer the call (SIP REFER) to the person’s number or SIP address. Turn on **Confirm blind transfer** on the FQDN connection. Without it, Telnyx reports the transfer as done before the person answers, so a busy line ends the call and the agent cannot carry on.
 
-**Warm transfers** make a new call from your Telnyx account to the person, authenticated with the same username and password. Make sure the connection is allowed to place outbound calls to the target, which in Telnyx means an outbound voice profile assigned to the connection that permits the destination. The channel’s **Configure** dialog tells you when either setting is missing.
+**Warm transfers**, and lines where [your team answers first](/channels/phone/#choose-who-answers-first), make a new call from your Telnyx account to the person:
+
+* Under **Outbound calls authentication**, choose credentials and enter the **Username** and **Password** from **Connection details**.
+* On the **Outbound** settings, choose an outbound voice profile.
+* In that profile, allow every country you want to ring. A new profile allows only the United States and Canada.
+
+**Who answers calls** on the channel tells you when the profile or **Confirm blind transfer** is missing. It cannot see which countries the profile allows, so use **Test** under **People to call** to be sure a phone rings.
 
 The transferred call is billed to your Telnyx account.
 
@@ -5463,9 +5502,9 @@ Number discovery does not prove that audio works both ways, so make a real call 
 
 Caplo checks a Telnyx account’s numbers and connections automatically about once an hour, and whenever you select **Refresh account and numbers**. After you change something in Telnyx, refresh to apply it straight away.
 
-If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Telnyx, its numbers stop taking calls until a check succeeds. Rotate the credentials to fix it.
+If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Telnyx, its numbers stop taking calls until a check succeeds. Change the credentials to fix it.
 
-To replace the API key or public key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The SIP username and password stay the same, so you do not need to change the connection in Telnyx.
+To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The SIP username and password stay the same, so you do not need to change the connection in Telnyx.
 
 ## What not to change in Telnyx
 
@@ -5475,7 +5514,7 @@ While a number serves a phone channel, leave these as they are:
 
 * The connection’s host, port and transport. Without them, calls never reach Caplo.
 * The connection’s username and password.
-* SRTP and the PCMU codec on the connection. Without them, callers may hear nothing.
+* The two number formats, and the PCMU codec, on the connection.
 * The number’s assignment to the connection, and the connection’s enabled state. A disabled connection stops calls.
 
 If you change any of them, select **Refresh account and numbers** in Caplo and make a test call.
@@ -5498,21 +5537,21 @@ To stop all numbers of a Telnyx account at once, open the menu beside the accoun
 
 Blockers next to a number in **Connection details**:
 
-| Message                                                                                  | Fix                                                                                               |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| The number is no longer available in this account.                                       | The number was released or moved. Check the account in Telnyx, then refresh.                      |
-| Enable this account connection.                                                          | The account is disabled in Caplo. Select **Enable**.                                              |
-| Refresh the account and numbers.                                                         | The last check is more than 24 hours old. Select **Refresh account and numbers**.                 |
-| Enable the number’s SIP connection in Telnyx.                                            | The connection is disabled in Telnyx. Enable it, then refresh.                                    |
-| Assign the number to an FQDN SIP connection configured with the SIP connection settings. | The number is on another connection type or none. Assign it to the FQDN connection, then refresh. |
+| Message                                                                                  | Fix                                                                                                                       |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| The number is no longer available in this account.                                       | The number was released or moved. Check the account in Telnyx, then refresh.                                              |
+| Enable this account connection.                                                          | The account is disabled in Caplo. Select **Enable**.                                                                      |
+| Refresh the account and numbers.                                                         | Caplo could not check the account for more than 24 hours. Check its API key, then select **Refresh account and numbers**. |
+| Enable the number’s SIP connection in Telnyx.                                            | The connection is disabled in Telnyx. Enable it, then refresh.                                                            |
+| Assign the number to an FQDN SIP connection configured with the SIP connection settings. | The number is on another connection type or none. Assign it to the FQDN connection, then refresh.                         |
 
 **No voice-capable numbers found.** Assign an owned number to an FQDN SIP connection in Telnyx, then refresh.
 
-**Adding the account fails.** Check that the API key is active and that the public key is the 44-character Base64 value from your Telnyx account, not a private key.
+**Adding the account fails.** Check that the API key is active and belongs to the account.
 
-**The call connects but there is no audio.** Check that SRTP and the PCMU (G.711 μ-law) codec are enabled on the connection.
+**The call connects but there is no audio.** Check that the connection offers the PCMU (G.711 μ-law) codec.
 
-**Calls are not answered.** Check the connection’s host, port, transport and credentials against **Connection details**, that the route is **Ready**, and that the channel is not paused. See [Troubleshooting](/channels/phone/#troubleshooting) for more.
+**Calls are not answered.** Check the connection’s host, port and transport against **Connection details**, that the route is **Ready**, and that the channel is not paused. See [Troubleshooting](/channels/phone/#troubleshooting) for more.
 
 # Connect a Twilio number
 
@@ -5528,9 +5567,8 @@ Caplo answers calls to your Twilio numbers through Twilio Elastic SIP Trunking. 
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Twilio Account SID**                 | The account dashboard. Starts with `AC`.                                                              | Selects the account or subaccount whose numbers you connect.                                          |
 | **API Key SID** and **API Key Secret** | **API keys & tokens**. Create a key in the same account as the Account SID. The SID starts with `SK`. | Reads the account’s phone numbers, the trunks they are assigned to, and call records after calls end. |
-| **Account Auth Token**                 | **API keys & tokens**, under the account’s auth tokens.                                               | Required by the connect form. Caplo stores it encrypted.                                              |
 
-The account must be in Twilio’s **US1** region. The API Key Secret and the Account Auth Token are different values; the form needs both.
+The account must be in Twilio’s **US1** region and upgraded: Twilio offers Elastic SIP Trunking only after you upgrade a trial account. Buy the number in Twilio first, or use one you have there.
 
 Caplo only reads through the API key: incoming phone numbers, calls, and Elastic SIP trunks. A Standard key works. If you use a Restricted key, give it read access to those three resources.
 
@@ -5542,14 +5580,14 @@ Caplo stores the secrets encrypted and never shows them again. You also need a r
 
 1. In the console, open **Channels** then **Channel accounts**, then select **Add account** on the **Twilio** card.
 
-2. Enter an **Account name**, the **Twilio Account SID**, **API Key SID**, **API Key Secret** and **Account Auth Token**, then select **Add account**. Caplo checks the credentials with Twilio and lists the account’s voice numbers.
+2. Enter an **Account name**, the **Twilio Account SID**, **API Key SID** and **API Key Secret**, then select **Add account**. Caplo checks the credentials with Twilio and lists the account’s voice numbers.
 
 3. Select **Connection details** on the new account. The **SIP connection** panel shows the values you need in Twilio:
 
-   | Field                                                 | Use                                                             |
-   | ----------------------------------------------------- | --------------------------------------------------------------- |
-   | **Origination URI**                                   | Where the trunk sends calls. Always copy it from here.          |
-   | **Termination username** and **Termination password** | Only for warm transfers. Select **Reveal** to see the password. |
+   | Field                                                 | Use                                                                     |
+   | ----------------------------------------------------- | ----------------------------------------------------------------------- |
+   | **Origination URI**                                   | Where the trunk sends calls. Always copy it from here.                  |
+   | **Termination username** and **Termination password** | To ring people from this number. Select **Reveal** to see the password. |
 
 Connecting changes nothing in Twilio. Your numbers keep their current routing until you assign them to a trunk.
 
@@ -5579,21 +5617,22 @@ Secure Trunking (encrypted calls) can be on or off. Caplo accepts calls either w
 
 [Section titled “Transfers”](#transfers)
 
-If the channel passes callers to your team, the trunk must allow it. Change these on the trunk in Twilio, then select **Refresh account and numbers** in Caplo, because Caplo reads the trunk’s settings only when the account is checked.
+If the channel passes callers to your team, the trunk must allow it. Change these on the trunk in Twilio, then select **Refresh account and numbers** in Caplo, so that Caplo reads the new settings straight away.
 
 **Cold transfers** use SIP REFER:
 
 * In the trunk’s general settings, turn on **Call Transfer (SIP REFER)**.
 * To transfer to a phone number, also allow transfers to the PSTN. With SIP-only transfers, save the person with a `sip:` address.
 
-**Warm transfers** make a new call from your Twilio account to the person:
+**Warm transfers**, and lines where [your team answers first](/channels/phone/#choose-who-answers-first), make a new call from your Twilio account to the person:
 
 * Set a **Termination SIP URI** on the trunk.
 * Create a credential list with the **Termination username** and **Termination password** from Caplo’s **Connection details**, and add it to the trunk’s termination authentication.
+* In Twilio’s **Voice geographic permissions**, allow every country you want to ring. Twilio refuses calls to the others.
 
 If you change Secure Trunking later, refresh the account so warm transfers use the matching encryption.
 
-When the trunk blocks a transfer, the channel’s **Configure** dialog says what to change, such as setting a termination SIP URI. For a cold transfer, the person sees the caller’s number or your Twilio number depending on the trunk’s **Transfer Caller ID** setting; for a warm transfer they see your Twilio number. The transferred call is billed to your Twilio account.
+When the trunk blocks a transfer, **Who answers calls** on the channel says what to change, such as setting a termination SIP URI. For a cold transfer, the person sees the caller’s number or your Twilio number depending on the trunk’s **Transfer Caller ID** setting; for a warm transfer they see your Twilio number. The transferred call is billed to your Twilio account.
 
 ## Test a call
 
@@ -5610,15 +5649,11 @@ Number discovery does not prove that audio works both ways, so make a real call 
 
 [Section titled “Keep the account current”](#keep-the-account-current)
 
-Caplo checks a Twilio account’s numbers and trunks when you connect it, rotate its credentials, or select **Refresh account and numbers**. It does not check them on its own.
+Caplo checks a Twilio account’s numbers and trunks automatically about once an hour, and whenever you select **Refresh account and numbers**. After you change something in Twilio, such as trunk settings or the numbers on a trunk, refresh to apply it straight away.
 
-Refresh at least every 24 hours
+If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Twilio, its numbers stop taking calls until a check succeeds. Change the credentials to fix it.
 
-A Twilio number whose last check is more than 24 hours old stops taking calls: callers are disconnected without a message. Select **Refresh account and numbers** to bring it back.
-
-Select **Refresh account and numbers** whenever you change something in Twilio, such as trunk settings or the numbers on a trunk.
-
-To replace the API key or Auth Token, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same.
+To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same.
 
 ## What not to change in Twilio
 
@@ -5639,7 +5674,7 @@ If you change any of them, select **Refresh account and numbers** in Caplo and m
 
 1. In Caplo, open the number’s channel and select **Pause channel**. New calls are disconnected; calls in progress finish.
 2. In Twilio, remove the number from the Elastic SIP trunk and set up its voice handling as you want it.
-3. In Caplo, select **Refresh account and numbers**. The number shows **Needs setup** and its route **Disconnected**.
+3. In Caplo, select **Refresh account and numbers**, or wait for the next automatic check. The number shows **Needs setup** and its route **Disconnected**.
 
 Phone channels cannot be deleted, and a number stays tied to the channel it was first connected to. To have another agent answer the number, change the channel’s agent instead.
 
@@ -5651,18 +5686,18 @@ To stop all numbers of a Twilio account at once, open the menu beside the accoun
 
 Blockers next to a number in **Connection details**:
 
-| Message                                                                        | Fix                                                                               |
-| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| The number is no longer available in this account.                             | The number was released or moved. Check the account in Twilio, then refresh.      |
-| Enable this account connection.                                                | The account is disabled in Caplo. Select **Enable**.                              |
-| Refresh the account and numbers.                                               | The last check is more than 24 hours old. Select **Refresh account and numbers**. |
-| Assign the number to an Elastic SIP trunk configured with the origination URI. | Add the number to the trunk, then refresh.                                        |
+| Message                                                                        | Fix                                                                                                                       |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| The number is no longer available in this account.                             | The number was released or moved. Check the account in Twilio, then refresh.                                              |
+| Enable this account connection.                                                | The account is disabled in Caplo. Select **Enable**.                                                                      |
+| Refresh the account and numbers.                                               | Caplo could not check the account for more than 24 hours. Check its API key, then select **Refresh account and numbers**. |
+| Assign the number to an Elastic SIP trunk configured with the origination URI. | Add the number to the trunk, then refresh.                                                                                |
 
 **No voice-capable numbers found.** Assign an owned voice number to an Elastic SIP trunk in Twilio, then refresh.
 
 **Adding the account fails.** Check that the API key belongs to the account in **Twilio Account SID**, that the key is active, and that the account is in the US1 region.
 
-**Calls are not answered.** Check the Origination URI matches **Connection details** exactly, the route is **Ready**, the channel is not paused, and the account was refreshed in the last 24 hours. See [Troubleshooting](/channels/phone/#troubleshooting) for more.
+**Calls are not answered.** Check the Origination URI matches **Connection details** exactly, the route is **Ready**, and the channel is not paused. See [Troubleshooting](/channels/phone/#troubleshooting) for more.
 
 # Connect Telegram
 

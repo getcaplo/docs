@@ -76,14 +76,9 @@
 <td>The portal’s account settings, under <strong>API Keys</strong>. Create a key for Caplo.</td>
 <td>Reads the account’s phone numbers and SIP connections.</td>
 </tr>
-<tr>
-<td><strong>Ed25519 public key</strong></td>
-<td>The portal’s account settings, next to the API keys, as the account’s public key. A Base64 value of 44 characters ending in <code dir="auto">=</code>.</td>
-<td>Required by the connect form and stored with the account.</td>
-</tr>
 </tbody>
 </table>
-<p>Copy the <strong>public</strong> key. Never paste a private signing key.</p>
+<p>Buy the number in Telnyx first, or use one you have there. A Telnyx trial account can only call, and be called by, its one verified number, so upgrade it before customers call.</p>
 <p>Caplo only reads through the API key. It stores the key encrypted and never shows it again. You also need a role that can manage integrations (Owner, Admin or Developer), and phone numbers enabled for your workspace. See <a href="/channels/phone/#before-you-start">Before you start</a>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="connect-the-account">Connect the account</h2><a class="sl-anchor-link" href="#connect-the-account"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Connect the account”</span></a></div>
 <ol role="list" class="sl-steps">
@@ -91,7 +86,7 @@
 <p>In the console, open <strong>Channels</strong> then <strong>Channel accounts</strong>, then select <strong>Add account</strong> on the <strong>Telnyx</strong> card.</p>
 </li>
 <li>
-<p>Enter an <strong>Account name</strong>, the <strong>Telnyx API v2 key</strong> and the <strong>Ed25519 public key</strong>, then select <strong>Add account</strong>. Caplo checks the key with Telnyx and lists the account’s voice numbers.</p>
+<p>Enter an <strong>Account name</strong> and the <strong>Telnyx API v2 key</strong>, then select <strong>Add account</strong>. Caplo checks the key with Telnyx and lists the account’s voice numbers.</p>
 </li>
 <li>
 <p>Select <strong>Connection details</strong> on the new account. The <strong>SIP connection</strong> panel shows what your Telnyx connection needs:</p>
@@ -117,24 +112,23 @@
 </tr>
 <tr>
 <td><strong>Username</strong> and <strong>Password</strong></td>
-<td>Credentials Caplo created for this Telnyx account. Select <strong>Reveal</strong> to see the password.</td>
+<td>To ring people from this number. Caplo created them for this Telnyx account. Select <strong>Reveal</strong> to see the password.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Verification key</strong> shows a fingerprint of the public key you entered, so you can tell which key is stored.</p>
 </li>
 </ol>
 <p>Connecting changes nothing in Telnyx. Your numbers keep their current routing until you assign them to the connection.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="route-a-number-to-caplo">Route a number to Caplo</h2><a class="sl-anchor-link" href="#route-a-number-to-caplo"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Route a number to Caplo”</span></a></div>
 <ol role="list" class="sl-steps">
 <li>
-<p>In the Telnyx portal, create a SIP connection of type <strong>FQDN</strong> that points to Caplo’s <strong>SIP host</strong>, on the port and transport shown in <strong>Connection details</strong>. Copy the values rather than typing them.</p>
+<p>In the Telnyx portal, open <strong>Voice</strong>, then <strong>SIP Trunking</strong>, and create a SIP connection of type <strong>FQDN</strong>. Add Caplo’s <strong>SIP host</strong> with the port shown in <strong>Connection details</strong>, and choose it for inbound calls. Copy the values rather than typing them.</p>
 </li>
 <li>
-<p>Use credential authentication with the <strong>Username</strong> and <strong>Password</strong> from <strong>Connection details</strong>.</p>
+<p>On the <strong>Inbound</strong> settings, set the <strong>Destination number format</strong> and the <strong>Origination number format</strong> to <strong>+E.164</strong>. Telnyx starts with other formats, which leave out the plus or the country code, and then the agent does not see who is calling.</p>
 </li>
 <li>
-<p>Enable SRTP media encryption and the PCMU (G.711 μ-law) codec on the connection.</p>
+<p>Also on <strong>Inbound</strong>, set the <strong>SIP transport protocol</strong> to the one shown in <strong>Connection details</strong>, such as TLS. Telnyx starts with UDP. <strong>Encrypted media</strong> can be SRTP or off.</p>
 </li>
 <li>
 <p>Assign the phone number to this connection.</p>
@@ -151,7 +145,13 @@
 <p>You can use one FQDN connection for every number you send to Caplo from the same Telnyx account. The username and password belong to the Telnyx account you connected in Caplo, not to a single number.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="transfers">Transfers</h2><a class="sl-anchor-link" href="#transfers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Transfers”</span></a></div>
 <p><strong>Cold transfers</strong> ask Telnyx to transfer the call (SIP REFER) to the person’s number or SIP address. Turn on <strong>Confirm blind transfer</strong> on the FQDN connection. Without it, Telnyx reports the transfer as done before the person answers, so a busy line ends the call and the agent cannot carry on.</p>
-<p><strong>Warm transfers</strong> make a new call from your Telnyx account to the person, authenticated with the same username and password. Make sure the connection is allowed to place outbound calls to the target, which in Telnyx means an outbound voice profile assigned to the connection that permits the destination. The channel’s <strong>Configure</strong> dialog tells you when either setting is missing.</p>
+<p><strong>Warm transfers</strong>, and lines where <a href="/channels/phone/#choose-who-answers-first">your team answers first</a>, make a new call from your Telnyx account to the person:</p>
+<ul>
+<li>Under <strong>Outbound calls authentication</strong>, choose credentials and enter the <strong>Username</strong> and <strong>Password</strong> from <strong>Connection details</strong>.</li>
+<li>On the <strong>Outbound</strong> settings, choose an outbound voice profile.</li>
+<li>In that profile, allow every country you want to ring. A new profile allows only the United States and Canada.</li>
+</ul>
+<p><strong>Who answers calls</strong> on the channel tells you when the profile or <strong>Confirm blind transfer</strong> is missing. It cannot see which countries the profile allows, so use <strong>Test</strong> under <strong>People to call</strong> to be sure a phone rings.</p>
 <p>The transferred call is billed to your Telnyx account.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="test-a-call">Test a call</h2><a class="sl-anchor-link" href="#test-a-call"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Test a call”</span></a></div>
 <ol role="list" class="sl-steps">
@@ -163,14 +163,14 @@
 <p>Number discovery does not prove that audio works both ways, so make a real call after every change to the connection.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="keep-the-account-current">Keep the account current</h2><a class="sl-anchor-link" href="#keep-the-account-current"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Keep the account current”</span></a></div>
 <p>Caplo checks a Telnyx account’s numbers and connections automatically about once an hour, and whenever you select <strong>Refresh account and numbers</strong>. After you change something in Telnyx, refresh to apply it straight away.</p>
-<p>If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Telnyx, its numbers stop taking calls until a check succeeds. Rotate the credentials to fix it.</p>
-<p>To replace the API key or public key, open the menu beside the account under <strong>Connected accounts</strong>, select <strong>Change credentials</strong> and enter the new values. The SIP username and password stay the same, so you do not need to change the connection in Telnyx.</p>
+<p>If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Telnyx, its numbers stop taking calls until a check succeeds. Change the credentials to fix it.</p>
+<p>To replace the API key, open the menu beside the account under <strong>Connected accounts</strong>, select <strong>Change credentials</strong> and enter the new values. The SIP username and password stay the same, so you do not need to change the connection in Telnyx.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="what-not-to-change-in-telnyx">What not to change in Telnyx</h2><a class="sl-anchor-link" href="#what-not-to-change-in-telnyx"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What not to change in Telnyx”</span></a></div>
 <p>While a number serves a phone channel, leave these as they are:</p>
 <ul>
 <li>The connection’s host, port and transport. Without them, calls never reach Caplo.</li>
 <li>The connection’s username and password.</li>
-<li>SRTP and the PCMU codec on the connection. Without them, callers may hear nothing.</li>
+<li>The two number formats, and the PCMU codec, on the connection.</li>
 <li>The number’s assignment to the connection, and the connection’s enabled state. A disabled connection stops calls.</li>
 </ul>
 <p>If you change any of them, select <strong>Refresh account and numbers</strong> in Caplo and make a test call.</p>
@@ -202,7 +202,7 @@
 </tr>
 <tr>
 <td>Refresh the account and numbers.</td>
-<td>The last check is more than 24 hours old. Select <strong>Refresh account and numbers</strong>.</td>
+<td>Caplo could not check the account for more than 24 hours. Check its API key, then select <strong>Refresh account and numbers</strong>.</td>
 </tr>
 <tr>
 <td>Enable the number’s SIP connection in Telnyx.</td>
@@ -215,6 +215,6 @@
 </tbody>
 </table>
 <p><strong>No voice-capable numbers found.</strong> Assign an owned number to an FQDN SIP connection in Telnyx, then refresh.</p>
-<p><strong>Adding the account fails.</strong> Check that the API key is active and that the public key is the 44-character Base64 value from your Telnyx account, not a private key.</p>
-<p><strong>The call connects but there is no audio.</strong> Check that SRTP and the PCMU (G.711 μ-law) codec are enabled on the connection.</p>
-<p><strong>Calls are not answered.</strong> Check the connection’s host, port, transport and credentials against <strong>Connection details</strong>, that the route is <strong>Ready</strong>, and that the channel is not paused. See <a href="/channels/phone/#troubleshooting">Troubleshooting</a> for more.</p></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/getcaplo/docs/edit/main/src/content/docs/channels/phone/telnyx.mdx" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-24T15:07:57.000Z">Dec 24, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/channels/phone/twilio/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Connect a Twilio number</span></span></a><a href="/channels/phone/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Phone</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
+<p><strong>Adding the account fails.</strong> Check that the API key is active and belongs to the account.</p>
+<p><strong>The call connects but there is no audio.</strong> Check that the connection offers the PCMU (G.711 μ-law) codec.</p>
+<p><strong>Calls are not answered.</strong> Check the connection’s host, port and transport against <strong>Connection details</strong>, that the route is <strong>Ready</strong>, and that the channel is not paused. See <a href="/channels/phone/#troubleshooting">Troubleshooting</a> for more.</p></div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k><a href="https://github.com/getcaplo/docs/edit/main/src/content/docs/channels/phone/telnyx.mdx" class="sl-flex print:hidden" data-astro-cid-qlekgd3o><svg data-astro-cid-qlekgd3o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-hkc32dio><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a><p>Last updated: <time datetime="2026-12-26T22:13:21.000Z">Dec 26, 2026</time></p></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/channels/phone/twilio/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Connect a Twilio number</span></span></a><a href="/channels/phone/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Phone</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
