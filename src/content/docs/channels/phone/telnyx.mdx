@@ -27,7 +27,7 @@ Caplo changes something in Telnyx only when you select **Set up for me**. It sto
 
 2. Enter an **Account name** and the **Telnyx API v2 key**, then select **Add account**. Caplo checks the key with Telnyx and lists the account's voice numbers.
 
-   To sign in at Telnyx instead of using a key, choose **Telnyx OAuth** as the connection method and select **Continue to Telnyx**. The page says whether Caplo can then set numbers up for you or only read them.
+   To sign in at Telnyx instead of using a key, choose **Telnyx OAuth** as the connection method and select **Continue to Telnyx**. Telnyx asks you to let Caplo read and change your numbers and voice settings; Caplo needs both to set a number up.
 
 3. **Connection details** opens with the account's numbers. **Set it up yourself in Telnyx** shows what a connection of your own needs:
 
@@ -154,8 +154,6 @@ Blockers next to a number in **Connection details**:
 | Assign the number to an FQDN SIP connection configured with the SIP connection settings. | The number is on another connection type or none. Assign it to the FQDN connection, then refresh. |
 
 **No numbers that take calls found.** Buy a number in Telnyx, then refresh.
-
-**Caplo may only read this Telnyx account.** You connected with Telnyx OAuth before Caplo could set numbers up. Select **Connect again** and allow it.
 
 **Adding the account fails.** Check that the API key is active and belongs to the account.
 
