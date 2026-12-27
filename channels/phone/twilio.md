@@ -83,6 +83,20 @@ If you change Secure Trunking later, refresh the account so warm transfers use t
 
 When the trunk blocks a transfer, **Who answers calls** on the channel says what to change, such as setting a termination SIP URI. For a cold transfer, the person sees the caller’s number or your Twilio number depending on the trunk’s **Transfer Caller ID** setting; for a warm transfer they see your Twilio number. The transferred call is billed to your Twilio account.
 
+## Make a new termination password
+
+Make a new password when somebody who should not have the old one may have seen it, or when a person who knew it leaves your team.
+
+1. In **Connection details**, open **Set it up yourself in Twilio** and select **Make a new password** below the termination password.
+
+2. Confirm. Caplo changes the password in Twilio and on its own side, which can take up to a minute.
+
+The old password stops working at once. Calls in progress carry on, and new calls out may fail for up to a minute. If you use the password anywhere else, enter the new one there. If it fails, you can safely select it again.
+
+## Limit calls out
+
+Twilio has no daily limit on what calls out cost. Keep the countries under Twilio’s **Voice geographic permissions** to the ones you ring, so that nobody can run up a bill with calls to others. For Telnyx accounts, Caplo offers a [daily calling limit](/usage/spend-budgets/#limit-what-calls-out-cost-at-telnyx).
+
 ## Test a call
 
 1. Check that the number shows **Ready** under **Number routes** in **Connection details**.
@@ -106,7 +120,7 @@ While a number serves a phone channel, leave these as they are:
 
 * The Origination URI on the trunk. Without it, calls never reach Caplo.
 * The number’s assignment to the trunk. Moving it off the trunk stops its calls reaching Caplo.
-* The termination SIP URI and credential list, if you use warm transfers.
+* The termination SIP URI and credential list, if you use warm transfers. To change the password, [make a new one in Caplo](#make-a-new-termination-password).
 * **Call Transfer (SIP REFER)** and PSTN transfer settings, if you use cold transfers.
 
 If you change any of them, select **Refresh account and numbers** in Caplo and make a test call.

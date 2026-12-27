@@ -1,6 +1,6 @@
 # Spend budgets
 
-> Set monthly budgets for the workspace, an agent or a channel, get email alerts at thresholds, and optionally pause new conversations at the limit.
+> Set monthly budgets for the workspace, an agent or a channel, get email alerts at thresholds, pause new conversations at the limit, and limit what calls out cost at Telnyx.
 
 A spend budget is a monthly limit on what Caplo charges for production conversations, for the whole workspace, one agent or one channel. When charges reach a threshold, Caplo emails your Owners and Billing members. You can also choose to pause new conversations when a budget is reached.
 
@@ -11,7 +11,7 @@ Budgets live on the **Spend controls** page, under **Usage & billing** in the co
 * Caplo’s charges for production conversations in the current UTC calendar month: platform fees and Caplo-managed AI and speech. See [How your bill works](/billing/how-billing-works/).
 * Charges before any plan credit or monthly allowance is subtracted, so a budget fills from the first charge of the month.
 * Not plan fees, Caplo phone number fees, live tests, evaluations or agent building.
-* Not what your providers bill you for usage on your own keys.
+* Not what your providers bill you for usage on your own keys and accounts. For calls out from your own Telnyx account, set a [daily calling limit](#limit-what-calls-out-cost-at-telnyx).
 
 Budgets reset on the first day of each UTC month.
 
@@ -77,3 +77,18 @@ To resume conversations a budget paused, open it with **Edit** and raise the **M
 To remove a budget, open it with **Edit** and select **Remove budget**. Its alerts stay in the history, and any conversations it paused are allowed again.
 
 A budget pause is separate from your balance. On a plan with a prepaid balance, new conversations also stop when the balance is used up or the workspace is paused, whatever your budgets say; see [Balance and payments](/billing/balance-and-payments/#when-the-balance-reaches-zero).
+
+## Limit what calls out cost at Telnyx
+
+If you connected a Telnyx account, **Spend controls** also shows a **Daily calling limit** card. Telnyx keeps this limit and enforces it, so a change you make in the Telnyx portal shows here too.
+
+| Setting                      | What it does                                                                                          |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Daily limit**              | The most calls out may cost in a day, from 1 to 100,000 USD. A new setup starts with $20.00.          |
+| **Highest price per minute** | Telnyx refuses numbers that cost more than this, from 0.01 to 100 USD. A new setup starts with $0.50. |
+
+To change them, select **Edit** beside the account, enter the amounts and select **Save**. You can also choose **No daily limit** or **No highest price**. Then a mistake or a stolen password can cost any amount at Telnyx before you notice. Owners, Admins and Developers can change the limit.
+
+When the daily limit is reached, Telnyx refuses new calls out until the next day. That includes warm transfers, robot calls and campaign calls. Calls coming in are not limited, and no budget email is sent.
+
+An account shows no limit until one of its numbers is set up. See [Connect a Telnyx number](/channels/phone/telnyx/#let-caplo-set-the-number-up). Twilio has no such limit; there you [limit the countries that can be called](/channels/phone/twilio/#limit-calls-out).
