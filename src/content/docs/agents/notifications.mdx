@@ -33,14 +33,14 @@ To add a domain address:
 
 <Steps>
 
-1. Open **Channels**, then **Email domains**, and select **Add domain**. Enter the part after @ in the address customers will see, such as `example.com`. A domain can belong to one workspace only.
+1. Open **Channels**, then **Email domains**, and select **Add email domain**. In **Domain**, enter the part after @ in the address customers will see, such as `example.com`. A domain can belong to one workspace only.
 2. Add each record from the **DNS records** table at your DNS provider, exactly as shown. The required records are three signing keys (DKIM, `CNAME`), and an `MX` and an SPF `TXT` record on the `mail.` subdomain for bounce handling. The DMARC record is recommended.
-3. Wait for the domain to show **Verified**. Caplo checks every few minutes, and **Check now** checks at once. DNS changes can take up to 72 hours to appear; you can leave the page meanwhile.
+3. Wait for the domain to show **Live**. Until then it shows **Draft** and **Waiting for records**. Caplo checks every few minutes, and **Check now** checks at once. DNS changes can take up to 72 hours to appear; you can leave the page meanwhile.
 4. Under **Senders on this domain**, select **Add sender** and set the **From name** (your business name), the **From address** and, optionally, **Replies go to**. Customers who reply to an email reach that inbox, not the agent; without it, replies go to the From address.
 
 </Steps>
 
-A domain shows **Not verified** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Records missing** and stops sending until you put the record back and select **Check now**. Until a domain is verified, and while its records are missing, its senders need attention: rules that send from them show **Needs attention**, agents cannot send them, and updates already queued from them are **Not sent** (see [Deliveries and retries](#deliveries-and-retries)).
+A domain shows **Needs action** and **Records not found** when Caplo has not found every required record after 72 hours. Fix the records, then select **Check now** to try for another 72 hours. A verified domain is checked again every day. If a required record disappears, the domain shows **Needs action** and **Records missing**, and stops sending until you put the record back and select **Check now**. Until a domain is verified, and while its records are missing, its senders cannot send: rules that use them show **Needs action**, agents cannot send them, and updates already queued from them are **Not sent** (see [Deliveries and retries](#deliveries-and-retries)).
 
 A domain or sender cannot be removed while a customer updates connector sends from it. Removing a domain removes its senders.
 
@@ -59,20 +59,20 @@ WhatsApp updates are sent from a number you connected under **Channel accounts**
 
 <Steps>
 
-1. Open **Connectors** under **Build** and select **Add** on the **Customer updates** card.
-2. Give the connector a name your team sees, then choose the **Email sender**, the **WhatsApp number**, or both.
-3. Choose the **Time zone** that dates and times in its messages are written in, then select **Create connector**.
-4. Create the first rule: start from **Booking confirmation**, **Booking changed** or **Booking cancelled**, or from **Blank**.
+1. Under **Build**, open **Connectors & tools**, then **Connectors**. Select **Add connector**, then **Customer updates**.
+2. Give the connector a **Name** your team sees, then choose the **Email sender**, the **WhatsApp number**, or both.
+3. Choose the **Time zone** that dates and times in its messages are written in, then select **Add customer updates**.
+4. On the connector's page, create the first rule: start from **Booking confirmation**, **Booking changed** or **Booking cancelled**, or from **Blank**.
 
 </Steps>
 
-Change the senders and time zone later with **Change senders** on the connector's page.
+Change the senders and time zone later with **Change senders** in the menu on the connector's page. **Rename** and **Remove** are in the same menu.
 
 ## Write the messages
 
-The **Templates** card on the connector's page lists the email templates and the customer update WhatsApp templates of the connector's number, with their status and how many rules use each. Select **New template** and choose **Email** or **WhatsApp**. You can also create one from a rule with **New template** next to its template list, and come back to the rule afterwards.
+The **Templates** card on the connector's page lists the email templates and the customer update WhatsApp templates of the connector's number, with their status and which rules use each. Select **Create template** and choose **Email** or **WhatsApp**; with only one kind of sender, the editor for it opens at once. You can also create one from a rule with **Create template** beside its template list, and come back to the rule afterwards.
 
-Customer update templates are made and edited only here. **Campaigns** > **Templates** holds the WhatsApp templates [campaigns](/campaigns/run-a-campaign/) send; each WhatsApp template is used for one or the other.
+Customer update templates are made and edited only here. The console's **Templates** page holds the WhatsApp templates [campaigns](/campaigns/run-a-campaign/) and the inbox send. It is under **Campaigns**, or directly under **Build** when your workspace has no campaigns. A WhatsApp template is used either there or for customer updates, never both.
 
 ### Email templates
 
@@ -98,11 +98,11 @@ Add the message in more languages with **Add language**. An update is sent in th
 
 Write a WhatsApp template in the same place and submit it to Meta for review. Customer update templates are **Utility** templates. A template appears in rules once Meta approves it. Editing an approved template sends it to Meta for review again.
 
-Templates made directly in Meta's WhatsApp Manager reach Caplo unassigned. They are listed under **Unassigned** on the connector's **Templates** card; select **Use for customer updates** to use one. A template's use never changes, so one used for campaigns in **Campaigns** > **Templates** cannot send customer updates. [Call permission templates](/channels/whatsapp/#call-permission-templates) are never offered here; only campaigns use them.
+Templates made directly in Meta's WhatsApp Manager reach Caplo unassigned. They are listed under **Unassigned** on the connector's **Templates** card; select **Use for customer updates** to use one. A template's use never changes, so one used for campaigns cannot send customer updates. [Call permission templates](/channels/whatsapp/#call-permission-templates) are never offered here; only campaigns use them.
 
 A template's blanks include its header and buttons as well as its body: first the header's (its text variable, or the link of an image, video or document), then the body's, then one for each link button ending in a variable and each copy-code button. Caplo names them **Header**, **Header image link** (**Header video link**, **Header document link**), **Link ending** and **Offer code** until you rename them, and they count toward the nine. A media header's blank must be a **Link**. Quick replies, phone buttons and fixed links are sent as approved, and a customer's tap on a quick reply reaches the agent of the WhatsApp channel on that number as their reply.
 
-A template whose row says **Needs attention** cannot be sent, and the row says why, for example a category other than Utility, a carousel, location header or Flow, more than nine blanks, a language Meta rejected, or a number that is no longer connected.
+A template whose row says **Needs action** cannot be sent, and the row says why, for example a category other than Utility, a carousel, location header or Flow, more than nine blanks, a language Meta rejected, or a number that is no longer connected.
 
 ## Write a rule
 
@@ -128,9 +128,9 @@ A template whose row says **Needs attention** cannot be sent, and the row says w
 - **The agent asks the customer**: the agent fills it in from the conversation, and the customer sees it before confirming.
 - **From a tool result, such as a booking**: choose the **Tool** and the **Detail** of its result. The value is taken from what the tool returned in the conversation, so the agent cannot change it. The agent must also have that tool.
 
-**Send only when.** Optionally, add a condition on a tool result, for example only when a booking's status is `confirmed`.
+**Send only when.** For a **Custom** event, you can add a condition on a tool result, for example only when a booking's status is `confirmed`.
 
-Select **Save rule**. A rule that is ready shows **Ready**; one that is not shows **Needs attention** and says what is missing, such as a template Meta has not approved or a mailbox that needs reconnecting. A rule reaches agents only while it is ready.
+Select **Create rule**, or **Save rule** for one you changed. A rule that cannot send shows **Needs action** and says what is missing, such as a template Meta has not approved or a mailbox that needs reconnecting. A rule that can send shows **Draft** until a published agent has it, then **Live**. A rule reaches agents only while it can send.
 
 ### Limits
 
@@ -169,7 +169,10 @@ The connector's page shows the last 24 hours of sends. **Delivery log** lists ev
 | **Stopped after retries** | Still not sent after 24 hours. |
 | **Outcome unknown** | The provider took the send but never confirmed it, so it may have arrived. |
 
-**Send again** queues a delivery once more, with another 24 hours of retries. It is safe on **Stopped after retries**. On **Outcome unknown**, Caplo never sends again by itself, so the customer never gets two copies; **Send again** asks you to confirm because the customer may already have it.
+Select a delivery to act on it:
+
+- **Send again** queues it once more, with another 24 hours of retries. It is safe on **Stopped after retries**. On **Outcome unknown**, Caplo never sends again by itself, so the customer never gets two copies. For an email you can still select **Send again**, then **Send again anyway**, knowing that the customer may get it twice.
+- **Send by email instead** appears on a delivery that can still go by email, and queues that email.
 
 An email address that bounces permanently or marks an update as spam is suppressed for the workspace and is not emailed again.
 

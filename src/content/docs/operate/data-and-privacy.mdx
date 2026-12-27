@@ -1,20 +1,21 @@
 ---
 title: Data retention and privacy
-description: What Caplo keeps about your conversations, how long transcripts and traces are kept, how to limit call length, and how conversation data is removed.
+description: What Caplo keeps about your conversations, how long transcripts, recordings and traces are kept, how to limit call length, and how conversation data is removed or exported.
 sidebar:
   order: 3
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conversation data and how long a voice call may last. Every member can see these settings; only Owners and Admins can change them. Each change is recorded in the [audit log](/operate/audit-log/).
+Open **Settings**, then **Data & privacy**, to choose how long Caplo keeps conversation data, whether calls may be recorded and how long a voice call may last. Every role except Agent can see these settings; only Owners and Admins can change them. Each change is recorded in the [audit log](/operate/audit-log/).
 
 ## What Caplo stores
 
 | Data | What it holds | Kept for |
 | --- | --- | --- |
 | **Transcripts** | The messages between the customer, the agent and your team, internal notes, and who the customer is (their name, email address, phone number or Instagram handle), which everyone who can read conversations sees. | **Transcript retention** |
-| **Traces** | What each turn did: steps, models, tools and sub-agents called, statuses, error codes, timings, token counts and cost estimates. The conversation list, its counts and the [analytics](/operate/monitor-and-analytics/) are built from them. | **Trace retention** |
+| **Call recordings** | The audio of calls your callers allowed you to [record](/operate/call-recording/). Off by default. | 30 days after the call, or until the conversation is erased if that is sooner |
+| **Traces** | What each turn did: steps, models, tools and sub-agents called, statuses, error codes, timings and token counts. The conversation list, its counts and the [analytics](/operate/monitor-and-analytics/) are built from them. | **Trace retention** |
 | **Widget page views** | For the [website widget funnel](/operate/monitor-and-analytics/#website-widget-funnel): each page view that loaded the widget and whether its chat was opened, with the page without its query, the visitor's country and device type, and the time to the minute. No visitor or conversation identifier is kept. | **Trace retention** |
 | **Test traces** | The trace data of live tests and eval runs. | 7 days |
 | **Usage and billing records** | Quantities and charges for your [usage pages and statements](/billing/receipts-and-invoices/). | Kept for billing, separately from these settings |
@@ -64,11 +65,10 @@ To leave this content out, turn off **Capture trace content** in **Settings** > 
 
 ## Retention
 
-![Retention & content in Settings, Data & privacy](~/assets/screenshots/console/settings-data.webp)
-
 | Setting | Choices | Default | Applies to |
 | --- | --- | --- | --- |
 | **Transcript retention** | 7 days, 30 days, 90 days, 1 year | 30 days | Channel conversations, counted from their last message or from when they closed. |
+| **Recording retention** | Shown only; it cannot be changed. | 30 days after the call | [Call recordings](/operate/call-recording/#how-long-recordings-are-kept). Erasing the conversation's transcript ends playback sooner. |
 | **Trace retention** | 7 days, 30 days, 90 days | 90 days | Production execution timelines and analytics. |
 
 On a plan, **Transcript retention** can't be longer than the conversation history the plan keeps, shown in [Compare plans](/billing/#compare-plans); Enterprise chooses any length. Longer choices are marked as needing a higher plan. The Free trial keeps less than the default, so its limit applies instead. When a downgrade lowers the limit below your setting, the setting is kept for 7 more days, then lowered to the limit and older transcripts are deleted. See [Plan limits](/billing/plan-limits/).
@@ -77,7 +77,7 @@ On a plan, **Transcript retention** can't be longer than the conversation histor
 
 1. Open **Settings** > **Data & privacy**.
 2. Under **Retention & content**, choose **Transcript retention** and **Trace retention**.
-3. Save. If someone else changed retention since you opened the page, Caplo refuses the save; discard, review the current values and save again.
+3. Select **Save changes**. If someone else changed retention since you opened the page, Caplo refuses the save; discard, review the current values and save again.
 
 </Steps>
 
@@ -88,8 +88,12 @@ How it takes effect:
 - Conversations only appear in **Conversations** and in analytics while their trace data is kept. If you keep transcripts longer than traces, older conversations drop out of the list before their transcripts are deleted.
 
 <Aside type="caution" title="Shortening retention deletes data">
-When you shorten either period, everything older than the new period is permanently deleted at the next cleanup. Deleted data can stay in backup copies for up to 35 days. Export what you need first, for example with **Download transcript** in the inbox or a CSV from the [Usage](/usage/usage-and-statements/#export) page.
+When you shorten either period, everything older than the new period is permanently deleted at the next cleanup. Deleted data can stay in backup copies for up to 35 days. Export what you need first, for example with **Download transcript** in the inbox or a CSV from [Activity](/usage/usage-and-statements/#export).
 </Aside>
+
+## Call recording
+
+Calls are not recorded unless you turn it on. **Allow voice recording**, under **Retention & content**, allows it for the workspace and needs a **Recording notice**; each phone or website channel then turns on **Ask callers for permission to record**. Callers are always asked first. Your plan must include call recording, and WhatsApp calls cannot be recorded. See [Record calls](/operate/call-recording/).
 
 ## Maximum call duration
 
@@ -101,10 +105,15 @@ The caller hears a warning one minute before the limit and a goodbye when the ca
 
 The console has no control to delete a single conversation or one customer's data. Conversations are removed when their retention period ends. To shorten how long everything is kept, lower **Transcript retention** and **Trace retention**.
 
-If you need a specific conversation erased before then, for example to honor a customer's request, contact [support](/resources/support/) with its conversation ID; **Copy conversation ID** is in the conversation's **More actions** menu. Erasing a WhatsApp conversation, whether or not a campaign started it, also removes that number from your audience lists, your imported rows and every campaign's people, and campaigns leave it out from then on; campaign counts stay. To remove what Caplo holds about a verified customer's link to your accounts, see [Account links and revocation](/identity/account-links-and-revocation/).
+If you need a specific conversation erased before then, for example to honor a customer's request, contact [support](/resources/support/) with its conversation ID; **Copy conversation ID** is in the conversation's **More actions** menu. Ending a conversation, or closing it with **Not a customer**, does not delete it. Erasing a WhatsApp conversation, whether or not a campaign started it, also removes that number from your audience lists, your imported rows and every campaign's people, and campaigns leave it out from then on; campaign counts stay. To remove what Caplo holds about a verified customer's link to your accounts, see [Account links and revocation](/identity/account-links-and-revocation/).
+
+## Exporting your data
+
+There is no button that exports a whole workspace. Email [support](/resources/support/) and ask for an export. To download single transcripts, usage and charges yourself, see [Export a workspace's data](/admin/workspace-settings/#export-a-workspaces-data).
 
 ## Related
 
 - [Work in the Conversations inbox](/operate/conversations-inbox/)
+- [Record calls](/operate/call-recording/)
 - [Audit log](/operate/audit-log/)
 - [Workspaces and roles](/concepts/workspaces-and-roles/)
