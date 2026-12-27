@@ -37,11 +37,12 @@ Retention changes and call duration changes are recorded before they take effect
 
 ## Search and filter
 
-The page shows 50 entries at a time; select **Show more** for older ones. Every filter covers the whole log, not only the entries on the page:
+The page shows 50 entries at a time. The arrows at the top right turn the pages, and **rows** beside them sets how many a page holds. The address in your browser holds your search, filters and page size, so you can bookmark or share a view. Every filter covers the whole log, not only the entries on the page:
 
 - **Search audit log**: finds an action, person or resource. Type at least 2 characters.
 - **Action**: one of the listed actions, such as **Member role changed**, **Voice recording changed** or **API key revoked**.
 - **Resource**: the kind of thing changed, such as **Member**, **Conversation**, **API client** or **Data retention**.
+- **Person**: who made the change.
 - **Date range**: whole days in the workspace time zone, set in [General settings](/admin/workspace-settings/#general).
 - **Show automatic entries**: also lists what nobody did by hand, such as the conversations the retention policy deleted overnight. It is off at first, so the list stays readable. It turns on by itself while you search or choose an **Action**.
 
