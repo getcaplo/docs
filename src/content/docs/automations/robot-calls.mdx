@@ -52,7 +52,7 @@ You can also ask the [console assistant](/get-started/console-assistant/), for e
 
 1. **Connect.** Open **Automations**, select **Create robot call** and fill in **Name this robot call**. Then say where the events come from: select one of **Your systems**, or give a new one a name, choose the country of phone numbers it sends without a country code, and select **Get its address**.
 
-   Paste the address into your system: a webhook step in Zapier, Make or n8n, or your own website or app. Then make a test order. While the page says **Waiting for the first event**, it shows up within seconds.
+   Paste the address into your system: a webhook in [Shopify](#connect-a-shopify-store) or [WooCommerce](#connect-a-woocommerce-store), a webhook step in Zapier, Make or n8n, or your own website or app. Then make a test order. While the page says **Waiting for the first event**, it shows up within seconds.
 
    Nothing to send yet? Select **Paste an example instead**, paste the JSON your system will send and select **Use this example**. It is not kept.
 
@@ -76,13 +76,13 @@ A system is anything that sends you events: your shop, your booking tool, your b
 
 | How it sends events | Use it for | How safe it is |
 | --- | --- | --- |
-| **To one address (simplest)** | Zapier, Make, n8n and any app that can send a webhook. You paste one address and nothing else; no developer is needed. | Less safe: anyone who has the address can send you events. Keep it as private as a password. |
+| **To one address (simplest)** | Shopify, WooCommerce, Zapier, Make, n8n and any app that can send a webhook. You paste one address and nothing else; no developer is needed. | Less safe: anyone who has the address can send you events. Keep it as private as a password. |
 | **Signed by your developer** | A system your developer writes. Every event is signed with a secret; see [For your developer](#for-your-developer). | Safest: nobody can fake an event or send an old one again. |
 | **With a secret in a header** | Tools that can set a header but cannot sign. | Less safe: a copied request could be sent again until its event ID is used. |
 
 You can change this later on the system's page, under **How we check each event**.
 
-Signing in to Shopify or WooCommerce from Caplo is not available yet. Until it is, send their orders through Zapier, Make or n8n.
+Signing in to a shop from Caplo is not available yet. Shopify and WooCommerce send their orders with a webhook you set up once: see [Shopify](#connect-a-shopify-store) and [WooCommerce](#connect-a-woocommerce-store). For any other shop, use its webhook or an app such as Zapier, Make or n8n.
 
 **Show the address or secret again.** Open the system and select **Show address**, or **Show secret** for the other two. An Owner, Admin or Developer can do this at any time, and each showing is recorded. The console assistant never shows it.
 
@@ -91,6 +91,32 @@ Signing in to Shopify or WooCommerce from Caplo is not available yet. Until it i
 **Check how events are read.** Caplo reads the event's name and ID from the first event and asks you to confirm them under **How we read your events**.
 
 The system's page also lists **Event types we have seen**. Select **Create robot call** beside one to build a call for it.
+
+### Connect a Shopify store
+
+<Steps>
+
+1. In Caplo, connect a system **To one address** and copy its address.
+2. In the Shopify admin, open **Settings**, then **Notifications**, then **Webhooks**, and select **Create webhook**.
+3. Choose the event **Order creation** and the format **JSON**, paste the address as the URL, and save.
+4. Place a test order in your shop with your own phone number. It shows up on the system's page as **orders/create**.
+
+</Steps>
+
+Shopify's own test notification sends a made-up order, so use a real test order. Phone numbers are optional at checkout in new shops; make them required under **Settings**, **Checkout**, or orders without one are not called.
+
+### Connect a WooCommerce store
+
+<Steps>
+
+1. In Caplo, connect a system **To one address** and copy its address.
+2. In WordPress, open **WooCommerce**, then **Settings**, then **Advanced**, then **Webhooks**, and select **Add webhook**.
+3. Set **Status** to **Active** and **Topic** to **Order created**, paste the address as the **Delivery URL**, and save. Leave the secret as it is.
+4. Place a test order with your own phone number. It shows up on the system's page as **order.created**.
+
+</Steps>
+
+The answer to a call is shown in Caplo. It does not change the order in your shop by itself: to tag or cancel the order, send the answer to an app such as Zapier with [your address for answers](#create-a-robot-call).
 
 ## Have an AI agent make the call
 
