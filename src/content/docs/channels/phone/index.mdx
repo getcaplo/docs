@@ -129,7 +129,7 @@ You don't have to give customers a new number. Keep the one you have, on a mobil
    | **My phone first** | Forward only the calls you don't take | `**004*+15550100142**20#`, where 20 is the seconds it rings | `##004#` |
    | Any other choice | Forward every call | `**21*+15550100142#` | `##21#` |
 
-   Caplo suggests the phone's network from its number and shows that network's codes; choose another if the number moved. If the phone shows an error, open **The phone shows an error?** for one code per kind of missed call. For an office phone system, a SIP trunk or a landline without codes, Caplo gives you a message for whoever runs it.
+   Caplo suggests the phone's network from its number and shows that network's codes; choose another if the number moved. With several numbers, select the phone you set up now. For an office phone system, a SIP trunk or a landline without codes, Caplo gives you a message for whoever runs it.
 
 3. Ask your phone company to pass on the **original caller's number**. Otherwise every call shows your own number, and the agent has to ask callers for theirs.
 
@@ -142,6 +142,30 @@ If you change who answers first later, the phone may need another code. The chan
 - Your phone company may charge the forwarded part of each call. Use a channel number in the same country as your existing number, or each call is charged as international.
 - **If every call is forwarded, that same phone cannot be a person to call on this line**: the call would come straight back. Use another phone, or choose **My phone first**. **Test** under **People to call** tells you when this happens.
 - A SIP trunk from another company can't be connected to Caplo directly. Only Twilio and Telnyx accounts and Caplo numbers can.
+
+### If the phone shows an error
+
+A message such as **Setting Registration Failed** comes from your network, not from Caplo: it refused the code. Open **The phone shows an error?** below the steps, and try in this order:
+
+1. **Forward voice calls only.** The usual code also covers data and fax, and some networks refuse it for that. The code with `*11` asks for voice calls alone, such as `**21*+15550100142*11#`. Dial it where the signal is good.
+2. **Dial one kind at a time**, if you forward only the calls you don't take: `**61*`, `**67*` and `**62*`, one after another.
+3. **Use the phone's own settings.** On an iPhone, open **Settings**, **Apps**, **Phone**, **Call Forwarding**. On a Samsung, open **Phone**, **More options**, **Settings**, **Supplementary services**, **Call forwarding**, **Voice calls**. An iPhone can only forward every call there.
+4. **Ask your network** to allow call forwarding on this number. Some networks forward only missed calls. Then choose **My phone first**.
+
+### Check, stop, or forward only some calls
+
+Each code on a mobile phone has one that shows what is set and one that stops it. Caplo shows them under **Check or stop it later** and **Forward only some calls**.
+
+| Which calls | Turn on | Check | Stop |
+| --- | --- | --- | --- |
+| Every call | `**21*+15550100142#` | `*#21#` | `##21#` |
+| All missed calls: the three below | `**004*+15550100142**20#` | `*#61#` | `##004#` |
+| When you do not answer, after 20 seconds | `**61*+15550100142**20#` | `*#61#` | `##61#` |
+| When you are busy, or reject the call | `**67*+15550100142#` | `*#67#` | `##67#` |
+| When the phone is off or has no signal | `**62*+15550100142#` | `*#62#` | `##62#` |
+
+- Forwarding every call comes before the others. Dial `##21#` before you use one of them.
+- Your phone may show a number you did not enter, most often under **Forward when unreachable**. It usually belongs to your network's missed call alert or voicemail, which gets your calls while the phone is off. It does no harm while every call is forwarded, and `**004*` or `**62*` replaces it.
 
 ### Numbers in Pakistan
 
