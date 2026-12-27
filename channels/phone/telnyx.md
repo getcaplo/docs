@@ -2,17 +2,17 @@
 
 > Connect your Telnyx account, route a number to Caplo with an FQDN SIP connection, set up transfers, test a call, and remove the number again.
 
-Caplo answers calls to your Telnyx numbers through a Telnyx FQDN SIP connection. You create the connection in the Telnyx portal and point it at Caplo; Caplo never buys numbers or changes your Telnyx configuration. For how phone channels work as a whole, see [Phone calls](/channels/phone/).
+Caplo answers calls to your Telnyx numbers through a Telnyx FQDN SIP connection. Caplo creates the connection and moves the number you choose onto it when you select **Set up for me**, or you do it yourself in the Telnyx portal. Caplo never buys numbers, and changes nothing else in your account. For how phone channels work as a whole, see [Phone calls](/channels/phone/).
 
 ## What you need
 
-| Value                 | Where to find it in Telnyx                                                 | What Caplo does with it                                |
-| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------ |
-| **Telnyx API v2 key** | The portal’s account settings, under **API Keys**. Create a key for Caplo. | Reads the account’s phone numbers and SIP connections. |
+| Value                 | Where to find it in Telnyx                                                 | What Caplo does with it                                                                    |
+| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **Telnyx API v2 key** | The portal’s account settings, under **API Keys**. Create a key for Caplo. | Reads the account’s phone numbers and SIP connections, and sets up the numbers you choose. |
 
 Buy the number in Telnyx first, or use one you have there. A Telnyx trial account can only call, and be called by, its one verified number, so upgrade it before customers call.
 
-Caplo only reads through the API key. It stores the key encrypted and never shows it again. You also need a role that can manage integrations (Owner, Admin or Developer), and phone numbers enabled for your workspace. See [Before you start](/channels/phone/#before-you-start).
+Caplo changes something in Telnyx only when you select **Set up for me**. It stores the key encrypted and never shows it again. You also need a role that can manage integrations (Owner, Admin or Developer), and phone numbers enabled for your workspace. See [Before you start](/channels/phone/#before-you-start).
 
 ## Connect the account
 
@@ -20,7 +20,9 @@ Caplo only reads through the API key. It stores the key encrypted and never show
 
 2. Enter an **Account name** and the **Telnyx API v2 key**, then select **Add account**. Caplo checks the key with Telnyx and lists the account’s voice numbers.
 
-3. Select **Connection details** on the new account. The **SIP connection** panel shows what your Telnyx connection needs:
+   To sign in at Telnyx instead of using a key, choose **Telnyx OAuth** as the connection method and select **Continue to Telnyx**. Telnyx asks you to let Caplo read and change your numbers and voice settings; Caplo needs both to set a number up.
+
+3. **Connection details** opens with the account’s numbers. **Set it up yourself in Telnyx** shows what a connection of your own needs:
 
    | Field                         | Use                                                                                                                 |
    | ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -29,9 +31,21 @@ Caplo only reads through the API key. It stores the key encrypted and never show
    | **SIP URI**                   | The same address as a single SIP URI, for settings that ask for one.                                                |
    | **Username** and **Password** | To ring people from this number. Caplo created them for this Telnyx account. Select **Reveal** to see the password. |
 
-Connecting changes nothing in Telnyx. Your numbers keep their current routing until you assign them to the connection.
+Connecting changes nothing in Telnyx. Your numbers keep their current routing until you set them up.
 
-## Route a number to Caplo
+## Let Caplo set the number up
+
+Select **Set up for me** beside the number, in **Connection details** or while you create the phone channel. If the number is on another connection or application, Caplo names it and asks you before it moves the number. In your Telnyx account, Caplo then:
+
+* creates an FQDN connection whose name starts with **Caplo**, with the address, number formats and credentials calls need
+* creates an outbound voice profile named **Caplo**, which allows the United States, Canada and the countries you have numbers in
+* assigns the number to the connection
+
+The next number you set up uses the same connection. If a step fails, select the button again: Caplo carries on where it stopped. To ring people in other countries, add them to the **Caplo** voice profile in Telnyx.
+
+If the number shows **Ready to connect**, [set up a phone channel](/channels/phone/#set-up-a-phone-channel) for it.
+
+## Set the number up yourself
 
 1. In the Telnyx portal, open **Voice**, then **SIP Trunking**, and create a SIP connection of type **FQDN**. Add Caplo’s **SIP host** with the port shown in **Connection details**, and choose it for inbound calls. Copy the values rather than typing them.
 
@@ -49,7 +63,7 @@ Saving the channel creates the number’s route in Caplo. It shows **Provisionin
 
 Caution
 
-Assigning a number to the connection replaces how Telnyx handled its calls before, such as a Call Control application. Numbers on a Call Control application or any connection type other than FQDN cannot be connected to Caplo.
+Assigning a number to the connection replaces how Telnyx handled its calls before, such as a Call Control application. Numbers on a Call Control application or any connection type other than FQDN cannot be connected to Caplo until they move.
 
 You can use one FQDN connection for every number you send to Caplo from the same Telnyx account. The username and password belong to the Telnyx account you connected in Caplo, not to a single number.
 
@@ -114,10 +128,11 @@ Blockers next to a number in **Connection details**:
 | The number is no longer available in this account.                                       | The number was released or moved. Check the account in Telnyx, then refresh.                                              |
 | Enable this account connection.                                                          | The account is disabled in Caplo. Select **Enable**.                                                                      |
 | Refresh the account and numbers.                                                         | Caplo could not check the account for more than 24 hours. Check its API key, then select **Refresh account and numbers**. |
+| Not set up for Caplo yet                                                                 | Select **Set up for me**, or assign the number to an FQDN connection yourself.                                            |
 | Enable the number’s SIP connection in Telnyx.                                            | The connection is disabled in Telnyx. Enable it, then refresh.                                                            |
 | Assign the number to an FQDN SIP connection configured with the SIP connection settings. | The number is on another connection type or none. Assign it to the FQDN connection, then refresh.                         |
 
-**No voice-capable numbers found.** Assign an owned number to an FQDN SIP connection in Telnyx, then refresh.
+**No numbers that take calls found.** Buy a number in Telnyx, then refresh.
 
 **Adding the account fails.** Check that the API key is active and belongs to the account.
 
