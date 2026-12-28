@@ -1,6 +1,6 @@
 # Test an agent
 
-> Chat with a draft or a release in the console's live test or with caplo agent chat, decide tool writes, and manage your test sessions.
+> Chat with a draft or a published version with Try it in the console or with caplo agent chat, decide tool writes, and manage your test sessions.
 
 Test an agent by talking to it before customers do. A test runs in a private conversation that no channel serves, against either the current draft or a published release. Tests are for exploring; [eval cases](/agents/evals/) are the repeatable checks that gate publishing.
 
@@ -10,23 +10,21 @@ A test is not a sandbox. The agent’s tools call their real connections, can re
 
 ## Test in the console
 
-The **Live test** panel sits beside the agent editor.
+Select **Try it** at the top of the agent editor to open a chat beside your settings, or open the **Test** step, where the same chat is part of the page.
 
-1. Open the agent. In **Live test**, choose the **Test target**: **Current editor changes** (your edits, saved or not) or a **Published** release.
-2. The first time, read the notice, check **I understand this test can use real tools and change business data.**, and select **Enable live test**.
+1. Once the agent is published, choose what to test in the list above the chat: **Test your edits** (your edits, saved or not) or a published version, such as **Test published v1.2.0**.
+2. Read the notice and select **Turn on live test**. This confirms that tools run for real.
 3. Type a message, or select **Start voice** to talk to the agent with your microphone. **End call** stops a voice test.
 4. When the agent proposes a write, such as creating a return, the chat shows the request with its details. Confirm or cancel it there, as a customer would.
-5. After you change the draft, select **Apply changes** to start a new chat with your edits. **New chat** starts over at any time.
+5. After you change the draft, select **Turn on live test** again, then **Apply changes** to start a new chat with your edits. **Start new chat** starts over at any time.
 
-**Expand** opens a larger view with the chat and **Monitor** side by side. **Monitor** shows the steps of each turn as the agent works, with filters for agent, step type and **Errors only**. **Agent progress and diagnostics** lists the sub-agents and tools the chat used, with statuses and error codes only. You need a role that can edit the agent (Owner, Admin or Builder) to test it.
+**Expand** opens a larger view with the chat and **Monitor** side by side. **Monitor** shows the steps of each turn as the agent works, with filters for **Agent**, **Step** and **Errors only**. **Agent progress and diagnostics** lists the sub-agents and tools the chat used, with statuses and error codes only. You need a role that can edit the agent (Owner, Admin or Builder) to test it.
 
 A live test follows the confirmation rules of the agent’s tools, and the agent may treat a plain “yes” typed in the chat as confirmation of a write it asked about. Use the buttons when you want an explicit decision.
 
-![The Live test panel before live testing is enabled](/_astro/agent-live-test.BxSfDutx_Z2rYcEB.webp)
-
 ### See a reply on every channel
 
-**Reply on every channel** in the live test shows how one of the chat’s agent replies looks on each channel, rendered by the same code that delivers replies. Nothing is sent or stored.
+**Reply on every channel**, below the chat, shows how one of the chat’s agent replies looks on each channel, rendered by the same code that delivers replies. Nothing is sent or stored.
 
 1. Chat with the agent until it gives the reply you want to check.
 2. Open **Reply on every channel**. If the chat has several replies, choose one, then select **Show on every channel**.

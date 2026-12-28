@@ -1,20 +1,22 @@
 # Set instructions and model
 
-> Name an agent, write its instructions and greeting, and choose the model, temperature and response limit it runs with.
+> Name an agent, write its instructions and greeting, and choose the model, consistency and longest reply it runs with.
 
-Every agent starts with the same core: a name, instructions that define its behavior, a greeting, and the language model it runs on. These settings live in the agent’s draft. Nothing you change here reaches customers until you [publish a release](/agents/publishing/) and point a channel at it.
+Every agent starts with the same core: a name, instructions that define its behavior, a greeting, and the language model it runs on. These settings live in the agent’s draft. Nothing you change here reaches customers until you [publish the agent](/agents/publishing/) and point a channel at the new version.
 
 ## Create an agent and set its basics
 
 **Console**
 
-1. Open **Build > Agents** and select **Create agent**.
-2. Enter an **Agent name** and, optionally, a **Description**, then select **Create draft**. The agent opens on its **Setup** tab.
-3. Under **Instructions**, write the **Agent instructions** and the **Greeting message**.
-4. Expand **Advanced settings** and choose a **Model**. Adjust **Temperature** and **Response limit** if you need to.
-5. Select **Save draft**.
+1. Open **Agents** under **Build** and select **Create agent**.
+2. Enter an **Agent name**. Under **Start from**, choose a template (**Customer support**, **Front desk** or **Sales**) or **Blank**.
+3. With a template, enter your **Business name**. The template fills in the description, instructions and greeting, and you can change all of it.
+4. Select **Create agent**. The agent opens on **Basics**, the first of its four steps.
+5. Under **Instructions**, write the **Agent instructions** and the **Greeting message**.
+6. To change the model, open **Advanced settings**, then **Model**, and choose a **Model**. Adjust **Consistency** and **Longest reply** if you need to.
+7. Select **Save draft**.
 
-![The agent editor: the Setup tab with the Live test panel beside it](/_astro/agent-editor.DyjJ5xJN_cRmx2.webp)
+To start from an agent you already have, open its menu on the **Agents** page and select **Duplicate**. It copies the saved draft and its sub-agent links, not its versions, channels or test history.
 
 You need a role that can build agents (Owner, Admin or Builder) to edit a draft. Only Owners and Admins can publish it.
 
@@ -56,8 +58,8 @@ See [Agent YAML](/agents/agent-yaml/) for the whole file.
 | **Agent instructions** | `instructions`                 | Yes      | Plain text.                                                     |
 | **Greeting message**   | `greeting`                     | Yes      | The first message of every new conversation on a channel.       |
 | **Model**              | `model.provider`, `model.name` | Yes      | A provider and model from the workspace’s model list.           |
-| **Temperature**        | `model.temperature`            | No       | 0 to 1. Default 0.4.                                            |
-| **Response limit**     | `model.responseLimit`          | No       | 64 to 128,000 tokens. Default 1,024.                            |
+| **Consistency**        | `model.temperature`            | No       | A temperature from 0 to 1. Default 0.4.                         |
+| **Longest reply**      | `model.responseLimit`          | No       | 64 to 128,000 tokens. Default 1,024.                            |
 
 ### Instructions
 
@@ -75,24 +77,26 @@ Practical tips:
 
 The greeting opens every new conversation when the agent serves a channel and starts every test chat. A draft without one cannot be tested or published.
 
+A template writes `[Business name]` where your own name goes. If it is still in the text, **Basics** asks for your **Business name**: enter it and select **Fill in**. The agent cannot be published until it is gone.
+
 ## Choose a model
 
-The **Model** list shows the models Caplo can run for this workspace, grouped by provider (Anthropic and OpenAI). Each model shows where its calls are billed:
+The **Model** list, under **Advanced settings** on **Basics**, shows the models Caplo can run for this workspace, grouped by provider (Anthropic and OpenAI). Each model shows which key its calls use:
 
-* **Caplo Managed**: Caplo’s provider account, charged to your workspace usage.
-* **Your key**: your own provider key, set in **Manage > Integrations > Service providers**. See [Bring your own key](/providers/bring-your-own-key/).
+* **Caplo’s key**: Caplo’s provider account, charged to your workspace.
+* **Your key**: your own provider key, set in **Settings** > **Model & voice keys**. See [Bring your own key](/providers/bring-your-own-key/).
 
-A provider that is turned off in Integrations shows **Enable in Integrations** and cannot be chosen. If the draft names a model the workspace no longer offers, it shows as **Not available in this environment**, and you must pick another model before you can test or publish.
+A model whose provider is off shows **Turn on in Model & voice keys** and cannot be chosen. If the draft names a model the workspace is not offered, it shows **Not offered for this workspace yet**, and you must pick another model before you can test or publish.
 
-In an agent file, `model.provider` is the provider’s display name (`Anthropic` or `OpenAI`) and `model.name` is the model ID shown in the console list, such as `claude-haiku-4-5-20251001`. The CLI does not list models; read the IDs from the console.
+In an agent file, `model.provider` is the provider’s display name (`Anthropic` or `OpenAI`) and `model.name` is the model’s ID, such as `claude-haiku-4-5-20251001`. The CLI does not list models. To find an ID, choose the model in the console and open **More actions** > **View as YAML**; the ID is `name` under `model`.
 
-Changing the provider or model of a published agent suggests a major version bump when you publish, because answers can change in kind.
+Changing the provider or model of a published agent suggests a major version when you publish, because answers can change in kind.
 
-### Temperature and response limit
+### Consistency and longest reply
 
-**Temperature** controls how varied replies are. Lower values give more consistent answers, which suits support and transactional agents; the default 0.4 is a good start.
+**Consistency** is the model’s temperature: how varied replies are. Lower values give more consistent answers, which suits support and transactional agents; the default 0.4 is a good start.
 
-**Response limit** is the most tokens one reply may use. Each model also has a tested maximum output, and Caplo checks the limit against it when you test or publish, so a value above the model’s maximum is refused at that point rather than when you save.
+**Longest reply** is the most tokens one reply may use. Each model also has a tested maximum output, and Caplo checks the limit against it when you test or publish, so a value above the model’s maximum is refused at that point rather than when you save.
 
 ## Thinking
 
@@ -100,10 +104,10 @@ Caplo runs every model with extended thinking turned off, so replies start soone
 
 Note
 
-Voice settings (the language and voice an agent speaks with on calls) are set in the console under **Advanced settings** on the **Speech to text**, **Text to speech**, **Realtime model** and **Call behaviour** tabs and are not part of the agent file. See [Voice and speech](/providers/voice-and-speech/).
+Voice settings (the language and voice an agent speaks with on calls) are set in the console, on **Basics** under **Advanced settings**, in **Speech to text**, **Text to speech**, **Realtime model** and **Call behaviour**. They are not part of the agent file. See [Voice and speech](/providers/voice-and-speech/).
 
 ## Next steps
 
 * [Add knowledge](/agents/knowledge/) and [tools](/agents/tools/) to the agent.
-* [Tune the agent loop](/agents/policy-and-limits/) if the defaults do not fit.
+* [Change the agent’s limits](/agents/policy-and-limits/) if the defaults do not fit.
 * [Test the agent](/agents/testing/) before you publish it.

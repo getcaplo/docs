@@ -1,39 +1,60 @@
 # Monitor agents and read analytics
 
-> See how production conversations turn out, trace what an agent did on each turn, investigate a bad answer, and tell live figures from preview content.
+> See what needs attention on Overview, read each tab of Analytics, trace what an agent did on each turn, and investigate a bad answer.
 
-Caplo records what your agents do on every turn: which models and tools they called, how long each step took, what failed and what it cost. The console shows this in three places:
+Caplo records what your agents do on every turn: which models and tools they called, how long each step took and what failed. The console shows this in four places:
 
-| Where                                  | What it shows                                                                                        | Data           |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------- |
-| **Overview**, **Operational outcomes** | Outcome rates, helpful feedback, first response time and estimated cost for production conversations | Live           |
-| **Conversations**                      | Each production conversation with its transcript, tool calls and turn activity                       | Live           |
-| **Monitor**, beside a live test        | Every step of a test chat as it happens, as a timeline, waterfall or event log                       | Your test only |
+| Where                                            | What it shows                                                                                   | Data           |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------- | -------------- |
+| **Overview**                                     | Setup progress, what needs attention, and how conversations turned out                          | Live           |
+| **Analytics**                                    | Trends: volume, visitors, the website widget, quality and cost, compared with the period before | Live           |
+| **Conversations**                                | Each production conversation with its transcript, tool calls and turn activity                  | Live           |
+| **Monitor**, in the **Try it** panel of an agent | Every step of a test chat as it happens, as a timeline, waterfall or event log                  | Your test only |
 
-Reading outcomes and conversations needs a role that can read conversations: Owner, Admin, Builder, Supervisor, Auditor or Viewer. For money spent, use [Usage and billing](/usage/) instead; the cost figures here are estimates.
+Reading outcomes, analytics and conversations needs a role that can read conversations: Owner, Admin, Builder, Supervisor, Auditor or Viewer. Figures about money also need a role that can see charges: Owner, Admin, Billing or Auditor.
 
-## Operational outcomes
+## Overview
 
-Open **Overview**. The **Operational outcomes** card covers production conversations started in the selected range, by their current status. Filter it by **Agent**, **Channel** and **Date range**; days follow the workspace time zone set in [General settings](/admin/workspace-settings/).
+**Overview** is the first page in the sidebar. From top to bottom it shows:
 
-![The Operational outcomes card on the Overview page](/_astro/operational-outcomes.BdA274zq_z3eLt.webp)
+* **Setup checklist**: the button at the top right, which reads “Finish setting up” until every step is done. Select it to see the steps left, such as publishing an agent or adding an entry point.
+* **Agents**, **Channels** and **Conversations**: how many you have. Select one to open its page.
+* **Needs attention**: what to look at now, such as a channel whose account needs you to sign in again, an agent that uses a tool that is not ready, or conversations that failed. Each line opens the place to fix it. With nothing to do it says “All good. Nothing needs your attention.”
+* **Operational outcomes**: how production conversations turned out. See below.
+* **Channel readiness**: the version and setup checks of each channel, with the most open checks first. Select a channel to review them.
 
-| Figure               | Meaning                                                                                                                                                                                                                                                                                      |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Resolved**         | Completed conversations as a share of the closed ones.                                                                                                                                                                                                                                       |
-| **Transferred**      | Conversations handed to a person, as a share of all.                                                                                                                                                                                                                                         |
-| **Failed**           | Conversations whose last turn failed, as a share of all.                                                                                                                                                                                                                                     |
-| **Helpful feedback** | The share of rated replies that customers found helpful, from the thumbs in website chat and reactions on WhatsApp, Messenger and Instagram. It counts each reply’s current rating, as **Analytics** does. See [Offer suggested replies and collect ratings](/agents/replies-and-feedback/). |
-| **First response**   | The median time to the first reply, with the 95th percentile. It includes time waiting in the queue and the whole first turn.                                                                                                                                                                |
-| **Estimated cost**   | The estimated model cost of the agents’ turns in the range. It is not split by channel, so it shows a dash while a channel is selected.                                                                                                                                                      |
+### Operational outcomes
 
-**Review poor outcomes** links to the latest failed conversations, with the agent, channel and error code of each. **Needs attention** on the same page also counts failed conversations in the range and links to them.
+The **Operational outcomes** card covers production conversations started in the selected range, by their current status. Filter it by **Agent**, **Channel** and date range; it starts at **This month**. Days follow the workspace time zone set in [General settings](/admin/workspace-settings/#general).
 
-The **Conversations** page adds live counts at the top: conversations in the range, **Live now**, **Needs attention** and the median **First response**. See [Work in the Conversations inbox](/operate/conversations-inbox/).
+| Figure                 | Meaning                                                                                                                                                                                                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Resolved**           | Finished, by the agent or a person, as a share of all conversations. It also says how many are still open.                                                                                                                                                                                   |
+| **Handed to a person** | With a person or waiting for one now, as a share of all.                                                                                                                                                                                                                                     |
+| **Failed**             | The last reply or handoff failed, as a share of all.                                                                                                                                                                                                                                         |
+| **Helpful feedback**   | The share of rated replies that customers found helpful, from the thumbs in website chat and reactions on WhatsApp, Messenger and Instagram. It counts each reply’s current rating, as **Analytics** does. See [Offer suggested replies and collect ratings](/agents/replies-and-feedback/). |
+| **First response**     | The median time to the first reply, and the time within which 95% of first replies came.                                                                                                                                                                                                     |
+| **Charged**            | What Caplo charged for the range and filters, tests included. It is the same total as **Activity** > **Charges**. See [Usage and charges pages](/usage/usage-and-statements/#charges-tab).                                                                                                   |
+
+**Recent failed conversations** lists the latest failures with the agent, the channel and the reason, one line for each reason. Select a line to open the conversation, or the list of them when several failed the same way.
+
+## Analytics
+
+**Analytics** covers production conversations. Live tests, evaluations and conversations from visitors identified as bots are left out. Filter every tab by **Agent**, **Channel** and dates, within the last 400 days. Days and hours are in the workspace time zone, and changes compare with the period of the same length before.
+
+| Tab                     | What it answers                                                                                                                                                                                                                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Summary**             | How much, and how well? Conversations, **Resolved by agents**, **Handed to a person**, **Helpful replies**, **First response**, **Failed**, **Voice minutes** and **Cost per conversation**; **Conversation volume** over time; **Outcomes**; **Right now**, which covers the last 60 minutes; and a table of your **Agents**. |
+| **Channels & visitors** | Where do customers come from, and when? **Channel types**, **Channels**, **Languages**, **Busiest times**, **Customers**, [**Website visitors**](#visitors), **Countries**, **Regions**, devices and browsers, **How visitors arrived**, **Referring sites**, **Campaigns** and the pages they came in on.                     |
+| **Website widget**      | How many page views turn into conversations? See [Website widget funnel](#website-widget-funnel).                                                                                                                                                                                                                              |
+| **Quality**             | Do agents answer well and fast? **Customer satisfaction**, **Response time**, **Human handoffs**, **Voice calls**, **Tools**, **Actions and forms**, **Top errors** and **Conversation length**.                                                                                                                               |
+| **Cost**                | What does it cost? **AI usage** with what was charged, the **Cost per conversation**, model calls and tokens, and **Models** with the tokens of each.                                                                                                                                                                          |
+
+**Resolved by agents** counts only conversations that finished without anyone asking for a person; **Resolved** on **Overview** also counts those a person finished. **Cost per conversation** is what Caplo charged for platform fees, AI and speech, without tests, evaluations, phone numbers, phone minutes and robot calls. See [Cost reports](/usage/cost-reports/).
 
 ## Website widget funnel
 
-On **Analytics**, the **Website widget** card follows page views of your site that loaded the website widget: how many opened the chat, started a conversation and engaged, meaning the visitor sent a message. It shows each rate against the previous period, the rates by day, and a table by **Installation**, **Page**, **Device** or **Country**. Filter it by **Agent**, **Channel** and **Date range** like the rest of the page.
+On **Analytics**, the **Website widget** tab follows page views of your site that loaded the website widget: how many opened the chat, started a conversation and engaged, meaning the visitor sent a message. It shows each rate against the previous period, the rates by day, and **Where the widget was used**, a table by **Installation**, **Page**, **Device** or **Country**.
 
 | Figure                        | Meaning                                                                                                                                                         |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -51,32 +72,25 @@ Page views are counted on a best-effort basis: a few may be lost when the servic
 
 ## Visitors
 
-**Visitors** counts website conversations by whether Caplo recognised the visitor. A visitor is recognised when they consented to analytics and the channel [recognises returning visitors](/channels/website-widget/settings/#recognise-returning-visitors), or when they signed in.
+**Website visitors**, on the **Channels & visitors** tab of **Analytics**, counts website conversations by whether Caplo recognised the visitor. A visitor is recognised when they consented to analytics and the channel [recognises returning visitors](/channels/website-widget/settings/#recognise-returning-visitors), or when they signed in.
 
-| Figure           | Meaning                                                                                                                                |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Recognised**   | Conversations whose visitor Caplo recognised.                                                                                          |
-| **Returning**    | Recognised conversations whose visitor had an earlier conversation with your workspace, on any channel, still within its retention.    |
-| **New**          | Recognised conversations that are not returning.                                                                                       |
-| **Unrecognised** | Conversations without a visitor key: no consent, recognition off or an older widget.                                                   |
-| **Visitors**     | Distinct recognised visitors. **Conversations per visitor** shows how many had 1, 2, 3 to 5, or 6 or more conversations in the period. |
+| Figure           | Meaning                                                                                                                                         |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Recognised**   | Conversations whose visitor Caplo recognised.                                                                                                   |
+| **Returning**    | Recognised conversations whose visitor had an earlier conversation with your workspace, on any channel, still within its retention.             |
+| **New**          | Recognised conversations that are not returning.                                                                                                |
+| **Unrecognised** | Conversations without a visitor key: no consent, recognition off or an older widget.                                                            |
+| **Visitors**     | Distinct recognised visitors. The **Conversations per visitor** card shows how many had 1, 2, 3 to 5, or 6 or more conversations in the period. |
 
-The card counts from your first website conversation that carried a visitor key, and says from which date. Signing in, `forgetVisitor()` or erasing that conversation never moves this date. Until a visitor key is first used, the card shows no counts. A visitor whose key expired, who cleared their browser or who used another device counts as new again; a visitor who signs in is counted under their sign-in, separately from their earlier anonymous conversations. The visitor type control above **Countries** limits the location, device, arrival and page cards to new, returning or unrecognised website visitors, and **Conversation volume** can be grouped by **Visitor type**. **Customers** counts only customers identified by a sign-in, phone number or messaging account, never visitor keys. In the [inbox](/operate/conversations-inbox/#read-a-conversation), a returning visitor’s conversation shows how many earlier conversations they had, without linking to them.
+The card counts from your first website conversation that carried a visitor key, and says from which date. Signing in, `forgetVisitor()` or erasing that conversation never moves this date. Until a visitor key is first used, the card shows no counts. A visitor whose key expired, who cleared their browser or who used another device counts as new again; a visitor who signs in is counted under their sign-in, separately from their earlier anonymous conversations. The **Visitors** filter above **Countries** limits the location, device, arrival and page cards to new, returning or unrecognised website visitors, and **Conversation volume** on the **Summary** tab can be grouped by **Visitor type**. **Customers** counts only customers identified by a sign-in, phone number or messaging account, never visitor keys. In the [inbox](/operate/conversations-inbox/#read-a-conversation), a returning visitor’s conversation shows how many earlier conversations they had, without linking to them.
 
-## What is live and what is preview
+## How far back it reaches
 
-Only some of the **Overview** page reads live traffic:
-
-* Live: the **Conversations** tile, **Operational outcomes**, **Review poor outcomes** and the failed conversations under **Needs attention**.
-* Built from your configuration, not from traffic: the **Agents** and **Channels** tiles, the **Preview setup checklist** and **Channel readiness**. Badges such as **Sample connection state**, **Provider unverified** and **Live health unavailable** mark figures that do not come from live provider or health checks.
-
-**Estimated cost** figures, on **Overview** and on each conversation, come from Caplo’s rate card for model calls. They can be marked partial when a model has no price, and they are not what you are charged. What you are charged is on **Plan & billing**; see [How your bill works](/billing/how-billing-works/).
-
-Outcomes and conversation lists are built from trace data, so they reach back only as far as the workspace’s **Trace retention**. See [Data and privacy](/operate/data-and-privacy/).
+Outcomes, analytics and conversation lists are built from trace data, so they reach back only as far as the workspace’s **Trace retention**. See [Data and privacy](/operate/data-and-privacy/#retention). Charges in **Activity** are kept separately.
 
 ## Trace a test chat with Monitor
 
-In the agent builder, open **Live test** and select **Expand** to see the chat and **Monitor** side by side. Monitor shows each turn of the test as it runs, with its latency, model calls and tokens.
+Open the agent and select **Try it**, then **Turn on live test**. The panel has two tabs, **Chat** and **Monitor**; select **Expand** to see them side by side. Monitor shows each turn of the test as it runs, with its latency, model calls and tokens.
 
 | View          | Shows                                                                                                                                                    |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,7 +98,7 @@ In the agent builder, open **Live test** and select **Expand** to see the chat a
 | **Waterfall** | Each finished turn as nested timed spans, to see where the time went.                                                                                    |
 | **Log**       | The raw execution events.                                                                                                                                |
 
-Filter by agent, by step type, or with **Errors only**. A step’s details include, depending on its kind:
+Filter by **Agent**, by **Step**, or with **Errors only**. A step’s details include, depending on its kind:
 
 * For a model call: the model, provider, which key paid for it, tokens in and out, and the stop reason.
 * For a tool: the package and version, whether it reads or changes data, the attempt, queue and run time, cold start and confirmation.
@@ -95,12 +109,12 @@ Filter by agent, by step type, or with **Errors only**. A step’s details inclu
 
 ## Investigate a bad answer
 
-1. **Find the conversation.** Start from **Review poor outcomes**, a customer’s rating, a conversation ID a customer gave you, or the **Conversations** filters: **Agent** and **Version**, **Has errors**, or **Status** **Failed**.
-2. **Read the transcript.** Note the exact customer message that went wrong and the release in the header.
+1. **Find the conversation.** Start from **Recent failed conversations** on **Overview**, a customer’s rating, a conversation ID a customer gave you, or the **Conversations** filters: **Status** **Failed**, or **Agent**, **Version** and **Has errors** under **Advanced filters**.
+2. **Read the transcript.** Note the exact customer message that went wrong and the agent version shown at the top.
 3. **Open the tool calls.** Under the agent’s reply, select **Show tool calls**. Check each call’s outcome and reason, the arguments the agent sent, and **Result the model read**. A wrong answer often comes from a tool that failed, returned the wrong data, or was never called.
 4. **Check the turn.** The **Activity** tab shows the turn’s status, latency, sub-agent calls, knowledge searches and any error code with its meaning.
-5. **Reproduce it.** In **Live test**, choose the **Published** release the customer used, send the same message, and follow it in **Monitor**. Tool packages have their own invocation logs; see [Versions and logs](/tools/versions-and-logs/).
-6. **Fix it and keep it fixed.** Change the instructions, knowledge or tool, add the conversation as an [eval case](/agents/evals/), then [publish](/agents/publishing/) and deploy the new release.
+5. **Reproduce it.** Open the agent’s **Try it** panel. In the version menu choose the published version the customer used instead of **Test your edits**, send the same message, and follow it in **Monitor**. Tool packages have their own invocation logs; see [Versions and logs](/tools/versions-and-logs/).
+6. **Fix it and keep it fixed.** Change the instructions, knowledge or tool, add the conversation as an [eval case](/agents/evals/), then [publish](/agents/publishing/) and update the channel to the new version.
 
 Note
 

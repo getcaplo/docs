@@ -1,65 +1,48 @@
 # Cost reports
 
-> Understand the different cost figures in the console, from model cost estimates in Monitor to billed charges, and how Caplo-managed and your-key costs are separated.
+> Know which cost figure in the console answers which question, why two of them can differ, and how costs on Caplo's key and on your own keys are separated.
 
-The console shows cost in more than one place, and the figures answer different questions. Use this page to pick the right one and to understand why two figures can differ.
+The console shows cost in several places. These are real charges, not estimates. They differ in what they include and which days they cover.
 
-| Figure                                        | Where                                                  | Answers                                                                  | Is it what you pay Caplo?                                                           |
-| --------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| **Estimated cost**                            | **Overview**, and **Conversations**                    | Roughly what did the model calls in these conversations cost?            | No.                                                                                 |
-| **Balance activity**, statements and receipts | **Usage & billing** then **Plan & billing**            | What was charged to our balance and what did we pay?                     | Yes, on a plan with a prepaid balance.                                              |
-| **AI usage** and **Platform**                 | **Usage & billing** then **Activity**, **Charges** tab | What does a price plan charge, by charge type, agent, channel and model? | Yes, for a workspace billed by a price plan, as an estimate until the month closes. |
-| Quantities                                    | **Usage & billing** then **Activity**, **Usage** tab   | How many tokens, audio minutes, characters and voice minutes did we use? | No prices are shown.                                                                |
+| Figure                              | Where                                                                             | What it includes                                                                                                                                                                                   |
+| ----------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Charged this period**             | **Usage & billing** > **Activity** > **Charges**                                  | Everything charged in the dates and filters you choose, tests included. This is the figure to start from. See [Charges tab](/usage/usage-and-statements/#charges-tab).                             |
+| **Charged**                         | **Overview**, on **Operational outcomes**, and **Analytics**, on the **Cost** tab | The same total as **Charges**, for the dates and filters of that page.                                                                                                                             |
+| **Cost per conversation**           | **Analytics**, on the **Summary** and **Cost** tabs                               | The platform fees, AI and speech of production conversations, divided by how many were charged. It leaves out tests, evaluations, phone numbers, phone minutes and robot calls.                    |
+| **Conversation charges**            | **Usage & billing** > **Spend controls**                                          | This UTC month’s charges that budgets watch, without tests and evaluations. See [Spend budgets](/usage/spend-budgets/).                                                                            |
+| **Balance activity** and statements | **Usage & billing** > **Plan & billing**                                          | What was taken from your balance each UTC day, together with plan fees and the funds you added. See [Balance and payments](/billing/balance-and-payments/#balance-activity).                       |
+| **Spent**                           | A campaign’s page                                                                 | What that campaign’s conversations have cost so far, with what is billed to your own accounts, such as Meta’s fees. See [What a campaign costs](/campaigns/run-a-campaign/#what-a-campaign-costs). |
 
-## Monitor cost estimates
+**Conversations** shows no cost for a single conversation. To see what an agent or a channel cost, open **Activity** > **Charges** and filter by **Agent** or **Channel**, or group **Charge breakdown** by them.
 
-The **Overview** page has an **Estimated cost** tile, and **Conversations** shows an estimated cost for each conversation and each agent turn, next to its model calls and token counts. These are quick estimates for spotting expensive conversations and agents:
+Prices before you start are a different thing. A campaign’s **Estimated cost** and the call cost shown in an agent’s settings say what something is likely to cost at today’s prices.
 
-* They estimate model calls only, priced from a rate card whose version the tile shows (for example “rate card 2026-10”).
-* They price every model call the same way, whether it ran on **Caplo Managed** or **Your key**. Each model call in a turn shows which key source it used.
-* They do not include platform fees, speech or plan credit.
-* **Partial estimate, some models have no price** means some calls used a model the rate card has no price for. The real cost is higher than shown.
-* The **Overview** tile is not estimated per channel. Clear the channel filter to see it.
+## Costs on Caplo’s key and on your own keys
 
-The tile says “not billing” for a reason: never reconcile an invoice against these figures.
+* **On Caplo’s key**, Caplo charges the provider’s list price. It is in **AI and speech** on the **Charges** tab. Group **Charge breakdown** by **Model** or **Provider** to see where it comes from.
+* **On your key**, your provider bills you and Caplo charges nothing for the models or speech. Only the platform fees for those conversations are on the **Charges** tab. Your provider’s invoice is the source of truth for the rest.
 
-## Billed cost
+To compare how much runs on each, open the **Usage** tab and set **Keys** to **Caplo-managed** or **Your keys**. Quantities come from what each provider reports, so you can check your own keys against the provider’s usage dashboard.
 
-On a plan, what you pay is what was charged to your balance: **Balance activity** on **Plan & billing**, one line per day, and the month’s statement. It covers platform fees for text and voice conversations, and Caplo-managed AI and speech at list price with no markup. See [How your bill works](/billing/how-billing-works/).
+## When a figure is still incomplete
 
-For a workspace billed by a price plan, the **Charges** tab of **Usage** is the figure that matters. See [Usage and charges pages](/usage/usage-and-statements/#charges-tab). It separates:
-
-* **Platform**: voice minutes and AI replies, charged whichever key was used.
-* **AI usage**: Caplo-managed language models and speech, at list price plus the price plan’s markup.
-
-Calls on your own keys add no AI usage charge. The **Charges** tab counts how many requests used your keys and which providers, and those providers bill you directly. Group the **Charge breakdown** by **Model** or **Provider** to see where AI usage comes from.
-
-## Caplo-managed and your-key usage
-
-To compare what runs on Caplo’s accounts with what runs on yours, use the **Usage** tab and set **Keys** to **Caplo-managed** or **Your keys**. Quantities come from what each provider reports, so you can compare your-key usage with the provider’s own usage dashboard.
-
-Caplo does not show prices for usage on your keys: your provider’s invoice is the source of truth for that cost.
-
-## Known cost is a lower bound
-
-Caplo counts cost from what each provider reports for each request. Sometimes a report is incomplete:
+Caplo counts cost from what each provider reports for each request. A report can come late or lack a part:
 
 * On the **Usage** tab, a note says how many requests have partial or missing usage from the provider. Their known quantities are included, so totals can rise as reports arrive.
-* On the **Charges** tab, a note says when Caplo-managed requests used a meter that has no list price yet. Those requests are charged for their priced part only.
-* In Monitor, a partial estimate means some models have no price.
+* A charge appears once the provider has reported it, usually within a minute of the call.
 
-In each case the figure shown is the cost Caplo knows, not more. Treat it as a minimum, and select **Refresh** later for updated numbers.
+Select **Refresh** later for updated numbers.
 
-## Why the figures differ
+## Why two figures differ
 
-If **Estimated cost** in Monitor and what you were charged disagree, the usual reasons are:
-
-* Monitor includes calls on your own keys; Caplo charges only Caplo-managed calls.
-* Charges add platform fees and speech, and on a price plan its markup; Monitor does not.
-* The two use different price sources: a rate card for Monitor, list prices (and a price plan, where one applies) for charges.
+* **Different days.** **Activity**, **Overview** and **Analytics** count days in the workspace time zone. Budgets, statements and **Balance activity** use UTC.
+* **Tests.** **Charged** and **Charged this period** include live tests and evaluations. **Cost per conversation** and **Conversation charges** do not.
+* **Plan fees.** They are in **Balance activity** and statements, never in **Charges**.
+* **Filters.** An agent or channel filter leaves out charges that belong to no agent or channel.
 
 ## Related
 
 * [How your bill works](/billing/how-billing-works/)
+* [Usage and charges pages](/usage/usage-and-statements/)
 * [Spend budgets](/usage/spend-budgets/)
 * [Bring your own key](/providers/bring-your-own-key/)

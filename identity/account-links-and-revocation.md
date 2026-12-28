@@ -18,9 +18,9 @@ On **Settings**, **Customer identity** (Owner or Admin):
 
 * **Revoke subject**, next to a binding under **Recent bindings**, revokes that customer.
 
-* **Disable** on a connection stops new verifications through it and revokes every binding made through it. **Enable** brings it back, as a trust change; earlier visitors must verify again.
+* **Disable connection**, in a connection’s **More actions** menu, stops new verifications through it and revokes every binding made through it. **Enable** brings it back, as a trust change; earlier visitors must verify again.
 
-* **Revoke key** on a host sign-in connection refuses that key from now on and revokes the bindings verified with it. See [Rotate keys](/identity/signed-assertions/#rotate-keys).
+* **Revoke key**, in the menu of a host sign-in connection, refuses that key from now on and revokes the bindings verified with it. See [Rotate keys](/identity/signed-assertions/#rotate-keys).
 
 Revocations take effect at once, even when **Require a second approver** is on, and are recorded in the [audit log](/operate/audit-log/).
 

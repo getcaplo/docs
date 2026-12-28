@@ -19,13 +19,11 @@ Each file can be up to 25 MiB. A file whose content is already in the knowledge 
 
 **Console**
 
-1. Open **Build > Knowledge** and select **Create knowledge base**.
+1. Open **Knowledge** under **Build** and select **Create knowledge base**.
 2. Enter a **Name** and a **Description**. Agents read the description to decide when to search the knowledge base, so say what it covers. Choose the **Audience** (see [Audience](#audience)), then select **Create knowledge base**.
-3. Select **Upload file** and pick one or more files. Each file shows **Processing** while Caplo reads it, then turns **Live** by itself.
+3. Select **Upload file**, pick one or more files, and select **Publish** to confirm. Each file shows **Processing** while Caplo reads it, then turns **Live** by itself.
 4. Select a file to read the text agents get from it, by section and page. Look for missing pages, broken tables and unreadable images.
 5. Under **Try a question**, ask what a customer might ask. You see the passages an agent would get and how well each one matches.
-
-![A knowledge base with its live files and the agents that use it](/_astro/knowledge-base.BGa84pts_OWiTt.webp)
 
 A file that shows **Could not read this file** says why; replace it with a readable copy. Owners, Admins and Builders can create knowledge bases and manage their files.
 
@@ -42,14 +40,14 @@ caplo knowledge search "Returns policy" "How long do I have to return a jacket?"
 
 ## Change, unpublish or delete files
 
-Changes to files reach agents from the next question:
+Changes to files reach agents from the next question. In the console, open the menu at the end of the file’s row.
 
-| Action    | Console       | CLI                                                   | What agents see                                                                                                                                                                                       |
-| --------- | ------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Replace   | **Replace**   | `caplo knowledge files replace <kb> <file-id> <path>` | The current content keeps answering until the new content is live. If the new content cannot be read, the current content stays live and the file shows **Live, replacement failed** with the reason. |
-| Unpublish | **Unpublish** | `caplo knowledge files unpublish <kb> <file-id>`      | Agents stop answering from the file at once. It stays stored and indexed, so publishing it again is instant.                                                                                          |
-| Publish   | **Publish**   | `caplo knowledge files publish <kb> <file-id>`        | An unpublished file is used again.                                                                                                                                                                    |
-| Delete    | **Delete**    | `caplo knowledge files delete <kb> <file-id>`         | Agents stop finding the file at once. This cannot be undone.                                                                                                                                          |
+| Action    | Console       | CLI                                                   | What agents see                                                                                                                                                                                 |
+| --------- | ------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Replace   | **Replace**   | `caplo knowledge files replace <kb> <file-id> <path>` | The current content keeps answering until the new content is live. If the new content cannot be read, the current content stays live and the file shows **Replacement failed** with the reason. |
+| Unpublish | **Unpublish** | `caplo knowledge files unpublish <kb> <file-id>`      | Agents stop answering from the file at once. It stays stored and indexed, so publishing it again is instant.                                                                                    |
+| Publish   | **Publish**   | `caplo knowledge files publish <kb> <file-id>`        | An unpublished file is used again.                                                                                                                                                              |
+| Delete    | **Delete**    | `caplo knowledge files delete <kb> <file-id>`         | Agents stop finding the file at once. This cannot be undone.                                                                                                                                    |
 
 `caplo knowledge files list` shows each file’s ID.
 
@@ -113,7 +111,7 @@ Rules:
 
 **Console**
 
-Open the agent and its **Abilities**. Under **Knowledge**, select **Add**, check each knowledge base the agent should use, select **Done**, then **Save draft**.
+Open the agent and select the **Abilities** step. Under **Knowledge**, select **Add**, check each knowledge base the agent should use, select **Done**, then **Save draft**.
 
 **CLI**
 

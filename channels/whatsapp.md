@@ -64,7 +64,7 @@ For a new number, Caplo registers the number for messaging after setup. If the n
 
 7. Select **Create channel**, then send a message to the number from your own WhatsApp to test it.
 
-A channel keeps its number. To use another number, create another channel. To serve a newer release, update the channel as described in [Channels](/channels/#deploy-a-new-release). You can pause a WhatsApp channel but not delete it.
+A channel keeps its number. To use another number, create another channel. To serve a newer release, update the channel as described in [Channels](/channels/#deploy-a-new-release). You can [pause or delete](/channels/#pause-a-channel) a WhatsApp channel; deleting it frees the number for another channel.
 
 Customers on WhatsApp are not signed in, so tools that need a [verified customer](/tools/customer-aware-tools/) do not run there, and customer memory is off. A WhatsApp conversation lasts at most seven days, whatever you choose there.
 
@@ -74,7 +74,7 @@ WhatsApp lets a business reply freely for 24 hours after the customer’s last m
 
 * The agent replies only inside the window. A message that reaches Caplo after its own window has passed, for example after a Meta outage, is recorded in the transcript without a reply.
 * Your team’s replies from the console are also bound to the window. After it closes, the console refuses a typed reply and asks you to send an approved template.
-* An open conversation in **Conversations** shows **WhatsApp reply window closes in** with the time left, or **WhatsApp reply window closed. Only approved templates can be sent.**
+* An open conversation in **Conversations** says how long the WhatsApp reply window stays open, or that it is closed and only approved templates can be sent.
 
 The agent sends templates only as [customer updates](/agents/notifications/). A person on your team can send one in a conversation they have taken over. To message someone who has no open conversation with you, even one person, use a [campaign](/campaigns/run-a-campaign/).
 
@@ -82,7 +82,7 @@ The agent sends templates only as [customer updates](/agents/notifications/). A 
 
 ### Create or sync templates
 
-Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Check connection** on the account, then **Check connection** again in the window that opens. **Templates**, under **Build**, then **Campaigns**, lists the account’s campaign templates with their status, and the connector’s **Templates** card lists its customer update templates. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
+Templates you create in Meta’s WhatsApp Manager are synced to Caplo automatically every few minutes. To sync now, select **Sync from Meta** on the **Templates** page. **Templates**, under **Build**, then **Campaigns** (directly under **Build** when campaigns are not turned on for your workspace), lists the account’s campaign templates with their status, and the connector’s **Templates** card lists its customer update templates. Caplo can send a template when it is approved, its category is utility or marketing, and it has one text body. It may also have:
 
 * A header: fixed text, text with one variable, or an image, video or document.
 * A fixed footer.
@@ -102,7 +102,7 @@ Create a template in Caplo where it is used, and submit it to Meta for review th
 
   Meta doesn’t allow changing the category of an approved template, and only a new template can be made a call permission template.
 
-Select **New template**, then give the template a name and language and write its message, up to 1024 characters. Add a personalized detail for each value filled in when sending, with a sample value for Meta’s review. A marketing template must tell people how to opt out, for example “Reply STOP to opt out”. Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
+Select **Create template**, then give the template a name and language and write its message, up to 1024 characters. Add a personalized detail for each value filled in when sending, with a sample value for Meta’s review. A marketing template must tell people how to opt out, for example “Reply STOP to opt out”. Meta usually decides within minutes to a day; the template becomes sendable once it shows as approved.
 
 ### Call permission templates
 
@@ -117,7 +117,7 @@ Call permission templates are for WhatsApp call campaigns. A message campaign ca
 
 A template made in WhatsApp Manager reaches Caplo under **Unassigned**. Select **Use for customer updates** on the connector’s **Templates** card, or **Use for campaigns** in **Campaigns** > **Templates**. A template’s use never changes. The inbox can send any approved template, whatever its use.
 
-**Campaigns** > **Templates** shows in every workspace with WhatsApp, even where campaigns are not turned on. It replaces the **Message templates** page, and links to that page open it. Under each template’s name, **Used by** names the campaigns that haven’t finished and send it. A template can’t be deleted while one of them uses it: wait until the campaign finishes, stop it, or delete the draft. See [Run a campaign](/campaigns/run-a-campaign/).
+Every workspace with WhatsApp has the **Templates** page. Where campaigns are not turned on, there is no **Campaigns** in the sidebar: open **Templates** under **Build** instead of **Campaigns** > **Templates**. Under each template’s name, **Used by** names the campaigns that haven’t finished and send it. A template can’t be deleted while one of them uses it: wait until the campaign finishes, stop it, or delete the draft. See [Run a campaign](/campaigns/run-a-campaign/).
 
 Authentication templates cannot be created or sent from Caplo.
 
@@ -169,7 +169,21 @@ The setting applies to new conversations. A conversation already open keeps the 
 
 ## WhatsApp calls
 
-A WhatsApp channel’s number can take WhatsApp calls, and its agent can call customers. If the channel’s **WhatsApp calls** row shows **Not available** with “WhatsApp calls are not turned on for this workspace. Contact Caplo to turn them on.”, ask [Caplo support](/resources/support/). The channel’s **WhatsApp calls** row shows the number’s call settings: select **Turn on calls**, or **Configure** once they are on. Workspace Owners, Admins and Builders can change them.
+A WhatsApp channel’s number can take WhatsApp calls, and its agent can call customers. Calls are off until you turn them on: on the channel’s **WhatsApp calls** row, select **Turn on calls**, or **Configure** once they are on. Workspace Owners, Admins and Builders can change them. If the channel has no **WhatsApp calls** row, or the row shows **Not available**, calls are not turned on for your workspace; ask [Caplo support](/resources/support/).
+
+| Setting                                     | What it does                                                                                                                                                                                                 |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Answer WhatsApp calls**                   | Customers can tap the call button in your WhatsApp chat, and the agent answers.                                                                                                                              |
+| **Let the agent call customers back**       | When a customer asks for a call in the chat, the agent calls them on WhatsApp, after WhatsApp asks their permission if they haven’t given it. Meta bills these calls by the minute to your WhatsApp account. |
+| **Call hours**                              | Customers can call only during these hours. Without them, they can call at any time.                                                                                                                         |
+| **Ask callers to allow a call back**        | After a connected or missed call, WhatsApp can ask whether you may call the customer back.                                                                                                                   |
+| **Limit the call button to some countries** | Customers elsewhere don’t see the call button and can still message you.                                                                                                                                     |
+
+The last three are buttons that add a block to the settings; they need **Answer WhatsApp calls** on.
+
+Before it can take calls, a number usually needs a messaging limit of 2,000 customers a day. Meta raises the limit after business verification and steady, good-quality messaging. When WhatsApp doesn’t turn calls on, the row shows **Not turned on** with the reason, for example that another app already answers calls for the number.
+
+WhatsApp does not allow a call to be passed to a phone line, so a caller who asks for a person goes to the channel’s **Human handoff** inbox and your team replies in the chat. WhatsApp calls cannot be [recorded](/operate/call-recording/). To pause the call button, pause the channel; to stop calls, select **Turn off calls**.
 
 ### Calls to customers
 
@@ -240,7 +254,7 @@ Caplo never resends a message whose outcome is unknown, because the customer may
 | Delivery failed with `provider rejected 131049`                                     | Meta chose not to deliver a marketing message to keep engagement healthy. Try later or rely on a customer-initiated conversation.                                                      |
 | The agent does not answer                                                           | Check that the channel is not paused, **Who answers** is **AI agent**, and the customer’s message is text sent within the last 24 hours.                                               |
 
-**Disconnect** on the account stops new messages and replies for every channel that uses it; existing conversations are kept. Select **Reconnect** to use it again.
+**Disconnect** on the account stops new messages and replies for every channel that uses it; existing conversations are kept. Select **Reconnect** to use it again. To take a disconnected account off the list for good, delete its channels, then select **Delete account** in the menu beside it. Its conversations are kept. You can add the same WhatsApp account again later.
 
 ## Related
 

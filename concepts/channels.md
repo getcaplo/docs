@@ -6,16 +6,18 @@ A **channel** is how customers reach an agent. It connects one or more **entry p
 
 ## Kinds of channel
 
-| Channel                      | Entry point                                                                                                     | Conversations                              |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| **Live chat widget**         | The Caplo widget, installed on your website with an embed snippet and limited to the website origins you allow. | Text, and optionally voice in the browser. |
-| **WhatsApp Business**        | A WhatsApp Business phone number connected through Meta.                                                        | Text messages.                             |
-| **Facebook Messenger**       | A Facebook Page connected through Meta.                                                                         | Text messages.                             |
-| **Instagram**                | An Instagram professional account connected through Meta.                                                       | Text messages.                             |
-| **TikTok**                   | A TikTok business account connected through TikTok.                                                             | Text messages and photos.                  |
-| **Telegram**                 | A bot of your business, or a Telegram account that shares private chats with Caplo.                             | Text messages.                             |
-| **Telephone**                | A Caplo number bought in the console, or a phone number from your Twilio or Telnyx account.                     | Voice calls.                               |
-| **Outlook email**, **Gmail** | A Microsoft 365 or Google mailbox.                                                                              | Email threads.                             |
+| Channel                      | Entry point                                                                                                     | Conversations                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **Live chat widget**         | The Caplo widget, installed on your website with an embed snippet and limited to the website origins you allow. | Text, and optionally voice in the browser.                           |
+| **WhatsApp Business**        | A WhatsApp Business phone number connected through Meta.                                                        | Messages, and [calls](/channels/whatsapp/) where they are turned on. |
+| **Facebook Messenger**       | A Facebook Page connected through Meta.                                                                         | Text messages.                                                       |
+| **Instagram**                | An Instagram professional account connected through Meta.                                                       | Text messages.                                                       |
+| **TikTok**                   | A TikTok business account connected through TikTok.                                                             | Text messages and photos.                                            |
+| **Telegram**                 | A bot of your business, or a Telegram account that shares private chats with Caplo.                             | Text messages.                                                       |
+| **Telephone**                | A Caplo number bought in the console, or a phone number from your Twilio or Telnyx account.                     | Voice calls.                                                         |
+| **Outlook email**, **Gmail** | A Microsoft 365 or Google mailbox.                                                                              | Email threads.                                                       |
+
+Slack and Microsoft Teams are not available yet. The console lists them under **Coming soon** in **Channel accounts**, and they cannot be connected.
 
 For a website, you only need a published widget design; see [Add an agent to your website](/get-started/add-to-your-website/). Messaging, email and carrier phone channels first need the account connected under **Channels** > **Channel accounts**; a Caplo number is bought while you create the channel. See the [channels overview](/channels/).
 

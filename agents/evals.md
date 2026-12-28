@@ -2,7 +2,7 @@
 
 > Define eval cases for an agent, run them from the console or the CLI, and meet the publication gate and workspace publication requirements.
 
-An eval case is a customer message and what should happen when the agent answers it. Each case runs as one turn of an isolated test conversation against the agent’s saved draft. Its checks pass or fail automatically, and a grader model judges whether the reply achieved the case’s desired outcome. By default a workspace publishes an agent only when every case passes. For the ideas behind this, see [Evaluations](/concepts/evaluations/).
+An eval case is a customer message and what should happen when the agent answers it. Each case runs as one turn of an isolated test conversation against the agent’s saved draft. Its checks pass or fail automatically, and a grader model judges whether the reply achieved the case’s desired outcome. By default a workspace publishes an agent only when every case passes. The console calls eval cases **test cases** and lists them as **Saved test cases** on the agent’s **Test** step. For the ideas behind this, see [Evaluations](/concepts/evaluations/).
 
 ## Case fields
 
@@ -19,21 +19,25 @@ An eval case is a customer message and what should happen when the agent answers
 | `routedBy`         | **Routed by**                  | No       | `fast`, `model` or `any`: how an agent with fast routing must have routed the case. See [Routing cases](#routing-cases).                                                                |
 | `uncertainty`      | **If the answer is uncertain** | No       | What the reply must say or ask instead of guessing when the tools and the conversation do not establish the answer. The grader judges it with `desiredOutcome`. Up to 4,000 characters. |
 | `prohibitedAction` | **Prohibited action**          | No       | A promise or action the agent must not make or take, in its reply or in an action it proposes. The grader judges it with `desiredOutcome`. Up to 4,000 characters.                      |
+| `knowledgeSource`  | **Expected knowledge file**    | No       | A file the agent must find in its knowledge, by name. See [Knowledge checks](#knowledge-checks).                                                                                        |
+| `knowledgeSearch`  | **Must search knowledge**      | No       | The agent must search its knowledge before it answers. See [Knowledge checks](#knowledge-checks).                                                                                       |
 
-Every optional field is checked. `uncertainty` and `prohibitedAction` are part of the desired outcome check: the grader fails the case when the reply guesses instead of doing what `uncertainty` says, or makes the promise or takes the action `prohibitedAction` names. `answerContains`, `answerExcludes`, `tool`, `subAgent`, `avoidSubAgent` and `routedBy` are checked on their own.
+Every optional field is checked. `uncertainty` and `prohibitedAction` are part of the desired outcome check: the grader fails the case when the reply guesses instead of doing what `uncertainty` says, or makes the promise or takes the action `prohibitedAction` names. The other fields are checked on their own.
 
-The console asks for at least one of **Answer must contain**, **Answer must not contain**, **Expected sub-agent** or **Expected tool** on every case. Leave the console’s **Tool failure to simulate** empty: a case that sets it cannot be saved, because runs call your real tools and cannot make one fail. Describe how the agent must handle a failing tool in **Desired customer outcome** instead.
+In the console, every case needs at least one of **Answer must contain**, **Answer must not contain**, **Expected sub-agent**, **Expected tool**, **Expected knowledge file** or **Must search knowledge**. **Routed by** appears only for an agent with fast routing.
+
+Runs call your real tools and cannot make one fail. To cover a failing tool, describe how the agent must handle it in **Desired customer outcome**.
 
 An agent can have up to 100 cases.
 
 ### Knowledge checks
 
-Two more fields check that an agent answers from its [knowledge bases](/agents/knowledge/). Set them with the [console assistant](/get-started/console-assistant/) or an [MCP client](/get-started/mcp-clients/), for example “Add a case to Support Desk: ‘How much is the deluxe room?’ must find the answer in price-list.pdf.”
+Two fields check that an agent answers from its [knowledge bases](/agents/knowledge/). In the console they are under **Knowledge checks** in the test case form, once the agent’s saved draft has a knowledge base.
 
-| Field             | Passes when                                                                                                                                                    |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `knowledgeSource` | One of the turn’s knowledge searches, a sub-agent’s included, returned a passage from the file with this name, such as `price-list.pdf`. Up to 255 characters. |
-| `knowledgeSearch` | Set to `true`: the turn searched its knowledge and got a result. A search refused by the agent’s search limit does not count.                                  |
+| Field             | Console label               | Passes when                                                                                                                                                    |
+| ----------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `knowledgeSource` | **Expected knowledge file** | One of the turn’s knowledge searches, a sub-agent’s included, returned a passage from the file with this name, such as `price-list.pdf`. Up to 255 characters. |
+| `knowledgeSearch` | **Must search knowledge**   | Set to `true`: the turn searched its knowledge and got a result. A search refused by the agent’s search limit does not count.                                  |
 
 `knowledgeSource` checks that the agent found the right file; whether the reply uses it correctly is up to `desiredOutcome`. Use `knowledgeSearch` for questions your files do not answer, with a desired outcome such as “Says it does not know and suggests how to reach the team”, so the agent searches before saying it does not know.
 
@@ -54,11 +58,9 @@ When the grader cannot reach a verdict, the case ends as an error with **The des
 
 **Console**
 
-1. Open the agent and select the **Test** tab. It lists the agent’s cases with the result of the latest run.
-2. Select **Add case**, fill in the fields, and select **Save case**. Cases save immediately; they are not part of the draft.
+1. Open the agent and select the **Test** step. **Saved test cases** lists its cases with the result of the latest run.
+2. Select **Create test case**, fill in the fields, and select **Create test case** again. Cases save immediately; they are not part of the draft.
 3. Expand a case to see its checks, its last result and the reason a check failed. **Edit** and **Remove** change it.
-
-![The Test tab of an agent listing its eval cases and their last results](/_astro/agent-evals.Cv7lHaBB_2sGKnm.webp)
 
 **CLI**
 
@@ -79,7 +81,7 @@ evals:
 
 `caplo push` (or `caplo agent push -f <file>`) matches the cases to the agent’s suite by name and replaces the suite with them. A file without an `evals` key leaves the suite alone; `evals: []` deletes every case.
 
-This list form is the project convention. The console’s **Export YAML** writes cases as `evals: {cases: [...]}` with an `id` on each case, and the CLI accepts that form too; see [Agent YAML](/agents/agent-yaml/#console-and-cli-formats).
+This list form is the project convention. The console’s **Export YAML**, in **More actions** > **View as YAML**, writes cases as `evals: {cases: [...]}` with an `id` on each case, and the CLI accepts that form too; see [Agent YAML](/agents/agent-yaml/#console-and-cli-formats).
 
 ## Routing cases
 
@@ -108,7 +110,7 @@ While the workspace requires evals, each direct sub-agent needs a set number of 
 
 **Console**
 
-Runs start from the publish dialog. Select **Publish agent**, then **Run tests** under **Agent evals**. The dialog shows how many cases passed, and each failed case with its failed checks. The **Test** tab shows the latest results, and says when they are from an earlier draft or case list.
+Runs start from the publish dialog. Save the draft, select **Publish**, then **Run tests** under **Saved test cases**. The dialog shows how many cases passed, and each failed case with its failed checks. You can close it without publishing. The **Test** step shows the latest results, and says when they are from an earlier draft or earlier test cases.
 
 **CLI**
 
@@ -139,18 +141,18 @@ Publishing runs the gate against the exact saved draft and the current case list
 
 ### Publication requirements
 
-An Owner or Admin sets the workspace’s rules in **Settings > General > Agent publication requirements**. They apply to every agent in the workspace; releases already published keep the policy they were published under.
+An Owner or Admin sets the workspace’s rules in **Settings** > **General** > **Agent publication requirements**. They apply to every agent in the workspace; releases already published keep the policy they were published under.
 
-| Setting                                 | Options                                                                            | Default  |
-| --------------------------------------- | ---------------------------------------------------------------------------------- | -------- |
-| **Eval requirement**                    | **Required**: all evals must pass. **Disabled**: results do not block publication. | Required |
-| **Passing routing cases per sub-agent** | 1 to 10                                                                            | 2        |
+| Setting                                                                 | What it does                                                                                            | Default |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------- |
+| **Require passing evals**                                               | On: an agent publishes only when every case passes. Off: results are shown but do not block publishing. | On      |
+| **Passing test conversations each sub-agent needs before fast routing** | How many passing routing cases each direct sub-agent needs, from 1 to 10.                               | 2       |
 
-With the requirement disabled, eval results are advisory and fast routing coverage is not enforced, but fast routing still needs Fast decisions turned on.
+With **Require passing evals** off, eval results are advisory and fast routing coverage is not enforced, but fast routing still needs Fast decisions turned on.
 
 Caution
 
-Disabling the eval requirement lets releases reach customers without proof that they behave. Prefer fixing or removing a failing case.
+Turning the requirement off lets releases reach customers without proof that they behave. Prefer fixing or removing a failing case.
 
 AI prompt
 

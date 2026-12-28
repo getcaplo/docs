@@ -99,7 +99,7 @@ This page takes a one-tool function package from nothing to a published version 
 
 Tool Studio is a browser editor at [studio.caplo.si](https://studio.caplo.si) for writing, building, testing and publishing tool packages without installing anything.
 
-1. In the console, open **Tools**, select **Add tools**, then **Create package**. Studio opens on this workspace in a new tab; sign in if it asks.
+1. In the console, open **Connectors & tools** under **Build**, then **Tools**, and select **Create package**. Studio opens on this workspace in a new tab; sign in if it asks.
 
 2. In the **Packages** view, select **Create Package**. Choose **Function** (one tool written as a function) or **MCP server** (several tools in one server), then enter a package name such as `double-value`: a lowercase letter, then lowercase letters, digits or dashes.
 
@@ -111,11 +111,11 @@ Tool Studio is a browser editor at [studio.caplo.si](https://studio.caplo.si) fo
 
 6. In the **Versions** view, select **Publish** and confirm. Studio builds the draft first if it changed since the last build.
 
-You can return to a package from the console: **Tools** lists each package with **Open in Studio**.
+You can return to a package from the console: on the **Tools** page, open the package’s menu and select **Open in Caplo Studio**.
 
 ## Give the tool to an agent
 
-A published tool appears on every agent’s **Tools & actions** tab, grouped under its package. Select it there, or list it in agent YAML by package and tool name:
+A published tool can be added to any agent: open the agent’s **Abilities** step, select **Add** under **Tools** and check the tool under its package. Or list it in agent YAML by package and tool name:
 
 ```plaintext
 tools:

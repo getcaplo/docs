@@ -1,6 +1,6 @@
 # Website widget settings
 
-> Configure a website entry point's allowed origins, text and voice modes, customer verification, visitor file uploads and analytics consent.
+> Configure a website entry point's allowed origins, text and voice modes, call recording, human handoff, customer verification, visitor file uploads and analytics consent.
 
 Entry point settings decide where the widget may run and how visitors talk to the agent. They are separate from the [widget design](/channels/website-widget/design/), which only controls appearance.
 
@@ -25,8 +25,6 @@ The **Appearance** card on the same tab is where you apply a published design ve
 
 The widget supports text chat and, optionally, voice conversations in the browser.
 
-![The Conversation tab of a website entry point](/_astro/entry-conversation.DPTUBfTv_1zXjpR.webp)
-
 Voice is off for a new website channel unless you selected **Allow voice conversations** when creating it. To turn it on later:
 
 1. On the channel page, select **Edit channel**.
@@ -46,13 +44,21 @@ Turning **Allow website voice** off switches every website entry point of the ch
 
 A website voice conversation uses the voice settings of the agent release the channel serves: call language, speech recognition model, voice, optional realtime model, and timing such as **Start replies early**. If the agent has no voice settings, Caplo uses its default English speech recognition and voice, and no setup is needed.
 
-You change these on the agent, under **Advanced settings** then **Voice** in its configuration, and they reach the website after you publish a release and update the channel. See [Voice and speech](/providers/voice-and-speech/).
+You change these on the agent, on its **Basics** step under **Advanced settings**, and they reach the website after you publish a release and update the channel. See [Voice and speech](/providers/voice-and-speech/).
+
+### Record voice calls
+
+With **Text + voice**, the **Conversation** tab also has **Voice recording and consent**. Tick **Ask callers for permission to record** to record the calls whose visitor agrees. The workspace must allow recording first, and your plan must include it. See [Record calls](/operate/call-recording/).
+
+## Human handoff
+
+On the **Conversation** tab, tick **Transfer to a human** to let the agent hand a visitor to your team, then choose the inbox under **Send conversations to**: the **Conversations inbox**, a [Caplo Desk](/channels/caplo-desk/) inbox or [your own Chatwoot](/channels/handoff-to-chatwoot/). Left off, the agent keeps every conversation. If the console says that the agent version does not allow handoffs, select **Allow transfers and publish**, then update the channel. See [Handoff and end actions](/agents/handoff-and-end-actions/).
+
+When website voice is on, **Ring people on voice calls** lets the agent connect a visitor on a voice call to a person’s real phone. Choose the [people](/channels/phone/#people-to-call) and, under **Call from**, the phone line whose number rings them; that line’s carrier account or Caplo number is charged for the call. The person hears a briefing and presses 1, and the visitor keeps talking in the browser. If nobody answers and the entry point also has an inbox, the agent can continue the handoff in the chat. Visitors are anonymous, so one visitor can ring your team at most 3 times a day, and a website at most 30 times an hour.
 
 ## Conversation actions
 
-**Conversation actions** lists the actions this entry point allows, such as **Transfer to a human**. An action is available only when the agent release also allows it. For a transfer, choose the inbox under **Send conversations to**, in **Human handoff**. See [Handoff and end actions](/agents/handoff-and-end-actions/).
-
-When website voice is on, **Ring people on voice calls** lets the agent connect a visitor on a voice call to a person’s real phone. Choose the [people](/channels/phone/#people-to-call) and, under **Call from**, the phone line whose number rings them; that line’s carrier account or Caplo number is charged for the call. The person hears a briefing and presses 1, and the visitor keeps talking in the browser. If nobody answers and the entry point also has an inbox, the agent can continue the handoff in the chat. Visitors are anonymous, so one visitor can ring your team at most 3 times a day, and a website at most 30 times an hour.
+**Conversation actions** lists the other actions this entry point allows, such as **End call** when website voice is on. An action is available only when the agent release also allows it.
 
 ## Customer verification
 

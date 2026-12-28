@@ -4,12 +4,14 @@
 
 If your tools already exist behind an MCP endpoint, yours or a vendor’s, connect the server instead of rebuilding them as a tool package. Caplo calls the server over HTTPS with a credential you configure, and only for the tools you review and publish.
 
+If the app is in the console’s app directory, such as Stripe, HubSpot or Notion, start there: Caplo already knows its server and how to sign in. See [Connect an app from the directory](/tools/app-directory/). This page is for every other server. In the console you need the **Owner**, **Admin** or **Developer** role.
+
 ## How it works
 
 * **Workspace credential.** Caplo stores one credential per server and uses it for every conversation in the workspace. Agents can reach anything that credential can, so give it the narrowest access that works. Never give an agent that talks to customers a staff login: whoever writes to it could ask for anything your staff can do.
 * **Review before use.** Caplo lists the server’s tools, but none reaches an agent until you enable it, classify it as `read` or `write`, and publish. Write tools ask the customer to confirm by default, as with [tool packages](/tools/write-tools/).
 * **Pinned contracts.** Publishing creates a numbered version that pins each enabled tool’s description and schemas. Agents pin that version when you publish them.
-* **Change detection.** Caplo checks each server about every 15 minutes. If a published tool’s schema changes or the tool disappears, the server shows **Tools changed** and Caplo stops calling the changed tools until you review the new list and publish again.
+* **Change detection.** Caplo checks each server about every 15 minutes. If a published tool’s schema changes or the tool disappears, the connection shows **Needs action** and Caplo stops calling the changed tools until you review the new list and publish again. New wording for a tool, or a tool that accepts more than before, needs no action: agents keep what you approved until you publish again.
 * **Idempotency.** Calls to write tools carry the action’s idempotency key in the request’s `_meta` as `io.caplo/idempotencyKey`, so your server can apply each confirmed write once.
 * **Network.** Calls leave through Caplo’s egress. Servers on private, loopback or link-local addresses are not reachable. Responses must be under 256 KiB, and each tool has a timeout of 1 to 30 seconds (20 by default).
 
@@ -33,7 +35,7 @@ Tokens, header values and client secrets are write-only. Caplo stores them encry
 
 **Console**
 
-1. Open **Connectors**, select **Add connector**, then **Custom connection (MCP)**.
+1. Under **Build**, open **Connectors & tools**, then **Connectors**. Select **Add connector**, then **Custom connection (MCP)**. **Add server**, at the bottom of the **App directory** tab, opens the same form.
 
 2. **Server.** Enter the **Server URL**, for example `https://mcp.example.com/mcp`, and select **Check server**. Caplo reports whether the endpoint speaks MCP, how many tools it lists, and whether it asks for OAuth. Checking saves nothing. Leave **Transport** on **Detect automatically** unless you know the server only speaks one. Select **Continue**.
 
@@ -42,13 +44,13 @@ Tokens, header values and client secrets are write-only. Caplo stores them encry
    * **Bearer token** or **Custom header**: paste the value.
    * **OAuth**: under **Who signs in**, choose **A user signs in** or **The client itself**. Choose **Register automatically**, or **Use a registered client** and enter its **Client ID** and, for a confidential client, its **Client secret**. Copy the **Redirect URI** into a registered client’s settings.
 
-   Select **Save server**, or **Save and authorize** for OAuth, which sends you to the authorization server to sign in.
+   Select **Add server**. For OAuth where a user signs in, this sends you to the authorization server to sign in, and you come back to the tool review.
 
 4. **Tools.** Caplo shows how many tools it discovered. Select **Review tools**.
 
-5. In the review, enable each tool agents may use and set its **Effect** (**Read only** or **Writes data**), its **Confirmation** for writes (**Customer confirms** or **No confirmation**) and its **Timeout**. Select **Save review**, then the publish button, which names how many tools it publishes, such as **Publish 2 tools**.
+5. In the review, enable each tool agents may use and set its **Effect** (**Read only** or **Changes data**), its **Confirmation** for writes (**Customer confirms** or **No confirmation**) and its **Timeout**. Select **Save review**, then the publish button, which names how many tools it publishes, such as **Publish 2 tools**.
 
-The server’s row under **Custom connections (MCP)** on the **Connectors** page shows its status. Select **Manage** to see its authentication and how many tools are published, with **Connect** or **Reconnect** (OAuth), **Review tools** (or **Review changes**), **Check now**, **Edit** and **Remove**.
+The connection is listed on the **Your connectors** tab of the **Connectors** page, with its status and the agents that use it. Select it to open its own page, which shows the published tools, how Caplo signs in and when it was last checked, with **Review tools**, **Check now** and, for OAuth, **Reconnect**. When it needs action, the page says why at the top, with the button that fixes it. **Edit** and **Remove** are in the page’s menu.
 
 **CLI**
 
@@ -120,17 +122,22 @@ The server’s row under **Custom connections (MCP)** on the **Connectors** page
 
 See the [`caplo mcp` reference](/reference/cli/mcp/).
 
-Then select the tools on an agent and publish the agent. See [Give an agent tools](/agents/tools/).
+Then add the server to an agent under **Connectors** on its **Abilities** step, and publish the agent. See [Give an agent tools](/agents/tools/#attach-tools).
 
 ## Statuses
 
-| Status                  | Meaning and fix                                                                                                                                                              |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Connected**           | Working.                                                                                                                                                                     |
-| **Needs authorization** | OAuth was never completed, a token was rejected or could not be refreshed, or the server needs more scopes. Select **Connect** or **Reconnect**, or run `caplo mcp connect`. |
-| **Degraded**            | A server that worked within the last hour is timing out or failing, its sign-in server included. Caplo keeps checking, and nobody has to sign in again.                      |
-| **Tools changed**       | A published tool changed or disappeared on the server. The changed tools are blocked until you review the list and publish again.                                            |
-| **Error**               | The endpoint is not an MCP server, refused the destination, or has failed for an hour. Fix it with **Edit** or `caplo mcp update`, then check again.                         |
+The console shows **Live** or **Needs action** with a reason. The API’s name for each status is in the second column.
+
+| In the console                                             | In the API               | Meaning and fix                                                                                                                                             |
+| ---------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Live**                                                   | `connected`              | Working, with published tools.                                                                                                                              |
+| **Needs action**, tools not published                      | `connected`              | Working, but agents get nothing from it yet. Select **Review tools** and publish.                                                                           |
+| **Needs action**, sign in to finish setup or sign in again | `authorization_required` | OAuth was never completed, a token was rejected or could not be refreshed, or the server needs more scopes. Select **Sign in**, or run `caplo mcp connect`. |
+| **Needs action**, the server refused the key               | `authorization_required` | The saved token or header value no longer works. Select **Replace key**, or run `caplo mcp update`.                                                         |
+| **Needs action**, the last check failed                    | `degraded`               | A server that worked within the last hour is timing out or failing, its sign-in server included. Caplo keeps checking, and nobody has to sign in again.     |
+| **Needs action**, review changed tools                     | `tools_changed`          | A published tool changed or disappeared on the server. The changed tools are blocked until you review the list and publish again.                           |
+| **Needs action**, the server is not working                | `error`                  | The endpoint is not an MCP server, refused the destination, or has failed for an hour. Fix it with **Edit** or `caplo mcp update`, then check again.        |
+| **Draft**, not checked yet                                 | `pending`                | Caplo has not checked the server yet.                                                                                                                       |
 
 Your workspace gets a notification when a connected server needs you to sign in again, stops responding reliably, or is not working.
 

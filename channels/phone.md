@@ -4,7 +4,7 @@
 
 A phone channel lets customers call an agent. The number is either a **Caplo number** you buy in the console, with nothing to connect, or one from your own Twilio or Telnyx account that you point at Caplo. When someone calls, the agent release the channel serves answers.
 
-A phone channel answers the calls customers make to your number. To call customers, set up robot calls under **Build**, then **Automations**, which call them when your own system sends an event, such as a new order, or run a [phone call campaign](/campaigns/run-a-campaign/#phone-call-campaigns), in which the channel’s agent calls the people on your lists and talks with them. Caplo does not buy numbers in your carrier account or change your carrier account beyond what you configure yourself.
+A phone channel answers the calls customers make to your number. To call customers, set up [robot calls](/automations/robot-calls/) under **Build**, then **Automations**, which call them when your own system sends an event, such as a new order, and play a message or have an agent talk with them, or run a [phone call campaign](/campaigns/run-a-campaign/#phone-call-campaigns), in which the channel’s agent calls the people on your lists and talks with them. Caplo never buys numbers in your carrier account, and changes that account only when you ask it to, for example with **Set up for me**.
 
 ## How a call reaches your agent
 
@@ -15,7 +15,7 @@ A Caplo number is already routed to Caplo. For your own number:
 3. Caplo checks that the number is connected to an active phone channel in your workspace, then starts a conversation on the release that channel serves.
 4. The agent speaks its greeting, listens, and answers by voice until the call ends or is transferred.
 
-Each call is one conversation. It appears under **Conversations** with the channel’s name, so you can read the transcript. See [Conversations inbox](/operate/conversations-inbox/).
+Each call is one conversation. It appears under **Conversations** with the channel’s name, so you can read the transcript, and listen to the call if it was [recorded](/operate/call-recording/). See [Conversations inbox](/operate/conversations-inbox/).
 
 ## Before you start
 
@@ -215,9 +215,9 @@ For any other country, choose **Mobile phone** for the standard codes, or **Land
 
 ## Voice settings for phone calls
 
-How the agent listens and speaks is set on the agent, under **Advanced settings** then **Voice**, so it is the same on the phone and in the website widget. [Voice and speech](/providers/voice-and-speech/) explains every setting. On the phone, these matter most:
+How the agent listens and speaks is set on the agent, on its **Basics** step under **Advanced settings**: **Speech to text**, **Text to speech**, **Realtime model** and **Call behaviour**. So it is the same on the phone and in the website widget. [Voice and speech](/providers/voice-and-speech/) explains every setting. On the phone, these matter most:
 
-* **Call language** and **Speech recognition**: callers are understood only in the agent’s call language. Test with real phone audio, which is lower quality than a browser microphone.
+* **Call language** and **Recognition model**: callers are understood only in the agent’s call language. Test with real phone audio, which is lower quality than a browser microphone.
 * **Greeting**: the caller hears the agent’s greeting as soon as the call connects. Keep it short.
 * **Fixed lines**: the transfer, transfer failed, time limit and silence lines are what callers hear at those moments. The **Continue in chat line** never plays on a phone call.
 * **Silence check after** and **End call after**: with the defaults, a silent caller hears “Are you still there?” after 15 seconds and the call ends 10 seconds later.
@@ -286,6 +286,10 @@ When nobody can take the call, the agent can record that the caller wants a call
 
 Your carrier must allow transfers on the number. Under the list of people, the channel says **Ready to transfer** or what to change. See the carrier guide for the settings: [Twilio](/channels/phone/twilio/#transfers) or [Telnyx](/channels/phone/telnyx/#transfers).
 
+## Record calls
+
+A phone channel can record its calls, on plans that include call recording. An Owner or Admin first turns on **Allow voice recording** in **Settings** > **Data & privacy**. Then, on the channel, select **Configure** on the phone entry point, go to the **Conversation** step and tick **Ask callers for permission to record**. The caller hears your notice and answers on the keypad; if they refuse, the call goes on unrecorded. See [Record calls](/operate/call-recording/).
+
 ## Maximum call duration
 
 Every call has a time limit, set for the whole workspace in **Settings** then **Data & privacy** under **Voice calls**. It is 60 minutes unless you change it, and you can set 5 to 240 minutes. Owners and Admins can change it. See [Data and privacy](/operate/data-and-privacy/).
@@ -298,15 +302,15 @@ After a warm transfer connects, the conversation between the caller and your tea
 
 ## What callers hear when something goes wrong
 
-| Situation                                                                                                           | What the caller hears                                                                                            |
-| ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| The number has no phone channel, or its route is not **Ready**                                                      | Caplo does not answer; the caller gets your carrier’s failed-call treatment.                                     |
-| The channel is paused, the carrier account is turned off, the release was revoked, or Caplo is at its call capacity | The call is disconnected without a message.                                                                      |
-| Caplo could not check the carrier account for 24 hours, for example because its API key was deleted                 | The call is disconnected without a message. Change the credentials, then select **Refresh account and numbers**. |
-| A reply cannot be produced right now                                                                                | The **Unavailable line**, then the agent keeps listening.                                                        |
-| A reply fails                                                                                                       | The **Error line**, then the agent keeps listening.                                                              |
-| A speech provider refuses your own key                                                                              | The call ends. Check the key under **Settings** then **Model & voice keys**.                                     |
-| The caller stays silent                                                                                             | The **Silence check line**, then the **Silence goodbye line**, and the call ends.                                |
+| Situation                                                                                                           | What the caller hears                                                                |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| The number has no phone channel, or its route is not **Ready**                                                      | Caplo does not answer; the caller gets your carrier’s failed-call treatment.         |
+| The channel is paused, the carrier account is turned off, the release was revoked, or Caplo is at its call capacity | The call is disconnected without a message.                                          |
+| Caplo could not check the carrier account for 24 hours, for example because its API key was deleted                 | The call is disconnected without a message. Select **Reconnect** beside the account. |
+| A reply cannot be produced right now                                                                                | The **Unavailable line**, then the agent keeps listening.                            |
+| A reply fails                                                                                                       | The **Error line**, then the agent keeps listening.                                  |
+| A speech provider refuses your own key                                                                              | The call ends. Check the key under **Settings** then **Model & voice keys**.         |
+| The caller stays silent                                                                                             | The **Silence check line**, then the **Silence goodbye line**, and the call ends.    |
 
 Fixed lines left empty use the platform’s wording, shown as placeholders in the agent’s voice settings.
 
@@ -314,7 +318,7 @@ Fixed lines left empty use the platform’s wording, shown as placeholders in th
 
 A phone call is billed in two places:
 
-* **Caplo** charges the platform fee for a voice conversation, one per call and one more for each further 20 agent replies, plus speech recognition, spoken characters and model tokens for providers set to **Caplo Managed**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
+* **Caplo** charges the platform fee for a voice conversation, one per call and one more for each further 20 agent replies, plus speech recognition, spoken characters and model tokens for providers set to **Caplo’s key**. See [How your bill works](/billing/how-billing-works/) and [what affects the cost of a call](/providers/voice-and-speech/#what-affects-cost).
 * **Your carrier** bills your Twilio or Telnyx account directly for the number, the inbound call minutes, transferred calls, [robot calls](/automations/robot-calls/) and campaign calls. A warm transfer, a robot call or a campaign call places an outbound call from your account; during a warm transfer the caller’s inbound call stays open while they talk to your team.
 
 On a Caplo phone number there is no carrier bill: Caplo charges [phone minutes](/billing/how-billing-works/#phone-minutes) at the carrier’s cost for each started minute, inbound and outbound, including a transfer. The number’s own fee is in [Phone numbers](/billing/how-billing-works/#phone-numbers).
@@ -332,7 +336,7 @@ Shorter silence timings, a lower maximum call duration and short spoken replies 
 | Write tools         | The caller confirms each change by saying yes or no. Writes that need a verified customer cannot run, because callers are anonymous.                                                                                                                                                                                                                            |
 | Caller identity     | Callers are anonymous. The caller’s number is not treated as a verified customer.                                                                                                                                                                                                                                                                               |
 | People to call      | 50 in a workspace, 10 on a channel, 3 numbers each. A call rings at most 6 times and the same number at most twice.                                                                                                                                                                                                                                             |
-| Deleting            | Twilio and Telnyx channels can be paused but not deleted. A Caplo number’s channel can be removed.                                                                                                                                                                                                                                                              |
+| Deleting            | A phone channel can be deleted. Its number is then free for another channel.                                                                                                                                                                                                                                                                                    |
 
 Before a write tool runs, the caller hears the change and says yes or no. For a tool with a [`presentation`](/tools/present-results/#confirmation-and-receipt), Caplo reads its title and each field aloud, then asks the caller to say yes to continue or no to cancel. Without one, the caller hears only “Before I go ahead, please confirm this request. Say yes to continue or no to cancel.”, so the agent has to say what will change. See [Write tools](/tools/write-tools/).
 
@@ -356,7 +360,7 @@ Until you release it, the number stays in the workspace, and you can choose it a
 * In **Channel accounts**, open the account’s **Connection details**. The number should be **Ready to connect**, and under **Number routes** it should be **Ready**. A blocker next to the number says what to fix.
 * Check that the account is turned on and the channel is not paused.
 * Check the SIP settings in your carrier account against **Connection details**. Copy the values again rather than typing them.
-* If the account shows that it could not be checked, change its credentials, then select **Refresh account and numbers**.
+* If the account shows **Needs action**, select **Reconnect** beside it.
 
 **The call connects and then hangs up straight away.** The channel may be paused, the release revoked, or another call may be using your workspace’s call capacity. Try again once other calls have ended. If your speech providers use your own keys, check that the keys still work.
 
@@ -370,7 +374,7 @@ Until you release it, the number stays in the workspace, and you can choose it a
 
 **Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller’s number, and enter your number as **My own number** under **Who answers calls** so the agent treats those callers as unknown and asks for their number.
 
-**The number is not in the list when creating the channel.** It must take voice calls and not already be used by another channel. A number marked **not set up yet** can be chosen: select **Set up for me** below it. If you would rather do that yourself, set the number up at the carrier, then select **Refresh account and numbers**.
+**The number is not in the list when creating the channel.** It must take voice calls and not already be used by another channel. A number marked **not set up yet** can be chosen: select **Set up for me** below it. If you would rather do that yourself, set the number up at the carrier. Then, or after you buy a number there, select **Refresh numbers from Telnyx** or **Refresh numbers from Twilio** below the list.
 
 ## Related
 

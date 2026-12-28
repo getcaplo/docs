@@ -2,7 +2,7 @@
 
 > Import the people campaigns reach from a CSV or Excel file with their consent, use their columns as blanks, and keep the workspace's WhatsApp and calls opt-out lists and its copy of the US Do Not Call registry.
 
-**Audiences**, under **Build**, then **Campaigns**, holds the lists of people your campaigns reach, what each person agreed to, and the workspace’s opt-outs. Owners and Admins import and delete lists and change opt-outs; every other role can see them.
+**Audiences**, under **Build**, then **Campaigns**, holds the lists of people your campaigns reach, what each person agreed to, and the workspace’s opt-outs. Owners and Admins import and delete lists and change opt-outs; every other role except Agent can see them.
 
 ## Lists
 

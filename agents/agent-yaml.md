@@ -2,7 +2,7 @@
 
 > Write an agent as a YAML file, edit it in the console's YAML editor or with caplo agent, and move a console agent into a CLI project.
 
-Everything on an agent’s **Setup**, **Tools & actions**, **Knowledge** and **Sub-agents** tabs can be written as one YAML file. The console’s YAML editor and the `caplo` CLI read the same format, so you can keep agents in a repository, review changes in pull requests, and publish from CI. Every field is listed in the [Agent YAML reference](/reference/agent-yaml/).
+Everything on an agent’s **Basics** and **Abilities** steps, except its voice settings, can be written as one YAML file. The console’s YAML editor and the `caplo` CLI read the same format, so you can keep agents in a repository, review changes in pull requests, and publish from CI. Every field is listed in the [Agent YAML reference](/reference/agent-yaml/).
 
 ## The agent file
 
@@ -49,10 +49,11 @@ visitorFeedback: true
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `name`, `description`, `instructions`, `greeting`, `model` | [Set instructions and model](/agents/instructions-and-model/)                |
 | `tools`                                                    | [Give an agent tools](/agents/tools/)                                        |
+| `webSearch`                                                | [Search the web](/agents/tools/#search-the-web)                              |
 | `knowledgeBases`                                           | [Add knowledge](/agents/knowledge/)                                          |
 | `subAgents`, `routing`                                     | [Add sub-agents and routing](/agents/sub-agents-and-routing/)                |
 | `actions`                                                  | [Hand off to a person or end a call](/agents/handoff-and-end-actions/)       |
-| `policy`                                                   | [Tune the agent loop](/agents/policy-and-limits/)                            |
+| `policy`                                                   | [Set limits and platform text](/agents/policy-and-limits/)                   |
 | `suggestedReplies`, `visitorFeedback`                      | [Offer suggested replies and collect ratings](/agents/replies-and-feedback/) |
 | `evals`                                                    | [Write and run evals](/agents/evals/)                                        |
 
@@ -66,12 +67,12 @@ For validation and completion in your editor, add this first line to the file:
 
 ## Edit an agent as YAML in the console
 
-1. Open the agent and, next to **Build with**, select **YAML editor**. The editor shows the current draft, with schema suggestions (Ctrl+Space).
+1. Open the agent, then **More actions** > **View as YAML**. The editor shows the current draft, including edits you have not saved, with schema suggestions (Ctrl+Space).
 2. Edit the YAML, or paste a file over it. The side panel lists **Existing agent IDs** to use in `subAgents`, an **Agent map** of the links, and **Validation** problems.
 3. Select **Validate**, then **Review changes**. The review lists the fields that will change.
 4. Select **Apply to draft**, then **Save draft**. Save and publish remain separate steps.
 
-**Export YAML** downloads the draft as `<agent-id>.yaml`. While YAML edits are not applied, the agent cannot be saved or published; apply or discard them first.
+**Export YAML**, at the top of the editor, downloads the draft as `<agent-id>.yaml`. While YAML edits are not applied, the agent cannot be saved or published; apply or discard them first.
 
 The console’s YAML includes the agent’s eval cases as `evals: {cases: [...]}`. Applying YAML saves the cases at once, outside the draft: an empty `cases` list deletes every case, and a file without `evals` leaves them unchanged.
 

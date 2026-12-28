@@ -12,7 +12,7 @@ Owners, Admins and Developers manage API clients in **Settings** > **API access*
 
 1. Open **Settings** > **API access** and select **Create client**.
 2. Enter a **Client name** (up to 80 characters) and turn on the **Permissions** it needs. Grant only what the job uses.
-3. Select **Create key** and copy the key from **Copy your API key**.
+3. Select **Create client** and copy the key from **Copy your API key**.
 
 **CLI**
 
@@ -71,7 +71,7 @@ The client’s other keys keep working until you revoke them, so nothing breaks 
 
 ## Revoke keys
 
-In the console, select **Revoke** next to a key. With the CLI:
+In the console, open **More actions** beside the key, select **Revoke key** and confirm. With the CLI:
 
 ```plaintext
 caplo workspace api-client revoke github-deploy --key <KEY_ID_OR_PREFIX>

@@ -45,7 +45,7 @@ A connected mailbox can also send [customer updates](/agents/notifications/) wit
 
 6. Send an email to the mailbox from another address to test it.
 
-A channel keeps its mailbox. To use another mailbox, create another channel. To serve a newer release, update the channel as described in [Channels](/channels/#deploy-a-new-release). You can change **Who answers** at any time; switching to your team also stops the agent in open conversations. You can pause an email channel but not delete it.
+A channel keeps its mailbox. To use another mailbox, create another channel. To serve a newer release, update the channel as described in [Channels](/channels/#deploy-a-new-release). You can change **Who answers** at any time; switching to your team also stops the agent in open conversations. You can [pause or delete](/channels/#pause-a-channel) an email channel; deleting it frees the mailbox for another channel.
 
 ## How email conversations work
 
@@ -58,7 +58,7 @@ A channel keeps its mailbox. To use another mailbox, create another channel. To 
 
 ## Human handoff
 
-Under **Human handoff**, choose where the channel’s emails go when a person should answer: the **Conversations** inbox (the default), a [Caplo Desk or Chatwoot inbox](/channels/handoff-to-chatwoot/), or nowhere.
+Under **Human handoff**, choose where the channel’s emails go when a person should answer: the **Conversations** inbox (the default), an inbox in [Caplo Desk](/channels/caplo-desk/) or [your own Chatwoot](/channels/handoff-to-chatwoot/), or nowhere. Tick **Transfer to a human** and pick the inbox under **Send conversations to**.
 
 * When the agent [hands off](/agents/handoff-and-end-actions/), the conversation goes to that inbox.
 * While **Who answers** is **Your team** and the channel uses a Caplo Desk or Chatwoot inbox, each new email conversation goes there as soon as it arrives. Your team’s replies there are sent from the mailbox as replies in the customer’s thread.
@@ -69,6 +69,8 @@ A change applies to conversations that start afterwards.
 ## Disconnect a mailbox
 
 Open **Channels**, then **Channel accounts**, then **Connected accounts**, and select **Disconnect** in the menu beside the mailbox. Caplo removes its saved access. For Outlook, also remove Caplo under your Microsoft account’s app permissions if you want the grant gone on Microsoft’s side.
+
+To take a disconnected mailbox off the list for good, delete its channels, then select **Delete account** in the same menu. Its conversations are kept. You can connect the same mailbox again later.
 
 ## Related
 

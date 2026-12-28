@@ -4,7 +4,7 @@
 
 An agent can link other agents in the workspace as **sub-agents**. The agent a channel serves is the **entry agent**; it decides when to involve a sub-agent and which one. Splitting work this way keeps each agent’s instructions, tools and knowledge small and focused, for example a concierge that routes to separate orders, product and returns specialists.
 
-Each link has a **Use when** description, which tells the parent when this sub-agent is the right choice, and an optional **Do not use when** description, which rules it out for requests that belong elsewhere. Write both as you would brief a colleague.
+In the console, you link sub-agents on the agent’s **Abilities** step. Each link has a **Use when** description, which tells the parent when this sub-agent is the right choice, and an optional **Do not use when** description, which rules it out for requests that belong elsewhere. Write both as you would brief a colleague.
 
 ## Two ways a sub-agent can work
 

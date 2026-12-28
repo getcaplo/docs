@@ -9,7 +9,7 @@ With the `caplo` CLI you keep agents and tool packages as files in your own repo
 * A Caplo account. If you have never signed in, sign in once at [app.caplo.si](https://app.caplo.si); Caplo creates a workspace for you.
 * The **Owner** or **Admin** role in the workspace. The project pushes tool packages and agents and publishes both, which no other role can do alone. See [Workspaces and roles](/concepts/workspaces-and-roles/).
 * Node.js 24 and npm, to install the tool packages’ dependencies.
-* **Fast decisions** turned on for the workspace. The summit concierge uses fast routing to pick a specialist, and an agent with fast routing cannot publish without it. An Owner or Admin turns it on in the console under **Settings** > **AI providers** > **Fast decisions**. See [Fast decisions](/providers/fast-decisions/).
+* **Fast decisions** turned on for the workspace. The summit concierge uses fast routing to pick a specialist, and an agent with fast routing cannot publish without it. An Owner or Admin turns it on in the console under **Settings** > **Fast decisions**. See [Fast decisions](/providers/fast-decisions/).
 
 Note
 
@@ -114,9 +114,9 @@ If you only want a single agent without tools or fast routing, run `caplo init m
    caplo publish --yes
    ```
 
-   For each agent the CLI pins the exact tool versions, runs its eval cases, and creates a release. Every eval case must pass unless your workspace has made evals advisory. If a case fails, the CLI prints why and stops with exit code 3; fix the agent file or the case and run `caplo publish` again. Later publishes show the plan and ask before going ahead.
+   For each agent the CLI pins the exact tool versions, runs its eval cases, and creates a release. Every eval case must pass unless your workspace has turned **Require passing evals** off. If a case fails, the CLI prints why and stops with exit code 3; fix the agent file or the case and run `caplo publish` again. Later publishes show the plan and ask before going ahead.
 
-Your agents now have releases in the workspace, and you can see them under **Agents** in the console.
+Your agents now have releases in the workspace, and you can see them under **Agents** in the console, which calls a release a version.
 
 ## Put it on your website
 

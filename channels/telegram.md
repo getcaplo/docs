@@ -61,7 +61,7 @@ If your Telegram app does not show **Chat Automation**, create your own bot inst
 
 6. Select **Create channel**, then send a message from another Telegram account to test it.
 
-A channel keeps its bot or account; create another channel for a different one. Update the release it serves as described in [Channels](/channels/#deploy-a-new-release). You can pause a Telegram channel but not delete it.
+A channel keeps its bot or account; create another channel for a different one. Update the release it serves as described in [Channels](/channels/#deploy-a-new-release). You can [pause or delete](/channels/#pause-a-channel) a Telegram channel; deleting it frees the bot or account for another channel.
 
 Customers on Telegram are not signed in, so tools that need a [verified customer](/tools/customer-aware-tools/) do not run there. A conversation lasts at most seven days.
 
@@ -71,15 +71,15 @@ The agent and your team can reply for 24 hours after the customer’s last messa
 
 ## What is supported
 
-|                   | Telegram                                                                                                                                                                                                                                                         |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Customer messages | Text in private chats. Photos, voice notes, files and messages in groups are not read, and the agent does not answer them.                                                                                                                                       |
-| Long messages     | A customer message over 4,000 characters reaches the agent shortened and marked “\[message shortened]”. Replies over 4,096 characters are split.                                                                                                                 |
-| Suggested replies | Up to three, as lines of text under the reply that the customer can type. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                             |
-| Tool results      | Cards, choices and details as short numbered text. Files are not sent. See [Present results](/tools/present-results/).                                                                                                                                           |
-| Confirmations     | Not available. An action that needs the customer’s confirmation does not run on Telegram. Let the agent hand over to your team, or point the customer to a channel with confirmations, such as your website or WhatsApp. See [Write tools](/tools/write-tools/). |
-| Ratings           | Not available.                                                                                                                                                                                                                                                   |
-| Handoff           | To the **Conversations** inbox (the default), a Chatwoot or Caplo Desk inbox, or nowhere. See [Conversations and handoff](/concepts/conversations-and-handoff/).                                                                                                 |
+|                   | Telegram                                                                                                                                                                                                                                                               |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Customer messages | Text in private chats. Photos, voice notes, files and messages in groups are not read, and the agent does not answer them.                                                                                                                                             |
+| Long messages     | A customer message over 4,000 characters reaches the agent shortened and marked “\[message shortened]”. Replies over 4,096 characters are split.                                                                                                                       |
+| Suggested replies | Up to three, as lines of text under the reply that the customer can type. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                                   |
+| Tool results      | Cards, choices and details as short numbered text. Files are not sent. See [Present results](/tools/present-results/).                                                                                                                                                 |
+| Confirmations     | Not available. An action that needs the customer’s confirmation does not run on Telegram. Let the agent hand over to your team, or point the customer to a channel with confirmations, such as your website or WhatsApp. See [Write tools](/tools/write-tools/).       |
+| Ratings           | Not available.                                                                                                                                                                                                                                                         |
+| Handoff           | To the **Conversations** inbox (the default), a [Caplo Desk](/channels/caplo-desk/) or [Chatwoot](/channels/handoff-to-chatwoot/) inbox, or nowhere, as chosen under **Send conversations to**. See [Conversations and handoff](/concepts/conversations-and-handoff/). |
 
 Caution
 

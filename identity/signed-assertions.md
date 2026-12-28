@@ -40,9 +40,9 @@ In order:
    | **Assurance mapping**     | Each `acr` value you send and its level, and the level **When acr is absent**. See [Assurance levels](/identity/#assurance-levels).                                                                              |
    | **Claims and attributes** | The profile claims (`name`, `email`, `email_verified`, `locale`) and typed attributes you will send. Anything not listed is refused.                                                                             |
 
-   Select **Create connection**, then open it again with **Configure** and copy the **Audience (aud)**. It looks like `urn:caplo:customer-identity:<CONNECTION_ID>` and never changes.
+   Select **Add connection**, then open it again with **Configure** and copy the **Audience (aud)**. It looks like `urn:caplo:customer-identity:<CONNECTION_ID>` and never changes.
 
-3. **Add it to the policy.** In **Verification policy**, turn on **Verify customers in support conversations**, add the connection under **Connections, in order**, make sure **Allowed scopes** includes `identity:bind`, and select **Save policy**.
+3. **Add it to the policy.** In **Verification policy**, turn on **Verify customers in support conversations**, add the connection under **Connections, in order**, make sure **Allowed scopes** includes `identity:bind`, and select **Save changes**.
 
 4. **Add a token endpoint to your backend.** See [Write the token endpoint](#write-the-token-endpoint). The connection editor also shows ready-made Node.js, Python and Go examples filled in with your issuer and audience.
 
@@ -186,13 +186,13 @@ With a **JWKS URL**, Caplo caches your key set for its `Cache-Control` max-age, 
 
 1. Generate a new key and publish its public JWK in your JWKS alongside the old one.
 2. Start signing with the new key.
-3. Remove the old key from your JWKS once nothing signs with it. Select **Flush keys** on the connection to make Caplo drop its cached copy at once.
+3. Remove the old key from your JWKS once nothing signs with it. Select **Flush keys** in the connection’s **More actions** menu to make Caplo drop its cached copy at once.
 
 With pasted keys, add the new public JWK to the connection (up to 4), switch your backend to it, then remove the old one. Each edit is a trust change and may need a second approver.
 
 Caution
 
-If a private key may have leaked, select **Revoke key** on the connection. The key is refused from then on, whatever any cache holds, and every verification made with it is revoked. Then publish a new key.
+If a private key may have leaked, select **Revoke key** in the connection’s **More actions** menu. The key is refused from then on, whatever any cache holds, and every verification made with it is revoked. Then publish a new key.
 
 AI prompt
 

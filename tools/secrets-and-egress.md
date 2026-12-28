@@ -41,15 +41,15 @@ Values are write-only: once saved, neither the console nor the CLI shows them ag
 
 **Package value or binding**
 
-1. Open **Tools**. Each tool package has a **Secrets** button; a package whose published version declares secrets without values shows a warning badge such as **1 secret not set**.
-2. Select **Secrets**. For each declared name, select **Set value** to store a value for **This package only**, or **Use workspace secret** to choose a workspace secret, then **Save secret** or **Bind secret**.
+1. Open **Connectors & tools** under **Build**, then **Tools**. A package whose published version declares secrets without values shows **Needs action** and, for example, **1 secret not set**.
+2. Select **Set secrets** on that package, or **Secrets** in any package’s menu. For each declared name, select **Set value** to store a value for **This package only**, or **Use workspace secret** to choose a workspace secret, then **Save secret** or **Bind secret**.
 3. To remove one, select **Unbind** or **Remove**. Live calls that need it fail until it is set or bound again.
 
 The list shows the names your latest published version declares. Setting a package value needs the **Owner**, **Admin** or **Developer** role; binding a workspace secret needs **Owner** or **Admin**.
 
 **Workspace secrets**
 
-Open **Settings**, then **Secrets**, and select **Create secret**. Names are lowercase letters, digits and hyphens, such as `shop-prod`. **Rotate value** replaces the value; **Delete secret** removes it and cannot be undone.
+Open **Settings** > **Secrets**, and select **Create secret**. Names are lowercase letters, digits and hyphens, such as `shop-prod`. **Rotate value** replaces the value; **Delete secret** removes it and cannot be undone.
 
 **CLI**
 

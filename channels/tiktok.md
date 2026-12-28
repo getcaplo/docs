@@ -44,7 +44,7 @@ You can connect several TikTok accounts. Each one belongs to one Caplo workspace
 
 6. Select **Create channel**, then send a message to the account from another TikTok account to test it.
 
-A channel keeps its TikTok account; create another channel for a different one. Update the release it serves as described in [Channels](/channels/#deploy-a-new-release). You can pause a TikTok channel but not delete it.
+A channel keeps its TikTok account; create another channel for a different one. Update the release it serves as described in [Channels](/channels/#deploy-a-new-release). You can [pause or delete](/channels/#pause-a-channel) a TikTok channel; deleting it frees the account for another channel.
 
 Customers on TikTok are not signed in, so tools that need a [verified customer](/tools/customer-aware-tools/) do not run there. A conversation lasts at most seven days.
 
@@ -61,16 +61,16 @@ The conversation in Caplo shows your team how many messages they can still send 
 
 ## What is supported
 
-|                   | TikTok                                                                                                                                                                                                                                                         |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Customer messages | Text and photos. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB). A video, sticker or shared post reaches the agent as a short note of what it was. TikTok has no voice messages.                                                                    |
-| Images in replies | JPEG or PNG up to 3 MB, each as a message of its own. TikTok delivers them only where it allows images for both your account and the customer; otherwise the conversation says the image was not sent.                                                         |
-| Long replies      | Split over 6,000 characters.                                                                                                                                                                                                                                   |
-| Suggested replies | Up to three, as lines of text under the reply that the customer can type. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                           |
-| Tool results      | Cards, choices and details as short numbered text, because TikTok has no buttons or cards. See [Present results](/tools/present-results/).                                                                                                                     |
-| Confirmations     | Not available. An action that needs the customer’s confirmation does not run on TikTok. Let the agent hand over to your team, or point the customer to a channel with confirmations, such as your website or WhatsApp. See [Write tools](/tools/write-tools/). |
-| Ratings           | Not available.                                                                                                                                                                                                                                                 |
-| Handoff           | To the **Conversations** inbox (the default), a Chatwoot or Caplo Desk inbox, or nowhere. See [Conversations and handoff](/concepts/conversations-and-handoff/).                                                                                               |
+|                   | TikTok                                                                                                                                                                                                                                                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Customer messages | Text and photos. The agent sees photos (JPEG, PNG, GIF or WebP up to 2 MB). A video, sticker or shared post reaches the agent as a short note of what it was. TikTok has no voice messages.                                                                            |
+| Images in replies | JPEG or PNG up to 3 MB, each as a message of its own. TikTok delivers them only where it allows images for both your account and the customer; otherwise the conversation says the image was not sent.                                                                 |
+| Long replies      | Split over 6,000 characters.                                                                                                                                                                                                                                           |
+| Suggested replies | Up to three, as lines of text under the reply that the customer can type. See [Replies and feedback](/agents/replies-and-feedback/).                                                                                                                                   |
+| Tool results      | Cards, choices and details as short numbered text, because TikTok has no buttons or cards. See [Present results](/tools/present-results/).                                                                                                                             |
+| Confirmations     | Not available. An action that needs the customer’s confirmation does not run on TikTok. Let the agent hand over to your team, or point the customer to a channel with confirmations, such as your website or WhatsApp. See [Write tools](/tools/write-tools/).         |
+| Ratings           | Not available.                                                                                                                                                                                                                                                         |
+| Handoff           | To the **Conversations** inbox (the default), a [Caplo Desk](/channels/caplo-desk/) or [Chatwoot](/channels/handoff-to-chatwoot/) inbox, or nowhere, as chosen under **Send conversations to**. See [Conversations and handoff](/concepts/conversations-and-handoff/). |
 
 Note
 
@@ -82,7 +82,7 @@ TikTok asks a business to sign in again once a year. From 30 days before that da
 
 **Check connection** asks TikTok at once whether the connection still works.
 
-**Disconnect**, in the menu beside the account, stops new messages and replies for every channel that uses it and removes Caplo’s access at TikTok. Existing conversations are kept. To delete them too, see [Delete TikTok data](https://caplo.si/data-deletion#tiktok).
+**Disconnect**, in the menu beside the account, stops new messages and replies for every channel that uses it and removes Caplo’s access at TikTok. Existing conversations are kept. To take a disconnected account off the list for good, delete its channels, then select **Delete account** in the same menu. Its conversations are kept. To delete them too, see [Delete TikTok data](https://caplo.si/data-deletion#tiktok).
 
 ## Troubleshooting
 
