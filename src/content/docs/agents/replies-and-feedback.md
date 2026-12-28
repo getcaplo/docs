@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Two optional agent settings shape what visitors see under the agent's replies: suggested replies they can tap instead of typing, and ratings of a reply, with a thumbs up or down on the website or a reaction on WhatsApp, Messenger and Instagram. Both are off by default. Both are part of the agent's draft, so they reach customers when you publish a release and a channel serves it.
+Two optional agent settings shape what visitors see under the agent's replies: suggested replies they can tap instead of typing, and ratings of a reply, with a thumbs up or down on the website or a reaction on WhatsApp, Messenger and Instagram. Both are off by default. Both are part of the agent's draft, so they reach customers when you publish the agent and a channel uses the new version.
 
 ## Suggested replies
 
@@ -13,7 +13,7 @@ Suggested replies are short next messages, such as "Track my order" or "Talk to 
 
 ![An agent reply in the website widget followed by three suggested replies](~/assets/screenshots/widget/widget-suggestions.webp)
 
-**Console:** open the agent, go to **Setup > Advanced settings > Suggested replies**, turn on **Offer suggested replies**, and set **Most suggestions** (1 to 4). Select **Save draft**.
+**Console:** open the agent's **Basics** step. Under **Conversation features**, turn on **Suggested replies** and set **Most suggestions** (1 to 4). Select **Save draft**.
 
 **Agent YAML:**
 
@@ -26,7 +26,7 @@ suggestedReplies:
 
 Where they appear:
 
-- The website widget, the console's live test, and messaging channels that can show them. `caplo agent chat` does not print them. WhatsApp, Messenger and Instagram show at most 3, as reply buttons, whatever `maxCount` says. TikTok and Telegram show at most 3, as lines of text.
+- The website widget, the console's **Try it** chat, and messaging channels that can show them. `caplo agent chat` does not print them. WhatsApp, Messenger and Instagram show at most 3, as reply buttons, whatever `maxCount` says. TikTok and Telegram show at most 3, as lines of text.
 - Never on voice calls.
 - Only under replies the agent writes itself. A sub-agent that [takes over the conversation](/agents/sub-agents-and-routing/#modes) uses its own setting; a sub-agent the agent asks for an answer never offers any.
 
@@ -36,7 +36,7 @@ The agent does not offer suggestions when its reply asks for the visitor's own d
 
 With ratings on, the website widget shows a thumbs up and a thumbs down under the agent's replies. A visitor who gives a thumbs down can add a reason.
 
-**Console:** open the agent, go to **Setup > Advanced settings > Reply ratings**, turn on **Let visitors rate replies**, and select **Save draft**.
+**Console:** open the agent's **Basics** step. Under **Conversation features**, turn on **Reply ratings**, and select **Save draft**.
 
 **Agent YAML:**
 

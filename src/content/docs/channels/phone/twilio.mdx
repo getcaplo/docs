@@ -7,7 +7,7 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-Caplo answers calls to your Twilio numbers through Twilio Elastic SIP Trunking. Caplo creates the trunk and puts the number you choose on it when you select **Set up for me**, or you do it yourself in the Twilio console. Caplo never buys numbers, and changes nothing else in your account. For how phone channels work as a whole, see [Phone calls](/channels/phone/).
+Caplo answers calls to your Twilio numbers through Twilio Elastic SIP Trunking. Caplo creates the trunk and puts the number you choose on it when you select **Set up for me**, or you do it yourself in the Twilio console. Caplo never buys numbers. For how phone channels work as a whole, see [Phone calls](/channels/phone/).
 
 ## What you need
 
@@ -18,7 +18,7 @@ Caplo answers calls to your Twilio numbers through Twilio Elastic SIP Trunking. 
 
 The account must be in Twilio's **US1** region and upgraded: Twilio offers Elastic SIP Trunking only after you upgrade a trial account. Buy the number in Twilio first, or use one you have there.
 
-Use a Standard key. A Restricted key with read access to incoming phone numbers, calls and Elastic SIP trunks also works, but then you set each number up yourself. Caplo changes something in Twilio only when you select **Set up for me**.
+Use a Standard key. A Restricted key with read access to incoming phone numbers, calls and Elastic SIP trunks also works, but then you set each number up yourself. Caplo changes something in Twilio only when you select **Set up for me** or make a new termination password.
 
 Caplo stores the secrets encrypted and never shows them again. You also need a role that can manage integrations (Owner, Admin or Developer), and phone numbers enabled for your workspace. See [Before you start](/channels/phone/#before-you-start).
 
@@ -131,9 +131,11 @@ Number discovery does not prove that audio works both ways, so make a real call 
 
 Caplo checks a Twilio account's numbers and trunks automatically about once an hour, and whenever you select **Refresh account and numbers**. After you change something in Twilio, such as trunk settings or the numbers on a trunk, refresh to apply it straight away.
 
-If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Twilio, its numbers stop taking calls until a check succeeds. Change the credentials to fix it.
+If Twilio no longer lets Caplo in, because the API key was deleted there, the account shows **Needs action** and your team gets a notification. Its numbers keep taking calls for up to 24 hours after the last check; **Connection details** shows until when. Select **Reconnect** beside the account before then. The channels on it carry on as they were.
 
-To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same.
+If Caplo cannot check the account for 24 hours for another reason, such as an outage at Twilio, its numbers stop taking calls until a check succeeds.
+
+To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same. Adding an account that is already connected renews it too, instead of adding it twice. **Rename** in the same menu gives the account another name.
 
 ## What not to change in Twilio
 
@@ -150,15 +152,21 @@ If you change any of them, select **Refresh account and numbers** in Caplo and m
 
 <Steps>
 
-1. In Caplo, open the number's channel and select **Pause channel**. New calls are disconnected; calls in progress finish.
+1. In Caplo, open the number's channel, select **More channel actions** (the button with three dots), then **Delete channel**, and confirm. New calls are disconnected; calls in progress finish. The channel's conversations stay in **Conversations**.
 2. In Twilio, remove the number from the Elastic SIP trunk and set up its voice handling as you want it.
 3. In Caplo, select **Refresh account and numbers**, or wait for the next automatic check. The number shows **Needs setup** and its route **Disconnected**.
 
 </Steps>
 
-Phone channels cannot be deleted, and a number stays tied to the channel it was first connected to. To have another agent answer the number, change the channel's agent instead.
+To move the number to another channel, delete its channel and create the new one: only step 1 is needed. To have another agent answer it, change the channel's agent instead.
 
-To stop all numbers of a Twilio account at once, open the menu beside the account under **Connected accounts** and select **Turn off**. Its numbers stop taking calls until you select **Turn on**.
+## Disconnect or delete the account
+
+Open the menu beside the account under **Connected accounts**:
+
+- **Turn off** stops all its numbers until you select **Turn on**. Caplo keeps the API key.
+- **Disconnect** stops all its numbers and deletes the API key from Caplo. Your numbers and channels are kept. Select **Reconnect**, or add the same account again, to use them again. The API key itself stays valid until you delete it in the Twilio console.
+- **Delete account** takes a disconnected account off the list for good. Delete the channels that use it first. Past calls and costs stay, and you can add the same Twilio account again later.
 
 ## Troubleshooting
 
@@ -167,8 +175,8 @@ Blockers next to a number in **Connection details**:
 | Message | Fix |
 | --- | --- |
 | The number is no longer available in this account. | The number was released or moved. Check the account in Twilio, then refresh. |
-| Enable this account connection. | The account is disabled in Caplo. Select **Enable**. |
-| Refresh the account and numbers. | Caplo could not check the account for more than 24 hours. Check its API key, then select **Refresh account and numbers**. |
+| This account is turned off. | Select **Turn on** in the menu beside the account. |
+| Takes no calls, because Caplo could not check this account for a day. | Select **Reconnect** if the account shows it, or **Refresh account and numbers**. |
 | Not set up for Caplo yet | Select **Set up for me**, or add the number to a trunk yourself. |
 | Assign the number to an Elastic SIP trunk configured with the origination URI. | Add the number to the trunk, then refresh. |
 
@@ -176,6 +184,6 @@ Blockers next to a number in **Connection details**:
 
 **This Twilio API key may not change the account.** Create a Standard API key in Twilio, then select **Change credentials** in the menu beside the account and enter it.
 
-**Adding the account fails.** Check that the API key belongs to the account in **Twilio Account SID**, that the key is active, and that the account is in the US1 region.
+**Adding the account fails.** Check that the API key belongs to the account in **Twilio Account SID**, that the key is active, and that the account is in the US1 region. An account that another Caplo workspace has must be deleted there first.
 
 **Calls are not answered.** Check the Origination URI matches **Connection details** exactly, the route is **Ready**, and the channel is not paused. See [Troubleshooting](/channels/phone/#troubleshooting) for more.

@@ -16,7 +16,7 @@ It acts as you, with exactly what your [role](/concepts/workspaces-and-roles/) a
 Ask in plain words, for example: "Create an agent that answers questions about our return policy, add this policy text as its knowledge, test it with three questions and show me the answers."
 
 - **Agents:** create agents and change their drafts, chat with a draft, write and run evals, publish releases.
-- **Tools:** create tool packages, write their source, build, test and publish them; add remote MCP servers and connectors from accounts you connected.
+- **Tools:** create tool packages, write their source, build, test and publish them; add remote MCP servers and connectors from accounts you connected. You connect apps from the [app directory](/tools/app-directory/) yourself, since you sign in to them.
 - **Knowledge:** create knowledge bases and add text, Markdown and HTML files, including pages it reads from the web.
 - **Web:** search the web and read web pages and PDFs, to answer questions outside Caplo or to work from a website.
 - **Channels:** create and change channels from accounts you connected, deploy releases and publish widget designs.
@@ -26,21 +26,42 @@ Ask in plain words, for example: "Create an agent that answers questions about o
 
 The same work as for MCP clients [stays in the console](/get-started/mcp-clients/#what-stays-in-the-console): signing in to providers, secret values, changing plans and payments, members and other workspace settings, and uploading files other than text.
 
-While it works you see each step and its result. **Stop** ends the reply and keeps what it wrote so far; changes it already made stay. You can edit an earlier message or regenerate a reply, and the chat continues from there. Editing your first message also renames the chat, unless you renamed it yourself.
+While it works you see each step and its result. **Stop** ends the reply, also while it waits for your answer, and keeps what it wrote so far; changes it already made stay. You can edit an earlier message and send it again, which replaces everything after it, or regenerate the latest reply. Editing your first message also renames the chat, unless you renamed it yourself.
 
 Each message carries your browser's time zone, so "yesterday" or "this week" means your days.
+
+## Answer its questions
+
+When the assistant needs details only you know, such as which shop your orders come from, it shows a form and waits. Fill it in and select **Send answers**, or select **Skip** to go on without it. Fields you can leave empty say **optional**.
+
+## See what it made
+
+What the assistant makes shows as a card in the chat, with a link to its page:
+
+- a chat design as your visitors will see it
+- a robot call step by step: what starts it, what people hear and what each key does
+- a WhatsApp template as the message people get
+- a private test chat with your agent, and how your agent's tests went
+
+**Details** on a card shows exactly what the assistant sent and what came back.
+
+When an answer uses the web, the pages it came from are listed under it.
+
+## Come back to a chat
+
+Every chat has its own address. To keep or send it, open the menu beside the chat's name in the list and select **Copy link**. Only you can open your chats, so a link you send to a colleague does not show them the chat.
 
 ## Build a knowledge base from a website
 
 Give the assistant a website instead of uploading documents, for example: "Create a knowledge base from acme.example: the pages about shipping, returns and warranties."
 
-It searches the site, reads its pages, and adds each page to the knowledge base as its own text file, starting with the page's title and address. It tells you which pages it added and which it could not read. Check the files on the knowledge base's page before you publish it.
+It searches the site, reads its pages, and adds each page to the knowledge base as its own text file, starting with the page's title and address. It tells you which pages it added and which it could not read. New files stay unpublished until you approve publishing them, so check them on the knowledge base's page first.
 
 The assistant reads only pages you name and pages it finds through search or links on pages it read. It copies the pages once: when the website changes, ask it to read the pages again and update the files.
 
 ## Choose a model and thinking effort
 
-When you write a message:
+Select the model's name in the message box to open **Chat settings**:
 
 - **Model** lists the Claude models your workspace can use. You can change it at any point in a chat.
 - **Thinking effort** lists what the chosen model offers, from **Thinking off** or **Low** up to **Max**. More effort helps with harder tasks but takes longer and costs more, since thinking is charged as model output. When the assistant thinks, its reply starts with a collapsed **Thought** you can open.
@@ -70,7 +91,7 @@ The assistant is paused until you decide.
 
 ## Memory
 
-With **Remember things across chats** on in the assistant's settings, the assistant saves short notes about how you work, such as naming conventions or the channels you use, and uses them in new chats. Only you can see them.
+With **Remember things across chats** on in **Assistant settings**, the gear at the top of the page, the assistant saves short notes about how you work, such as naming conventions or the channels you use, and uses them in new chats. Only you can see them.
 
 In the settings you can edit or delete a note, or delete them all. Turning memory off keeps your notes but stops using them until you turn it back on.
 
@@ -78,7 +99,7 @@ In the settings you can edit or delete a note, or delete them all. Turning memor
 
 Building in the console is free, but the assistant's model use is charged, from the first reply:
 
-- **Caplo Managed:** when Anthropic is set to **Caplo Managed**, the assistant's model use is charged at Anthropic's list price, with no markup, to your balance. Web searches are charged at Anthropic's price of $10 per 1,000 searches; pages it reads are charged as model input. It shows as **Assistant** on the **Charges** tab of [Usage](/usage/usage-and-statements/#charges-tab), apart from your agents' charges.
+- **Caplo's key:** when Anthropic is set to **Caplo's key**, the assistant's model use is charged at Anthropic's list price, with no markup, to your balance. Web searches are charged at Anthropic's list price per search; pages it reads are charged as model input. It shows as **Assistant** on the **Charges** tab of [Activity](/usage/usage-and-statements/#charges-tab), apart from your agents' charges.
 - **Your key:** when Anthropic runs on [your own key](/providers/bring-your-own-key/), the assistant's calls run on your Anthropic account. Anthropic bills you, and Caplo charges nothing for them. Web search and web fetch must be turned on for your Anthropic organization in the Anthropic Console, or the assistant's replies fail.
 
 A higher thinking effort and long chats with many steps cost more per reply. Model use counts towards your [spend budgets](/usage/spend-budgets/). While the workspace is on a billing hold, such as a used-up balance or a paused plan, the assistant doesn't reply.
@@ -88,5 +109,5 @@ A higher thinking effort and long chats with many steps cost more per reply. Mod
 - **Who can use it:** any member of a workspace that has the assistant. If the page says the assistant is not available, contact Caplo to turn it on.
 - **One reply at a time** in a chat. You can have up to 2 replies running at once across your chats, and a workspace up to 5.
 - **Long tasks:** a reply runs for up to 10 minutes. Ask the assistant to continue if it stops before it is done.
-- **Long chats:** the meter at the top of the chat shows how much of the model's context the chat uses. Near the limit, the assistant summarizes the earlier messages, keeping the names and ids of what it changed and found, and carries on. Start a new chat for an unrelated task.
-- **Commands:** type `/` in the message box to list them. `/compact` summarizes the chat now and carries on from the summary. `/clear` starts the context again: the assistant forgets the chat so far, and the messages stay on screen above a divider. Both are also in the meter's panel, and neither runs while a reply is in progress.
+- **Long chats:** the **Context used** meter in **Chat settings** shows how much of the model's context the chat uses. Near the limit, the assistant summarizes the earlier messages, keeping the names and ids of what it changed and found, and carries on. Start a new chat for an unrelated task.
+- **Commands:** type `/` in the message box to list them. `/compact` summarizes the chat now and carries on from the summary. `/clear` starts the context again: the assistant forgets the chat so far, and the messages stay on screen above a divider. Both are also in **Chat settings**, as **Compact now** and **Clear context**, and neither runs while a reply is in progress.

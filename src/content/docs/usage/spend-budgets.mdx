@@ -13,7 +13,7 @@ Budgets live on the **Spend controls** page, under **Usage & billing** in the co
 
 ## What a budget counts
 
-- Caplo's charges for production conversations in the current UTC calendar month: platform fees and Caplo-managed AI and speech. See [How your bill works](/billing/how-billing-works/).
+- Caplo's charges for production conversations in the current UTC calendar month: platform fees and AI and speech on Caplo's key, and the model use of the [console assistant](/get-started/console-assistant/#what-it-costs). See [How your bill works](/billing/how-billing-works/).
 - Charges before any plan credit or monthly allowance is subtracted, so a budget fills from the first charge of the month.
 - Not plan fees, Caplo phone number fees, live tests, evaluations or agent building.
 - Not what your providers bill you for usage on your own keys and accounts. For calls out from your own Telnyx account, set a [daily calling limit](#limit-what-calls-out-cost-at-telnyx).
@@ -28,7 +28,7 @@ Owners and Billing members can create, change and remove budgets. Admins and Aud
 
 <Steps>
 
-1. Open **Usage & billing** then **Spend controls** and select **New budget**.
+1. Open **Usage & billing** then **Spend controls** and select **Create budget**.
 
 2. Enter a **Name**, for example "Support team".
 
@@ -65,25 +65,23 @@ Pausing affects your customers. Charges are checked about once a minute, so the 
 
 ## Read the page
 
-The tiles at the top show **Charges this month** (production only), **Forecast at month end** at the month's pace so far (shown once 10% of the month has passed), **Budgets at risk** and **Alerts this month**.
-
-![The Spend controls page](~/assets/screenshots/console/spend-controls.webp)
+The tiles at the top show **Conversation charges** (this month to date, without tests and evaluations), **Forecast at month end** at the month's pace so far (shown once 10% of the month has passed), **Budgets at risk** and **Alerts this month**.
 
 Each budget's row shows what it has spent this month, its forecast, its thresholds, what happens at the limit and its status:
 
 | Status | Meaning |
 | --- | --- |
 | **On track** | Below the amount and not forecast to reach it. |
-| **Forecast over** | Below the amount, but forecast to go over by month end. |
-| **Over budget** | At or over the amount, with **Alert only**. |
-| **Paused** | At or over the amount, and new conversations in its scope are paused. |
+| **Needs action · heading over** | Below the amount, but forecast to go over by month end. |
+| **Needs action · over budget** | At or over the amount, with **Alert only**. |
+| **Paused · budget reached** | At or over the amount, and new conversations in its scope are paused. |
 | **Not checked yet** | No charges have been compared with this budget yet. |
 
 ## Resume or change a budget
 
 To resume conversations a budget paused, open it with **Edit** and raise the **Monthly amount (USD)** above the month's charges, or switch it to **Alert only**, then select **Save budget**. New conversations are accepted again once Caplo applies the change, usually within a minute.
 
-To remove a budget, open it with **Edit** and select **Remove budget**. Its alerts stay in the history, and any conversations it paused are allowed again.
+To remove a budget, open **More actions** beside it, select **Remove budget** and confirm. Its alerts stay in the history, and any conversations it paused are allowed again.
 
 A budget pause is separate from your balance. On a plan with a prepaid balance, new conversations also stop when the balance is used up or the workspace is paused, whatever your budgets say; see [Balance and payments](/billing/balance-and-payments/#when-the-balance-reaches-zero).
 

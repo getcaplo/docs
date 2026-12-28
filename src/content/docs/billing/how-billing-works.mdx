@@ -33,7 +33,7 @@ Platform fees apply to every production conversation, whoever's keys paid for th
 
 ## AI and speech
 
-Language model tokens, speech recognition and spoken characters are charged at the provider's published list price, with no markup, when the provider is set to **Caplo Managed**. When a provider is set to **Your key**, its calls run on your provider account: that provider bills you, and Caplo charges nothing for them. Your own keys need Standard or higher; see [Bring your own key](/providers/bring-your-own-key/).
+Language model tokens, speech recognition and spoken characters are charged at the provider's published list price, with no markup, when the provider is set to **Caplo's key**. When a provider is set to **Your key**, its calls run on your provider account: that provider bills you, and Caplo charges nothing for them. Your own keys need Standard or higher; see [Bring your own key](/providers/bring-your-own-key/).
 
 A cost is charged once the provider has reported it, usually within a minute of the call.
 
@@ -48,7 +48,7 @@ A cost is charged once the provider has reported it, usually within a minute of 
 - **Caplo phone number:** a monthly price for each number on Standard, Pro and Business, as in [Compare plans](/billing/#compare-plans), charged to your balance for each day the workspace holds it. Pro and Business include some numbers at no charge; numbers beyond them are charged. You buy one in the console when you create a phone channel, and release it when you no longer need it. The Free trial can't buy one. Calls on it use [phone minutes](#phone-minutes), and carry the same platform fee as any other call. It can also place [robot calls](/automations/robot-calls/) once Caplo allows the number.
 - **Extra phone calls at once** on Pro and Business each add a monthly price to the plan fee, as in [Compare plans](/billing/#compare-plans). Adding them starts a new period that day, less the unused part of the current fee.
 - **Extra campaign calls at once** on Pro and Business work the same way, at the monthly price in [Compare plans](/billing/#compare-plans). See [Change or cancel your plan](/billing/change-or-cancel/#add-phone-calls-at-once).
-- **Campaign calls:** a call a [phone call campaign](/campaigns/run-a-campaign/#what-a-campaign-costs) places is charged like any other call: a voice conversation once the agent replies, plus the AI and speech it uses, including telling a person from an answering machine, at list price for providers set to **Caplo Managed**. Caplo charges no platform fee per call minute or per try. A call from a Caplo number uses [phone minutes](#phone-minutes), and so does a greeting left on voicemail; the greeting has no voice conversation fee, as the agent never replies, though it uses one of the person's tries. For a call from your own Twilio or Telnyx number, your Twilio or Telnyx account bills you for the call.
+- **Campaign calls:** a call a [phone call campaign](/campaigns/run-a-campaign/#what-a-campaign-costs) places is charged like any other call: a voice conversation once the agent replies, plus the AI and speech it uses, including telling a person from an answering machine, at list price for providers set to **Caplo's key**. Caplo charges no platform fee per call minute or per try. A call from a Caplo number uses [phone minutes](#phone-minutes), and so does a greeting left on voicemail; the greeting has no voice conversation fee, as the agent never replies, though it uses one of the person's tries. For a call from your own Twilio or Telnyx number, your Twilio or Telnyx account bills you for the call.
 
 ## Phone minutes
 
@@ -62,7 +62,7 @@ A call on a Caplo phone number is charged for the minutes the carrier charges Ca
 - **Your own Twilio or Telnyx number and WhatsApp calls** use no phone minutes: your carrier or Meta bills them directly, as in [WhatsApp charges](#whatsapp-charges).
 - **Live tests** of calls do not use phone minutes.
 
-The same rates are public at `https://api.caplo.si/v1/identity/phone-rates` and in the CLI with `caplo billing phone-rates`. On **Plan & billing**, the **Calls** card splits a range's calls into inbound and outbound, with the speech and AI, voice conversation fees and phone minutes of each, per minute and per call. An agent's voice settings show what an inbound and an outbound call cost.
+The same rates are public at `https://api.caplo.si/v1/identity/phone-rates` and in the CLI with `caplo billing phone-rates`. In **Activity**, the **Calls** card on the **Charges** tab splits a range's calls into inbound and outbound, with the speech and AI, voice conversation fees and phone minutes of each, per minute and per call. An agent's voice settings show what an inbound and an outbound call cost.
 
 ## WhatsApp charges
 
@@ -77,7 +77,9 @@ Caplo shows Meta's rates for Pakistan when you compare plans in the console, and
 
 ## Where to see it
 
-What was charged each day is in **Balance activity** on **Plan & billing**, and each month's total in its [statement](/billing/receipts-and-invoices/). The [Usage](/usage/usage-and-statements/) page shows the quantities behind it, by source, agent, channel and model, including live tests and evaluations.
+Open **Usage & billing** > **Activity** > **Charges** to see what your plan charged, by type, agent, channel and model, tests included. The **Usage** tab beside it shows the quantities behind the charges. See [Usage and charges pages](/usage/usage-and-statements/).
+
+What was taken from your balance each day is in **Balance activity** on **Plan & billing**, and each month's total is in its [statement](/billing/receipts-and-invoices/).
 
 ## An example month
 

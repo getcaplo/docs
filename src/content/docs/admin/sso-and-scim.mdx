@@ -35,9 +35,9 @@ A connection is saved as a draft, tested with a real sign-in, then activated.
 2. Enter your provider's details:
    - **OIDC**: the **Issuer URL** (HTTPS; Caplo reads the provider's discovery document), the **Client ID** and the **Client secret**.
    - **SAML**: choose how to give the provider's metadata: a **Metadata URL**, an uploaded XML file, or **Enter manually** with the **IdP entity ID**, **IdP sign-in URL** and **IdP signing certificate**.
-3. Check **Email attribute or claim** and **Display-name attribute or claim** (`email` and `name` by default) and select **Save draft**.
+3. Check **Email attribute or claim** and **Display-name attribute or claim** (`email` and `name` by default) and select **Add connection**. It is saved as a draft and stays open; later changes to it are saved with **Save draft**.
 4. Select **Prepare Redirect URI** (OIDC) or **Prepare provider URLs** (SAML), and register what Caplo shows in your provider: the **Redirect URI** for OIDC; the **Assertion consumer service URL**, **Service provider entity ID** or **Service provider metadata URL** for SAML.
-5. Select **Test login**, then **Continue to provider**, and sign in through your provider. A successful sign-in marks the connection **Test passed**.
+5. Select **Test login**, then the **Continue to** button with your connection's name, and sign in through your provider. After a successful sign-in the connection shows **Draft** with "test passed".
 6. Select **Activate**.
 
 </Steps>
@@ -62,7 +62,7 @@ The **Workspace login link** in [General settings](/admin/workspace-settings/#ge
 
 **Group-to-role mapping** sets the role of members who join through SSO onboarding from their groups in your provider. Enter pairs such as `support=Supervisor, builders=Builder`. The provider must send the groups in a `groups` claim (OIDC) or attribute (SAML).
 
-- Roles are Viewer, Builder, Developer, Supervisor, Auditor and Billing. Owner and Admin are always assigned by hand.
+- Roles are Viewer, Builder, Developer, Supervisor, Agent, Auditor and Billing. Owner and Admin are always assigned by hand. [Agent](/admin/members-and-roles/#invite-people-who-only-answer-customers) is for people who only answer handed-off conversations in Caplo Desk.
 - The role is checked again at every sign-in, so a group change in your provider changes the role.
 - When several groups match, the first role in this order wins: Supervisor, Developer, Builder, Auditor, Billing, Viewer. With no match, the member gets the **New member role**.
 - Members who joined by invitation or SCIM keep the role you set in **Members**.
@@ -80,7 +80,7 @@ Under **Sign-in policy**, set **Workspace SSO policy**:
 **New member onboarding** decides how people join:
 
 - **Invitation only** (default): only people you [invite](/admin/members-and-roles/#invite-members) can join.
-- **Approved SSO onboarding on verified domains**: anyone who signs in through an active connection with a verified email on one of your verified domains joins with the **New member role** (Viewer, Builder or Supervisor) or the role their groups map to. It needs a verified domain, an active connection, and SSO set to **Optional** or **Required**.
+- **Approved SSO onboarding on verified domains**: anyone who signs in through an active connection with a verified email on one of your verified domains joins with the **New member role** (Viewer, Builder, Supervisor or Agent) or the role their groups map to. It needs a verified domain, an active connection, and SSO set to **Optional** or **Required**.
 
 ### Require SSO
 
