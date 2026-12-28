@@ -327,7 +327,7 @@ After a warm transfer connects, the conversation between the caller and your tea
 | --- | --- |
 | The number has no phone channel, or its route is not **Ready** | Caplo does not answer; the caller gets your carrier's failed-call treatment. |
 | The channel is paused, the carrier account is turned off, the release was revoked, or Caplo is at its call capacity | The call is disconnected without a message. |
-| Caplo could not check the carrier account for 24 hours, for example because its API key was deleted | The call is disconnected without a message. Change the credentials, then select **Refresh account and numbers**. |
+| Caplo could not check the carrier account for 24 hours, for example because its API key was deleted | The call is disconnected without a message. Select **Reconnect** beside the account. |
 | A reply cannot be produced right now | The **Unavailable line**, then the agent keeps listening. |
 | A reply fails | The **Error line**, then the agent keeps listening. |
 | A speech provider refuses your own key | The call ends. Check the key under **Settings** then **Model & voice keys**. |
@@ -385,7 +385,7 @@ Until you release it, the number stays in the workspace, and you can choose it a
 - In **Channel accounts**, open the account's **Connection details**. The number should be **Ready to connect**, and under **Number routes** it should be **Ready**. A blocker next to the number says what to fix.
 - Check that the account is turned on and the channel is not paused.
 - Check the SIP settings in your carrier account against **Connection details**. Copy the values again rather than typing them.
-- If the account shows that it could not be checked, change its credentials, then select **Refresh account and numbers**.
+- If the account shows **Needs action**, select **Reconnect** beside it.
 
 **The call connects and then hangs up straight away.** The channel may be paused, the release revoked, or another call may be using your workspace's call capacity. Try again once other calls have ended. If your speech providers use your own keys, check that the keys still work.
 
@@ -399,7 +399,7 @@ Until you release it, the number stays in the workspace, and you can choose it a
 
 **Every call shows my own number as the caller.** Your phone company passes on your number when it forwards. Ask it to pass on the original caller's number, and enter your number as **My own number** under **Who answers calls** so the agent treats those callers as unknown and asks for their number.
 
-**The number is not in the list when creating the channel.** It must take voice calls and not already be used by another channel. A number marked **not set up yet** can be chosen: select **Set up for me** below it. If you would rather do that yourself, set the number up at the carrier, then select **Refresh account and numbers**.
+**The number is not in the list when creating the channel.** It must take voice calls and not already be used by another channel. A number marked **not set up yet** can be chosen: select **Set up for me** below it. If you would rather do that yourself, set the number up at the carrier. Then, or after you buy a number there, select **Refresh numbers from Telnyx** or **Refresh numbers from Twilio** below the list.
 
 ## Related
 

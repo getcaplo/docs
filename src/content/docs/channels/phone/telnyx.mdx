@@ -27,7 +27,7 @@ Caplo changes something in Telnyx only when you select **Set up for me**, make a
 
 2. Enter an **Account name** and the **Telnyx API v2 key**, then select **Add account**. Caplo checks the key with Telnyx and lists the account's voice numbers.
 
-   To sign in at Telnyx instead of using a key, choose **Telnyx OAuth** as the connection method and select **Continue to Telnyx**. Telnyx asks you to let Caplo read and change your numbers and voice settings; Caplo needs both to set a number up.
+   To sign in at Telnyx instead of using a key, choose **Sign in to Telnyx** under **How to connect** and select **Continue to Telnyx**. Telnyx asks you to let Caplo read and change your numbers and voice settings; Caplo needs both to set a number up. Check that Telnyx sends you back to the address of your Caplo console, then select **Allow**.
 
 3. **Connection details** opens with the account's numbers. **Set it up yourself in Telnyx** shows what a connection of your own needs:
 
@@ -137,9 +137,11 @@ Number discovery does not prove that audio works both ways, so make a real call 
 
 Caplo checks a Telnyx account's numbers and connections automatically about once an hour, and whenever you select **Refresh account and numbers**. After you change something in Telnyx, refresh to apply it straight away.
 
-If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Telnyx, its numbers stop taking calls until a check succeeds. Change the credentials to fix it.
+If Telnyx no longer lets Caplo in, because the API key was deleted or somebody ended the sign-in there, the account shows **Needs action** and your team gets a notification. Its numbers keep taking calls for up to 24 hours after the last check; **Connection details** shows until when. Select **Reconnect** beside the account before then. The channels on it carry on as they were.
 
-To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. An account you signed in to shows **Reconnect** there instead; sign in to the same Telnyx account again. Adding an account that is already connected renews it too, instead of adding it twice. The SIP username and password stay the same, so you do not need to change the connection in Telnyx. To replace that password, see [Make a new SIP password](#make-a-new-sip-password).
+If Caplo cannot check the account for 24 hours for another reason, such as an outage at Telnyx, its numbers stop taking calls until a check succeeds.
+
+To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. An account you signed in to shows **Reconnect** there instead; sign in to the same Telnyx account again. Adding an account that is already connected renews it too, instead of adding it twice. The SIP username and password stay the same, so you do not need to change the connection in Telnyx. To replace that password, see [Make a new SIP password](#make-a-new-sip-password). **Rename** in the same menu gives the account another name.
 
 ## What not to change in Telnyx
 
@@ -180,17 +182,17 @@ Blockers next to a number in **Connection details**:
 | Message | Fix |
 | --- | --- |
 | The number is no longer available in this account. | The number was released or moved. Check the account in Telnyx, then refresh. |
-| Enable this account connection. | The account is disabled in Caplo. Select **Enable**. |
-| Refresh the account and numbers. | Caplo could not check the account for more than 24 hours. Check its API key, then select **Refresh account and numbers**. |
+| This account is turned off. | Select **Turn on** in the menu beside the account. |
+| Takes no calls, because Caplo could not check this account for a day. | Select **Reconnect** if the account shows it, or **Refresh account and numbers**. |
 | Not set up for Caplo yet | Select **Set up for me**. |
-| Used by a channel, but its calls do not reach Caplo. | Something changed in Telnyx. Select **Set up for me** beside the number. |
+| Its calls do not reach Caplo. | Something changed in Telnyx. Select **Set up for me** beside the number. |
 | The number has no secret code, which keeps strangers out. | Select **Set up for me** beside the number. |
 | Enable the number's SIP connection in Telnyx. | The connection is disabled in Telnyx. Enable it, then refresh. |
 | Assign the number to an FQDN SIP connection with the username and settings Caplo shows. | The number is on another connection or none. Select **Set up for me** beside the number. |
 
 **No numbers that take calls found.** Buy a number in Telnyx, then refresh.
 
-**Adding the account fails.** Check that the API key is active and belongs to the account.
+**Adding the account fails.** Check that the API key is active and belongs to the account. A sign-in that you cancelled or that took too long connects nothing; select **Try again**.
 
 **Calls out stop working during the day.** The account may have reached its [daily calling limit](#daily-calling-limit). Raise it, or wait for the next day.
 

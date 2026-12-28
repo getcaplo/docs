@@ -131,9 +131,11 @@ Number discovery does not prove that audio works both ways, so make a real call 
 
 Caplo checks a Twilio account's numbers and trunks automatically about once an hour, and whenever you select **Refresh account and numbers**. After you change something in Twilio, such as trunk settings or the numbers on a trunk, refresh to apply it straight away.
 
-If Caplo cannot check the account for 24 hours, for example because the API key was deleted in Twilio, its numbers stop taking calls until a check succeeds. Change the credentials to fix it.
+If Twilio no longer lets Caplo in, because the API key was deleted there, the account shows **Needs action** and your team gets a notification. Its numbers keep taking calls for up to 24 hours after the last check; **Connection details** shows until when. Select **Reconnect** beside the account before then. The channels on it carry on as they were.
 
-To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same. Adding an account that is already connected renews it too, instead of adding it twice.
+If Caplo cannot check the account for 24 hours for another reason, such as an outage at Twilio, its numbers stop taking calls until a check succeeds.
+
+To replace the API key, open the menu beside the account under **Connected accounts**, select **Change credentials** and enter the new values. The name and Account SID stay the same. Adding an account that is already connected renews it too, instead of adding it twice. **Rename** in the same menu gives the account another name.
 
 ## What not to change in Twilio
 
@@ -173,8 +175,8 @@ Blockers next to a number in **Connection details**:
 | Message | Fix |
 | --- | --- |
 | The number is no longer available in this account. | The number was released or moved. Check the account in Twilio, then refresh. |
-| Enable this account connection. | The account is disabled in Caplo. Select **Enable**. |
-| Refresh the account and numbers. | Caplo could not check the account for more than 24 hours. Check its API key, then select **Refresh account and numbers**. |
+| This account is turned off. | Select **Turn on** in the menu beside the account. |
+| Takes no calls, because Caplo could not check this account for a day. | Select **Reconnect** if the account shows it, or **Refresh account and numbers**. |
 | Not set up for Caplo yet | Select **Set up for me**, or add the number to a trunk yourself. |
 | Assign the number to an Elastic SIP trunk configured with the origination URI. | Add the number to the trunk, then refresh. |
 
