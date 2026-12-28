@@ -309,7 +309,7 @@ Your system sends each event as an HTTPS `POST` of one JSON object, up to 256 Ki
 - **Signing.** Send `Caplo-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>" with the secret>`. A signature more than 5 minutes old is refused. For tools that cannot sign, choose **Secret in a header** under **How we check each event** and send `Authorization: Bearer <secret>` instead, which is less safe. **Show how to sign an event** on the system's page has the code; for the other two ways the button reads **Show how to send an event**.
 - **Event ID and name.** Caplo reads them from the first event, from a field named `id` and one named `event`, `type` or `topic`, and asks you to confirm under **How we read your events**. You can name other fields, or send the headers `Caplo-Event-Id` and `Caplo-Event-Type` instead.
 - **Each event once.** The same event id is called once, however often it is sent. Sending the same id with a different body is refused.
-- **Answers.** Caplo answers `202` when the event is stored. On `429` or `503`, send it again after the `Retry-After` seconds.
+- **Answers.** Caplo answers `202` when the event is stored, and `200` for an event it already has or for WooCommerce's test of the address. On `429` or `503`, send it again after the `Retry-After` seconds.
 - **Allowed addresses.** Under **Protection**, select **Choose allowed addresses** to accept events only from your server's addresses.
 
 Each system keeps a log under **Events received**, with refused requests for 7 days, so you can see why an event was not accepted. Show only those with **Show** > **Refused**.
