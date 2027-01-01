@@ -63,6 +63,7 @@ A channel keeps its mailbox. To use another mailbox, create another channel. To 
 ## How email conversations work
 
 - **Threads.** Each email thread is one conversation. A reply keeps the original subject and stays in the customer's thread. When a thread's conversation has ended, a new email in it starts a new conversation.
+- **Automatic mail.** Newsletters and other mail with an unsubscribe link for mailboxes, mail from no-reply addresses, bounces, read receipts and out-of-office replies open no conversation, so neither the agent nor your team sees them in Caplo. They stay in the mailbox. A contact form on your website still opens one when it names the customer in Reply-To and is not sent from a no-reply address.
 - **No reply window.** Unlike WhatsApp, email has no 24-hour limit: the agent and your team can reply at any time.
 - **Reply address.** Replies go to the sender, or to the email's Reply-To address when it names one. An email with several Reply-To addresses, or one that is not valid, gets no reply.
 - **Formatting.** The agent's formatting becomes plain text, and links are written as the link text followed by the address.
