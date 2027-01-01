@@ -169,12 +169,32 @@ Never put assertions in URLs, logs or browser storage. Treat them like passwords
 
 ## Events
 
-The loader dispatches two events on its `<script>` element. They bubble, so you can listen on `document`:
+The loader dispatches these events on its `<script>` element. They bubble, so you can listen on `document`:
 
 | Event | When | `event.detail` |
 | --- | --- | --- |
 | `caplo:mounted` | The widget has loaded and rendered. | `{ installationId, bundleId, designId, revision }`: the widget ID, the widget release, and the design and revision shown. |
 | `caplo:error` | The widget could not load, so the page shows a **Chat unavailable · Try again** button instead. | `{ installationId, code }`, with `code` `"presentation-unavailable"`. |
+
+The widget also dispatches `caplo:failure` once for each failure it reports to Caplo. It comes from the `<script>` element before the chat has loaded and from the widget's own element afterwards. It bubbles out of the widget, so one listener on `document` or `window` hears both:
+
+| Event | When | `event.detail` |
+| --- | --- | --- |
+| `caplo:failure` | Part of the widget failed. | `{ installationId, area, code, reference }` |
+
+`area` says which part failed and `code` says how. Both are fixed words, for example:
+
+| `area` | `code` |
+| --- | --- |
+| `start` | `refused` |
+| `loading` | `bundle-failed` |
+| `stream` | `closed` |
+| `crash` | `uncaught` |
+| `voice` | `microphone-denied` |
+
+`reference` is a random value for this page view. It is never stored in the browser, and it lets Caplo find the matching report, so include it when you contact support.
+
+Caplo receives which part failed and how, the HTTP status, timing, the name of an error and where in the widget's own code it happened, the page's address without its query, the browser type and country, and the conversation it happened in. It never receives messages, names, form answers or the address's query. The event itself carries no message text, names or form values.
 
 Listen to identity events on the control:
 
@@ -188,6 +208,11 @@ Listen to identity events on the control:
 ```js
 document.addEventListener('caplo:error', (event) => {
   console.warn('Caplo widget unavailable', event.detail);
+});
+
+window.addEventListener('caplo:failure', (event) => {
+  const { area, code, reference } = event.detail;
+  console.warn('Caplo widget failure', area, code, reference);
 });
 
 chat.addEventListener('caplo:identity', (event) => {
