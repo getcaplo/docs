@@ -23,6 +23,18 @@ document.addEventListener('caplo:error', (event) => {
 | 503 **The selected widget release is unavailable**             | The applied version was built for a widget release that is no longer offered.                                                    | Publish a new version of the design and apply it.                                                 |
 | Another status with **Widget presentation is unavailable**     | The entry point is disabled, the channel is paused or deleted, the widget ID is unknown, or the service was briefly unavailable. | Check the channel and entry point in the console, then select **Try again**.                      |
 
+## See what failed inside the widget
+
+The widget dispatches a `caplo:failure` event for each failure it reports to Caplo, including ones that happen after the chat has loaded, such as a dropped connection or a blocked microphone. To catch early failures, add the listener before the loader script:
+
+```plaintext
+window.addEventListener('caplo:failure', (event) => {
+  console.warn('Caplo widget failure', event.detail);
+});
+```
+
+`event.detail` is `{ installationId, area, code, reference }`. `area` and `code` say which part failed and how, for example `voice` and `microphone-denied`. See [Events](/channels/website-widget/javascript-api/#events) for what Caplo receives.
+
 ## The widget does not appear at all
 
 * **The script is missing or never ran.** Check that the page source contains the loader script and that the **Network** tab shows `loader.js` loading with status 200.
@@ -74,4 +86,4 @@ The **Install** tab shows these sources under **Content Security Policy addition
 
 ## Still stuck
 
-Collect the widget ID, the page URL, the `caplo:error` detail and the failing request from the **Network** tab, then [contact support](/resources/support/).
+Collect the widget ID, the page URL, the `caplo:error` detail, the `reference` from any `caplo:failure` event and the failing request from the **Network** tab, then [contact support](/resources/support/).

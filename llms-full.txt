@@ -7327,12 +7327,32 @@ Never put assertions in URLs, logs or browser storage. Treat them like passwords
 
 [Section titled “Events”](#events)
 
-The loader dispatches two events on its `<script>` element. They bubble, so you can listen on `document`:
+The loader dispatches these events on its `<script>` element. They bubble, so you can listen on `document`:
 
 | Event           | When                                                                                            | `event.detail`                                                                                                            |
 | --------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `caplo:mounted` | The widget has loaded and rendered.                                                             | `{ installationId, bundleId, designId, revision }`: the widget ID, the widget release, and the design and revision shown. |
 | `caplo:error`   | The widget could not load, so the page shows a **Chat unavailable · Try again** button instead. | `{ installationId, code }`, with `code` `"presentation-unavailable"`.                                                     |
+
+The widget also dispatches `caplo:failure` once for each failure it reports to Caplo. It comes from the `<script>` element before the chat has loaded and from the widget’s own element afterwards. It bubbles out of the widget, so one listener on `document` or `window` hears both:
+
+| Event           | When                       | `event.detail`                              |
+| --------------- | -------------------------- | ------------------------------------------- |
+| `caplo:failure` | Part of the widget failed. | `{ installationId, area, code, reference }` |
+
+`area` says which part failed and `code` says how. Both are fixed words, for example:
+
+| `area`    | `code`              |
+| --------- | ------------------- |
+| `start`   | `refused`           |
+| `loading` | `bundle-failed`     |
+| `stream`  | `closed`            |
+| `crash`   | `uncaught`          |
+| `voice`   | `microphone-denied` |
+
+`reference` is a random value for this page view. It is never stored in the browser, and it lets Caplo find the matching report, so include it when you contact support.
+
+Caplo receives which part failed and how, the HTTP status, timing, the name of an error and where in the widget’s own code it happened, the page’s address without its query, the browser type and country, and the conversation it happened in. It never receives messages, names, form answers or the address’s query. The event itself carries no message text, names or form values.
 
 Listen to identity events on the control:
 
@@ -7346,6 +7366,12 @@ Listen to identity events on the control:
 ```plaintext
 document.addEventListener('caplo:error', (event) => {
   console.warn('Caplo widget unavailable', event.detail);
+});
+
+
+window.addEventListener('caplo:failure', (event) => {
+  const { area, code, reference } = event.detail;
+  console.warn('Caplo widget failure', area, code, reference);
 });
 
 
@@ -7565,6 +7591,20 @@ document.addEventListener('caplo:error', (event) => {
 | 503 **The selected widget release is unavailable**             | The applied version was built for a widget release that is no longer offered.                                                    | Publish a new version of the design and apply it.                                                 |
 | Another status with **Widget presentation is unavailable**     | The entry point is disabled, the channel is paused or deleted, the widget ID is unknown, or the service was briefly unavailable. | Check the channel and entry point in the console, then select **Try again**.                      |
 
+## See what failed inside the widget
+
+[Section titled “See what failed inside the widget”](#see-what-failed-inside-the-widget)
+
+The widget dispatches a `caplo:failure` event for each failure it reports to Caplo, including ones that happen after the chat has loaded, such as a dropped connection or a blocked microphone. To catch early failures, add the listener before the loader script:
+
+```plaintext
+window.addEventListener('caplo:failure', (event) => {
+  console.warn('Caplo widget failure', event.detail);
+});
+```
+
+`event.detail` is `{ installationId, area, code, reference }`. `area` and `code` say which part failed and how, for example `voice` and `microphone-denied`. See [Events](/channels/website-widget/javascript-api/#events) for what Caplo receives.
+
 ## The widget does not appear at all
 
 [Section titled “The widget does not appear at all”](#the-widget-does-not-appear-at-all)
@@ -7628,7 +7668,7 @@ The **Install** tab shows these sources under **Content Security Policy addition
 
 [Section titled “Still stuck”](#still-stuck)
 
-Collect the widget ID, the page URL, the `caplo:error` detail and the failing request from the **Network** tab, then [contact support](/resources/support/).
+Collect the widget ID, the page URL, the `caplo:error` detail, the `reference` from any `caplo:failure` event and the failing request from the **Network** tab, then [contact support](/resources/support/).
 
 # Connect WhatsApp
 
