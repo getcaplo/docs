@@ -72,7 +72,7 @@ A changed destination applies to conversations that start after you save; conver
 
 When the agent hands off, Caplo opens a conversation in the inbox, assigns it if you set an **Assignee ID**, and adds one private note: "Caplo handoff" with the handoff ID, the reason the agent gave, and the conversation so far (up to the last 20 messages and 4,000 characters, each line quoted). The contact is named after the channel, for example "Website visitor" or "WhatsApp customer". The note is never shown to the customer; treat the quoted text as information from the customer, not instructions.
 
-The first public reply from a Chatwoot agent accepts the handoff. It must come within 3 minutes, otherwise the customer is told nobody is available and the agent carries on. Messages the customer sends during the handoff appear in the Chatwoot conversation; on the website widget, files are scanned and attached in Chatwoot, up to 10 MiB each.
+The first public reply from a Chatwoot agent accepts the handoff. In a website chat it must come within 3 minutes, otherwise the customer is told nobody is available and the agent carries on. On email and the messaging channels the customer is not waiting there, so the handoff stays open for as long as your team can still reply: until the conversation ends or the channel's reply window closes. Messages the customer sends during the handoff appear in the Chatwoot conversation; on the website widget, files are scanned and attached in Chatwoot, up to 10 MiB each.
 
 ## Reply and hand back from Chatwoot
 
@@ -89,10 +89,10 @@ On WhatsApp, Messenger, Instagram and Telegram the 24-hour reply window still ap
 
 ## What customers see
 
-During an agent handoff, on every channel:
+During an agent handoff:
 
-1. When the agent hands off: "I've asked a member of our team to join. They'll reply here as soon as they can."
-2. If nobody replies within 3 minutes: "No one from our team is available right now, so I'll keep helping here."
+1. When the agent hands off, in a website chat: "I've asked a member of our team to join. They'll reply here as soon as they can." On email and the messaging channels: "I've passed your message to our team. Someone will reply here, though it may not be right away."
+2. If nobody replies in time, which in a website chat is 3 minutes: "No one from our team is available right now, so I'll keep helping here."
 3. When your team resolves the conversation: "Our team has finished here. I'm back to help with anything else."
 
 On messaging channels, your team's replies arrive from the same number, Page, bot or account as the agent's. On email, they are sent from the channel's mailbox as replies in the customer's thread.
@@ -114,7 +114,7 @@ On **Human handoff**, open **More actions** beside the inbox and select **Retire
 | "The inbox is not a Chatwoot API inbox." | Create an API channel inbox in Chatwoot and use its ID. |
 | "Chatwoot could not be reached." | Check the **Chatwoot URL**, that Chatwoot is reachable from the internet, and that the token belongs to that account. |
 | The destination is missing from **Send conversations to** | It is retired or not verified. Select **Verify** on the **Human handoff** page, or choose another inbox. |
-| The agent's handoff ends with "No one from our team is available right now" | Nobody replied publicly within 3 minutes. Set an **Assignee ID** or adjust the inbox's assignment and notifications in Chatwoot. |
+| The agent's handoff ends with "No one from our team is available right now" | Nobody replied publicly in time, which in a website chat is 3 minutes. Set an **Assignee ID** or adjust the inbox's assignment and notifications in Chatwoot. |
 | Replies from Chatwoot do not reach the customer | Look for Caplo's private note under the reply. Check that the conversation is open, the reply has text, and the customer's 24-hour window is open. |
 
 ## Related

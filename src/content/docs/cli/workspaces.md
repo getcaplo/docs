@@ -33,7 +33,7 @@ You rarely need to select one by hand: `caplo auth login` keeps your previous se
 caplo workspace create "Acme Staging"
 ```
 
-You become its Owner, and the CLI selects it. Invite teammates in the console under **Settings**, **Members**.
+You become its Owner, and the CLI selects it. It counts days in UTC until you choose its [time zone](/admin/workspace-settings/#general) in the console. Invite teammates in the console under **Settings**, **Members**.
 
 ## Which workspace a command uses
 

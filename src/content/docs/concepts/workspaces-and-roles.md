@@ -7,7 +7,7 @@ sidebar:
 
 A workspace is the boundary for everything in Caplo. Agents, tool packages, knowledge bases, channels, conversations, secrets, provider keys, usage and billing all belong to one workspace, and nothing is shared between workspaces. Many teams use one workspace per environment, for example one for staging and one for production, and publish to each with the CLI's [environments](/cli/environments/).
 
-The first time you sign in to the console, Caplo creates a workspace for you and makes you its Owner. You can create more from the workspace menu, or with `caplo workspace create`.
+The first time you sign in to the console, Caplo creates a workspace for you and makes you its Owner. You can create more from the workspace menu, or with `caplo workspace create`. The console asks where the business of each one is, because every workspace has its own [time zone](/admin/workspace-settings/#general).
 
 ## Members and roles
 

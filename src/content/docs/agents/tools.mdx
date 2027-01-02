@@ -142,6 +142,14 @@ Tools that write (create an order, cancel a booking) ask the customer to confirm
 
 **Tools** on the **Abilities** step also holds the agent's conversation actions, **Transfer to a human** and **End call**. See [Handoff and end actions](/agents/handoff-and-end-actions/).
 
+## Times customers see
+
+Cards, receipts and approvals show every time in the customer's time zone, with its name, and the agent uses the same time zone in its own words. On a website it is the zone of the customer's browser. On WhatsApp and phone calls it is the zone of their number. Messages from a [customer updates connector](/agents/notifications/) use the time zone you set there.
+
+When your clock shows another time, it stands beside the customer's: a visitor in London sees an appointment in Karachi as `2027-01-08 15:00 GMT (20:00 PKT)`. When the customer's time zone is unknown, as in most emails, times are in the **Workspace timezone** from [General settings](/admin/workspace-settings/#general). The agent reads your opening hours in that time zone too.
+
+A tool that answers with a time but no time zone, such as `2027-01-08 15:00`, leaves nothing to convert, so the customer sees that time as it is. Have your tools answer with an offset, such as `2027-01-08T15:00:00+05:00`.
+
 ## Next steps
 
 - [Connect an app from the directory](/tools/app-directory/).
