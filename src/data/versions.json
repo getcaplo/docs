@@ -1,8 +1,8 @@
 {
   "versions": {
     "agent-registry": "1.2.21",
-    "agent-runtime": "1.5.37",
-    "agent-runtime-voice": "1.5.37",
+    "agent-runtime": "1.5.38",
+    "agent-runtime-voice": "1.5.38",
     "assistant": "1.2.19",
     "campaigns": "1.0.5",
     "caplo-cli": "0.17.0",
